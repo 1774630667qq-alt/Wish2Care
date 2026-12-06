@@ -1,0 +1,29 @@
+﻿{
+    "name":  "02-mode-query",
+    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+    "arguments":  [
+                      "mode",
+                      "query"
+                  ],
+    "startedAt":  "2026-12-07T05:44:20.2302069+08:00",
+    "finishedAt":  "2026-12-07T05:44:22.5034104+08:00",
+    "started":  true,
+    "exitCode":  0,
+    "timedOut":  false,
+    "error":  null,
+    "parseError":  null,
+    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\009-m5-preflight\\02-mode-query.stdout",
+    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\009-m5-preflight\\02-mode-query.stderr",
+    "stdoutBytes":  66,
+    "stderrBytes":  0,
+    "response":  {
+                     "ok":  true,
+                     "value":  {
+                                   "mode":  "OFFLINE"
+                               },
+                     "logs":  [
+
+                              ],
+                     "durationMs":  0
+                 }
+}

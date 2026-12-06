@@ -2,97 +2,84 @@
 
 > 把照护愿望转换成可审阅、可修改、可制造的家庭安全硬件方案。
 
-Wish2Care 是一个面向“许愿式硬件开发”的 AI Agent 项目。第一阶段不直接驱动危险设备，也不宣称医疗或消防认证，而是先建立一个稳定的需求、约束、器件和工程验证基础。
+Wish2Care 是一个面向“许愿式硬件开发”的 AI Agent 项目。它先把自然语言愿望归一化为结构化计划，再由确定性综合器生成器件、GPIO、网络和固件契约。嘉立创EDA 写入只允许进入临时 Staging 工程，ERC、DRC、功耗和制造检查保留最终判定权。
+
+赛事标签 `#嘉立创EDA AI生态热身赛`
 
 ## 当前状态
 
-当前版本是 **v0.1 工具链加固阶段**，已经包含：
+当前版本是 **v0.3 全链路初步交付阶段**，状态为 **review**。M1 构建器双步零 DRC 已有真实证据。M2 Wish DSL 到 `BoardBuildSpec` 的综合、M3 四案例预演、M4 ESP-IDF 骨架和 M5 立项材料已经提交。M3 增量水浸案例保留了 EasyEDA 返回的真实 `WATER_SENSE` 连通错误，等待修复后再申请 accepted。
 
-- 愿望 DSL（JSON）输入格式；
-- 确定性的需求和器件规划器；
-- 基础 BOM、成本估算和照护工作流输出；
-- 锁定约束和高风险能力检查；
-- 示例输入和自动化单元测试结构；
-- 嘉立创 EDA CLI/Bridge 边界探针、PowerShell 5.1 兼容层和受控 `eda_adapter`；
-- 配置驱动的模型路由、OpenAI-Compatible Provider 接口和脱敏运行记录。
-
-当前仍未生成正式 `CareNode-Mini` `.eprj3` 工程；所有写入实验必须使用临时副本，并由 ERC/DRC、制造文件和 Gemini 4 独立审查放行。
+正式 `CareNode-Mini` `.eprj3` 工程仍处于人工批准门禁之后。当前真实写入统一使用 `Wish2Care CareNode-Mini Staging` 前缀。
 
 ## 快速开始
 
-需要 Python 3.10 或更高版本。项目目前只使用 Python 标准库运行核心规划器。
+需要 Python 3.10 或更高版本。核心路径只使用 Python 标准库。
 
 ```powershell
 cd E:\Wish2Care
 python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care
+python -m wish2care.cli synthesize tests/cases/night_care.json --output artifacts/generated/night_care_synth
+python -m wish2care.cli codegen artifacts/generated/night_care_synth/synthesis.json --output firmware/care_node_mini
+python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/008-m3-e2e-cases-offline
 ```
 
-输出目录包含：
+需要运行真实临时 EDA 预演时，在已有 Bridge 和一个可用 EasyEDA 窗口的环境执行：
 
-- `plan.json`：完整规划结果；
-- `requirements.json`：需求和验收条件；
-- `bom.json`：器件和成本估算；
-- `workflows.json`：本地照护工作流。
+```powershell
+python -m eda_adapter.run_e2e_suite --run-eda --output artifacts/eda_boundary_probe/008-m3-e2e-cases
+```
 
-## 项目边界
+联网模型矩阵默认 fail closed。显式设置 `WISH2CARE_ENABLE_NETWORK_MODE=1` 后再运行：
 
-首个硬件目标是 `CareNode-Mini`：ESP32-S3、Type-C 供电、毫米波人体存在模块接口、温湿度、水浸、门磁、紧急按钮、蜂鸣器和低压灯接口。
+```powershell
+python -m wish2care.cli provider-matrix --input tests/cases/provider_smoke.json --output artifacts/eda_boundary_probe/provider-matrix.json
+```
 
-高风险动作（燃气阀、门锁、市电开关、自动给药）在 v0.1 中会被阻止并要求独立安全评审。Agent 不直接把自然语言连接到继电器或高压设备。
+## 命令流水线
+
+| 步骤 | 命令 | 产物 |
+|---|---|---|
+| 需求计划 | `python -m wish2care.cli plan ...` | `plan.json`、`requirements.json`、`bom.json`、`workflows.json` |
+| 电路综合 | `python -m wish2care.cli synthesize ...` | `synthesis.json`、`spec.json`、`pin-map.json` |
+| 固件同源生成 | `python -m wish2care.cli codegen ...` | `firmware/care_node_mini/` |
+| EDA Staging 预演 | `python -m eda_adapter.run_e2e_suite --run-eda ...` | PNG、BOM、Gerber、贴片文件、DRC JSON、SHA-256 清单 |
+| Provider 矩阵 | `python -m wish2care.cli provider-matrix ...` | 脱敏运行记录和禁网状态 |
+
+## 安全边界
+
+燃气阀、市电开关、门锁、自动给药以及其他可能导致人身或财产损害的执行器始终由确定性 Guard 阻断。蜂鸣器和 5V 夜灯不直接连接 MCU GPIO，综合器会展开 2N7002 低边驱动、10kΩ 栅极电阻和 1N4148W 保护二极管。
+
+模型路由、器件目录和 EDA 适配器不会保存 API Key。外部模型调用必须使用环境变量并记录模型、版本、输入摘要、输出摘要和命令。
 
 ## 目录
 
 ```text
-wish2care/                 核心数据处理和规划器
+wish2care/                 规划器、综合器、固件生成器和模型路由
+eda_adapter/               EasyEDA CLI/Bridge 适配器和 E2E 预演入口
 tests/cases/               可复现的 JSON 愿望案例
 tests/                     单元测试
-designs/care_node_mini/    目标硬件设计目录，占位
-eda_adapter/               嘉立创 EDA 适配器，占位
-firmware/                  节点固件目录，占位
-docs/                      设计和验收文档
-artifacts/                 本地生成物，不提交生成缓存
+firmware/care_node_mini/   由综合结果生成的 ESP-IDF 工程骨架
+docs/                      工作流、立项材料和阶段交接
+artifacts/                 JSON、PNG、制造文件和 SHA-256 证据
 ```
 
-## 目标验收表（中文初稿）
+## 目标验收表
 
 | 编号 | 目标 | 当前证据 | 状态 |
 |---|---|---|---|
-| A1 | 愿望 DSL 生成可审阅计划 | `tests/cases/night_care.json`、规划器输出 | 已通过 |
-| A2 | 高危执行器硬阻断 | `high_risk_request.json` 返回退出码 2 | 已通过 |
-| A3 | 增量改版保留锁定板框/逻辑电压 | `revision_of` Diff 与篡改阻断测试 | 已通过 |
-| A4 | PowerShell 5.1 边界探针 | `tools/eda_boundary/*.ps1` 兼容实现 | PS 5.1 独立复跑通过 |
-| A5 | 精确 LCSC 器件绑定 | `catalog.py` + `getByLcscIds()` 证据 | 精确 C 编号已留证，待 Gemini 数据手册复核 |
-| A6 | 非空原理图/PCB、ERC/DRC、制造文件和 PNG | `artifacts/eda_boundary_probe/005-toolchain-hardening/nonempty-probe/` | 真实临时 EDA 闭环通过，待 Gemini 视觉复核 |
-| A7 | 多厂商模型兼容运行记录 | `provider-matrix` 同一输入和脱敏 JSONL | 离线矩阵已通过，待端点实测 |
+| M1 | 构建器 Step A/Step B 零 DRC、增量保锁 | `artifacts/eda_boundary_probe/008-m1-builder-fixed/eco-diff-report.json` | 已通过真实 EDA |
+| M2 | Wish DSL 生成无冲突 GPIO 和驱动子电路 | `wish2care/synthesizer.py`、`tests/test_synthesizer.py` | 离线通过 |
+| M3 | 三个正常案例和一个高危阻断案例 | `artifacts/eda_boundary_probe/008-m3-e2e-cases/e2e-report.json` | 部分真实通过，水浸增量待修复 |
+| M4 | 网表和 ESP-IDF 固件引脚同源 | `firmware/care_node_mini/generation.json`、`tests/test_firmware_gen.py` | 静态和单测通过 |
+| M5 | 立项材料、验收表和总交接 | `docs/oshwhub-proposal.md`、`docs/handoffs/009-overnight-end-to-end-delivery.md` | 等待审核 |
 
-## 后续里程碑
+## 模型分工与阶段交接
 
-1. 完善需求 DSL 和器件目录；
-2. 接入模型适配层，保存可复现的模型运行记录；
-3. 编写嘉立创 EDA CLI 适配器；
-4. 从简单电源/传感器板开始生成真实工程；
-5. 加入 ERC/DRC、成本、功耗和增量修改回归检查；
-6. 打样并完成真实硬件演示。
+Gemini 4 负责阶段规划、数据手册审查和原理图/PCB 视觉复核。GPT 负责业务代码、确定性综合器、EDA 工具调用、测试和交付材料。预算、锁定约束、高危阻断以及 ERC/DRC 由确定性代码和嘉立创EDA 内核最终判定。
 
-## 参赛记录
-
-本仓库从赛事期间的新项目开始，持续记录设计决策、代码变更、测试结果和硬件验证。提交参赛材料时会补充中文验收表、模型版本、运行命令和演示视频。
-
-赛事标签：`#嘉立创EDA AI生态热身赛`
+最新交接文档位于 `docs/handoffs/009-overnight-end-to-end-delivery.md`。每个阶段都通过编号交接单记录目标、证据、残余风险和下一位接手者。
 
 ## License
 
 MIT
-
-## 模型分工与阶段交接
-
-当前工作流已经写入 `AGENTS.md`。GPT 系列负责需求解析、系统架构、EDA 工具调用和发布材料；Gemini 4 系列负责数据手册、长文档、原理图/PCB 和演示材料审查；预算、电源、锁定约束和 ERC/DRC 由确定性代码或 EDA 工具最终判定。
-
-- 路由配置：`config/model-routing.yaml`
-- 路由和权限检查：`wish2care/model_router.py`
-- Provider 与运行记录：`wish2care/providers/`
-- 工作流说明：`docs/workflow.md`
-- 交接模板：`docs/handoff-template.md`
-- 当前交接：`docs/handoffs/005-toolchain-hardening-and-eda-adapter.md`
-
-每完成一个阶段，都要创建或更新交接文档，写清已完成内容、验证证据、待审核问题和下一位接手者。Provider 当前默认 fail closed，只有显式设置网络模式和环境变量后才会联网。

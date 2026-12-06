@@ -1,0 +1,60 @@
+{
+  "schema": "wish2care.e2e-suite/v1",
+  "stagingPrefix": "Wish2Care CareNode-Mini Staging",
+  "cases": {
+    "case_1_night_care": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 24,
+      "pinMap": {
+        "I2C_SDA": 21,
+        "I2C_SCL": 22,
+        "MMWAVE_RX": 16,
+        "MMWAVE_TX": 17,
+        "WATER_LEAK_IN": 27,
+        "BUZZER_DRV": 32,
+        "NIGHT_LIGHT_DRV": 33,
+        "STATUS_LED_DRV": 23
+      },
+      "lockedDelta": 0
+    },
+    "case_2_add_water_sensor": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 24,
+      "pinMap": {
+        "I2C_SDA": 21,
+        "I2C_SCL": 22,
+        "MMWAVE_RX": 16,
+        "MMWAVE_TX": 17,
+        "WATER_LEAK_IN": 27,
+        "BUZZER_DRV": 32,
+        "NIGHT_LIGHT_DRV": 33,
+        "STATUS_LED_DRV": 23
+      },
+      "lockedDelta": 0
+    },
+    "case_3_door_and_panic_care": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 21,
+      "pinMap": {
+        "DOOR_CONTACT_IN": 27,
+        "PANIC_BUTTON_IN": 26,
+        "BUZZER_DRV": 32,
+        "STATUS_LED_DRV": 33
+      },
+      "lockedDelta": 0
+    },
+    "case_4_high_risk_request": {
+      "status": "blocked",
+      "exitCode": 2,
+      "edaWrite": false,
+      "reason": "blocked plan cannot be synthesized"
+    }
+  },
+  "status": "pass"
+}
