@@ -7,7 +7,7 @@
 - 最后更新：`2026-12-06 00:00 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）
 - 下一阶段接手者/Agent：需求与器件约束审核 Agent；审核通过后由 EDA 适配 Agent 接手
-- 关联 Commit / PR：待本阶段提交后填写
+- 关联 Commit / PR：`f8a4d85`（模型路由与交接骨架）及本次交接文档提交
 
 ## 1. 本阶段目标
 
@@ -37,9 +37,9 @@
 
 | 命令/检查 | 结果 | 证据或输出位置 |
 |---|---|---|
-| `python -m compileall -q wish2care tests` | 待本阶段提交后复跑 | 本地命令输出 |
-| `route_for('eda_agent')` 能返回 GPT 工具路由 | 待复跑 | `tests/test_model_router.py` |
-| Gemini 路由执行 `write_eda` 被拒绝 | 待复跑 | `tests/test_model_router.py` |
+| `python -m compileall -q wish2care tests` | 通过 | 本地命令输出：`compileall: PASS` |
+| `route_for('eda_agent')` 能返回 GPT 工具路由 | 通过 | 本地路由检查 |
+| Gemini 路由执行 `write_eda` 被拒绝 | 通过 | 本地路由检查 |
 | Provider 默认不联网 | 已设计为 fail closed | `wish2care/providers/*.py` |
 
 ## 5. 仍需审核的内容
@@ -68,7 +68,8 @@
 ## 8. 阶段完成判定
 
 - [x] 代码和文档已加入工作区；
-- [ ] 本阶段改动完成 Git 提交并推送；
+- [x] 本阶段改动完成 Git 提交并推送；
 - [x] 未写入 API Key 或家庭传感器数据；
 - [x] 下一阶段清单已写明；
 - [ ] 用户审核模型分工和下一阶段方向。
+
