@@ -184,7 +184,7 @@ def run(args: argparse.Namespace) -> int:
             # Reconnect so the next staging project is created from the user's
             # surviving EasyEDA window instead of a stale window id.
             time.sleep(1)
-            session.connect()
+            _reconnect(session)
             project_uuid, project_file, connection = _create_project(session, designs["case_3_door_and_panic_care"], team_root)
             try:
                 report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, designs["case_3_door_and_panic_care"], output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0])
