@@ -166,6 +166,7 @@ def run(args: argparse.Namespace) -> int:
     _write(output / "step_a" / "spec.json", spec_to_dict(baseline))
     _write(output / "step_b" / "spec.json", spec_to_dict(incremental))
     project_file: Path | None = None
+    stage_label = "connect"
     try:
         session = EdaSession(BridgeClient(args.bridge_url, timeout=120.0), window_id=args.window_id)
         connection = session.connect()
@@ -176,24 +177,28 @@ def run(args: argparse.Namespace) -> int:
             created = {"projectUuid": project_connection["project"]["uuid"], "reused": True}
         else:
             created_at = time.time()
+            stage_label = "create-project"
             create_response = session.execute(build_stage_script(baseline, create_project=True, phase="create"))
             created = create_response.get("result") or {}
             if not created.get("projectUuid"):
                 raise BridgeError(f"Step A project creation returned no UUID: {create_response}")
             project_file = _find_project_file(team_root, baseline.project_name, created_at)
             project_connection = _open_and_select_project(session, created["projectUuid"], project_file)
+        stage_label = "step-a-schematic"
         step_a_schematic_response = session.execute(
             build_stage_script(baseline, project_uuid=created["projectUuid"], phase="schematic")
         )
         step_a_schematic = step_a_schematic_response.get("result") or {}
         if not step_a_schematic.get("projectUuid") or not step_a_schematic.get("board"):
             raise BridgeError(f"Step A schematic phase returned no project/board: {step_a_schematic_response}")
+        stage_label = "step-a-pcb-prepare"
         step_a_prepare_response = session.execute(
             build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_prepare")
         )
         step_a_prepare = step_a_prepare_response.get("result") or {}
         if not step_a_prepare.get("projectUuid") or not step_a_prepare.get("board"):
             raise BridgeError(f"Step A PCB preparation returned no project/board: {step_a_prepare_response}")
+        stage_label = "step-a-pcb-route"
         step_a_route_response = session.execute(
             build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_route")
         )
@@ -202,18 +207,21 @@ def run(args: argparse.Namespace) -> int:
             raise BridgeError(f"Step A PCB routing returned no project/board: {step_a_route_response}")
         step_a = {**step_a_pcb, "placed": step_a_schematic.get("placed", []), "schematicDrc": step_a_schematic.get("schematicDrc")}
         exports_a = export_stage(session, output / "step_a", "Wish2Care007_StepA", step_a["board"])
+        stage_label = "step-b-schematic"
         step_b_schematic_response = session.execute(
             build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="schematic")
         )
         step_b_schematic = step_b_schematic_response.get("result") or {}
         if not step_b_schematic.get("board"):
             raise BridgeError(f"Step B schematic phase returned no board: {step_b_schematic_response}")
+        stage_label = "step-b-pcb-prepare"
         step_b_prepare_response = session.execute(
             build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_prepare")
         )
         step_b_prepare = step_b_prepare_response.get("result") or {}
         if not step_b_prepare.get("board"):
             raise BridgeError(f"Step B PCB preparation returned no board: {step_b_prepare_response}")
+        stage_label = "step-b-pcb-route"
         step_b_pcb_response = session.execute(
             build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_route")
         )
@@ -256,7 +264,7 @@ def run(args: argparse.Namespace) -> int:
         return 0 if report["status"] == "pass" else 2
     except (BridgeError, OSError, ValueError, KeyError) as exc:
         result = build_demo_plan(output)
-        result["error"] = str(exc)
+        result["error"] = f"{stage_label}: {exc}"
         _write(output / "eco-diff-report.json", result)
         write_sha256_manifest(output, output / "sha256-manifest.json")
         return 2
