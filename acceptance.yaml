@@ -29,7 +29,7 @@ checks:
     command: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\eda_boundary\run-readonly-probe.ps1 -CliPath E:\lceda-pro\lceda-pro.exe -OutputDir artifacts/eda_boundary_probe/005-toolchain-hardening/readonly-ps51
     expected: CLI probe completes with UTF-8 JSON and no .NET Core-only API crash
     evidence: artifacts/eda_boundary_probe/005-toolchain-hardening/readonly-ps51
-    status: pending_runtime_recheck
+    status: passed_ps51
   - id: A5
     name: 精确 LCSC 器件绑定
     command: python -m eda_adapter.probe --output artifacts/eda_boundary_probe/005-toolchain-hardening/probe.json
@@ -41,7 +41,7 @@ checks:
     command: python -m eda_adapter.nonempty_probe --output artifacts/eda_boundary_probe/005-toolchain-hardening/nonempty-probe.json
     expected: temporary low-voltage schematic and PCB evidence includes real ERC/DRC, manufacturing exports and PNG files
     evidence: artifacts/eda_boundary_probe/005-toolchain-hardening/nonempty-probe.json
-    status: pending_runtime_recheck
+    status: passed_real_eda
   - id: A7
     name: 多厂商模型兼容运行记录
     command: python -m wish2care.cli provider-matrix --input tests/cases/provider_smoke.json --output artifacts/eda_boundary_probe/005-toolchain-hardening/provider-matrix.json
