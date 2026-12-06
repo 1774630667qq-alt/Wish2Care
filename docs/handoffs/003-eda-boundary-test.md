@@ -31,6 +31,8 @@
 - 离线库与文件系统边界已记录；
 - 在仓库内新增 `tools/eda_boundary/README.md` 和 `run-readonly-probe.ps1`，固化版本、只读命令、通过判定和已知限制；
 - 使用绝对路径 `E:\lceda-pro\lceda-pro.exe` 完成只读复跑，结果保存到 `artifacts/eda_boundary_probe/readonly-rerun-validation/`；
+- 审计已安装的 `easyeda-api` 技能包，并新增通过 `skill-creator` 校验的 `wish2care-eda-boundary` 适配包；
+- 验证 CLI 与技能 Bridge 是两条独立链路，并记录 `health`、窗口发现、环境探针、无窗口执行错误和安全边界；
 - 正式项目未被修改。
 
 ## 3. 关键工程边界
@@ -74,6 +76,7 @@ Source 写入返回成功只代表进入队列。依赖磁盘时使用 `waitForP
 | 格式校验 | 通过 | `validate-schematic.json`、`validate-pcb.json`、`validate-invalid.json` |
 | 离线库/文件系统 | 部分可用，边界明确 | `library-and-files.json` |
 | 只读 CLI 复跑 | 通过 | `readonly-rerun-validation/summary.json`、`readonly-rerun-validation/sha256-manifest.json`、`tools/eda_boundary/run-readonly-probe.ps1` |
+| 技能包适配与 Bridge 审计 | 通过/有边界 | `skill-adapter-audit.json`、`tools/eda_boundary/start-bridge.ps1` |
 
 ## 6. 仍需审核的内容
 

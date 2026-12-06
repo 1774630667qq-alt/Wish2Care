@@ -1,0 +1,63 @@
+{
+  "skill": {
+    "name": "easyeda-api",
+    "path": "C:/Users/17746/.agents/skills/easyeda-api",
+    "version": "1.1.89",
+    "referencesPresent": true,
+    "bridgeScript": "scripts/bridge-server.mjs",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "ws": "8.21.3"
+  },
+  "adapter": {
+    "name": "wish2care-eda-boundary",
+    "path": "C:/Users/17746/.agents/skills/wish2care-eda-boundary",
+    "validation": "skill-creator quick_validate.py: passed"
+  },
+  "client": {
+    "path": "E:/lceda-pro/lceda-pro.exe",
+    "version": "4.1.126",
+    "mode": "OFFLINE"
+  },
+  "extension": {
+    "name": "run-api-gateway",
+    "version": "1.0.9",
+    "enabled": true,
+    "externalInteractions": true
+  },
+  "cliChannel": {
+    "doctor": {
+      "connected": true,
+      "versionMatch": true,
+      "resultChannel": true
+    }
+  },
+  "skillBridgeChannel": {
+    "listen": "127.0.0.1:49620",
+    "service": "easyeda-bridge",
+    "healthObserved": true,
+    "edaWindowObserved": true,
+    "windowCountAtAudit": 1,
+    "environmentProbe": {
+      "client": true,
+      "halfOffline": false,
+      "version": "4.1.126"
+    },
+    "noWindowExecuteObserved": {
+      "httpStatus": 500,
+      "success": false,
+      "message": "No EDA window connected. Please connect an EDA window first."
+    },
+    "missingCodeObserved": {
+      "httpStatus": 400,
+      "message": "Missing code field (string)"
+    },
+    "securityBoundary": {
+      "listenScope": "localhost only",
+      "tokenAuthentication": false,
+      "cors": "*",
+      "mustNotExposePort": true
+    }
+  },
+  "conclusion": "The upstream skill is usable with the audited client. The project adapter adds Wish2Care stage gates, temporary-project preference, dangerous-actuator blocking, dual-channel checks, and evidence requirements."
+}

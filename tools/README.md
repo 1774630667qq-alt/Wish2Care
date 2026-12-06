@@ -5,6 +5,7 @@
 ## 目录
 
 - `eda_boundary/`：中国版嘉立创EDA 4.1.126 CLI/API 的工程边界探针、只读复测脚本和检查矩阵。
+- 项目适配技能：`C:\Users\17746\.agents\skills\wish2care-eda-boundary`，上游 API 技能仍在 `C:\Users\17746\.agents\skills\easyeda-api`，两者不重复维护完整 API 文档。
 
 ## 使用约定
 

@@ -29,6 +29,14 @@ PowerShell 直接捕获该 GUI 子系统程序的标准输出会得到空结果�
 
 脚本只执行帮助、诊断、模式查询、会话列表、API/格式文档搜索和格式验证。它不会打开、写入、保存或删除 EDA 工程，也不会关闭用户会话。
 
+启动技能 Bridge：
+
+```powershell
+.\tools\eda_boundary\start-bridge.ps1
+```
+
+技能 Bridge 与 CLI 是独立链路。CLI `doctor` 成功不等于 `/health` 已连接扩展，`/health` 有服务也不等于已经有 EDA 窗口。适配技能的审计结果见 `artifacts/eda_boundary_probe/skill-adapter-audit.json`。
+
 生成复跑证据后，可以用下面的命令为每个文件和客户端生成 SHA-256 清单：
 
 ```powershell
