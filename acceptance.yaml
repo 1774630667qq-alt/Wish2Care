@@ -18,3 +18,13 @@ future_checks:
   - Generate an editable .eprj3 project through the EDA adapter
   - Run ERC and DRC on generated hardware
   - Verify an incremental change without changing locked constraints
+
+model_workflow_checks:
+  - id: model-routing-01
+    name: Role routing is deterministic
+    command: python -c "from wish2care.model_router import route_for; assert route_for('eda_agent').provider == 'gpt'"
+    expected: eda_agent routes to GPT and is guarded
+  - id: model-routing-02
+    name: Visual reviewer cannot write EDA
+    command: python -c "from wish2care.model_router import check_action, route_for; check_action(route_for('pcb_visual_reviewer'), 'write_eda')"
+    expected: command fails with PermissionError

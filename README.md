@@ -68,3 +68,16 @@ artifacts/                 本地生成物，不提交生成缓存
 ## License
 
 MIT
+
+## 模型分工与阶段交接
+
+当前工作流已经写入 `AGENTS.md`。GPT 系列负责需求解析、系统架构、EDA 工具调用和发布材料；Gemini 4 系列负责数据手册、长文档、原理图/PCB 和演示材料审查；预算、电源、锁定约束和 ERC/DRC 由确定性代码或 EDA 工具最终判定。
+
+- 路由配置：`config/model-routing.yaml`
+- 路由和权限检查：`wish2care/model_router.py`
+- Provider 占位接口：`wish2care/providers/`
+- 工作流说明：`docs/workflow.md`
+- 交接模板：`docs/handoff-template.md`
+- 当前交接：`docs/handoffs/001-model-routing-scaffold.md`
+
+每完成一个阶段，都要创建或更新交接文档，写清已完成内容、验证证据、待审核问题和下一位接手者。Provider 当前默认 fail closed，不会自动联网。

@@ -1,0 +1,43 @@
+version: 0.1
+# 仅描述路由，不包含任何 API Key。具体型号由环境变量覆盖。
+providers:
+  gpt:
+    model_env: WISH2CARE_GPT_MODEL
+    default_model: gpt-4.1
+    purpose: engineering-control
+  gemini4:
+    model_env: WISH2CARE_GEMINI_MODEL
+    default_model: gemini-4
+    purpose: multimodal-review
+roles:
+  requirement_agent:
+    provider: gpt
+    mode: reasoning
+    can_write_eda: false
+  architecture_agent:
+    provider: gpt
+    mode: reasoning
+    can_write_eda: false
+  datasheet_reviewer:
+    provider: gemini4
+    mode: long_context
+    can_write_eda: false
+  pcb_visual_reviewer:
+    provider: gemini4
+    mode: vision
+    can_write_eda: false
+  eda_agent:
+    provider: gpt
+    mode: tool_use
+    can_write_eda: true
+    requires_guards: true
+  release_agent:
+    provider: gpt
+    mode: structured_output
+    can_write_eda: false
+guards:
+  - deterministic_budget_check
+  - deterministic_power_check
+  - locked_constraint_check
+  - erc_drc_check
+  - high_risk_actuator_block
