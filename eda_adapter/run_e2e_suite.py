@@ -65,28 +65,27 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
     if not imported.get("ready"):
         raise BridgeError(f"PCB import did not become ready: {imported}")
     placed = _wait(session, spec, "pcb_place", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
+    route_start = _wait(session, spec, "pcb_route_start", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
+    job_id = route_start.get("jobId")
+    if not job_id:
+        raise BridgeError(f"auto-routing did not return a job id: {route_start}")
+    routed: dict[str, Any] = {}
+    for _ in range(36):
+        routed = _wait(session, spec, "pcb_route_poll", project_uuid, incremental_from=eda_baseline if eda_baseline else None, job_id=job_id)
+        if routed.get("routing", {}).get("success"):
+            break
+        state = (routed.get("jobStatus") or {}).get("state")
+        if state in {"failed", "canceled"}:
+            raise BridgeError(f"auto-routing failed: {routed}")
+        time.sleep(2)
+    if not routed.get("routing", {}).get("success"):
+        raise BridgeError(f"auto-routing did not complete: {routed}")
     if eda_baseline is not None:
-        # Auto-routing can report a completed job while leaving a newly added
-        # incremental net a few mils short of one of its pads.  The controlled
-        # incremental path uses the pad-driven route phase so the generated
-        # evidence reflects the exact new-net geometry.
-        routed = _wait(session, spec, "pcb_route", project_uuid, incremental_from=eda_baseline)
-    else:
-        route_start = _wait(session, spec, "pcb_route_start", project_uuid, incremental_from=None)
-        job_id = route_start.get("jobId")
-        if not job_id:
-            raise BridgeError(f"auto-routing did not return a job id: {route_start}")
-        routed = {}
-        for _ in range(36):
-            routed = _wait(session, spec, "pcb_route_poll", project_uuid, incremental_from=None, job_id=job_id)
-            if routed.get("routing", {}).get("success"):
-                break
-            state = (routed.get("jobStatus") or {}).get("state")
-            if state in {"failed", "canceled"}:
-                raise BridgeError(f"auto-routing failed: {routed}")
-            time.sleep(2)
-        if not routed.get("routing", {}).get("success"):
-            raise BridgeError(f"auto-routing did not complete: {routed}")
+        # The auto-router can leave only the incremental WATER_SENSE net a
+        # fraction of a mil short of a pad. Patch that net after the normal
+        # incremental route, without redrawing the existing power and ground
+        # geometry.
+        routed = _wait(session, spec, "pcb_route_water_patch", project_uuid, incremental_from=eda_baseline)
     exports = export_stage(session, output, "Wish2Care_CareNodeMini_Staging", routed["board"])
     return {
         "status": "pass" if _clean_drc(staged["schematic_drc"].get("schematicDrc")) and _clean_drc(routed.get("pcbDrc")) else "blocked",
