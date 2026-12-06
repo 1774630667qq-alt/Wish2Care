@@ -270,31 +270,31 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
 
     pcb = [
         ("U1", "mcu_esp32_wroom_32", 30.0, 20.0),
-        ("J1", "usb_c_input", 4.0, 20.0),
-        ("R1", "cc_pulldown_5k1", 9.0, 12.0),
-        ("R2", "cc_pulldown_5k1", 9.0, 28.0),
+        ("J1", "usb_c_input", 6.0, 20.0),
+        ("R1", "cc_pulldown_5k1", 10.0, 12.0),
+        ("R2", "cc_pulldown_5k1", 10.0, 28.0),
         ("U2", "reg_3v3", 18.0, 20.0),
-        ("C1", "cap_10uf_basic", 14.0, 14.0),
-        ("C2", "cap_100nf_basic", 14.0, 17.0),
-        ("C3", "cap_10uf_basic", 22.0, 14.0),
-        ("C4", "cap_100nf_basic", 22.0, 17.0),
-        ("R8", "res_1k_basic", 35.0, 33.0),
-        ("D1", "status_led", 40.0, 33.0),
+        ("C1", "cap_10uf_basic", 23.0, 14.0),
+        ("C2", "cap_100nf_basic", 23.0, 17.0),
+        ("C3", "cap_10uf_basic", 37.0, 12.0),
+        ("C4", "cap_100nf_basic", 37.0, 16.0),
+        ("R8", "res_1k_basic", 43.0, 30.0),
+        ("D1", "status_led", 50.0, 30.0),
     ]
     if "detect_presence" in features:
-        pcb.append(("J2", "mmwave_presence", 56.0, 5.0))
+        pcb.append(("J2", "mmwave_presence", 53.0, 5.0))
     if "detect_temperature" in features or "detect_humidity" in features:
-        pcb.append(("U3", "temp_humidity", 31.0, 8.0))
+        pcb.append(("U3", "temp_humidity", 39.0, 8.0))
     if "detect_water_leak" in features:
-        pcb.extend((("J3", "water_leak", 56.0, 12.0), ("R3", "res_4k7_basic", 43.0, 11.0), ("C5", "cap_100nf_basic", 43.0, 14.0)))
+        pcb.extend((("J3", "water_leak", 53.0, 12.0), ("R3", "res_4k7_basic", 45.0, 11.0), ("C5", "cap_100nf_basic", 45.0, 14.0)))
     if "detect_door" in features:
-        pcb.extend((("J4", "door_contact", 56.0, 20.0), ("R4", "res_4k7_basic", 43.0, 19.0), ("C6", "cap_100nf_basic", 43.0, 22.0)))
+        pcb.extend((("J4", "door_contact", 53.0, 17.0), ("R4", "res_4k7_basic", 45.0, 16.0), ("C6", "cap_100nf_basic", 45.0, 20.0)))
     if "emergency_button" in features:
-        pcb.extend((("J5", "panic_button", 56.0, 28.0), ("R5", "res_4k7_basic", 43.0, 27.0), ("C7", "cap_100nf_basic", 43.0, 30.0)))
+        pcb.extend((("J5", "panic_button", 53.0, 25.0), ("R5", "res_4k7_basic", 45.0, 24.0), ("C7", "cap_100nf_basic", 45.0, 28.0)))
     if "local_alarm" in features:
-        pcb.extend((("BZ1", "buzzer", 48.0, 35.0), ("Q1", "nmos_2n7002", 42.0, 35.0), ("R6", "res_10k_basic", 36.0, 35.0), ("D2", "diode_1n4148w", 52.0, 35.0)))
+        pcb.extend((("BZ1", "buzzer", 48.0, 32.0), ("Q1", "nmos_2n7002", 42.0, 32.0), ("R6", "res_10k_basic", 36.0, 32.0), ("D2", "diode_1n4148w", 53.0, 32.0)))
     if "night_light" in features:
-        pcb.extend((("J6", "night_light", 56.0, 35.0), ("Q2", "nmos_2n7002", 42.0, 38.0), ("R7", "res_10k_basic", 36.0, 38.0), ("D3", "diode_1n4148w", 49.0, 38.0)))
+        pcb.extend((("J6", "night_light", 53.0, 35.0), ("Q2", "nmos_2n7002", 42.0, 36.0), ("R7", "res_10k_basic", 36.0, 36.0), ("D3", "diode_1n4148w", 49.0, 36.0)))
     return parts, pcb
 
 
