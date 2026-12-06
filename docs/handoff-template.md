@@ -1,13 +1,13 @@
-# 阶段交接文档模板（GPT 实现 ↔ Gemini 4 审核通用）
+# 阶段交接文档模板（Gemini 4 规划/审核 ↔ GPT 工程实现通用）
 
 - 文档编号：`NNN`
 - 阶段名称：
-- 交接类型：`engineering_implementation (GPT -> Gemini)` | `independent_audit (Gemini -> GPT)`
+- 交接类型：`engineering_implementation (GPT -> Gemini)` | `audit_and_stage_plan (Gemini -> GPT)`
 - 状态：`planned | in_progress | review | changes_requested | accepted | blocked`
 - 创建时间：`YYYY-MM-DD HH:mm Asia/Shanghai`
 - 最后更新：`YYYY-MM-DD HH:mm Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）` 或 `Gemini 4（独立审核）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核）` 或 `Codex / GPT（工程实现）`
+- 当前负责人：`Codex / GPT（工程实现）` 或 `Gemini 4（独立审核与阶段规划）`
+- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）` 或 `Codex / GPT（工程实现）`
 - 关联 Commit / PR：
 
 ## 1. 本阶段目标
@@ -41,11 +41,10 @@
 
 - 列出未覆盖范围、残余风险，或审核发现的 P0/P1 缺陷（须精确到文件路径、行号与复现条件）。
 
-## 7. 下一步接手清单
+## 7. 下一阶段规划与接手清单
 
-1. 明确下一位接手者（GPT 或 Gemini 4）的具体执行动作与验收标准；
-2. 
-3. 
+1. 若为 GPT 提审单：写明请 Gemini 4 独立复跑、核对数据手册与视觉审查的具体检查项；
+2. 若为 Gemini 4 审核与规划单：写明宏观路线位置、下一工程阶段的子模块设计、器件/版图约束与可量化验收标准（供 GPT 直接按单实施）。
 
 ## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 

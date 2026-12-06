@@ -1,27 +1,27 @@
 # Wish2Care 工作流详解（研发双轨闭环 + 运行时角色流转）
 
 本项目采用**两层解耦工作流**：
-1. **仓库研发治理层**：固定由 **GPT（Codex）负责全部工程实现**，**Gemini 4（Antigravity）负责独立实机审核与多模态验收**，通过 `docs/handoffs/NNN-*.md` 形成乒乓闭环；
+1. **仓库研发治理层**：固定由 **Gemini 4（Antigravity）负责阶段架构规划与独立实机审核**，**GPT（Codex）负责全部工程代码与 EDA 自动化实现**，双方通过 `docs/handoffs/NNN-*.md` 形成「规划 → 实现 → 审核与下一轮规划」闭环；
 2. **软件运行时执行层**：Wish2Care 作为参赛 AI Agent，内部划分为权限受限的专业子角色，底层兼容十余家主流大模型厂商并受确定性规则引擎（Guard）硬约束。
 
 ---
 
-## 一、 仓库研发治理工作流（GPT 工程实现 ↔ Gemini 4 独立审核）
+## 一、 仓库研发治理工作流（Gemini 4 规划+审核 ↔ GPT 工程实现）
 
 ```text
-[用户确认阶段方向]
+[Gemini 4 阶段规划] ──► 探明离线库/API边界、定义模块契约与量化验收断言 (写入 NNN 规划单)
         │
         ▼
-[GPT (Codex) 工程实现] ──► 编写代码/脚本/EDA适配 ──► 自测并保存 JSON+SHA256 证据 ──► Git Commit
+[GPT (Codex) 工程实现] ──► 编写代码/脚本/EDA自动构建 ──► 自测留存 JSON+SHA256+PNG ──► Git Commit
         │
-        ▼  写入 docs/handoffs/NNN-*.md (状态: review)
-[Gemini 4 独立审核]   ──► 默认终端复跑 + 源码边界审计 + Datasheet核对 + 原理图/PCB PNG视觉审查
+        ▼  写入 docs/handoffs/(NNN+1)-*.md (状态: review)
+[Gemini 4 独立审核与再规划] ──► PS 5.1/Python 复跑 + Datasheet核对 + 原理图/PCB PNG视觉审查
         │
-        ├──► 发现 P0 缺陷 / 证据断层 / 越界风险
-        │         └──► 出具审查交接单 NNN+1 (状态: changes_requested，列出文件行号与修复标准，退回 GPT 返工)
+        ├──► 发现 P0 阻塞缺陷 / 证据失真 / 越界风险
+        │         └──► 出具交接单 NNN+2 (状态: changes_requested，列出文件行号与修复标准，退回 GPT 返工)
         │
-        └──► 全部通过（关键节点含用户拍板）
-                  └──► 出具审查交接单 NNN+1 (状态: accepted，直接签发下一阶段施工任务移交 GPT)
+        └──► 审核通过（非阻塞优化项并入下阶段；关键节点含用户拍板）
+                  └──► 出具交接单 NNN+2 (状态: accepted，签发下一阶段完整施工规划移交 GPT)
 ```
 
 ### Gemini 4 每阶段必做的「五维独立审核清单」

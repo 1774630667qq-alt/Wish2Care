@@ -3,12 +3,12 @@
 - 文档编号：`005`
 - 阶段名称：工具链加固、多厂商模型底座与临时 EDA 探针闭环
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-06 17:31 Asia/Shanghai`
-- 最后更新：`2026-12-06 20:11 Asia/Shanghai`
+- 最后更新：`2026-12-06 20:24 Asia/Shanghai`
 - 当前负责人：Codex / GPT
-- 下一阶段接手者/Agent：Gemini 4（独立审核）
-- 关联 Commit / PR：`6726629`、`2ad0c00`、`3c4d7ae`、`ecc54fc`、`517f5ed`、`6e54853`、`2add384`、`0d9b411`、`345925c`
+- 下一阶段接手者/Agent：Gemini 4（已完成独立审核与后续规划，见 `docs/handoffs/006-gemini-audit-and-stage-plan.md`）-> Codex / GPT（执行 `007` 阶段）
+- 关联 Commit / PR：`6726629`、`2ad0c00`、`3c4d7ae`、`ecc54fc`、`517f5ed`、`6e54853`、`2add384`、`0d9b411`、`345925c`、`e553f54`
 
 ## 1. 本阶段目标
 
@@ -81,9 +81,9 @@
 
 ## 8. 独立审核结论（由 Gemini 4 填写）
 
-- 审核人：`Gemini 4`（待审核）
-- 审核裁决：`pending`
-- 核验摘要：待 Gemini 4 独立复跑命令、核对数据手册并完成 PNG/制造文件视觉审查。
+- 审核人：`Gemini 4`
+- 审核裁决：`accepted`
+- 核验摘要：在本机默认 Windows PowerShell `5.1.26100.10068` 与无 `pytest` 的 Python `3.12.10` 环境下独立复跑 A1–A7 全部通过（12/12 单元测试通过、PS 5.1 双探针全 `pass`、56 个证据文件 SHA-256 零误差、`nonempty-probe.json` 载荷摘要一致、14 成员 Gerber ZIP 与贴片坐标真实有效）。数据手册与 PNG 视觉审查发现的 3 项工程化进阶改进（常驻旧 Bridge 进程热重启校验、USB-C 双 5.1kΩ CC 下拉与 AMS1117 输入输出去耦电容补齐、原理图防穿框绕线与 PCB 连接器贴边布局，以及将手工建图沉淀为 Python 声明式构建器 `builder.py`）属于下一阶段演进事项，不阻塞本阶段验收，已完整编入 `docs/handoffs/006-gemini-audit-and-stage-plan.md`。
 
 ## 9. 阶段完成判定
 

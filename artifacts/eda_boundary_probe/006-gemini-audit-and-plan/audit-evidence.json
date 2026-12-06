@@ -1,0 +1,66 @@
+{
+  "schema": "wish2care.gemini-audit-and-plan-evidence/v1",
+  "generatedAt": "2026-12-06T20:25:30+08:00",
+  "auditorAndPlanner": "Gemini 4 (Stage Planner & Independent Auditor)",
+  "auditedHandoff": "docs/handoffs/005-toolchain-hardening-and-eda-adapter.md",
+  "auditedCommits": [
+    "6726629",
+    "2ad0c00",
+    "3c4d7ae",
+    "ecc54fc",
+    "517f5ed",
+    "6e54853",
+    "2add384",
+    "0d9b411",
+    "345925c",
+    "e553f54"
+  ],
+  "verdict": "accepted",
+  "formalProjectTouched": false,
+  "independentReRuns": {
+    "shell": "Windows PowerShell 5.1.26100.10068",
+    "python": "Python 3.12.10 (without pytest)",
+    "compileallExitCode": 0,
+    "unittestPassed": "12/12",
+    "a1NightCarePlanExitCode": 0,
+    "a2HighRiskBlockExitCode": 2,
+    "a3IncrementalWaterSensorPlanExitCode": 0,
+    "a4ReadonlyProbePs51OverallOk": true,
+    "preflightPs51OverallOk": true,
+    "a7ProviderMatrixSlots": 12,
+    "manifestVerifiedFileCount": 56,
+    "manifestHashMismatches": 0,
+    "nonemptyProbePayloadDigestMatch": true,
+    "gerberZipMemberCount": 14,
+    "pickAndPlaceLineCount": 5,
+    "negativeDrcViolationsCaught": 2
+  },
+  "datasheetAndVisualAuditNotes": {
+    "staleBridgeProcessNotice": "bridge-server.mjs on disk has Origin allowlist, but live port 49620 reused an older Node process started before the patch so evil Origin returned 200; start-bridge.ps1/preflight.ps1 should verify live Origin 403 and restart stale Bridge instances in 007",
+    "usbCSinkCcResistors": "005 probe J1 (C167321) left A5(CC1) and B5(CC2) floating and only wired A-side VBUS/GND; real 5V USB-C sink requires two independent 5.1kohm pull-down resistors (C23186 Basic Part) on CC1/CC2 plus A4/A9/B4/B9 VBUS and A1/A12/B1/B12 GND parallels",
+    "ldoStabilityDecoupling": "AMS1117-3.3 (C6186, Vin_max ~15V, Vdrop ~1.1-1.3V) requires input/output decoupling capacitors (C15850 10uF 25V 0805 Basic Part + C14663 100nF 50V 0603 Basic Part) to prevent loop oscillation",
+    "schematicWireReadability": "schematic.png had wires crossing straight through U1 and D1 symbol bounding boxes; declarative builder in 007 must route orthogonal pin stubs outside component bodyBBox and orient 2-pin passives/LEDs cleanly",
+    "pcbMechanicalPlacement": "pcb.png placed USB-C receptacle J1 inside the board at (350, 500) mil instead of on the board edge; 007 layout rules must anchor external USB-C and sensor connectors to board edges and use EPCB_LayerId enums"
+  },
+  "offlineLibraryVerifiedCandidatesFor007": {
+    "basicPassives": {
+      "C23186": "5.1kohm 0603 Resistor (Basic Part) - USB-C CC1/CC2 pull-downs",
+      "C21190": "1kohm 0603 Resistor (Basic Part) - LED current limit / GPIO protection (replaces Extended Part C14676)",
+      "C22962": "220ohm 0603 Resistor (Basic Part)",
+      "C14663": "100nF 50V X7R 0603 Capacitor (Basic Part) - decoupling",
+      "C15850": "10uF 25V X5R 0805 Capacitor (Basic Part) - LDO input/output bulk stability",
+      "C19702": "10uF 10V X5R 0603 Capacitor (Basic Part)"
+    },
+    "connectorsAndSensors": {
+      "C146125": "XH-2P SMD Vertical Connector (CONN-SMD_2P-P2.54_XH2.54-2AB) - water_leak / door_contact / panic_button / night_light",
+      "C146127": "XH-4P SMD Vertical Connector (CONN-SMD_4P-P2.54_XH2.54-4AB) - mmwave_presence 5V/GND/TX/RX",
+      "C77361": "SHT30-DIS-B2.5KS I2C Temp/Humidity Sensor (2.4-5.5V)",
+      "C255327": "GSD9605YB-3V2800 SMD Buzzer (3.3V)",
+      "C375449": "E6C0603YGAC1UDA Green 0603 LED (Vf=2V, If=20mA)"
+    },
+    "mcuOfflineReality": {
+      "esp32S3BareModuleInBundledOfflineLib": false,
+      "verifiedOfflineWirelessMcu": "C82899 (ESP32-WROOM-32, 3.0-3.6V, WIFIM-SMD_ESP-32S) is natively present in 4.1.126 offline system library; ESP32-S3-WROOM-1 requires importing a local .elib or explicit offline profile switch"
+    }
+  }
+}
