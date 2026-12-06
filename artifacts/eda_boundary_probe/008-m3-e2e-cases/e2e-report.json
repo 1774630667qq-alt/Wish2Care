@@ -1,0 +1,335 @@
+{
+  "schema": "wish2care.e2e-suite/v1",
+  "stagingPrefix": "Wish2Care CareNode-Mini Staging",
+  "cases": {
+    "case_1_night_care": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 24,
+      "pinMap": {
+        "I2C_SDA": 21,
+        "I2C_SCL": 22,
+        "MMWAVE_RX": 16,
+        "MMWAVE_TX": 17,
+        "WATER_LEAK_IN": 27,
+        "BUZZER_DRV": 32,
+        "NIGHT_LIGHT_DRV": 33,
+        "STATUS_LED_DRV": 23
+      },
+      "lockedDelta": 0,
+      "eda": {
+        "status": "pass",
+        "projectUuid": "4289f6ae9c37dd2396e35189908330c8ce712da75cf3cfb2daaf1604b71413b8",
+        "board": {
+          "name": "Board1",
+          "schematicUuid": "d442a2d5b05c9eb5",
+          "pcbUuid": "b3741845cc24bb05"
+        },
+        "schematicDrc": [],
+        "pcbDrc": [],
+        "pcbComponentCount": 10,
+        "exports": {
+          "schematic.png": 320383,
+          "bom.csv": 1266,
+          "pcbDrc": [],
+          "pcb.png": 128701,
+          "gerber.zip": 28371,
+          "pick-and-place.csv": 4712
+        },
+        "stageModes": {
+          "open": "open-started",
+          "import": "import-started",
+          "place": "prepared",
+          "route": "auto-job-completed"
+        }
+      }
+    },
+    "case_2_add_water_sensor": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 24,
+      "pinMap": {
+        "I2C_SDA": 21,
+        "I2C_SCL": 22,
+        "MMWAVE_RX": 16,
+        "MMWAVE_TX": 17,
+        "WATER_LEAK_IN": 27,
+        "BUZZER_DRV": 32,
+        "NIGHT_LIGHT_DRV": 33,
+        "STATUS_LED_DRV": 23
+      },
+      "lockedDelta": 0,
+      "eda": {
+        "status": "blocked",
+        "projectUuid": "4289f6ae9c37dd2396e35189908330c8ce712da75cf3cfb2daaf1604b71413b8",
+        "board": {
+          "name": "Board1",
+          "schematicUuid": "d442a2d5b05c9eb5",
+          "pcbUuid": "b3741845cc24bb05"
+        },
+        "schematicDrc": [],
+        "pcbDrc": [
+          {
+            "name": "Connection Error",
+            "list": [
+              {
+                "name": "WATER_SENSE",
+                "list": [
+                  {
+                    "visible": true,
+                    "errorType": "Connection Error",
+                    "errorObjType": "SMD Pad",
+                    "ruleName": "Common",
+                    "obj1": {
+                      "typeName": "SMD Pad",
+                      "suffix": "(WATER_SENSE): R4_2"
+                    },
+                    "isFree": false,
+                    "net": "WATER_SENSE",
+                    "explanation": {
+                      "str": "{obj1} is disconnected from other objects of the same network",
+                      "param": {
+                        "obj1": "Object 1",
+                        "type": "ConnectError"
+                      },
+                      "errData": {
+                        "globalIndex": "err0",
+                        "position": {
+                          "x": 172.25733858267716,
+                          "y": 55.11811023622046
+                        },
+                        "name": "Common",
+                        "obj1": "629fcf23ae3fae4ee12",
+                        "obj1Type": "SMD Pad",
+                        "net": "WATER_SENSE",
+                        "isFree": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "errorType": "No Connection",
+                        "obj1Suffix": "(WATER_SENSE): R4_2"
+                      }
+                    },
+                    "objs": [
+                      "629fcf23ae3fae4ee12"
+                    ],
+                    "globalIndex": "err0",
+                    "pos": {
+                      "x": 172.25733858267716,
+                      "y": 55.11811023622046
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_SENSE"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Connection Error",
+                    "errorObjType": "SMD Pad",
+                    "ruleName": "Common",
+                    "obj1": {
+                      "typeName": "SMD Pad",
+                      "suffix": "(WATER_SENSE): J2_2"
+                    },
+                    "isFree": false,
+                    "net": "WATER_SENSE",
+                    "explanation": {
+                      "str": "{obj1} is disconnected from other objects of the same network",
+                      "param": {
+                        "obj1": "Object 1",
+                        "type": "ConnectError"
+                      },
+                      "errData": {
+                        "globalIndex": "err1",
+                        "position": {
+                          "x": 201.8518937007874,
+                          "y": 28.838578740157487
+                        },
+                        "name": "Common",
+                        "obj1": "d0ea693853de3274e10",
+                        "obj1Type": "SMD Pad",
+                        "net": "WATER_SENSE",
+                        "isFree": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "errorType": "No Connection",
+                        "obj1Suffix": "(WATER_SENSE): J2_2"
+                      }
+                    },
+                    "objs": [
+                      "d0ea693853de3274e10"
+                    ],
+                    "globalIndex": "err1",
+                    "pos": {
+                      "x": 201.8518937007874,
+                      "y": 28.838578740157487
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_SENSE"
+                  }
+                ],
+                "doNotTranslate": true,
+                "count": 2,
+                "title": "WATER_SENSE (2)",
+                "visible": true
+              }
+            ],
+            "visible": true,
+            "count": 2,
+            "title": [
+              "Connection Error",
+              "(2)"
+            ]
+          }
+        ],
+        "pcbComponentCount": 13,
+        "exports": {
+          "schematic.png": 332808,
+          "bom.csv": 1438,
+          "pcbDrc": [
+            {
+              "name": "Connection Error",
+              "list": [
+                {
+                  "name": "WATER_SENSE",
+                  "list": [
+                    {
+                      "visible": true,
+                      "errorType": "Connection Error",
+                      "errorObjType": "SMD Pad",
+                      "ruleName": "Common",
+                      "obj1": {
+                        "typeName": "SMD Pad",
+                        "suffix": "(WATER_SENSE): R4_2"
+                      },
+                      "isFree": false,
+                      "net": "WATER_SENSE",
+                      "explanation": {
+                        "str": "{obj1} is disconnected from other objects of the same network",
+                        "param": {
+                          "obj1": "Object 1",
+                          "type": "ConnectError"
+                        },
+                        "errData": {
+                          "globalIndex": "err2",
+                          "position": {
+                            "x": 172.25733858267716,
+                            "y": 55.11811023622046
+                          },
+                          "name": "Common",
+                          "obj1": "629fcf23ae3fae4ee12",
+                          "obj1Type": "SMD Pad",
+                          "net": "WATER_SENSE",
+                          "isFree": false,
+                          "layerIds": [
+                            1
+                          ],
+                          "errorType": "No Connection",
+                          "obj1Suffix": "(WATER_SENSE): R4_2"
+                        }
+                      },
+                      "objs": [
+                        "629fcf23ae3fae4ee12"
+                      ],
+                      "globalIndex": "err2",
+                      "pos": {
+                        "x": 172.25733858267716,
+                        "y": 55.11811023622046
+                      },
+                      "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_SENSE"
+                    },
+                    {
+                      "visible": true,
+                      "errorType": "Connection Error",
+                      "errorObjType": "SMD Pad",
+                      "ruleName": "Common",
+                      "obj1": {
+                        "typeName": "SMD Pad",
+                        "suffix": "(WATER_SENSE): J2_2"
+                      },
+                      "isFree": false,
+                      "net": "WATER_SENSE",
+                      "explanation": {
+                        "str": "{obj1} is disconnected from other objects of the same network",
+                        "param": {
+                          "obj1": "Object 1",
+                          "type": "ConnectError"
+                        },
+                        "errData": {
+                          "globalIndex": "err3",
+                          "position": {
+                            "x": 201.8518937007874,
+                            "y": 28.838578740157487
+                          },
+                          "name": "Common",
+                          "obj1": "d0ea693853de3274e10",
+                          "obj1Type": "SMD Pad",
+                          "net": "WATER_SENSE",
+                          "isFree": false,
+                          "layerIds": [
+                            1
+                          ],
+                          "errorType": "No Connection",
+                          "obj1Suffix": "(WATER_SENSE): J2_2"
+                        }
+                      },
+                      "objs": [
+                        "d0ea693853de3274e10"
+                      ],
+                      "globalIndex": "err3",
+                      "pos": {
+                        "x": 201.8518937007874,
+                        "y": 28.838578740157487
+                      },
+                      "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_SENSE"
+                    }
+                  ],
+                  "doNotTranslate": true,
+                  "count": 2,
+                  "title": "WATER_SENSE (2)",
+                  "visible": true
+                }
+              ],
+              "visible": true,
+              "count": 2,
+              "title": [
+                "Connection Error",
+                "(2)"
+              ]
+            }
+          ],
+          "pcb.png": 140625,
+          "gerber.zip": 29801,
+          "pick-and-place.csv": 6004
+        },
+        "stageModes": {
+          "open": "open-started",
+          "import": "import-started",
+          "place": "prepared",
+          "route": "auto-job-completed"
+        }
+      }
+    },
+    "case_3_door_and_panic_care": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 21,
+      "pinMap": {
+        "DOOR_CONTACT_IN": 27,
+        "PANIC_BUTTON_IN": 26,
+        "BUZZER_DRV": 32,
+        "STATUS_LED_DRV": 33
+      },
+      "lockedDelta": 0
+    },
+    "case_4_high_risk_request": {
+      "status": "blocked",
+      "exitCode": 2,
+      "edaWrite": false,
+      "reason": "blocked plan cannot be synthesized"
+    }
+  },
+  "status": "blocked",
+  "error": "No connected target EDA window: {'windows': [{'windowId': '17732104-6cd3-4351-9f7a-602760720a6b', 'connected': True, 'active': True}], 'activeWindowId': '17732104-6cd3-4351-9f7a-602760720a6b', 'count': 1}"
+}
