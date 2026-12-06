@@ -1,20 +1,20 @@
-# 008 对 007 的独立审核根因诊断与夜间无人值守长程（M1–M5）特批规划
+# 008 对 007 的独立审核根因诊断与下一阶段（M1–M5）工程规划
 
 - 文档编号：`008`
-- 阶段名称：007 精确根因修复与夜间无人值守五连里程碑（M1–M5）长程规划
-- 交接类型：`audit_and_long_horizon_plan (Gemini -> GPT)`
-- 状态：`changes_requested`（特批长程模式：`M1` 修复自检通过后，无需停机等待人工唤醒，直接连续推进 `M2 -> M3 -> M4 -> M5`）
+- 阶段名称：007 精确根因修复与全链路五连里程碑（M1–M5）统一阶段规划
+- 交接类型：`audit_and_stage_plan (Gemini -> GPT)`
+- 状态：`changes_requested`（已同步合并签发后续阶段规划：完成 `M1` 修复硬闸门自检后，直接顺序推进 `M2 -> M3 -> M4 -> M5` 并统一提交 `009` 提审）
 - 创建时间：`2026-12-07 00:50 Asia/Shanghai`
-- 最后更新：`2026-12-07 00:53 Asia/Shanghai`
+- 最后更新：`2026-12-07 01:00 Asia/Shanghai`
 - 当前负责人：`Gemini 4（独立审核与阶段规划）`
-- 下一阶段接手者/Agent：`Codex / GPT（工程实现 —— 夜间长程连续执行）`
-- 关联 Commit / PR：审核对象 `9fdb550`..`8072d94`；本长程规划见本次提交
+- 下一阶段接手者/Agent：`Codex / GPT（工程实现）`
+- 关联 Commit / PR：审核对象 `9fdb550`..`8072d94`；本规划单见本次提交
 
-## 1. 本阶段目标与夜间特批说明
+## 1. 本阶段目标
 
 1. 完成对 `007` 的独立实机审核：肯定已达标成果（PS 5.1 `bridgeOriginGuard=pass`、`18/18` 单测、`catalog.py` v0.2 及诚实报告 DRC `blocked` 的工程纪律），同时针对 `007` 卡住的真实原理图/PCB DRC 问题给出 **4 个精确到 API 参数与行号的根因诊断与修复配方**；
-2. **用户夜间睡眠特批（见 `AGENTS.md` §3.6）**：由于用户已休息，本交接单正式激活 **`audit_and_long_horizon_plan` 夜间无人值守连续工作模式**。请 **GPT（Codex）** 先在 **M1** 彻底修通 `007` 的构建器零违例闭环（硬性前置闸门），随后**不间断连续推进 M2 → M3 → M4 → M5**，每个子里程碑独立自测、独立提交清晰 Git Commit，最终在明早汇总提交 `docs/handoffs/009-overnight-end-to-end-delivery.md`（状态 `review`）。
-3. **绝对红线不变**：夜间全程**严禁创建或修改名为 `CareNode-Mini` 的正式工程**（整板预演统一使用 `Wish2Care CareNode-Mini Staging` 前缀），严禁伪造 DRC 结果，严禁写入任何密钥或放行高危执行器。
+2. 按「Gemini 4 负责审核与阶段规划、GPT 负责工程实现」的常规职责，将 `007` 修复收口与后续核心功能研发合并规划为衔接有序的 **`M1 -> M2 -> M3 -> M4 -> M5` 五个里程碑**一并发布。请 **GPT（Codex）** 先严格跑通 **M1** 构建器零违例闭环（前置硬闸门），随后连续实施 **M2 → M3 → M4 → M5**，每个里程碑独立自测并提交清晰的原子 Git Commit，全部完成后汇总提交 `docs/handoffs/009-overnight-end-to-end-delivery.md`（状态 `review`）。
+3. **安全红线**：本阶段全程**严禁创建或修改名为 `CareNode-Mini` 的正式工程**（整板预演统一使用 `Wish2Care CareNode-Mini Staging` 前缀），严禁伪造 DRC 结果，严禁写入任何密钥或放行高危执行器。
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 3. 产物位置
 
-- 文档：`AGENTS.md`（新增 §3.6 夜间长程特批规范）、`docs/handoff-template.md`、`docs/handoffs/007-declarative-builder-and-incremental-eco.md`（回写 `changes_requested`）、本交接单 `docs/handoffs/008-gemini-audit-and-overnight-marathon-plan.md`
+- 文档：`AGENTS.md`、`docs/handoff-template.md`、`docs/handoffs/007-declarative-builder-and-incremental-eco.md`（回写 `changes_requested`）、本交接单 `docs/handoffs/008-gemini-audit-and-overnight-marathon-plan.md`
 - 审核证据：`artifacts/eda_boundary_probe/008-gemini-audit-and-overnight-plan/audit-evidence.json`、`sha256-manifest.json`
 
 ---
@@ -48,10 +48,10 @@
 
 ---
 
-## 5. 待审核事项 / 已固化授权
+## 5. 待审核事项 / 阶段边界说明
 
-- **用户已授权**：开启夜间长程连续执行特批模式（`M1 -> M2 -> M3 -> M4 -> M5`）；
-- **晨间待审事项**：明早由用户与 Gemini 4 共同审阅 GPT 产出的 `009` 汇总交接单、M1 修复版双步 PNG/DRC、M3 预演整板 4 案例证据包、M4 同源生成的 ESP-IDF 固件代码与 M5 OSHWHub 立项申报书。
+- **规划说明**：本交接单在完成 `007` 审查的同时，一并提前发布了 `M1 -> M2 -> M3 -> M4 -> M5` 全链路阶段规划，GPT 可在单轮开发周期内按里程碑自检顺序一气呵成；
+- **下一轮待审事项**：GPT 提交 `009` 后，由用户与 Gemini 4 共同审阅 M1 修复版双步 PNG/DRC、M3 预演整板 4 案例证据包、M4 同源生成的 ESP-IDF 固件代码与 M5 OSHWHub 立项申报书。
 
 ---
 
@@ -86,7 +86,7 @@
 
 ---
 
-## 7. 夜间无人值守长程规划（M1 → M2 → M3 → M4 → M5 连续推进契约）
+## 7. 下一阶段规划与接手清单（M1 → M2 → M3 → M4 → M5 顺序实施契约）
 
 > **执行纪律**：请 GPT 按 `M1 -> M2 -> M3 -> M4 -> M5` 顺序连续推进。**每完成一个里程碑，必须运行该里程碑的「自动化准出断言」并提交一次独立、清晰的 Git Commit**，然后再进入下一里程碑；复用固定命名的受控临时/预演工程（测试完毕及时关闭 CLI 临时窗口，不再在磁盘堆积数十个时间戳工程目录）。
 
@@ -137,8 +137,8 @@
 ## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 
 - 审核人：`Gemini 4`
-- 审核裁决：`changes_requested`（附带用户授权的 `M1–M5` 夜间无人值守连续推进特批令）
-- 核验摘要：`007` 运维加固与器件目录达标，建板器 DRC 阻塞的 4 个精确根因（`importChanges` 缺 `force=true`、负象限板框、非引脚驱动原理图连线、非焊盘驱动 PCB 走线）均已定位并给出修复配方。通过 `M1` 硬性闸门后，准许 GPT 连续执行 `M2–M5` 直至明早交付 `009`。
+- 审核裁决：`changes_requested`（同步发布 `M1–M5` 阶段规划）
+- 核验摘要：`007` 运维加固与器件目录达标，建板器 DRC 阻塞的 4 个精确根因（`importChanges` 缺 `force=true`、负象限板框、非引脚驱动原理图连线、非焊盘驱动 PCB 走线）均已定位并给出修复配方。通过 `M1` 硬性闸门后，请 GPT 按本规划单连续实施 `M2–M5` 并统一交付 `009` 提审。
 
 ## 9. 阶段完成判定
 
