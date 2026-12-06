@@ -275,11 +275,11 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         ("R2", "cc_pulldown_5k1", 10.0, 28.0),
         ("U2", "reg_3v3", 18.0, 20.0),
         ("C1", "cap_10uf_basic", 23.0, 14.0),
-        ("C2", "cap_100nf_basic", 23.0, 17.0),
-        ("C3", "cap_10uf_basic", 37.0, 12.0),
-        ("C4", "cap_100nf_basic", 37.0, 16.0),
-        ("R8", "res_1k_basic", 43.0, 30.0),
-        ("D1", "status_led", 50.0, 30.0),
+        ("C2", "cap_100nf_basic", 25.0, 17.0),
+        ("C3", "cap_10uf_basic", 44.0, 10.0),
+        ("C4", "cap_100nf_basic", 44.0, 30.0),
+        ("R8", "res_1k_basic", 40.0, 36.0),
+        ("D1", "status_led", 46.0, 36.0),
     ]
     if "detect_presence" in features:
         pcb.append(("J2", "mmwave_presence", 53.0, 5.0))
@@ -288,9 +288,9 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "detect_water_leak" in features:
         pcb.extend((("J3", "water_leak", 53.0, 12.0), ("R3", "res_4k7_basic", 45.0, 11.0), ("C5", "cap_100nf_basic", 45.0, 14.0)))
     if "detect_door" in features:
-        pcb.extend((("J4", "door_contact", 53.0, 17.0), ("R4", "res_4k7_basic", 45.0, 16.0), ("C6", "cap_100nf_basic", 45.0, 20.0)))
+        pcb.extend((("J4", "door_contact", 53.0, 16.0), ("R4", "res_4k7_basic", 46.0, 15.0), ("C6", "cap_100nf_basic", 46.0, 19.0)))
     if "emergency_button" in features:
-        pcb.extend((("J5", "panic_button", 53.0, 25.0), ("R5", "res_4k7_basic", 45.0, 24.0), ("C7", "cap_100nf_basic", 45.0, 28.0)))
+        pcb.extend((("J5", "panic_button", 53.0, 24.0), ("R5", "res_4k7_basic", 46.0, 23.0), ("C7", "cap_100nf_basic", 46.0, 27.0)))
     if "local_alarm" in features:
         pcb.extend((("BZ1", "buzzer", 48.0, 32.0), ("Q1", "nmos_2n7002", 42.0, 32.0), ("R6", "res_10k_basic", 36.0, 32.0), ("D2", "diode_1n4148w", 53.0, 32.0)))
     if "night_light" in features:
