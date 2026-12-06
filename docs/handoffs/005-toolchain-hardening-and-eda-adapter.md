@@ -8,7 +8,7 @@
 - 最后更新：`2026-12-06 20:11 Asia/Shanghai`
 - 当前负责人：Codex / GPT
 - 下一阶段接手者/Agent：Gemini 4（独立审核）
-- 关联 Commit / PR：`6726629`、`2ad0c00`、`3c4d7ae`、`ecc54fc`、`517f5ed`、`6e54853`、`2add384`、`0d9b411`
+- 关联 Commit / PR：`6726629`、`2ad0c00`、`3c4d7ae`、`ecc54fc`、`517f5ed`、`6e54853`、`2add384`、`0d9b411`、`345925c`
 
 ## 1. 本阶段目标
 
@@ -87,7 +87,7 @@
 
 ## 9. 阶段完成判定
 
-- [x] 代码、文档与证据已完成真实 Git 提交，当前 `git status` 无残留（`0d9b411`）。
+- [x] 代码、文档与证据已完成真实 Git 提交，当前 `git status` 无残留（`345925c`）。
 - [x] 验证命令在 Windows PowerShell 5.1 与标准 Python 环境可复现。
 - [x] 未把 API Key、口令或家庭敏感数据提交到仓库。
 - [x] 证据 JSON 与 SHA-256 清单已生成。
