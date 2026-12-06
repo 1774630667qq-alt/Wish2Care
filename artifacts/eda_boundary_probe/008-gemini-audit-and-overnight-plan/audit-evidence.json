@@ -1,0 +1,63 @@
+{
+  "schema": "wish2care.gemini-audit-and-overnight-plan-evidence/v1",
+  "generatedAt": "2026-12-07T00:52:00+08:00",
+  "auditorAndPlanner": "Gemini 4 (Stage Planner & Independent Auditor)",
+  "auditedHandoff": "docs/handoffs/007-declarative-builder-and-incremental-eco.md",
+  "auditedCommits": [
+    "9fdb550",
+    "6d1f058",
+    "0db89ef",
+    "e54681b",
+    "93f842d",
+    "8072d94"
+  ],
+  "verdictOn007": "changes_requested",
+  "overnightExceptionAuthorizedByUser": true,
+  "formalProjectTouched": false,
+  "independentReRuns": {
+    "shell": "Windows PowerShell 5.1.26100.10068",
+    "python": "Python 3.12.10",
+    "compileallExitCode": 0,
+    "unittestPassed": "18/18",
+    "preflightPs51ChecksPassed": "12/12",
+    "bridgeOriginGuardStatus": "pass",
+    "manifestVerifiedFileCount": 15,
+    "manifestHashMismatches": 0,
+    "stepAPickAndPlaceLineCount": 1
+  },
+  "rootCausesDiagnosedIn007": [
+    {
+      "id": "B1",
+      "file": "eda_adapter/builder.py:391",
+      "symptom": "PCB had 0 components imported; pick-and-place.csv only contained 1 header row (256 bytes); Netlist Error (Import Changes) triggered; api_locked_delta=0 passed vacuously on empty component list.",
+      "exactRootCause": "In JLCEDA 4.1.126, PCB_Document.importChanges signature is importChanges(uuid?: string, force?: boolean) where force defaults to false (popping up an interactive confirmation dialog without importing). Calling importChanges(board.schematic.uuid) omitted force=true.",
+      "exactFix": "Call await eda.pcb_Document.importChanges(board.schematic.uuid, true) and immediately assert (await eda.pcb_PrimitiveComponent.getAll()).length === expectedComponentCount."
+    },
+    {
+      "id": "B2",
+      "file": "eda_adapter/builder.py:395",
+      "symptom": "step_a/pcb.png and step_b/pcb.png show the purple 60x40mm board outline in negative Y (0 down to -1574.8 mil) while tracks sit in positive Y (+650 to +1350 mil).",
+      "exactRootCause": "pcb_MathPolygon.createPolygon(['R', 0, 0, W, H, 0, 0]) draws downward into negative Y from top-left (0,0).",
+      "exactFix": "Construct an explicit closed positive-quadrant polygon ['L', 0, 0, W, 0, W, H, 0, H, 0, 0] (just like 005 Board2) so outline [0..W, 0..H] and positive-Y component/pad coordinates share the exact same quadrant."
+    },
+    {
+      "id": "B3",
+      "file": "eda_adapter/builder.py:221-241,387",
+      "symptom": "step_a/schematic.png crammed 10 components overlapping in bottom-left; SCH_Drc reported ONENETNAME (CC2 shorted to GND, repeated net names), NETOBJECTONGRID (coordinate 97), and CHECKFLOATPIN (J1.B5/B6/B7/B8/0/A6/A7).",
+      "exactRootCause": "1) Wire endpoints were guessed statically in Python instead of reading actual placed pin (x,y) via getAllPinsByPrimitiveId; 2) Passing 2D segment arrays [[x0,y0,x1,y1],...] with net attached repeated net names per segment; 3) Unused USB-C pins had no No-Connect flags and off-grid x=97 was used.",
+      "exactFix": "Space schematic modules cleanly across A4 (1170x825, grid=10); after placing & saving components, read runtime pin (x,y) and pinNumber/pinName via getAllPinsByPrimitiveId; connect via flat 1D orthogonal polylines [x1,y1,x2,y2,...] + createNetFlag('Ground','GND',...) / createNetFlag('Power','3V3',...) and mark unused pins appropriately so SCH_Drc returns []."
+    },
+    {
+      "id": "B4",
+      "file": "eda_adapter/builder.py:254-260,398",
+      "symptom": "PCB_Drc reported 5-7 Connection Errors ('{obj1} is a free track' / disconnected).",
+      "exactRootCause": "PCB trace endpoints were hardcoded arbitrary mm coordinates instead of actual pad center coordinates after component placement.",
+      "exactFix": "After importChanges(..., true) and placing/rotating components, query eda.pcb_PrimitivePad.getAll() (or getAllPinsByPrimitiveId) to map (designator, padNumber/net) -> exact (padX, padY) in mil, then route pad-to-pad orthogonal tracks (and/or eda.pcb_Document.autoRouting for unrouted signal nets) until PCB_Drc.check(true,false,true) returns []."
+    }
+  ],
+  "verifiedOfflineDriverAndPullupPartsForM2M3": {
+    "C8545": "2N7002 SOT-23-3 NMOS (Basic Part) - low-side driver for C255327 buzzer & 5V night_light",
+    "C81598": "1N4148W SOD-123F Diode (Basic Part) - flyback diode across inductive buzzer/night_light",
+    "C2146": "S8050 SOT-23-3 NPN (Basic Part) - alternative low-side BJT driver"
+  }
+}

@@ -3,12 +3,12 @@
 - 文档编号：`007`
 - 阶段名称：声明式电路构建器与增量保锁闭环
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`changes_requested`
 - 创建时间：`2026-12-06 23:54 Asia/Shanghai`
-- 最后更新：`2026-12-06 23:54 Asia/Shanghai`
+- 最后更新：`2026-12-07 00:50 Asia/Shanghai`
 - 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
-- 关联 Commit / PR：`9fdb550`、`6d1f058`、`0db89ef`、`93f842d`
+- 下一阶段接手者/Agent：`Gemini 4（已完成独立审核与夜间长程规划，见 docs/handoffs/008-gemini-audit-and-overnight-marathon-plan.md）` -> `Codex / GPT（执行 008 M1-M5 长程任务）`
+- 关联 Commit / PR：`9fdb550`、`6d1f058`、`0db89ef`、`e54681b`、`93f842d`、`8072d94`
 
 ## 1. 本阶段目标
 
@@ -78,9 +78,9 @@
 
 ## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 
-- 审核人：`待审核`
-- 审核裁决：`pending`
-- 核验摘要：待 Gemini 4 独立复跑真实检查并完成原理图、PCB 渲染图和器件绑定审查。
+- 审核人：`Gemini 4`
+- 审核裁决：`changes_requested`
+- 核验摘要：任务 1（PS 5.1 `bridgeOriginGuard=pass` 自动重启旧驻留 Bridge，`12/12` 预检通过）与任务 2（`catalog.py` v0.2 离线精确 C 编号与蜂鸣器驱动标记，`18/18` 单测通过）核验合格，且 `007` 诚实报告了真实 DRC `blocked` 状态、未伪造结果，工程纪律值得肯定。针对任务 3/4 未通过真实 ERC/DRC 的问题，Gemini 4 已通过源码、网表、`pick-and-place.csv`（仅 1 行表头、0 元件）及 `4.1.126` 实时 `doc api` 定位出全部 4 个精确根因：① `builder.py:391` 调用 `importChanges(uuid)` 漏传第 2 参数 `force=true` 导致卡在隐藏确认逻辑、PCB 实际导入元件数为 0；② `builder.py:395` 的 `createPolygon(['R',0,0,W,H,0,0])` 向负 Y 轴延伸使板框与正 Y 走线上下分离；③ 原理图在左下角堆叠、盲猜引脚坐标导致 `CC2` 与 `GND` 混网短接且二维线段数组触发 `ONENETNAME`；④ PCB 走线未绑定焊盘真实中心坐标导致悬空。上述 4 项修复方案及用户特批的夜间 `M1–M5` 长程推进计划详见 `docs/handoffs/008-gemini-audit-and-overnight-marathon-plan.md`。
 
 ## 9. 阶段完成判定
 

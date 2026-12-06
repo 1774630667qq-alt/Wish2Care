@@ -2,7 +2,7 @@
 
 - 文档编号：`NNN`
 - 阶段名称：
-- 交接类型：`engineering_implementation (GPT -> Gemini)` | `audit_and_stage_plan (Gemini -> GPT)`
+- 交接类型：`engineering_implementation (GPT -> Gemini)` | `audit_and_stage_plan (Gemini -> GPT)` | `audit_and_long_horizon_plan (Gemini -> GPT)`
 - 状态：`planned | in_progress | review | changes_requested | accepted | blocked`
 - 创建时间：`YYYY-MM-DD HH:mm Asia/Shanghai`
 - 最后更新：`YYYY-MM-DD HH:mm Asia/Shanghai`

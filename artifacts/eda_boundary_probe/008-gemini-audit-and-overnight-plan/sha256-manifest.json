@@ -1,0 +1,30 @@
+﻿{
+    "schema":  "wish2care.sha256-manifest/v1",
+    "generatedAt":  "2026-12-07T00:54:02.1258707+08:00",
+    "repository":  "E:\\Wish2Care",
+    "gitCommit":  "8072d94b61bf6ee45c48a552748b3cd3942deac8",
+    "gitDirty":  true,
+    "gitStatus":  [
+                      " M AGENTS.md",
+                      " M docs/handoff-template.md",
+                      " M docs/handoffs/007-declarative-builder-and-incremental-eco.md",
+                      "?? artifacts/eda_boundary_probe/008-gemini-audit-and-overnight-plan/",
+                      "?? docs/handoffs/008-gemini-audit-and-overnight-marathon-plan.md"
+                  ],
+    "cli":  {
+                "path":  "E:\\lceda-pro\\lceda-pro.exe",
+                "available":  true,
+                "productVersion":  "4.1.126",
+                "fileVersion":  "4.1.126",
+                "length":  222989936,
+                "sha256":  "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4"
+            },
+    "evidenceRoot":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\008-gemini-audit-and-overnight-plan",
+    "files":  [
+                  {
+                      "path":  "audit-evidence.json",
+                      "bytes":  4375,
+                      "sha256":  "3909781c717ceb5482ecfa18c7d6e0b38ee08fda97eb852a58b2d0d50ec27975"
+                  }
+              ]
+}
