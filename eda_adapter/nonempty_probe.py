@@ -35,7 +35,7 @@ def _write_result(output: Path, result: dict[str, Any]) -> None:
     canonical = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     result["outputSha256"] = _sha256_bytes(canonical)
     result["outputSha256Scope"] = "json_without_outputSha256_and_outputSha256Scope"
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def _encode_file(session: EdaSession, expression: str) -> dict[str, Any] | None:

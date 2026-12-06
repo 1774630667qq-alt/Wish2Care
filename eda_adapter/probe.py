@@ -11,14 +11,6 @@ from .cli import EasyEdaCli
 from wish2care.catalog import CATALOG
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def _write_result(output: Path, result: dict[str, Any]) -> None:
     """Write a result with a digest of the JSON payload before the digest field."""
     payload = dict(result)
@@ -27,7 +19,7 @@ def _write_result(output: Path, result: dict[str, Any]) -> None:
     canonical = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     result["outputSha256"] = hashlib.sha256(canonical).hexdigest()
     result["outputSha256Scope"] = "json_without_outputSha256_and_outputSha256Scope"
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def _exact_library_probe(session: EdaSession) -> dict[str, Any]:
