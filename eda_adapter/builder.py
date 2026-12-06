@@ -354,7 +354,7 @@ def build_stage_script(
 ) -> str:
     """Emit a Bridge script that performs one guarded stage on a temp project."""
     spec.validate()
-    if phase not in {"full", "schematic", "pcb", "pcb_open", "pcb_import", "pcb_prepare", "pcb_place", "pcb_route", "create"}:
+    if phase not in {"full", "schematic", "schematic_place", "schematic_wire", "pcb", "pcb_open", "pcb_import", "pcb_prepare", "pcb_place", "pcb_route", "create"}:
         raise BuilderError(f"unsupported builder phase: {phase}")
     if incremental_from is not None:
         incremental_from.validate()
@@ -415,11 +415,15 @@ if(spec.phase==='create') return {{projectUuid,board,created:false}};
 let placed=[]; let schematicDrc=null;
 if(spec.phase!=='pcb'){{
 const pageTab=await eda.dmt_EditorControl.openDocument(page.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pageTab,60000)) throw new Error('schematic not ready');
+if(spec.phase!=='schematic_wire'){{
 const sysLib=await eda.lib_LibrariesList.getSystemLibraryUuid(); const devices={{}};
 for(const id of spec.deviceIds){{ const found=await eda.lib_Device.getByLcscIds(id); if(!found) throw new Error('LCSC device not found: '+id); devices[id]={{...found,libraryUuid:found.libraryUuid||sysLib}}; }}
 const existingComponents=await eda.sch_PrimitiveComponent.getAll();
 for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); let comp=old; if(!comp){{ try{{ comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],c.x,c.y,'',c.rotation,false,true,true); }}catch(error){{ throw new Error('component '+c.ref+' create failed: '+error.message); }} }} if(!comp) throw new Error('failed to place '+c.ref); try{{ const updated=await eda.sch_PrimitiveComponent.modify(comp.getState_PrimitiveId(),{{x:c.x,y:c.y,rotation:c.rotation,designator:c.ref,addIntoBom:true,addIntoPcb:true}}); if(updated) comp=updated; }}catch(error){{ throw new Error('component '+c.ref+' properties failed: '+error.message); }} placed.push({{ref:c.ref,id:comp.getState_PrimitiveId()}}); }}
 await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
+if(spec.phase==='schematic_place') return {{projectUuid,board,placed,schematicDrc}};
+}}
+if(spec.phase==='schematic_wire'){{ const existingComponents=await eda.sch_PrimitiveComponent.getAll(); for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); if(!old) throw new Error('component missing before schematic wiring: '+c.ref); placed.push({{ref:c.ref,id:old.getState_PrimitiveId()}}); }} }}
 const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.getAll()){{ const ref=c.getState_Designator(); if(ref) componentByRef.set(ref,c); }}
 const pinIndex=new Map(); for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); if(!comp) throw new Error('placed component disappeared: '+ref); const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; for(const pin of pins){{ const key=ref+'|'+pin.pinNumber; if(!pinIndex.has(key)) pinIndex.set(key,[]); pinIndex.get(key).push({{...pin,ref}}); }} }}
 const endpointPins=(ref,number)=>{{ const pins=pinIndex.get(ref+'|'+number)||[]; if(pins.length)return pins; throw new Error('missing runtime pin '+ref+':'+number); }};
