@@ -1,0 +1,14 @@
+{
+  "schema": "wish2care.builder-demo/v1",
+  "status": "pass",
+  "temporaryProject": "Wish2Care 007 Builder ECO Probe",
+  "stepA": {
+    "validation": "pass",
+    "realDrc": "pass"
+  },
+  "stepB": {
+    "validation": "pass",
+    "locked_delta": 0,
+    "realDrc": "pass"
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "schema": "wish2care.builder-eco/v1",
+  "status": "pass",
+  "temporaryProject": "Wish2Care 007 Builder ECO Probe",
+  "connection": {
+    "health": {
+      "service": "easyeda-bridge",
+      "status": "ok",
+      "edaConnected": true,
+      "edaWindowCount": 1,
+      "activeWindowId": "17732104-6cd3-4351-9f7a-602760720a6b",
+      "pendingRequests": 0,
+      "timestamp": 1796589236428
+    },
+    "windows": {
+      "windows": [
+        {
+          "windowId": "17732104-6cd3-4351-9f7a-602760720a6b",
+          "connected": true,
+          "active": true
+        }
+      ],
+      "activeWindowId": "17732104-6cd3-4351-9f7a-602760720a6b",
+      "count": 1
+    },
+    "selection": {
+      "success": true,
+      "activeWindowId": "17732104-6cd3-4351-9f7a-602760720a6b"
+    }
+  },
+  "projectConnection": {
+    "windowId": "474f3bb9-f33a-483b-a93d-7ca279095c46",
+    "project": {
+      "itemType": "Project",
+      "uuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f",
+      "friendlyName": "Wish2Care 007 Builder ECO Probe 1796589236541",
+      "name": "/Wish2Care 007 Builder ECO Probe 1796589236541",
+      "teamUuid": "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+      "description": "",
+      "data": []
+    },
+    "boards": [
+      {
+        "uuid": "22cdddeafc8a3cf7",
+        "name": "Board1",
+        "zIndex": 1,
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "f820ce18f47e9472",
+          "page": [],
+          "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f",
+          "parentBoardName": "Board1",
+          "name": "Schematic1"
+        },
+        "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f",
+        "itemType": "Board"
+      }
+    ]
+  },
+  "stepA": {
+    "projectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f",
+    "board": {
+      "itemType": "Board",
+      "name": "Board1",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "f820ce18f47e9472",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "bc06608d5876cd46",
+            "name": "P1",
+            "parentSchematicUuid": "f820ce18f47e9472",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Wish2Care 007 Builder ECO Probe 1796589236541"
+              },
+              "@Page Count": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-07"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-07"
+              },
+              "@Schematic Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Schematic1"
+              },
+              "@Page No": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Page Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "P1"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "04:34:20"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "04:35:11"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 825
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Board1"
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f",
+        "parentBoardName": "Board1"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "da5f32ed5784eb81",
+        "parentBoardName": "Board1",
+        "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f"
+      },
+      "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f"
+    },
+    "schematicDrc": [],
+    "pcbDrc": [],
+    "exports": {
+      "schematic.png": 316483,
+      "bom.csv": 1266,
+      "pcbDrc": [],
+      "pcb.png": 127355,
+      "gerber.zip": 28275,
+      "pick-and-place.csv": 4712
+    }
+  },
+  "stepB": {
+    "board": {
+      "itemType": "Board",
+      "name": "Board1",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "f820ce18f47e9472",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "bc06608d5876cd46",
+            "name": "P1",
+            "parentSchematicUuid": "f820ce18f47e9472",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Wish2Care 007 Builder ECO Probe 1796589236541"
+              },
+              "@Page Count": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-07"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-07"
+              },
+              "@Schematic Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Schematic1"
+              },
+              "@Page No": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Page Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "P1"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "04:34:20"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "04:36:17"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 825
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Board1"
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f",
+        "parentBoardName": "Board1"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "da5f32ed5784eb81",
+        "parentBoardName": "Board1",
+        "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f"
+      },
+      "parentProjectUuid": "5120e073ff65f0325bb9ecc61d68f65da4f292646cb35851d31f2123f969d59f"
+    },
+    "schematicDrc": [],
+    "pcbDrc": [],
+    "exports": {
+      "schematic.png": 328744,
+      "bom.csv": 1438,
+      "pcbDrc": [],
+      "pcb.png": 139365,
+      "gerber.zip": 33098,
+      "pick-and-place.csv": 6004
+    }
+  },
+  "eco": {
+    "locked_delta": 0,
+    "api_locked_delta": 0,
+    "newComponents": [
+      "J2",
+      "R4",
+      "C5"
+    ],
+    "newConnectorAtBoardEdge": true
+  },
+  "errors": []
+}
