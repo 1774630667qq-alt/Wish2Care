@@ -29,6 +29,56 @@ PowerShell 直接捕获该 GUI 子系统程序的标准输出会得到空结果�
 
 脚本只执行帮助、诊断、模式查询、会话列表、API/格式文档搜索和格式验证。它不会打开、写入、保存或删除 EDA 工程，也不会关闭用户会话。
 
+只读探针默认把每个命令的 stdout/stderr、解析结果、`summary.json`、`summary.md`、`transcript.json` 和 SHA-256 清单写入输出目录。使用 `-FailOnCheck` 可让格式文件缺失、顶层 envelope 错误或 `value.ok` 不符合预期时返回退出码 1；不加该参数时仍会完整记录结果，方便离线诊断。
+
+## 开工前统一检查
+
+正式设计前运行统一 preflight：
+
+```powershell
+.\tools\eda_boundary\preflight.ps1 -RequireWindow
+```
+
+它会在 `artifacts/eda_boundary_probe/preflight-<时间戳>/` 保存 CLI transcript、Bridge 状态、窗口选择、环境探针、工程路径、客户端 SHA-256 和证据清单。默认使用当前 active 窗口；多窗口时可显式指定：
+
+```powershell
+.\tools\eda_boundary\preflight.ps1 `
+  -RequireWindow `
+  -WindowId '窗口UUID' `
+  -ExpectedProjectPath '目标工程路径'
+```
+
+`-RequireWindow` 会把无连接窗口转为失败。未指定时，工具只报告 warning，便于先检查 CLI 和 Bridge 服务。
+
+常用参数：
+
+| 参数 | 用途 |
+|---|---|
+| `-RequireWindow` | 要求至少有一个已连接的 EDA 窗口；适合正式设计前检查 |
+| `-WindowId <UUID>` | 在多窗口环境中显式选择窗口，并验证选择响应 |
+| `-RequireProject` | 要求选中窗口已经打开工程 |
+| `-ExpectedProjectName <名称>` | 校验当前工程的 `friendlyName`；比路径更适合 Bridge 场景 |
+| `-ExpectedProjectPath <路径>` | 在 API 返回工程路径时做严格路径校验 |
+| `-NoStartBridge` | 只复用已有 Bridge；不自动启动新进程 |
+| `-OutputDir <目录>` | 把本次证据写入 `artifacts/eda_boundary_probe/` 下的指定目录 |
+
+每次运行都会生成 `summary.json`、可直接阅读的 `summary.md`、完整 `transcript.json`、CLI 标准输出/错误和 `sha256-manifest.json`。检查状态有四种：`pass`、`warn`、`skip`、`fail`；只有 `fail` 会让脚本返回退出码 1。没有打开工程时，普通 preflight 会显示 `skip` 和提示；正式设计建议加 `-RequireProject`。
+
+示例：
+
+```powershell
+# 只检查客户端和已有 Bridge，不启动新 Bridge
+.\tools\eda_boundary\preflight.ps1 -NoStartBridge
+
+# 正式设计前的强检查；当前窗口应已打开 CareNode-Mini
+.\tools\eda_boundary\preflight.ps1 `
+  -RequireWindow `
+  -RequireProject `
+  -ExpectedProjectName 'CareNode-Mini'
+```
+
+该命令只读取 CLI/Bridge 状态和当前工程，不创建、修改、保存或删除 EDA 工程；它不能替代 ERC/DRC、功耗、热、绝缘和制造审核。
+
 启动技能 Bridge：
 
 ```powershell

@@ -4,7 +4,7 @@
 - 阶段名称：EDA 工具工程边界验证
 - 状态：`review`
 - 创建时间：`2026-12-06 12:00 Asia/Shanghai`
-- 最后更新：`2026-12-06 13:03 Asia/Shanghai`
+- 最后更新：`2026-12-06 16:00 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）
 - 下一阶段接手者/Agent：EDA 工程生成 Agent
 - 关联 Commit / PR：`2be4ba0`（已推送 `origin/main`）
@@ -35,6 +35,8 @@
 - 验证 CLI 与技能 Bridge 是两条独立链路，并记录 `health`、窗口发现、环境探针、无窗口执行错误和安全边界；
 - 发现并修复上游 Bridge 多窗口选择分支的未定义变量，修复后选择窗口和只读 `/execute` 探针均通过；
 - 正式项目未被修改。
+- 将 CLI、Bridge、窗口、工程和证据哈希检查收敛到 `tools/eda_boundary/preflight.ps1`；增加了安全的参数传递、超时记录、可选强检查、窗口显式选择、工程名校验和 Markdown 摘要。
+- `collect-manifest.ps1` 改为使用仓库相对根目录、递归哈希、Git 状态和可选客户端路径，不再依赖固定证据目录之外的硬编码调用。
 
 ## 3. 关键工程边界
 
@@ -79,6 +81,14 @@ Source 写入返回成功只代表进入队列。依赖磁盘时使用 `waitForP
 | 只读 CLI 复跑 | 通过 | `readonly-rerun-validation/summary.json`、`readonly-rerun-validation/sha256-manifest.json`、`tools/eda_boundary/run-readonly-probe.ps1` |
 | 技能包适配与 Bridge 审计 | 通过/有边界 | `skill-adapter-audit.json`、`tools/eda_boundary/start-bridge.ps1` |
 | Bridge 多窗口选择回归 | 通过 | `tools/eda_boundary/bridge-patch.md`、`skill-adapter-audit.json` |
+| 统一 preflight 成功路径 | 通过 | `artifacts/eda_boundary_probe/preflight-final-validation/summary.json`、`summary.md`、`sha256-manifest.json` |
+| preflight 显式窗口选择 | 通过 | `artifacts/eda_boundary_probe/preflight-window-selection-test/bridge-selection.json` |
+| preflight 错误窗口阻断 | 按预期失败 | `artifacts/eda_boundary_probe/preflight-invalid-window-test/summary.json` |
+| preflight `-RequireProject` 阻断 | 按预期失败 | `artifacts/eda_boundary_probe/preflight-require-project-test/summary.json` |
+| PowerShell 语法解析 | 通过 | `preflight.ps1`、`collect-manifest.ps1`、`start-bridge.ps1` |
+| Python 编译和核心 CLI/路由冒烟 | 通过 | `python -m compileall -q wish2care tests`、案例输出目录 |
+| 只读探针重构与 `value.ok` 判定 | 通过 | `artifacts/eda_boundary_probe/readonly-rerun-preflight-validation/summary.json`、`transcript.json`、`sha256-manifest.json` |
+| Python pytest 完整套件 | 未执行 | 当前 Python 3.11/3.12 均未安装 `pytest` |
 
 ## 6. 仍需审核的内容
 
@@ -94,6 +104,7 @@ Source 写入返回成功只代表进入队列。依赖磁盘时使用 `waitForP
 - CAD API 文档中仍有 beta 接口，必须按当前客户端 `doc api` 重新查询签名；
 - `format validate` 对生成文件只报告结构级结果，不能替代 ERC/DRC 或制造审核；
 - 当前未验证在线服务、云端库存、价格、Gerber/STEP 和模型 MCP。
+- `preflight.ps1` 的工程路径校验依赖 Bridge 返回路径；当前客户端的 Bridge 工程信息可能只有名称/UUID，因此正式设计更推荐 `-ExpectedProjectName`，并同时使用 `-RequireProject`。
 - `PATH` 当前仍可能解析到 `E:\Programs\lceda-pro\lceda-pro.exe` 3.2.214。该版本不属于本阶段验证对象，复测必须使用 `E:\lceda-pro\lceda-pro.exe`。
 
 ## 8. 下一步接手清单
@@ -104,6 +115,7 @@ Source 写入返回成功只代表进入队列。依赖磁盘时使用 `waitForP
 4. 正式工程首个目标应限制为低风险电源/传感器子板；
 5. 将 Board、Schematic、PCB 的 UUID 和清理动作纳入 Agent 事务日志。
 6. 后续任何边界扩展都应先在 `tools/eda_boundary/` 增加可复现入口，再更新本交接文档和证据矩阵。
+7. 正式设计前运行 `preflight.ps1 -RequireWindow -RequireProject -ExpectedProjectName <名称>`，保存本次 `summary.md` 和 `sha256-manifest.json`。
 
 ## 9. 阶段完成判定
 

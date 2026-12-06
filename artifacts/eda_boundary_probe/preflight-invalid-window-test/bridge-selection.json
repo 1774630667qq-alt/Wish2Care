@@ -1,0 +1,4 @@
+{
+  "ok": false,
+  "error": "Requested window is not connected: does-not-exist"
+}

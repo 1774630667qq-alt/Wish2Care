@@ -1,0 +1,19 @@
+{
+  "name": "01-help",
+  "file": "E:\\lceda-pro\\lceda-pro.exe",
+  "arguments": [
+    "--help"
+  ],
+  "startedAt": "2026-12-06T16:28:00.0761937+08:00",
+  "finishedAt": "2026-12-06T16:28:07.1249747+08:00",
+  "started": true,
+  "exitCode": 0,
+  "timedOut": false,
+  "error": null,
+  "parseError": "Conversion from JSON failed with error: Unexpected character encountered while parsing value: J. Path '', line 0, position 0.",
+  "stdoutPath": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\readonly-rerun-preflight-validation\\01-help.stdout",
+  "stderrPath": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\readonly-rerun-preflight-validation\\01-help.stderr",
+  "stdoutBytes": 3717,
+  "stderrBytes": 0,
+  "response": null
+}

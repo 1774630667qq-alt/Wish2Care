@@ -1,0 +1,80 @@
+{
+  "name": "03-session-list",
+  "file": "E:\\lceda-pro\\lceda-pro.exe",
+  "arguments": [
+    "session",
+    "list"
+  ],
+  "startedAt": "2026-12-06T16:22:39.2349358+08:00",
+  "finishedAt": "2026-12-06T16:22:42.9153746+08:00",
+  "started": true,
+  "exitCode": 0,
+  "timedOut": false,
+  "error": null,
+  "parseError": null,
+  "stdoutPath": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\preflight-invalid-window-test\\03-session-list.stdout",
+  "stderrPath": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\preflight-invalid-window-test\\03-session-list.stderr",
+  "stdoutBytes": 1342,
+  "stderrBytes": 0,
+  "response": {
+    "ok": true,
+    "value": [
+      {
+        "sessionId": "a827d5fe-9aca-4f53-8d8a-63007e948156",
+        "renderId": 2,
+        "status": "alive",
+        "headless": false,
+        "origin": "user",
+        "path": null,
+        "title": "嘉立创EDA(专业版) - V4.1.126"
+      },
+      {
+        "sessionId": "97eb3d3b-738f-4749-9362-de1fdebce069",
+        "renderId": 3,
+        "status": "closed",
+        "headless": true,
+        "origin": "cli",
+        "path": null,
+        "title": null
+      },
+      {
+        "sessionId": "aeb445f7-58e5-4cf1-95a7-3d9214e8ecf6",
+        "renderId": 4,
+        "status": "closed",
+        "headless": true,
+        "origin": "cli",
+        "path": "C:/Users/17746/Documents/LCEDA-Pro/projects/Wish2Care CLI Probe 20261206/Wish2Care CLI Probe 20261206.eprj3",
+        "title": null
+      },
+      {
+        "sessionId": "0284dbd7-b5af-4a02-b8fb-f16a38830de9",
+        "renderId": 5,
+        "status": "closed",
+        "headless": true,
+        "origin": "cli",
+        "path": "C:/Users/17746/Documents/LCEDA-Pro/projects/Wish2Care CLI Probe 20261206/Wish2Care CLI Probe 20261206.eprj3",
+        "title": null
+      },
+      {
+        "sessionId": "b71cad27-8ecc-4533-9197-072d6c0a20ab",
+        "renderId": 6,
+        "status": "closed",
+        "headless": true,
+        "origin": "cli",
+        "path": "C:/Users/17746/Documents/LCEDA-Pro/projects/Wish2Care CLI Probe 20261206/Wish2Care CLI Probe 20261206.eprj3",
+        "title": null
+      },
+      {
+        "sessionId": "881c81e5-a08c-466d-bb22-5ea1a623d233",
+        "renderId": 7,
+        "status": "closed",
+        "headless": true,
+        "origin": "cli",
+        "path": "C:/Users/17746/Documents/LCEDA-Pro/projects/Wish2Care CLI Probe 20261206/Wish2Care CLI Probe 20261206.eprj3",
+        "title": null
+      }
+    ],
+    "logs": [],
+    "durationMs": 0
+  }
+}

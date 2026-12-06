@@ -1,0 +1,113 @@
+{
+  "schema": "wish2care.sha256-manifest/v1",
+  "generatedAt": "2026-12-06T16:22:44.8781138+08:00",
+  "repository": "E:\\Wish2Care",
+  "gitCommit": "3cbb0ff59dcb1c7bf5d77a274f4234dab5f59d03",
+  "gitDirty": true,
+  "gitStatus": [
+    " M docs/handoffs/003-eda-boundary-test.md",
+    " M tools/README.md",
+    " M tools/eda_boundary/README.md",
+    " M tools/eda_boundary/collect-manifest.ps1",
+    " M tools/eda_boundary/run-readonly-probe.ps1",
+    " M tools/eda_boundary/start-bridge.ps1",
+    "?? artifacts/eda_boundary_probe/preflight-expected-name-test/",
+    "?? artifacts/eda_boundary_probe/preflight-final-validation/",
+    "?? artifacts/eda_boundary_probe/preflight-invalid-window-test/",
+    "?? artifacts/eda_boundary_probe/preflight-require-project-test/",
+    "?? artifacts/eda_boundary_probe/preflight-window-selection-test/",
+    "?? artifacts/eda_boundary_probe/readonly-rerun-preflight-validation/",
+    "?? tools/eda_boundary/preflight.ps1"
+  ],
+  "cli": {
+    "path": "E:\\lceda-pro\\lceda-pro.exe",
+    "available": true,
+    "productVersion": "4.1.126",
+    "fileVersion": "4.1.126",
+    "length": 222989936,
+    "sha256": "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4"
+  },
+  "evidenceRoot": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\preflight-invalid-window-test",
+  "files": [
+    {
+      "path": "01-doctor.json",
+      "bytes": 861,
+      "sha256": "757663b9a8963112c77305bd8084fbd7dd5e48e3f854e1b51c57db787706ac03"
+    },
+    {
+      "path": "01-doctor.stderr",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "01-doctor.stdout",
+      "bytes": 176,
+      "sha256": "ef932af4db0eff09302f984410618aeadea574c2a6fb0379440443913d28a156"
+    },
+    {
+      "path": "02-mode-query.json",
+      "bytes": 740,
+      "sha256": "5c76da98a195e40b50b0d1ae014086e293a6715cca8443c4356be97b54f54781"
+    },
+    {
+      "path": "02-mode-query.stderr",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "02-mode-query.stdout",
+      "bytes": 68,
+      "sha256": "d77ad4fb521ddd5b3ac67367dfda44b79352850d0c4f0ce36712f47bbfdf461c"
+    },
+    {
+      "path": "03-session-list.json",
+      "bytes": 2575,
+      "sha256": "cd4fb098b7c92574f097f663ad8e4ce08e6c0b89d2a166d8854c99d94106a5bb"
+    },
+    {
+      "path": "03-session-list.stderr",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "03-session-list.stdout",
+      "bytes": 1344,
+      "sha256": "a17f86ff94c5490165628e5f05731b18715c3e060a6416c6353c251d4456090c"
+    },
+    {
+      "path": "bridge-health.json",
+      "bytes": 626,
+      "sha256": "d5532d53873524df672d019cb7a67b4294bb7295742ca6059ff5c327d419af59"
+    },
+    {
+      "path": "bridge-probe.json",
+      "bytes": 61,
+      "sha256": "3228b0290a9138a8b327f0dc8d93371b43072f1651290f0f9b649faeb18da1a3"
+    },
+    {
+      "path": "bridge-selection.json",
+      "bytes": 86,
+      "sha256": "ffe30a41e670c9fa3a29bebebfc2bd6dbce4b5d653ff970566e1a89c54ed57d9"
+    },
+    {
+      "path": "bridge-windows.json",
+      "bytes": 430,
+      "sha256": "576eb44b69b58899c2f58c2f2363f8666d403c907d2c6ba0d23f25689632277a"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 9173,
+      "sha256": "74f14e09e1f8de5e8dfba65a96c15818213fef491a3d336e7edc4091a7e39bb7"
+    },
+    {
+      "path": "summary.md",
+      "bytes": 3304,
+      "sha256": "b3497b681803da26ce8e0259ba87752491b85bfa00588f48fc591d843fb100dc"
+    },
+    {
+      "path": "transcript.json",
+      "bytes": 12697,
+      "sha256": "adc8be5db06876c6bebeb4b9ef9eee1e8ad9454a2c7028f807ac7ceb3eb5daf8"
+    }
+  ]
+}
