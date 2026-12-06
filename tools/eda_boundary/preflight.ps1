@@ -104,6 +104,29 @@ function New-Check {
     }
 }
 
+function ConvertTo-ProcessArgumentString {
+    param([string[]]$Arguments)
+    $parts = foreach ($argument in $Arguments) {
+        if ($null -eq $argument -or $argument.Length -eq 0) { '""'; continue }
+        # ProcessStartInfo.ArgumentList is .NET Core-only.  The legacy Arguments
+        # property is available in Windows PowerShell 5.1 and is sufficient for
+        # the CLI options used here.
+        if ($argument -notmatch '[\s"]') { $argument; continue }
+        $escaped = $argument -replace '(\\*)"', '$1$1\"'
+        $escaped = $escaped -replace '(\\+)$', '$1$1'
+        '"' + $escaped + '"'
+    }
+    return ($parts -join ' ')
+}
+
+function Stop-CapturedProcess {
+    param($Process)
+    if ($null -eq $Process) { return }
+    try {
+        if (-not $Process.HasExited) { $Process.Kill() }
+    } catch {}
+}
+
 function Invoke-ProcessCapture {
     param(
         [Parameter(Mandatory = $true)][string]$FilePath,
@@ -130,7 +153,11 @@ function Invoke-ProcessCapture {
         $startInfo.CreateNoWindow = $true
         $startInfo.RedirectStandardOutput = $true
         $startInfo.RedirectStandardError = $true
-        foreach ($argument in $Arguments) { [void]$startInfo.ArgumentList.Add($argument) }
+        $startInfo.Arguments = ConvertTo-ProcessArgumentString -Arguments $Arguments
+        if ($null -ne $startInfo.PSObject.Properties['StandardOutputEncoding']) {
+            $startInfo.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+            $startInfo.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+        }
 
         $process = [System.Diagnostics.Process]::new()
         $process.StartInfo = $startInfo
@@ -141,7 +168,7 @@ function Invoke-ProcessCapture {
         $stderrTask = $process.StandardError.ReadToEndAsync()
         if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
             $timedOut = $true
-            try { $process.Kill($true) } catch { try { $process.Kill() } catch {} }
+            Stop-CapturedProcess -Process $process
             $process.WaitForExit()
         }
         $stdout = $stdoutTask.GetAwaiter().GetResult()
@@ -150,7 +177,7 @@ function Invoke-ProcessCapture {
     } catch {
         $errorText = $_.Exception.Message
         if ($null -ne $process -and $started) {
-            try { if (-not $process.HasExited) { $process.Kill($true) } } catch {}
+            Stop-CapturedProcess -Process $process
         }
     } finally {
         if ($null -ne $process) { $process.Dispose() }

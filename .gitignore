@@ -4,4 +4,9 @@ __pycache__/
 .venv/
 .env
 artifacts/generated/
+# Timestamped local EasyEDA probe output is reproducible evidence, but is not
+# source-controlled unless copied into a named baseline directory.
+artifacts/eda_boundary_probe/preflight-20*/
+artifacts/eda_boundary_probe/readonly-rerun-20*/
+artifacts/eda_boundary_probe/005-toolchain-hardening/runtime-20*/
 *.egg-info/

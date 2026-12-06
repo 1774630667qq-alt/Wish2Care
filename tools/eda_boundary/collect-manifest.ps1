@@ -25,6 +25,19 @@ function Test-UnderRoot {
     return $fullPath.StartsWith($fullRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)
 }
 
+function Get-RelativePathCompat {
+    param([string]$Root, [string]$Path)
+    $rootFull = [System.IO.Path]::GetFullPath($Root).TrimEnd('\') + '\'
+    $pathFull = [System.IO.Path]::GetFullPath($Path)
+    if ($pathFull.StartsWith($rootFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $pathFull.Substring($rootFull.Length).Replace('\', '/')
+    }
+    # This branch is defensive; all evidence files are expected under Root.
+    $rootUri = New-Object System.Uri($rootFull)
+    $pathUri = New-Object System.Uri($pathFull)
+    return [System.Uri]::UnescapeDataString($rootUri.MakeRelativeUri($pathUri).ToString())
+}
+
 if ([string]::IsNullOrWhiteSpace($EvidenceDir)) {
     $latest = Get-ChildItem -LiteralPath $probeRoot -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($null -eq $latest) { throw "No evidence directory found under $probeRoot" }
@@ -50,7 +63,7 @@ $files = Get-ChildItem -LiteralPath $evidence -Recurse -File | Where-Object {
 } | Sort-Object FullName | ForEach-Object {
     $hash = Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256
     [ordered]@{
-        path = [System.IO.Path]::GetRelativePath($evidence, $_.FullName)
+        path = Get-RelativePathCompat -Root $evidence -Path $_.FullName
         bytes = $_.Length
         sha256 = $hash.Hash.ToLowerInvariant()
     }
