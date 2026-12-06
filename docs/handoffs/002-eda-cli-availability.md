@@ -2,7 +2,7 @@
 
 - 文档编号：`002`
 - 阶段名称：EDA 工程生成前置工具验证
-- 状态：`review`
+- 状态：`accepted`（已由 `004-gemini-boundary-and-completeness-audit.md` 合并审查归档）
 - 创建时间：`2026-12-06 11:20 Asia/Shanghai`
 - 最后更新：`2026-12-06 11:20 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）

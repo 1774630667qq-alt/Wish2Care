@@ -2,7 +2,7 @@
 
 - 文档编号：`001`
 - 阶段名称：模型路由与 Agent 契约 / scaffold
-- 状态：`review`
+- 状态：`accepted`（已由 `004-gemini-boundary-and-completeness-audit.md` 合并审查归档）
 - 创建时间：`2026-12-06 00:00 Asia/Shanghai`
 - 最后更新：`2026-12-06 00:00 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）

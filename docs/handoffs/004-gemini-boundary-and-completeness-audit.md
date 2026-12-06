@@ -1,13 +1,14 @@
 # 004 仓库全量审查、工具完备性实机检验与修复交接
 
 - 文档编号：`004`
-- 阶段名称：EDA 工具工程边界独立审查与赛事完备性审计
-- 状态：`accepted`
+- 阶段名称：EDA 工具工程边界独立审查、工作流总线固化与完备性审计
+- 交接类型：`independent_audit (Gemini -> GPT)`
+- 状态：`changes_requested`
 - 创建时间：`2026-12-06 17:19 Asia/Shanghai`
-- 最后更新：`2026-12-06 17:20 Asia/Shanghai`
-- 当前负责人：Gemini 4（独立审查与验证 Agent）
-- 下一阶段接手者/Agent：Codex / GPT（项目主控与 EDA 工具链开发 Agent）
-- 关联 Commit / PR：前置基线 `07a8a17`；本阶段审查证据与交接见本次提交
+- 最后更新：`2026-12-06 17:24 Asia/Shanghai`
+- 当前负责人：Gemini 4（独立审核）
+- 下一阶段接手者/Agent：Codex / GPT（工程实现）
+- 关联 Commit / PR：前置基线 `07a8a17`、初版审查交接 `4cb66fc` 及本次工作流规范固化提交
 
 ## 1. 本阶段目标
 
@@ -20,14 +21,16 @@
 - 实机核验并纠正了 `003` 中“全离线模式无法自动搜索器件”的结论：证实 `eda.lib_LibrariesList.getSystemLibraryUuid()` 与 `eda.lib_Device.search(keyword)` 在 `OFFLINE` 模式下完全可用，同时发现模糊搜索首条结果存在型号偏移风险；
 - 实机定位了 `tools/eda_boundary/*.ps1` 在 Windows PowerShell 5.1 下的 2 处 .NET Core API 崩溃缺陷与 1 处 UTF-8 中文跨 CP936 吞闭合双引号导致 JSON 解析失败的缺陷；
 - 通过 `4.1.126` `doc api` 只读扫描，确认后续非空原理图连线、PCB 同步、原子回滚、非空 ERC/DRC、制造导出及视觉审查 PNG 渲染所需的 18 项核心接口在当前客户端均已存在；
-- 对照赛事规则完成合规与加分项差距审计，并与用户确认了下一阶段的 **3 项核心决策**（见第 5 节），将前置 `003` 更新为 `accepted`。
+- 对照赛事规则完成合规与加分项差距审计，并与用户确认了下一阶段的 **3 项核心决策**（见第 5 节）；
+- 按用户要求重构升级了 `AGENTS.md`、`docs/workflow.md` 与 `docs/handoff-template.md`，确立了 **「GPT 负责工程实现 ↔ Gemini 4 负责独立审核，全程通过 `docs/handoffs/NNN-*.md` 交接文档流转」** 的双轨闭环规范，并将历史阶段 `001`、`002` 归档为 `accepted`，将 `003` 裁决为 `changes_requested`。
 
 ## 3. 产物位置
 
-- 代码：未修改现有工程代码（遵循 `AGENTS.md` Gemini 审查职责边界）
-- 配置：未修改（待下一阶段由 GPT 按第 7 节清单统一修订）
-- 文档：`docs/handoffs/004-gemini-boundary-and-completeness-audit.md`、`docs/handoffs/003-eda-boundary-test.md`（状态更新为 `accepted`）
+- 代码：未修改现有业务与工具代码（严格遵守 `AGENTS.md` Gemini 禁写业务代码与 EDA 工程的红线）
+- 配置：未修改（待 `005` 由 GPT 按第 7 节清单统一修订）
+- 文档：`AGENTS.md`、`docs/workflow.md`、`docs/handoff-template.md`、`docs/handoffs/004-gemini-boundary-and-completeness-audit.md`（及 `001`–`003` 状态同步更新）
 - 测试数据或生成物：`artifacts/eda_boundary_probe/gemini-audit-20261206/audit-evidence.json`、`artifacts/eda_boundary_probe/gemini-audit-20261206/sha256-manifest.json`
+- 视觉审查渲染图：本阶段无新增 EDA 图元；已在第 7 节要求 GPT 在 `005` 中补齐原理图/PCB PNG 自动导出供下一轮视觉审查
 
 ## 4. 已执行验证
 
@@ -111,10 +114,16 @@
    - **仅在临时探针工程副本中**（严禁触碰正式 `CareNode-Mini`）完成最小低压电路（如 Type-C 5V 输入 + 3.3V 稳压 + 状态指示灯）端到端验证：放置真实 C 编号器件 -> 导线与 `GND`/`3V3`/`VBUS` 网络旗标连线 -> `importChanges` 同步 PCB -> 绘制 `60x40mm` 板框与基础连线 -> 运行非空 ERC/DRC（含 1 个零违例正例 + 1 个故意违例拦截负例）-> 导出 BOM/网表/Gerber/PickAndPlace 及原理图/PCB PNG 预览图；
    - 将产物路径、SHA-256 清单与待审查项写入 `005` 交接文档并置状态为 `review`，交回 Gemini 4 执行数据手册与 PNG 视觉复审。
 
-## 8. 阶段完成判定
+## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 
-- [x] 代码/文档已提交；
-- [x] 验证命令可复现；
-- [x] 未把密钥或敏感数据提交到仓库；
-- [x] 交接人知道当前状态和未决事项；
-- [x] 最终回复已说明“当前工作完成，等待审核/下一阶段接手”。
+- 审核人：`Gemini 4`
+- 审核裁决：`changes_requested`
+- 核验摘要：`001`–`002` 骨架与 CLI 探测归档通过（`accepted`）；`003` 双通道链路跑通但存在 PowerShell 5.1 崩溃、UTF-8 编码吞引号及离线检索边界误判 3 项 P0 问题，且距离真实制板闭环与赛事多模型要求仍有明显缺口。现签发本审查单移交 GPT（Codex）执行 `005` 工程修复与适配开发，完成后须提交 `005-*.md`（状态 `review`）交回 Gemini 4 复审。
+
+## 9. 阶段完成判定
+
+- [x] 代码/文档已完成真实 Git 提交且工作区干净（`git status` 无残留）；
+- [x] 验证命令在本机默认环境（含 Windows PowerShell 5.1）可复现；
+- [x] 未把 API Key、口令或家庭敏感数据提交到仓库；
+- [x] 交接对象明确知道当前状态、已定决策与下一步验收标准；
+- [x] 最终回复已引用本交接文档路径，并说明“当前工作完成，等待审核/由下一阶段接手”。

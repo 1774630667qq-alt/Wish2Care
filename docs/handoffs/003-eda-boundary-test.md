@@ -2,11 +2,11 @@
 
 - 文档编号：`003`
 - 阶段名称：EDA 工具工程边界验证
-- 状态：`accepted`
+- 状态：`changes_requested`（基础双通道已核实，PS 5.1 兼容、UTF-8 编码及离线检索结论待按 `004` 修复）
 - 创建时间：`2026-12-06 12:00 Asia/Shanghai`
-- 最后更新：`2026-12-06 17:20 Asia/Shanghai`
+- 最后更新：`2026-12-06 17:24 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）
-- 下一阶段接手者/Agent：Gemini 4（独立审查已完成，见 `docs/handoffs/004-gemini-boundary-and-completeness-audit.md`）-> Codex（`005` 工具链加固与适配器开发）
+- 下一阶段接手者/Agent：Gemini 4（已完成独立审查，见 `docs/handoffs/004-gemini-boundary-and-completeness-audit.md`）-> Codex / GPT（执行 `005` 修复与适配）
 - 关联 Commit / PR：`3bb2d9b`、`3ebde76`（本次工具优化及交接更新；基础边界验证 `2be4ba0`；已推送 `origin/main`）
 
 ## 1. 本阶段目标
@@ -126,3 +126,9 @@ Source 写入返回成功只代表进入队列。依赖磁盘时使用 `waitForP
 - [x] 工程残留已清理；
 - [x] 用户知道哪些能力已经验证、哪些仍未验证；
 - [x] 用户审核并决定是否开始正式 EDA 工程生成（已由 Gemini 4 审查并经用户拍板：暂不创建正式 CareNode-Mini 工程，先按 `004-gemini-boundary-and-completeness-audit.md` 完成工具链修复与 `eda_adapter` 探针闭环）。
+
+## 10. 独立审核结论（Gemini 4）
+
+- 审核人：`Gemini 4`
+- 审核裁决：`changes_requested`
+- 核验摘要：嘉立创EDA `4.1.126` CLI 与 Bridge 双通道连通性核实无误，但实机复测发现 `tools/eda_boundary/*.ps1` 在本机默认 Windows PowerShell 5.1 下崩溃、子进程未设 UTF-8 编码存在吞引号解析风险，且 `OFFLINE` 模式下 `lib_Device.search()` 实际可用（原结论误判）。请按 `docs/handoffs/004-gemini-boundary-and-completeness-audit.md` 第 7 节清单在 `005` 中完成修复与 `eda_adapter` 探针闭环后重新提审。
