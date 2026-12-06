@@ -433,7 +433,7 @@ await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
 schematicDrc=await eda.sch_Drc.check(true,false,true);
 }}
 if(spec.phase==='schematic') return {{projectUuid,board,placed,schematicDrc}};
-let pcbTab=null; if(!['pcb_import','pcb_place','pcb_route'].includes(spec.phase)){{ pcbTab=await eda.dmt_EditorControl.openDocument(pcb.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pcbTab,60000)) throw new Error('PCB not ready'); }}
+const pcbTab=await eda.dmt_EditorControl.openDocument(pcb.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pcbTab,60000)) throw new Error('PCB not ready');
 if(spec.phase==='pcb_open') return {{projectUuid,board,placed,schematicDrc,imported:false,pcbDrc:null,pcbState:null,routing:{{success:false,mode:'opened'}}}};
 if(spec.phase==='pcb_route'){{
 const layerEnum=globalThis.EPCB_LayerId||{{}}; const pcbLayers=await eda.pcb_Layer.getAllLayers(); const topLayer=layerEnum.TOP??pcbLayers.find(item=>item.name==='Top Layer')?.id; const outlineLayer=layerEnum.BOARD_OUTLINE??pcbLayers.find(item=>item.name==='Board Outline Layer')?.id; if(topLayer==null||outlineLayer==null) throw new Error('PCB layer enum is unavailable');
