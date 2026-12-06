@@ -416,7 +416,6 @@ if(spec.phase==='create') return {{projectUuid,board,created:false}};
 let placed=[]; let schematicDrc=null;
 if(!['pcb','pcb_open_start','pcb_open_wait','pcb_open','pcb_import_start','pcb_import_wait','pcb_import','pcb_prepare','pcb_place','pcb_route_start','pcb_route_poll','pcb_route'].includes(spec.phase)){{
 const pageTab=await eda.dmt_EditorControl.openDocument(page.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pageTab,60000)) throw new Error('schematic not ready');
-if(spec.phase==='schematic_drc'){{ const schematicDrc=await eda.sch_Drc.check(true,false,true); return {{projectUuid,board,placed,schematicDrc}}; }}
 if(!['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{
 const sysLib=await eda.lib_LibrariesList.getSystemLibraryUuid(); const devices={{}};
 for(const id of spec.deviceIds){{ const found=await eda.lib_Device.getByLcscIds(id); if(!found) throw new Error('LCSC device not found: '+id); devices[id]={{...found,libraryUuid:found.libraryUuid||sysLib}}; }}
