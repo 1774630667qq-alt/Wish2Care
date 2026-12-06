@@ -7,6 +7,7 @@ from typing import Any
 
 from .planner import plan_wish
 from .providers.matrix import run_provider_matrix
+from .synthesizer import synthesize_wish, write_synthesis_artifacts, SynthesisError
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -35,6 +36,10 @@ def main() -> int:
     plan_parser = sub.add_parser("plan", help="Generate a deterministic plan from a JSON wish DSL")
     plan_parser.add_argument("input", type=Path)
     plan_parser.add_argument("--output", "-o", type=Path)
+    synth_parser = sub.add_parser("synthesize", help="Compile a safe Wish DSL into a deterministic BoardBuildSpec")
+    synth_parser.add_argument("input", type=Path)
+    synth_parser.add_argument("--output", "-o", type=Path, required=True)
+    synth_parser.add_argument("--revision-of", type=Path, help="Optional JSON wish or plan used as the locked baseline")
     matrix_parser = sub.add_parser("provider-matrix", help="Run one safe smoke input across configured OpenAI-compatible provider slots")
     matrix_parser.add_argument("--config", type=Path, default=Path("config/provider-matrix.json"))
     matrix_parser.add_argument("--input", type=Path, default=Path("tests/cases/provider_smoke.json"))
@@ -44,6 +49,15 @@ def main() -> int:
         plan = plan_wish(_load(args.input))
         _write_plan(plan, args.output)
         return 0 if plan["validation"]["status"] != "blocked" else 2
+    if args.command == "synthesize":
+        try:
+            design = synthesize_wish(args.input, revision_of=args.revision_of)
+        except SynthesisError as exc:
+            print(f"synthesis blocked: {exc}")
+            return 2
+        write_synthesis_artifacts(design, args.output)
+        print(f"generated: {args.output.resolve()}")
+        return 0
     if args.command == "provider-matrix":
         result = run_provider_matrix(args.config, args.input, output_path=args.output)
         print(json.dumps(result, ensure_ascii=False, indent=2))
