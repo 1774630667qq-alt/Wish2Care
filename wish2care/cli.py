@@ -8,6 +8,7 @@ from typing import Any
 from .planner import plan_wish
 from .providers.matrix import run_provider_matrix
 from .synthesizer import synthesize_wish, write_synthesis_artifacts, SynthesisError
+from .firmware_gen import FirmwareGenerationError, generate_from_source
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -40,6 +41,9 @@ def main() -> int:
     synth_parser.add_argument("input", type=Path)
     synth_parser.add_argument("--output", "-o", type=Path, required=True)
     synth_parser.add_argument("--revision-of", type=Path, help="Optional JSON wish or plan used as the locked baseline")
+    codegen_parser = sub.add_parser("codegen", help="Generate the offline-first ESP-IDF firmware skeleton")
+    codegen_parser.add_argument("input", type=Path)
+    codegen_parser.add_argument("--output", "-o", type=Path, default=Path("firmware/care_node_mini"))
     matrix_parser = sub.add_parser("provider-matrix", help="Run one safe smoke input across configured OpenAI-compatible provider slots")
     matrix_parser.add_argument("--config", type=Path, default=Path("config/provider-matrix.json"))
     matrix_parser.add_argument("--input", type=Path, default=Path("tests/cases/provider_smoke.json"))
@@ -57,6 +61,14 @@ def main() -> int:
             return 2
         write_synthesis_artifacts(design, args.output)
         print(f"generated: {args.output.resolve()}")
+        return 0
+    if args.command == "codegen":
+        try:
+            manifest = generate_from_source(args.input, args.output)
+        except FirmwareGenerationError as exc:
+            print(f"codegen blocked: {exc}")
+            return 2
+        print(json.dumps(manifest, ensure_ascii=False, indent=2))
         return 0
     if args.command == "provider-matrix":
         result = run_provider_matrix(args.config, args.input, output_path=args.output)

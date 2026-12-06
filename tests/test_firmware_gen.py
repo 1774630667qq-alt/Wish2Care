@@ -1,0 +1,38 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from wish2care.firmware_gen import generate_firmware
+from wish2care.synthesizer import synthesize_wish
+
+
+ROOT = Path(__file__).parent
+
+
+class FirmwareGenerationTests(unittest.TestCase):
+    def test_generated_header_matches_synthesized_pin_map(self):
+        design = synthesize_wish(ROOT / "cases" / "night_care.json")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            manifest = generate_firmware(design, output)
+            header = (output / "include" / "board_pins.h").read_text(encoding="utf-8")
+            for name, gpio in design.pin_map.items():
+                self.assertIn(f"#define PIN_{name} {gpio}", header)
+            self.assertEqual(manifest["pinMap"], design.pin_map)
+            self.assertIn("care_rule_engine_step", (output / "main" / "care_rule_engine.c").read_text(encoding="utf-8"))
+
+    def test_incremental_water_pin_is_additive_and_old_macros_are_stable(self):
+        base = synthesize_wish(ROOT / "cases" / "door_and_panic_care.json")
+        current = synthesize_wish(ROOT / "cases" / "night_care.json", revision_of=base)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            generate_firmware(current, output)
+            text = (output / "include" / "board_pins.h").read_text(encoding="utf-8")
+            for name, gpio in base.pin_map.items():
+                self.assertIn(f"#define PIN_{name} {gpio}", text)
+            self.assertIn("#define PIN_WATER_LEAK_IN", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
