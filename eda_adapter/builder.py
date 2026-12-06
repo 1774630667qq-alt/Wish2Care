@@ -302,9 +302,9 @@ def incremental_spec(baseline: BoardBuildSpec) -> BoardBuildSpec:
         SchematicWireSpec("WATER_SENSE", ((420, 108), (410, 108), (410, 150), (415, 150))),
     )
     pcb_components = baseline.pcb_components + (
-        PcbComponentSpec("J2", "water_leak", 55.0, 30.0),
-        PcbComponentSpec("R4", "res_1k_basic", 51.0, 30.0),
-        PcbComponentSpec("C5", "cap_100nf_basic", 51.0, 34.0),
+        PcbComponentSpec("J2", "water_leak", 53.0, 10.0),
+        PcbComponentSpec("R4", "res_1k_basic", 47.0, 14.0),
+        PcbComponentSpec("C5", "cap_100nf_basic", 47.0, 10.0),
     )
     traces = baseline.pcb_traces + (
         PcbTraceSpec("WATER_VCC", (57.0, 29.0), (52.0, 30.0), 10, locked=False),
