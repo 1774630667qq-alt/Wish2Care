@@ -3,6 +3,7 @@
   "files": {
     "builder-plan.json": "5f6fb7b37d9ea1e2ad1276e406350332f34af56a43351fcafc631b248ecc9ce4",
     "eco-diff-report.json": "44515946e073570cd3668e57cefc8d90573c65c199187fc0bfa8eeba7a6468cd",
+    "session-cleanup.json": "f238e2e94ff5260480c2f18f59ae12aa0c74f874308cb5ce200e961dab6a5c0b",
     "step_a/bom.csv": "0ef3f4c95535d7ff25716735875b6ac7ceb469fed0662d3ac6a70981cc24b530",
     "step_a/gerber.zip": "95b44373e3f57a9b38e0cdcff98492727deb7c232b82e49ac80acde3d9690a6c",
     "step_a/pcb.png": "53dc8a8c17f086b88a730e9db588a7de9663b5765683c53b5de65763e8eb8ddf",

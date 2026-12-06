@@ -1,0 +1,23 @@
+{
+  "schema": "wish2care.eda-session-cleanup/v1",
+  "checkedAt": "2026-12-06 23:54 Asia/Shanghai",
+  "cliSessions": {
+    "aliveCount": 1,
+    "aliveUserSessions": [
+      "Wish2Care 005 Low Voltage Probe"
+    ],
+    "aliveCli007Count": 0,
+    "closedCliRecordsAborted": 27
+  },
+  "bridge": {
+    "port": 49620,
+    "edaWindowCount": 1,
+    "originGuardStatus": "pass",
+    "invalidOriginStatusCode": 403
+  },
+  "disk": {
+    "temporary007ProjectDirectoryCount": 25,
+    "temporary007ProjectDirectoriesRetained": true,
+    "formalCareNodeMiniTouched": false
+  }
+}\n
