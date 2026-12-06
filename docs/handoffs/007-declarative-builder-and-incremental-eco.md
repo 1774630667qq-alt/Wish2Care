@@ -8,7 +8,7 @@
 - 最后更新：`2026-12-06 23:54 Asia/Shanghai`
 - 当前负责人：`Codex / GPT（工程实现）`
 - 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
-- 关联 Commit / PR：`9fdb550`、`6d1f058`、`0db89ef`
+- 关联 Commit / PR：`9fdb550`、`6d1f058`、`0db89ef`、`93f842d`
 
 ## 1. 本阶段目标
 
