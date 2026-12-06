@@ -37,7 +37,13 @@
     "service": "easyeda-bridge",
     "healthObserved": true,
     "edaWindowObserved": true,
-    "windowCountAtAudit": 1,
+    "windowCountAtAudit": 2,
+    "windowSelection": {
+      "beforePatch": "Bridge exited when POST /eda-windows/select returned an undefined variable",
+      "patchApplied": true,
+      "selectAfterPatch": true,
+      "activeWindowAfterPatch": "1da4ce5e-4a3d-4630-a275-3011152cff1c"
+    },
     "environmentProbe": {
       "client": true,
       "halfOffline": false,
@@ -59,5 +65,5 @@
       "mustNotExposePort": true
     }
   },
-  "conclusion": "The upstream skill is usable with the audited client. The project adapter adds Wish2Care stage gates, temporary-project preference, dangerous-actuator blocking, dual-channel checks, and evidence requirements."
+  "conclusion": "The upstream skill is usable with the audited client after the minimal local bridge patch. The project adapter adds Wish2Care stage gates, temporary-project preference, dangerous-actuator blocking, dual-channel checks, and evidence requirements."
 }
