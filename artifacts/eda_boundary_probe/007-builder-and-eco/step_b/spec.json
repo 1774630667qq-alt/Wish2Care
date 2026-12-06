@@ -1,0 +1,803 @@
+{
+  "projectName": "Wish2Care 007 Builder ECO Probe",
+  "boardName": "Board1",
+  "boardOutlineMm": [
+    60.0,
+    40.0
+  ],
+  "schematicComponents": [
+    {
+      "ref": "J1",
+      "catalogId": "usb_c_input",
+      "x": 80,
+      "y": 100,
+      "bodyBBox": {
+        "left": 66.0,
+        "top": 87.0,
+        "right": 94.0,
+        "bottom": 113.0
+      }
+    },
+    {
+      "ref": "R1",
+      "catalogId": "cc_pulldown_5k1",
+      "x": 120,
+      "y": 60,
+      "bodyBBox": {
+        "left": 111.0,
+        "top": 54.0,
+        "right": 129.0,
+        "bottom": 66.0
+      }
+    },
+    {
+      "ref": "R2",
+      "catalogId": "cc_pulldown_5k1",
+      "x": 120,
+      "y": 140,
+      "bodyBBox": {
+        "left": 111.0,
+        "top": 134.0,
+        "right": 129.0,
+        "bottom": 146.0
+      }
+    },
+    {
+      "ref": "U1",
+      "catalogId": "reg_3v3",
+      "x": 210,
+      "y": 100,
+      "bodyBBox": {
+        "left": 198.0,
+        "top": 87.0,
+        "right": 222.0,
+        "bottom": 113.0
+      }
+    },
+    {
+      "ref": "C1",
+      "catalogId": "cap_10uf_basic",
+      "x": 150,
+      "y": 70,
+      "bodyBBox": {
+        "left": 141.0,
+        "top": 64.0,
+        "right": 159.0,
+        "bottom": 76.0
+      }
+    },
+    {
+      "ref": "C2",
+      "catalogId": "cap_100nf_basic",
+      "x": 150,
+      "y": 90,
+      "bodyBBox": {
+        "left": 141.0,
+        "top": 84.0,
+        "right": 159.0,
+        "bottom": 96.0
+      }
+    },
+    {
+      "ref": "C3",
+      "catalogId": "cap_10uf_basic",
+      "x": 270,
+      "y": 70,
+      "bodyBBox": {
+        "left": 261.0,
+        "top": 64.0,
+        "right": 279.0,
+        "bottom": 76.0
+      }
+    },
+    {
+      "ref": "C4",
+      "catalogId": "cap_100nf_basic",
+      "x": 270,
+      "y": 90,
+      "bodyBBox": {
+        "left": 261.0,
+        "top": 84.0,
+        "right": 279.0,
+        "bottom": 96.0
+      }
+    },
+    {
+      "ref": "R3",
+      "catalogId": "res_1k_basic",
+      "x": 320,
+      "y": 120,
+      "bodyBBox": {
+        "left": 311.0,
+        "top": 114.0,
+        "right": 329.0,
+        "bottom": 126.0
+      }
+    },
+    {
+      "ref": "D1",
+      "catalogId": "status_led",
+      "x": 370,
+      "y": 120,
+      "bodyBBox": {
+        "left": 361.0,
+        "top": 114.0,
+        "right": 379.0,
+        "bottom": 126.0
+      }
+    },
+    {
+      "ref": "J2",
+      "catalogId": "water_leak",
+      "x": 430,
+      "y": 100,
+      "bodyBBox": {
+        "left": 420.0,
+        "top": 92.0,
+        "right": 440.0,
+        "bottom": 108.0
+      }
+    },
+    {
+      "ref": "R4",
+      "catalogId": "res_1k_basic",
+      "x": 375,
+      "y": 72,
+      "bodyBBox": {
+        "left": 366.0,
+        "top": 66.0,
+        "right": 384.0,
+        "bottom": 78.0
+      }
+    },
+    {
+      "ref": "C5",
+      "catalogId": "cap_100nf_basic",
+      "x": 400,
+      "y": 150,
+      "bodyBBox": {
+        "left": 391.0,
+        "top": 144.0,
+        "right": 409.0,
+        "bottom": 156.0
+      }
+    }
+  ],
+  "schematicWires": [
+    {
+      "net": "CC1",
+      "points": [
+        [
+          125,
+          85
+        ],
+        [
+          110,
+          85
+        ],
+        [
+          110,
+          60
+        ],
+        [
+          100,
+          60
+        ]
+      ]
+    },
+    {
+      "net": "CC2",
+      "points": [
+        [
+          125,
+          115
+        ],
+        [
+          105,
+          115
+        ],
+        [
+          105,
+          140
+        ],
+        [
+          100,
+          140
+        ]
+      ]
+    },
+    {
+      "net": "VBUS",
+      "points": [
+        [
+          125,
+          75
+        ],
+        [
+          97,
+          75
+        ],
+        [
+          97,
+          125
+        ],
+        [
+          125,
+          125
+        ],
+        [
+          97,
+          125
+        ],
+        [
+          97,
+          145
+        ],
+        [
+          97,
+          150
+        ],
+        [
+          130,
+          150
+        ],
+        [
+          130,
+          90
+        ],
+        [
+          130,
+          80
+        ],
+        [
+          165,
+          80
+        ],
+        [
+          165,
+          90
+        ]
+      ]
+    },
+    {
+      "net": "VBUS",
+      "points": [
+        [
+          97,
+          75
+        ],
+        [
+          85,
+          75
+        ],
+        [
+          85,
+          35
+        ],
+        [
+          135,
+          35
+        ],
+        [
+          135,
+          70
+        ]
+      ]
+    },
+    {
+      "net": "GND",
+      "points": [
+        [
+          125,
+          45
+        ],
+        [
+          105,
+          45
+        ],
+        [
+          105,
+          50
+        ],
+        [
+          140,
+          50
+        ],
+        [
+          140,
+          60
+        ],
+        [
+          140,
+          50
+        ],
+        [
+          105,
+          50
+        ],
+        [
+          105,
+          155
+        ],
+        [
+          125,
+          155
+        ],
+        [
+          105,
+          155
+        ],
+        [
+          105,
+          160
+        ],
+        [
+          140,
+          160
+        ],
+        [
+          140,
+          140
+        ],
+        [
+          140,
+          160
+        ],
+        [
+          150,
+          160
+        ],
+        [
+          150,
+          130
+        ],
+        [
+          165,
+          130
+        ],
+        [
+          165,
+          110
+        ],
+        [
+          180,
+          110
+        ],
+        [
+          180,
+          70
+        ],
+        [
+          165,
+          70
+        ],
+        [
+          180,
+          70
+        ],
+        [
+          180,
+          90
+        ],
+        [
+          170,
+          90
+        ],
+        [
+          180,
+          90
+        ],
+        [
+          180,
+          130
+        ],
+        [
+          285,
+          130
+        ],
+        [
+          285,
+          70
+        ],
+        [
+          300,
+          70
+        ],
+        [
+          300,
+          90
+        ],
+        [
+          290,
+          90
+        ],
+        [
+          290,
+          90
+        ],
+        [
+          310,
+          90
+        ],
+        [
+          310,
+          140
+        ],
+        [
+          350,
+          140
+        ],
+        [
+          350,
+          120
+        ]
+      ]
+    },
+    {
+      "net": "3V3",
+      "points": [
+        [
+          165,
+          100
+        ],
+        [
+          185,
+          100
+        ],
+        [
+          185,
+          60
+        ],
+        [
+          255,
+          60
+        ],
+        [
+          255,
+          70
+        ],
+        [
+          255,
+          60
+        ],
+        [
+          280,
+          60
+        ],
+        [
+          280,
+          100
+        ],
+        [
+          255,
+          100
+        ],
+        [
+          240,
+          100
+        ],
+        [
+          240,
+          90
+        ],
+        [
+          250,
+          90
+        ],
+        [
+          240,
+          90
+        ],
+        [
+          240,
+          120
+        ],
+        [
+          300,
+          120
+        ]
+      ]
+    },
+    {
+      "net": "LED_A",
+      "points": [
+        [
+          340,
+          120
+        ],
+        [
+          340,
+          130
+        ],
+        [
+          390,
+          130
+        ],
+        [
+          390,
+          120
+        ]
+      ]
+    },
+    {
+      "net": "WATER_VCC",
+      "points": [
+        [
+          420,
+          92
+        ],
+        [
+          410,
+          92
+        ],
+        [
+          410,
+          72
+        ],
+        [
+          395,
+          72
+        ]
+      ]
+    },
+    {
+      "net": "WATER_SENSE",
+      "points": [
+        [
+          420,
+          108
+        ],
+        [
+          410,
+          108
+        ],
+        [
+          410,
+          150
+        ],
+        [
+          415,
+          150
+        ]
+      ]
+    }
+  ],
+  "pcbComponents": [
+    {
+      "ref": "J1",
+      "catalogId": "usb_c_input",
+      "xMm": 2.0,
+      "yMm": 20.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R1",
+      "catalogId": "cc_pulldown_5k1",
+      "xMm": 10.0,
+      "yMm": 12.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R2",
+      "catalogId": "cc_pulldown_5k1",
+      "xMm": 10.0,
+      "yMm": 28.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "U1",
+      "catalogId": "reg_3v3",
+      "xMm": 28.0,
+      "yMm": 20.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C1",
+      "catalogId": "cap_10uf_basic",
+      "xMm": 23.0,
+      "yMm": 14.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C2",
+      "catalogId": "cap_100nf_basic",
+      "xMm": 23.0,
+      "yMm": 17.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C3",
+      "catalogId": "cap_10uf_basic",
+      "xMm": 33.0,
+      "yMm": 14.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C4",
+      "catalogId": "cap_100nf_basic",
+      "xMm": 33.0,
+      "yMm": 17.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R3",
+      "catalogId": "res_1k_basic",
+      "xMm": 43.0,
+      "yMm": 20.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "D1",
+      "catalogId": "status_led",
+      "xMm": 50.0,
+      "yMm": 20.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "J2",
+      "catalogId": "water_leak",
+      "xMm": 58.0,
+      "yMm": 30.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R4",
+      "catalogId": "res_1k_basic",
+      "xMm": 51.0,
+      "yMm": 30.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C5",
+      "catalogId": "cap_100nf_basic",
+      "xMm": 51.0,
+      "yMm": 34.0,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    }
+  ],
+  "pcbTraces": [
+    {
+      "net": "VBUS",
+      "startMm": [
+        3.5,
+        18.0
+      ],
+      "endMm": [
+        25.0,
+        18.0
+      ],
+      "widthMil": 24,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "net": "GND",
+      "startMm": [
+        3.5,
+        22.0
+      ],
+      "endMm": [
+        25.0,
+        22.0
+      ],
+      "widthMil": 10,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "net": "3V3",
+      "startMm": [
+        31.0,
+        18.0
+      ],
+      "endMm": [
+        38.0,
+        18.0
+      ],
+      "widthMil": 24,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "net": "LED_A",
+      "startMm": [
+        31.0,
+        22.0
+      ],
+      "endMm": [
+        42.0,
+        22.0
+      ],
+      "widthMil": 10,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "net": "GND",
+      "startMm": [
+        44.0,
+        20.0
+      ],
+      "endMm": [
+        49.0,
+        20.0
+      ],
+      "widthMil": 10,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "net": "WATER_VCC",
+      "startMm": [
+        57.0,
+        29.0
+      ],
+      "endMm": [
+        52.0,
+        30.0
+      ],
+      "widthMil": 10,
+      "locked": false,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "net": "WATER_SENSE",
+      "startMm": [
+        57.0,
+        31.0
+      ],
+      "endMm": [
+        52.0,
+        34.0
+      ],
+      "widthMil": 10,
+      "locked": false,
+      "layer": "EPCB_LayerId.TOP"
+    }
+  ],
+  "lockedRefs": [
+    "J1",
+    "R1",
+    "R2",
+    "U1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "R3",
+    "D1"
+  ],
+  "lockedTraceNets": [
+    "VBUS",
+    "GND",
+    "3V3",
+    "LED_A",
+    "GND"
+  ]
+}

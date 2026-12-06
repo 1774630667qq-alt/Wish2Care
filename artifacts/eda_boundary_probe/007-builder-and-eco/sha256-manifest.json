@@ -1,0 +1,19 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "builder-plan.json": "5f6fb7b37d9ea1e2ad1276e406350332f34af56a43351fcafc631b248ecc9ce4",
+    "eco-diff-report.json": "44515946e073570cd3668e57cefc8d90573c65c199187fc0bfa8eeba7a6468cd",
+    "step_a/bom.csv": "0ef3f4c95535d7ff25716735875b6ac7ceb469fed0662d3ac6a70981cc24b530",
+    "step_a/gerber.zip": "95b44373e3f57a9b38e0cdcff98492727deb7c232b82e49ac80acde3d9690a6c",
+    "step_a/pcb.png": "53dc8a8c17f086b88a730e9db588a7de9663b5765683c53b5de65763e8eb8ddf",
+    "step_a/pick-and-place.csv": "7c727617c9eb764ea97328c7d7a8579567a8e90a603fc92f5566a35d9a1f4b4f",
+    "step_a/schematic.png": "3e30e6cc292376129c1d6b256f0724a435fe329a557ab3ef22fb16492fb63e9a",
+    "step_a/spec.json": "856a86accafc02304e300f89b4a6f14131fcc34d5c86ef48191e668eedc739d9",
+    "step_b/bom.csv": "d143d4cbddfd5be3ee50a03260d9b5ec73320e83754480c27a80f8d869cc46a4",
+    "step_b/gerber.zip": "92af9adf5661171461e1e399339357a838e6e3de8ec57e08a7c9d4ca22dc5b5f",
+    "step_b/pcb.png": "3288cb7556d64e54fc138e93d4e6deff5309172b9c4414eae59b36d2646bdd5f",
+    "step_b/pick-and-place.csv": "7c727617c9eb764ea97328c7d7a8579567a8e90a603fc92f5566a35d9a1f4b4f",
+    "step_b/schematic.png": "90c018a12fb8de14d96866d03cb600f1238ab5da18349759aa9c3369d9c722db",
+    "step_b/spec.json": "496b0c89048b8761728df698a224a1681d14fd42f757e2742b0b006dae8bf832"
+  }
+}

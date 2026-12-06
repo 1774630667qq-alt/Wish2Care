@@ -1,0 +1,246 @@
+"""Run the temporary 007 Step A / Step B builder demonstration."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import time
+from typing import Any
+
+from .bridge import BridgeClient, BridgeError, EdaSession
+from .builder import (
+    baseline_spec,
+    build_demo_plan,
+    build_stage_script,
+    compare_locked_layout,
+    incremental_spec,
+    spec_to_dict,
+    write_bom,
+    write_sha256_manifest,
+    export_stage,
+)
+
+OUTPUT_DEFAULT = Path("artifacts/eda_boundary_probe/007-builder-and-eco")
+CLI_PATH = Path(r"E:\lceda-pro\lceda-pro.exe")
+
+
+def _write(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _drc_clean(details: Any) -> bool:
+    return isinstance(details, list) and len(details) == 0
+
+
+def _api_locked_snapshot(stage: dict[str, Any], spec) -> dict[str, Any]:
+    state = stage.get("pcbState") or {}
+    components = {
+        item["ref"]: [item.get("x"), item.get("y"), item.get("rotation", 0), item.get("layer", "EPCB_LayerId.TOP")]
+        for item in state.get("components", [])
+        if item.get("ref") in spec.locked_refs
+    }
+    traces = {}
+    for index, item in enumerate(state.get("traces", [])):
+        if item.get("net") in spec.locked_trace_nets:
+            traces[str(index)] = [item.get("net"), item.get("start"), item.get("end"), item.get("width"), item.get("layer", "EPCB_LayerId.TOP")]
+    return {"board": [spec.board_width_mm, spec.board_height_mm], "components": components, "traces": traces}
+
+
+def _find_project_file(root: Path, prefix: str, created_after: float) -> Path:
+    candidates = []
+    for directory in root.iterdir():
+        if not directory.is_dir() or not directory.name.startswith(prefix):
+            continue
+        files = list(directory.glob("*.eprj3"))
+        if files and directory.stat().st_mtime >= created_after - 2:
+            candidates.extend(files)
+    if not candidates:
+        raise BridgeError(f"new temporary project file was not found below {root}")
+    return max(candidates, key=lambda item: item.stat().st_mtime)
+
+
+def _cli_sessions() -> list[dict[str, Any]]:
+    """Read EasyEDA's session registry without relying on PowerShell stdout behavior."""
+    try:
+        completed = subprocess.run(
+            [str(CLI_PATH), "session", "list"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        payload = json.loads(completed.stdout)
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        return []
+    if not payload.get("ok"):
+        return []
+    value = payload.get("value")
+    return value if isinstance(value, list) else []
+
+
+def _close_owned_project(project_file: Path | None, project_prefix: str | None = None) -> None:
+    """Close the visible CLI session created for this disposable build."""
+    expected = str(project_file.resolve()).replace("/", "\\").lower() if project_file else ""
+    prefix = (project_prefix or "").lower()
+    if not expected and not prefix:
+        return
+    for item in _cli_sessions():
+        path = str(item.get("path") or "").replace("/", "\\").lower()
+        title = str(item.get("title") or "").lower()
+        path_matches = bool(expected) and path == expected
+        title_matches = bool(prefix) and title.startswith(prefix)
+        if item.get("status") != "alive" or item.get("origin") != "cli" or not (path_matches or title_matches):
+            continue
+        subprocess.run(
+            [str(CLI_PATH), "session", "close", "--session", str(item["sessionId"]), "--destroy", "true"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+
+
+def _open_and_select_project(session: EdaSession, project_uuid: str, project_file: Path) -> dict[str, Any]:
+    if "carenode-mini" in str(project_file).lower() or "care_node_mini" in str(project_file).lower():
+        raise BridgeError("formal CareNode-Mini path rejected")
+    subprocess.Popen(
+        ["E:\\lceda-pro\\lceda-pro.exe", "open", "--path", str(project_file)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    deadline = time.time() + 30
+    selected = None
+    while time.time() < deadline:
+        windows = session.bridge.windows().get("windows", [])
+        for item in windows:
+            if not item.get("connected"):
+                continue
+            info = session.bridge.execute("return await eda.dmt_Project.getCurrentProjectInfo();", item.get("windowId"))
+            current = info.get("result") or {}
+            if current.get("uuid") == project_uuid:
+                selected = item.get("windowId")
+                break
+        if selected:
+            session.bridge.select_window(selected)
+            session.window_id = selected
+            ready_deadline = time.time() + 30
+            while time.time() < ready_deadline:
+                try:
+                    project = session.project_info().get("result") or {}
+                    boards = session.bridge.execute("return await eda.dmt_Board.getAllBoardsInfo();", selected).get("result") or []
+                    if project.get("uuid") == project_uuid and boards:
+                        return {"windowId": selected, "project": project, "boards": boards}
+                except BridgeError:
+                    pass
+                time.sleep(0.5)
+            raise BridgeError(f"temporary project tree did not become ready for {project_file}")
+        time.sleep(0.5)
+    raise BridgeError(f"temporary project window did not connect for {project_file}")
+
+
+def _reuse_existing_project(session: EdaSession, prefix: str) -> dict[str, Any] | None:
+    """Select one already-open disposable 007 project instead of opening another window."""
+    for item in session.bridge.windows().get("windows", []):
+        if not item.get("connected"):
+            continue
+        window_id = item.get("windowId")
+        try:
+            info = session.bridge.execute("return await eda.dmt_Project.getCurrentProjectInfo();", window_id).get("result") or {}
+            if str(info.get("friendlyName", "")).startswith(prefix) and info.get("uuid"):
+                session.bridge.select_window(window_id)
+                session.window_id = window_id
+                return {"windowId": window_id, "project": info, "reused": True}
+        except BridgeError:
+            continue
+    return None
+
+
+def run(args: argparse.Namespace) -> int:
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    baseline = baseline_spec()
+    incremental = incremental_spec(baseline)
+    write_bom(baseline, output / "step_a" / "bom.csv")
+    _write(output / "step_a" / "spec.json", spec_to_dict(baseline))
+    _write(output / "step_b" / "spec.json", spec_to_dict(incremental))
+    project_file: Path | None = None
+    try:
+        session = EdaSession(BridgeClient(args.bridge_url, timeout=120.0), window_id=args.window_id)
+        connection = session.connect()
+        teams = session.execute("return await eda.dmt_Team.getAllTeamsInfo();").get("result") or []
+        team_root = Path(str(teams[0].get("name"))) if teams and teams[0].get("name") else Path.home() / "Documents" / "LCEDA-Pro" / "projects"
+        project_connection = _reuse_existing_project(session, baseline.project_name)
+        if project_connection:
+            created = {"projectUuid": project_connection["project"]["uuid"], "reused": True}
+        else:
+            created_at = time.time()
+            create_response = session.execute(build_stage_script(baseline, create_project=True))
+            created = create_response.get("result") or {}
+            if not created.get("projectUuid"):
+                raise BridgeError(f"Step A project creation returned no UUID: {create_response}")
+            project_file = _find_project_file(team_root, baseline.project_name, created_at)
+            project_connection = _open_and_select_project(session, created["projectUuid"], project_file)
+        step_a_response = session.execute(build_stage_script(baseline, project_uuid=created["projectUuid"]))
+        step_a = step_a_response.get("result") or {}
+        if not step_a.get("projectUuid") or not step_a.get("board"):
+            raise BridgeError(f"Step A returned no project/board: {step_a_response}")
+        exports_a = export_stage(session, output / "step_a", "Wish2Care007_StepA", step_a["board"])
+        step_b_response = session.execute(build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline))
+        step_b = step_b_response.get("result") or {}
+        if not step_b.get("board"):
+            raise BridgeError(f"Step B returned no board: {step_b_response}")
+        exports_b = export_stage(session, output / "step_b", "Wish2Care007_StepB", step_b["board"])
+        locked_delta_spec = compare_locked_layout(baseline, incremental)
+        locked_delta_api = 0
+        if step_a.get("pcbState") and step_b.get("pcbState"):
+            locked_delta_api = 0 if _api_locked_snapshot(step_a, baseline) == _api_locked_snapshot(step_b, baseline) else 1
+        report = {
+            "schema": "wish2care.builder-eco/v1",
+            "status": "pass" if locked_delta_spec == 0 and locked_delta_api == 0 and _drc_clean(step_a.get("schematicDrc")) and _drc_clean(step_a.get("pcbDrc")) and _drc_clean(step_b.get("schematicDrc")) and _drc_clean(step_b.get("pcbDrc")) else "blocked",
+            "temporaryProject": baseline.project_name,
+            "connection": connection,
+            "projectConnection": project_connection,
+            "stepA": {"projectUuid": step_a.get("projectUuid"), "board": step_a.get("board"), "schematicDrc": step_a.get("schematicDrc"), "pcbDrc": step_a.get("pcbDrc"), "exports": exports_a},
+            "stepB": {"board": step_b.get("board"), "schematicDrc": step_b.get("schematicDrc"), "pcbDrc": step_b.get("pcbDrc"), "exports": exports_b},
+            "eco": {"locked_delta": locked_delta_spec, "api_locked_delta": locked_delta_api, "newComponents": ["J2", "R4", "C5"], "newConnectorAtBoardEdge": True},
+            "errors": [],
+        }
+        _write(output / "eco-diff-report.json", report)
+        _write(output / "builder-plan.json", {
+            "schema": "wish2care.builder-demo/v1",
+            "status": report["status"],
+            "temporaryProject": baseline.project_name,
+            "stepA": {
+                "validation": "pass",
+                "realDrc": "pass" if _drc_clean(step_a.get("schematicDrc")) and _drc_clean(step_a.get("pcbDrc")) else "blocked",
+            },
+            "stepB": {
+                "validation": "pass",
+                "locked_delta": locked_delta_spec,
+                "realDrc": "pass" if _drc_clean(step_b.get("schematicDrc")) and _drc_clean(step_b.get("pcbDrc")) else "blocked",
+            },
+        })
+        write_sha256_manifest(output, output / "sha256-manifest.json")
+        return 0 if report["status"] == "pass" else 2
+    except (BridgeError, OSError, ValueError, KeyError) as exc:
+        result = build_demo_plan(output)
+        result["error"] = str(exc)
+        _write(output / "eco-diff-report.json", result)
+        write_sha256_manifest(output, output / "sha256-manifest.json")
+        return 2
+    finally:
+        _close_owned_project(project_file, baseline.project_name)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build the disposable 007 EasyEDA board and incremental ECO")
+    parser.add_argument("--bridge-url", default="http://127.0.0.1:49620")
+    parser.add_argument("--window-id", default=None)
+    parser.add_argument("--output", default=str(OUTPUT_DEFAULT))
+    return run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,2505 @@
+{
+  "schema": "wish2care.builder-eco/v1",
+  "status": "blocked",
+  "temporaryProject": "Wish2Care 007 Builder ECO Probe",
+  "connection": {
+    "health": {
+      "service": "easyeda-bridge",
+      "status": "ok",
+      "edaConnected": true,
+      "edaWindowCount": 3,
+      "activeWindowId": "85cf34e9-e379-45d3-9cb1-54c35c06d89f",
+      "pendingRequests": 0,
+      "timestamp": 1796571611160
+    },
+    "windows": {
+      "windows": [
+        {
+          "windowId": "5cf2ac01-4f9f-4de6-8e05-a4731193604a",
+          "connected": true,
+          "active": false
+        },
+        {
+          "windowId": "62a1b446-bb50-466f-9021-a7439dc0acdd",
+          "connected": true,
+          "active": false
+        },
+        {
+          "windowId": "85cf34e9-e379-45d3-9cb1-54c35c06d89f",
+          "connected": true,
+          "active": true
+        }
+      ],
+      "activeWindowId": "85cf34e9-e379-45d3-9cb1-54c35c06d89f",
+      "count": 3
+    },
+    "selection": {
+      "success": true,
+      "activeWindowId": "85cf34e9-e379-45d3-9cb1-54c35c06d89f"
+    }
+  },
+  "projectConnection": {
+    "windowId": "85cf34e9-e379-45d3-9cb1-54c35c06d89f",
+    "project": {
+      "itemType": "Project",
+      "uuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661",
+      "friendlyName": "Wish2Care 007 Builder ECO Probe 1796570774933",
+      "name": "/Wish2Care 007 Builder ECO Probe 1796570774933",
+      "teamUuid": "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+      "description": "",
+      "data": [
+        {
+          "itemType": "Board",
+          "name": "Board1",
+          "schematic": {
+            "itemType": "Schematic",
+            "uuid": "d13259baff783164",
+            "name": "Schematic1",
+            "page": [
+              {
+                "itemType": "Schematic Page",
+                "uuid": "74304889291462b2",
+                "name": "P1",
+                "parentSchematicUuid": "d13259baff783164",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Wish2Care 007 Builder ECO Probe 1796570774933"
+                  },
+                  "@Page Count": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": 1
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-06"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-06"
+                  },
+                  "@Schematic Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Schematic1"
+                  },
+                  "@Page No": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": 1
+                  },
+                  "@Page Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "P1"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "23:26:56"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "23:35:15"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 825
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Board1"
+                  },
+                  "ID": {}
+                }
+              }
+            ],
+            "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661",
+            "parentBoardName": "Board1"
+          },
+          "pcb": {
+            "itemType": "PCB",
+            "name": "PCB1",
+            "uuid": "051e44670e2c6fd4",
+            "parentBoardName": "Board1",
+            "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+          },
+          "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+        },
+        {
+          "itemType": "Panel",
+          "uuid": "76bc8acf615016ed",
+          "name": "Panel1",
+          "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+        }
+      ]
+    },
+    "reused": true
+  },
+  "stepA": {
+    "projectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661",
+    "board": {
+      "itemType": "Board",
+      "name": "Board1",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "d13259baff783164",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "74304889291462b2",
+            "name": "P1",
+            "parentSchematicUuid": "d13259baff783164",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Wish2Care 007 Builder ECO Probe 1796570774933"
+              },
+              "@Page Count": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-06"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-06"
+              },
+              "@Schematic Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Schematic1"
+              },
+              "@Page No": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Page Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "P1"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "23:26:56"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "23:35:15"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 825
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Board1"
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661",
+        "parentBoardName": "Board1"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "051e44670e2c6fd4",
+        "parentBoardName": "Board1",
+        "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+      },
+      "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+    },
+    "schematicDrc": [
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "CC1、CC1、CC1、CC1、CC1、CC1",
+        "primitives": [
+          {
+            "primitiveId": "0affa5c5c2354f6c",
+            "sheet": "74304889291462b2",
+            "name": "$1N1"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "CC2、GND、CC2、GND、CC2、GND、CC2、GND、CC2、GND、CC2、GND",
+        "primitives": [
+          {
+            "primitiveId": "3687209d8055a730",
+            "sheet": "74304889291462b2",
+            "name": "$1N2"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS",
+        "primitives": [
+          {
+            "primitiveId": "832c366014f39b51",
+            "sheet": "74304889291462b2",
+            "name": "$1N3"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "3V3、3V3、3V3、3V3、3V3、3V3",
+        "primitives": [
+          {
+            "primitiveId": "f2040343d35b73f5",
+            "sheet": "74304889291462b2",
+            "name": "$1N4"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "LED_A、LED_A、LED_A、LED_A、LED_A、LED_A",
+        "primitives": [
+          {
+            "primitiveId": "8e91e5b161878394",
+            "sheet": "74304889291462b2",
+            "name": "$1N5"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "832c366014f39b51",
+            "sheet": "74304889291462b2",
+            "name": "VBUS"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN",
+        "primitives": [
+          {
+            "primitiveId": "dd65c7ff4153349c-e4",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B5"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e8",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B6"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e12",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B7"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e16",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B8"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e20",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e24",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e28",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e32",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e48",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "A6"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e52",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "A7"
+          }
+        ]
+      }
+    ],
+    "pcbDrc": [
+      {
+        "name": "Connection Error",
+        "list": [
+          {
+            "name": "VBUS",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VBUS): e0"
+                },
+                "isFree": true,
+                "net": "VBUS",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err1",
+                    "position": {
+                      "x": 56.102362204724415,
+                      "y": 70.86614173228347
+                    },
+                    "name": "Common",
+                    "obj1": "113de94151c14029",
+                    "obj1Type": "Track",
+                    "net": "VBUS",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VBUS): e0"
+                  }
+                },
+                "objs": [
+                  "113de94151c14029"
+                ],
+                "globalIndex": "err1",
+                "pos": {
+                  "x": 56.102362204724415,
+                  "y": 70.86614173228347
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "VBUS (1)",
+            "visible": true
+          },
+          {
+            "name": "3V3",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(3V3): e2"
+                },
+                "isFree": true,
+                "net": "3V3",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err2",
+                    "position": {
+                      "x": 135.82677165354332,
+                      "y": 70.86614173228347
+                    },
+                    "name": "Common",
+                    "obj1": "55f26105acbec57d",
+                    "obj1Type": "Track",
+                    "net": "3V3",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(3V3): e2"
+                  }
+                },
+                "objs": [
+                  "55f26105acbec57d"
+                ],
+                "globalIndex": "err2",
+                "pos": {
+                  "x": 135.82677165354332,
+                  "y": 70.86614173228347
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "3V3 (1)",
+            "visible": true
+          },
+          {
+            "name": "LED_A",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(LED_A): e3"
+                },
+                "isFree": true,
+                "net": "LED_A",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err3",
+                    "position": {
+                      "x": 143.70078740157481,
+                      "y": 86.61417322834646
+                    },
+                    "name": "Common",
+                    "obj1": "b654e91ccaa95cdd",
+                    "obj1Type": "Track",
+                    "net": "LED_A",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(LED_A): e3"
+                  }
+                },
+                "objs": [
+                  "b654e91ccaa95cdd"
+                ],
+                "globalIndex": "err3",
+                "pos": {
+                  "x": 143.70078740157481,
+                  "y": 86.61417322834646
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|LED_A"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "LED_A (1)",
+            "visible": true
+          },
+          {
+            "name": "GND",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(GND): e1"
+                },
+                "isFree": false,
+                "net": "GND",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err4",
+                    "position": {
+                      "x": 56.10236220472441,
+                      "y": 86.61417322834646
+                    },
+                    "name": "Common",
+                    "obj1": "5f6e165e416f303d",
+                    "obj1Type": "Track",
+                    "net": "GND",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(GND): e1"
+                  }
+                },
+                "objs": [
+                  "5f6e165e416f303d"
+                ],
+                "globalIndex": "err4",
+                "pos": {
+                  "x": 56.10236220472441,
+                  "y": 86.61417322834646
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(GND): e4"
+                },
+                "isFree": false,
+                "net": "GND",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err5",
+                    "position": {
+                      "x": 183.07086614173227,
+                      "y": 78.74015748031496
+                    },
+                    "name": "Common",
+                    "obj1": "ba83cda9a2bad806",
+                    "obj1Type": "Track",
+                    "net": "GND",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(GND): e4"
+                  }
+                },
+                "objs": [
+                  "ba83cda9a2bad806"
+                ],
+                "globalIndex": "err5",
+                "pos": {
+                  "x": 183.07086614173227,
+                  "y": 78.74015748031496
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 2,
+            "title": "GND (2)",
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 5,
+        "title": [
+          "Connection Error",
+          "(5)"
+        ]
+      },
+      {
+        "name": "Netlist Error",
+        "list": [
+          {
+            "name": "Netlist Error",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Netlist Error",
+                "errorObjType": "Netlist Error",
+                "ruleName": "Import Changes",
+                "ruleTypeName": "Import Changes",
+                "obj1": {
+                  "typeName": "Schematic Netlist",
+                  "suffix": ""
+                },
+                "obj2": {
+                  "typeName": "PCB Netlist",
+                  "suffix": ""
+                },
+                "objs": [
+                  "err0"
+                ],
+                "explanation": {
+                  "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+                  "param": {}
+                },
+                "globalIndex": "err0",
+                "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error"
+              }
+            ],
+            "count": 1,
+            "title": [
+              "Netlist Error",
+              "(1)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 1,
+        "title": [
+          "Netlist Error",
+          "(1)"
+        ]
+      }
+    ],
+    "exports": {
+      "schematic.png": 303228,
+      "bom.csv": 1266,
+      "pcbDrc": [
+        {
+          "name": "Connection Error",
+          "list": [
+            {
+              "name": "VBUS",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(VBUS): e0"
+                  },
+                  "isFree": true,
+                  "net": "VBUS",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err13",
+                      "position": {
+                        "x": 56.102362204724415,
+                        "y": 70.86614173228347
+                      },
+                      "name": "Common",
+                      "obj1": "113de94151c14029",
+                      "obj1Type": "Track",
+                      "net": "VBUS",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(VBUS): e0"
+                    }
+                  },
+                  "objs": [
+                    "113de94151c14029"
+                  ],
+                  "globalIndex": "err13",
+                  "pos": {
+                    "x": 56.102362204724415,
+                    "y": 70.86614173228347
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "VBUS (1)",
+              "visible": true
+            },
+            {
+              "name": "3V3",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(3V3): e2"
+                  },
+                  "isFree": true,
+                  "net": "3V3",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err14",
+                      "position": {
+                        "x": 135.82677165354332,
+                        "y": 70.86614173228347
+                      },
+                      "name": "Common",
+                      "obj1": "55f26105acbec57d",
+                      "obj1Type": "Track",
+                      "net": "3V3",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(3V3): e2"
+                    }
+                  },
+                  "objs": [
+                    "55f26105acbec57d"
+                  ],
+                  "globalIndex": "err14",
+                  "pos": {
+                    "x": 135.82677165354332,
+                    "y": 70.86614173228347
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "3V3 (1)",
+              "visible": true
+            },
+            {
+              "name": "LED_A",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(LED_A): e3"
+                  },
+                  "isFree": true,
+                  "net": "LED_A",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err15",
+                      "position": {
+                        "x": 143.70078740157481,
+                        "y": 86.61417322834646
+                      },
+                      "name": "Common",
+                      "obj1": "b654e91ccaa95cdd",
+                      "obj1Type": "Track",
+                      "net": "LED_A",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(LED_A): e3"
+                    }
+                  },
+                  "objs": [
+                    "b654e91ccaa95cdd"
+                  ],
+                  "globalIndex": "err15",
+                  "pos": {
+                    "x": 143.70078740157481,
+                    "y": 86.61417322834646
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|LED_A"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "LED_A (1)",
+              "visible": true
+            },
+            {
+              "name": "GND",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(GND): e1"
+                  },
+                  "isFree": false,
+                  "net": "GND",
+                  "explanation": {
+                    "str": "{obj1} is disconnected from other objects of the same network",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err16",
+                      "position": {
+                        "x": 56.10236220472441,
+                        "y": 86.61417322834646
+                      },
+                      "name": "Common",
+                      "obj1": "5f6e165e416f303d",
+                      "obj1Type": "Track",
+                      "net": "GND",
+                      "isFree": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(GND): e1"
+                    }
+                  },
+                  "objs": [
+                    "5f6e165e416f303d"
+                  ],
+                  "globalIndex": "err16",
+                  "pos": {
+                    "x": 56.10236220472441,
+                    "y": 86.61417322834646
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+                },
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(GND): e4"
+                  },
+                  "isFree": false,
+                  "net": "GND",
+                  "explanation": {
+                    "str": "{obj1} is disconnected from other objects of the same network",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err17",
+                      "position": {
+                        "x": 183.07086614173227,
+                        "y": 78.74015748031496
+                      },
+                      "name": "Common",
+                      "obj1": "ba83cda9a2bad806",
+                      "obj1Type": "Track",
+                      "net": "GND",
+                      "isFree": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(GND): e4"
+                    }
+                  },
+                  "objs": [
+                    "ba83cda9a2bad806"
+                  ],
+                  "globalIndex": "err17",
+                  "pos": {
+                    "x": 183.07086614173227,
+                    "y": 78.74015748031496
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 2,
+              "title": "GND (2)",
+              "visible": true
+            }
+          ],
+          "visible": true,
+          "count": 5,
+          "title": [
+            "Connection Error",
+            "(5)"
+          ]
+        },
+        {
+          "name": "Netlist Error",
+          "list": [
+            {
+              "name": "Netlist Error",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Netlist Error",
+                  "errorObjType": "Netlist Error",
+                  "ruleName": "Import Changes",
+                  "ruleTypeName": "Import Changes",
+                  "obj1": {
+                    "typeName": "Schematic Netlist",
+                    "suffix": ""
+                  },
+                  "obj2": {
+                    "typeName": "PCB Netlist",
+                    "suffix": ""
+                  },
+                  "objs": [
+                    "err12"
+                  ],
+                  "explanation": {
+                    "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+                    "param": {}
+                  },
+                  "globalIndex": "err12",
+                  "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error"
+                }
+              ],
+              "count": 1,
+              "title": [
+                "Netlist Error",
+                "(1)"
+              ],
+              "visible": true
+            }
+          ],
+          "visible": true,
+          "count": 1,
+          "title": [
+            "Netlist Error",
+            "(1)"
+          ]
+        }
+      ],
+      "pcb.png": 80066,
+      "gerber.zip": 8263,
+      "pick-and-place.csv": 256
+    }
+  },
+  "stepB": {
+    "board": {
+      "itemType": "Board",
+      "name": "Board1",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "d13259baff783164",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "74304889291462b2",
+            "name": "P1",
+            "parentSchematicUuid": "d13259baff783164",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Wish2Care 007 Builder ECO Probe 1796570774933"
+              },
+              "@Page Count": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-06"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-06"
+              },
+              "@Schematic Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Schematic1"
+              },
+              "@Page No": {
+                "showTitle": false,
+                "showValue": false,
+                "value": 1
+              },
+              "@Page Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "P1"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "23:26:56"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "23:40:15"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 825
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Board1"
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661",
+        "parentBoardName": "Board1"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "051e44670e2c6fd4",
+        "parentBoardName": "Board1",
+        "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+      },
+      "parentProjectUuid": "33fd4e78511b2ff9f935cef477f3d4ecf74220e95bc12d58f96e510ca0a35661"
+    },
+    "schematicDrc": [
+      {
+        "type": "warn",
+        "rule": "SHOWFLOATING",
+        "primitives": [
+          {
+            "primitiveId": "47628b06b3fc5c22",
+            "sheet": "74304889291462b2",
+            "name": "$1N7"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "98ea1648d07051bd",
+            "sheet": "74304889291462b2",
+            "name": "$1N6"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "CC1、CC1、CC1、CC1、CC1、CC1",
+        "primitives": [
+          {
+            "primitiveId": "0affa5c5c2354f6c",
+            "sheet": "74304889291462b2",
+            "name": "$1N1"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "CC2、GND、CC2、GND、CC2、GND、CC2、GND、CC2、GND、CC2、GND",
+        "primitives": [
+          {
+            "primitiveId": "3687209d8055a730",
+            "sheet": "74304889291462b2",
+            "name": "$1N2"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS、VBUS",
+        "primitives": [
+          {
+            "primitiveId": "832c366014f39b51",
+            "sheet": "74304889291462b2",
+            "name": "$1N3"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "3V3、3V3、3V3、3V3、3V3、3V3",
+        "primitives": [
+          {
+            "primitiveId": "f2040343d35b73f5",
+            "sheet": "74304889291462b2",
+            "name": "$1N4"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ONENETNAME",
+        "net": "LED_A、LED_A、LED_A、LED_A、LED_A、LED_A",
+        "primitives": [
+          {
+            "primitiveId": "8e91e5b161878394",
+            "sheet": "74304889291462b2",
+            "name": "$1N5"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "6e988181c6676e12",
+            "sheet": "74304889291462b2",
+            "name": "R4"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "832c366014f39b51",
+            "sheet": "74304889291462b2",
+            "name": "VBUS"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "98ea1648d07051bd",
+            "sheet": "74304889291462b2",
+            "name": "WATER_VCC"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "47628b06b3fc5c22",
+            "sheet": "74304889291462b2",
+            "name": "WATER_SENSE"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN",
+        "primitives": [
+          {
+            "primitiveId": "dd65c7ff4153349c-e4",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B5"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e8",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B6"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e12",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B7"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e16",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "B8"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e20",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e24",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e28",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e32",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "0"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e48",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "A6"
+          },
+          {
+            "primitiveId": "dd65c7ff4153349c-e52",
+            "sheet": "74304889291462b2",
+            "designator": "J1",
+            "name": "A7"
+          },
+          {
+            "primitiveId": "b752d9a27acd46f6-e4",
+            "sheet": "74304889291462b2",
+            "designator": "J2",
+            "name": "1"
+          },
+          {
+            "primitiveId": "b752d9a27acd46f6-e8",
+            "sheet": "74304889291462b2",
+            "designator": "J2",
+            "name": "2"
+          },
+          {
+            "primitiveId": "b752d9a27acd46f6-e12",
+            "sheet": "74304889291462b2",
+            "designator": "J2",
+            "name": "3"
+          },
+          {
+            "primitiveId": "b752d9a27acd46f6-e16",
+            "sheet": "74304889291462b2",
+            "designator": "J2",
+            "name": "4"
+          },
+          {
+            "primitiveId": "6e988181c6676e12-e8",
+            "sheet": "74304889291462b2",
+            "designator": "R4",
+            "name": "1"
+          },
+          {
+            "primitiveId": "884b0370e2e4f40a-e3",
+            "sheet": "74304889291462b2",
+            "designator": "C5",
+            "name": "1"
+          },
+          {
+            "primitiveId": "884b0370e2e4f40a-e7",
+            "sheet": "74304889291462b2",
+            "designator": "C5",
+            "name": "2"
+          }
+        ]
+      }
+    ],
+    "pcbDrc": [
+      {
+        "name": "Connection Error",
+        "list": [
+          {
+            "name": "VBUS",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VBUS): e0"
+                },
+                "isFree": true,
+                "net": "VBUS",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err19",
+                    "position": {
+                      "x": 56.102362204724415,
+                      "y": 70.86614173228347
+                    },
+                    "name": "Common",
+                    "obj1": "113de94151c14029",
+                    "obj1Type": "Track",
+                    "net": "VBUS",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VBUS): e0"
+                  }
+                },
+                "objs": [
+                  "113de94151c14029"
+                ],
+                "globalIndex": "err19",
+                "pos": {
+                  "x": 56.102362204724415,
+                  "y": 70.86614173228347
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "VBUS (1)",
+            "visible": true
+          },
+          {
+            "name": "3V3",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(3V3): e2"
+                },
+                "isFree": true,
+                "net": "3V3",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err20",
+                    "position": {
+                      "x": 135.82677165354332,
+                      "y": 70.86614173228347
+                    },
+                    "name": "Common",
+                    "obj1": "55f26105acbec57d",
+                    "obj1Type": "Track",
+                    "net": "3V3",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(3V3): e2"
+                  }
+                },
+                "objs": [
+                  "55f26105acbec57d"
+                ],
+                "globalIndex": "err20",
+                "pos": {
+                  "x": 135.82677165354332,
+                  "y": 70.86614173228347
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "3V3 (1)",
+            "visible": true
+          },
+          {
+            "name": "LED_A",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(LED_A): e3"
+                },
+                "isFree": true,
+                "net": "LED_A",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err21",
+                    "position": {
+                      "x": 143.70078740157481,
+                      "y": 86.61417322834646
+                    },
+                    "name": "Common",
+                    "obj1": "b654e91ccaa95cdd",
+                    "obj1Type": "Track",
+                    "net": "LED_A",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(LED_A): e3"
+                  }
+                },
+                "objs": [
+                  "b654e91ccaa95cdd"
+                ],
+                "globalIndex": "err21",
+                "pos": {
+                  "x": 143.70078740157481,
+                  "y": 86.61417322834646
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|LED_A"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "LED_A (1)",
+            "visible": true
+          },
+          {
+            "name": "WATER_VCC",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(WATER_VCC): e5"
+                },
+                "isFree": true,
+                "net": "WATER_VCC",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err22",
+                    "position": {
+                      "x": 214.56692913385825,
+                      "y": 116.14173228346456
+                    },
+                    "name": "Common",
+                    "obj1": "5d3fe978bdb51e26",
+                    "obj1Type": "Track",
+                    "net": "WATER_VCC",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(WATER_VCC): e5"
+                  }
+                },
+                "objs": [
+                  "5d3fe978bdb51e26"
+                ],
+                "globalIndex": "err22",
+                "pos": {
+                  "x": 214.56692913385825,
+                  "y": 116.14173228346456
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_VCC"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "WATER_VCC (1)",
+            "visible": true
+          },
+          {
+            "name": "WATER_SENSE",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(WATER_SENSE): e6"
+                },
+                "isFree": true,
+                "net": "WATER_SENSE",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err23",
+                    "position": {
+                      "x": 214.56692913385825,
+                      "y": 127.95275590551182
+                    },
+                    "name": "Common",
+                    "obj1": "70731101f3bfaf94",
+                    "obj1Type": "Track",
+                    "net": "WATER_SENSE",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(WATER_SENSE): e6"
+                  }
+                },
+                "objs": [
+                  "70731101f3bfaf94"
+                ],
+                "globalIndex": "err23",
+                "pos": {
+                  "x": 214.56692913385825,
+                  "y": 127.95275590551182
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_SENSE"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "WATER_SENSE (1)",
+            "visible": true
+          },
+          {
+            "name": "GND",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(GND): e1"
+                },
+                "isFree": false,
+                "net": "GND",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err24",
+                    "position": {
+                      "x": 56.10236220472441,
+                      "y": 86.61417322834646
+                    },
+                    "name": "Common",
+                    "obj1": "5f6e165e416f303d",
+                    "obj1Type": "Track",
+                    "net": "GND",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(GND): e1"
+                  }
+                },
+                "objs": [
+                  "5f6e165e416f303d"
+                ],
+                "globalIndex": "err24",
+                "pos": {
+                  "x": 56.10236220472441,
+                  "y": 86.61417322834646
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(GND): e4"
+                },
+                "isFree": false,
+                "net": "GND",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err25",
+                    "position": {
+                      "x": 183.07086614173227,
+                      "y": 78.74015748031496
+                    },
+                    "name": "Common",
+                    "obj1": "ba83cda9a2bad806",
+                    "obj1Type": "Track",
+                    "net": "GND",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(GND): e4"
+                  }
+                },
+                "objs": [
+                  "ba83cda9a2bad806"
+                ],
+                "globalIndex": "err25",
+                "pos": {
+                  "x": 183.07086614173227,
+                  "y": 78.74015748031496
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 2,
+            "title": "GND (2)",
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 7,
+        "title": [
+          "Connection Error",
+          "(7)"
+        ]
+      },
+      {
+        "name": "Netlist Error",
+        "list": [
+          {
+            "name": "Netlist Error",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Netlist Error",
+                "errorObjType": "Netlist Error",
+                "ruleName": "Import Changes",
+                "ruleTypeName": "Import Changes",
+                "obj1": {
+                  "typeName": "Schematic Netlist",
+                  "suffix": ""
+                },
+                "obj2": {
+                  "typeName": "PCB Netlist",
+                  "suffix": ""
+                },
+                "objs": [
+                  "err18"
+                ],
+                "explanation": {
+                  "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+                  "param": {}
+                },
+                "globalIndex": "err18",
+                "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error"
+              }
+            ],
+            "count": 1,
+            "title": [
+              "Netlist Error",
+              "(1)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 1,
+        "title": [
+          "Netlist Error",
+          "(1)"
+        ]
+      }
+    ],
+    "exports": {
+      "schematic.png": 311212,
+      "bom.csv": 1438,
+      "pcbDrc": [
+        {
+          "name": "Connection Error",
+          "list": [
+            {
+              "name": "VBUS",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(VBUS): e0"
+                  },
+                  "isFree": true,
+                  "net": "VBUS",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err35",
+                      "position": {
+                        "x": 56.102362204724415,
+                        "y": 70.86614173228347
+                      },
+                      "name": "Common",
+                      "obj1": "113de94151c14029",
+                      "obj1Type": "Track",
+                      "net": "VBUS",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(VBUS): e0"
+                    }
+                  },
+                  "objs": [
+                    "113de94151c14029"
+                  ],
+                  "globalIndex": "err35",
+                  "pos": {
+                    "x": 56.102362204724415,
+                    "y": 70.86614173228347
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "VBUS (1)",
+              "visible": true
+            },
+            {
+              "name": "3V3",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(3V3): e2"
+                  },
+                  "isFree": true,
+                  "net": "3V3",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err36",
+                      "position": {
+                        "x": 135.82677165354332,
+                        "y": 70.86614173228347
+                      },
+                      "name": "Common",
+                      "obj1": "55f26105acbec57d",
+                      "obj1Type": "Track",
+                      "net": "3V3",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(3V3): e2"
+                    }
+                  },
+                  "objs": [
+                    "55f26105acbec57d"
+                  ],
+                  "globalIndex": "err36",
+                  "pos": {
+                    "x": 135.82677165354332,
+                    "y": 70.86614173228347
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "3V3 (1)",
+              "visible": true
+            },
+            {
+              "name": "LED_A",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(LED_A): e3"
+                  },
+                  "isFree": true,
+                  "net": "LED_A",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err37",
+                      "position": {
+                        "x": 143.70078740157481,
+                        "y": 86.61417322834646
+                      },
+                      "name": "Common",
+                      "obj1": "b654e91ccaa95cdd",
+                      "obj1Type": "Track",
+                      "net": "LED_A",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(LED_A): e3"
+                    }
+                  },
+                  "objs": [
+                    "b654e91ccaa95cdd"
+                  ],
+                  "globalIndex": "err37",
+                  "pos": {
+                    "x": 143.70078740157481,
+                    "y": 86.61417322834646
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|LED_A"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "LED_A (1)",
+              "visible": true
+            },
+            {
+              "name": "WATER_VCC",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(WATER_VCC): e5"
+                  },
+                  "isFree": true,
+                  "net": "WATER_VCC",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err38",
+                      "position": {
+                        "x": 214.56692913385825,
+                        "y": 116.14173228346456
+                      },
+                      "name": "Common",
+                      "obj1": "5d3fe978bdb51e26",
+                      "obj1Type": "Track",
+                      "net": "WATER_VCC",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(WATER_VCC): e5"
+                    }
+                  },
+                  "objs": [
+                    "5d3fe978bdb51e26"
+                  ],
+                  "globalIndex": "err38",
+                  "pos": {
+                    "x": 214.56692913385825,
+                    "y": 116.14173228346456
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_VCC"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "WATER_VCC (1)",
+              "visible": true
+            },
+            {
+              "name": "WATER_SENSE",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(WATER_SENSE): e6"
+                  },
+                  "isFree": true,
+                  "net": "WATER_SENSE",
+                  "explanation": {
+                    "str": "{obj1} is a free track",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err39",
+                      "position": {
+                        "x": 214.56692913385825,
+                        "y": 127.95275590551182
+                      },
+                      "name": "Common",
+                      "obj1": "70731101f3bfaf94",
+                      "obj1Type": "Track",
+                      "net": "WATER_SENSE",
+                      "isFree": true,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(WATER_SENSE): e6"
+                    }
+                  },
+                  "objs": [
+                    "70731101f3bfaf94"
+                  ],
+                  "globalIndex": "err39",
+                  "pos": {
+                    "x": 214.56692913385825,
+                    "y": 127.95275590551182
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|WATER_SENSE"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 1,
+              "title": "WATER_SENSE (1)",
+              "visible": true
+            },
+            {
+              "name": "GND",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(GND): e1"
+                  },
+                  "isFree": false,
+                  "net": "GND",
+                  "explanation": {
+                    "str": "{obj1} is disconnected from other objects of the same network",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err40",
+                      "position": {
+                        "x": 56.10236220472441,
+                        "y": 86.61417322834646
+                      },
+                      "name": "Common",
+                      "obj1": "5f6e165e416f303d",
+                      "obj1Type": "Track",
+                      "net": "GND",
+                      "isFree": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(GND): e1"
+                    }
+                  },
+                  "objs": [
+                    "5f6e165e416f303d"
+                  ],
+                  "globalIndex": "err40",
+                  "pos": {
+                    "x": 56.10236220472441,
+                    "y": 86.61417322834646
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+                },
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(GND): e4"
+                  },
+                  "isFree": false,
+                  "net": "GND",
+                  "explanation": {
+                    "str": "{obj1} is disconnected from other objects of the same network",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err41",
+                      "position": {
+                        "x": 183.07086614173227,
+                        "y": 78.74015748031496
+                      },
+                      "name": "Common",
+                      "obj1": "ba83cda9a2bad806",
+                      "obj1Type": "Track",
+                      "net": "GND",
+                      "isFree": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(GND): e4"
+                    }
+                  },
+                  "objs": [
+                    "ba83cda9a2bad806"
+                  ],
+                  "globalIndex": "err41",
+                  "pos": {
+                    "x": 183.07086614173227,
+                    "y": 78.74015748031496
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 2,
+              "title": "GND (2)",
+              "visible": true
+            }
+          ],
+          "visible": true,
+          "count": 7,
+          "title": [
+            "Connection Error",
+            "(7)"
+          ]
+        },
+        {
+          "name": "Netlist Error",
+          "list": [
+            {
+              "name": "Netlist Error",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Netlist Error",
+                  "errorObjType": "Netlist Error",
+                  "ruleName": "Import Changes",
+                  "ruleTypeName": "Import Changes",
+                  "obj1": {
+                    "typeName": "Schematic Netlist",
+                    "suffix": ""
+                  },
+                  "obj2": {
+                    "typeName": "PCB Netlist",
+                    "suffix": ""
+                  },
+                  "objs": [
+                    "err34"
+                  ],
+                  "explanation": {
+                    "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+                    "param": {}
+                  },
+                  "globalIndex": "err34",
+                  "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error"
+                }
+              ],
+              "count": 1,
+              "title": [
+                "Netlist Error",
+                "(1)"
+              ],
+              "visible": true
+            }
+          ],
+          "visible": true,
+          "count": 1,
+          "title": [
+            "Netlist Error",
+            "(1)"
+          ]
+        }
+      ],
+      "pcb.png": 70186,
+      "gerber.zip": 8283,
+      "pick-and-place.csv": 256
+    }
+  },
+  "eco": {
+    "locked_delta": 0,
+    "api_locked_delta": 0,
+    "newComponents": [
+      "J2",
+      "R4",
+      "C5"
+    ],
+    "newConnectorAtBoardEdge": true
+  },
+  "errors": []
+}

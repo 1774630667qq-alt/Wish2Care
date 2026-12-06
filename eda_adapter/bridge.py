@@ -28,7 +28,15 @@ class BridgeClient:
             with urlopen(Request(url, data=body, method=method, headers=headers), timeout=self.timeout) as response:
                 raw = response.read().decode("utf-8")
             result = json.loads(raw)
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", errors="replace")
+            except OSError:
+                pass
+            suffix = f": {detail}" if detail else ""
+            raise BridgeError(f"Bridge {method} {path} failed: {exc}{suffix}") from exc
+        except (URLError, TimeoutError, json.JSONDecodeError) as exc:
             raise BridgeError(f"Bridge {method} {path} failed: {exc}") from exc
         if isinstance(result, dict) and result.get("error"):
             raise BridgeError(str(result["error"]))
