@@ -587,6 +587,7 @@ def spec_to_dict(spec: BoardBuildSpec) -> dict[str, Any]:
         "boardOutlineMm": [spec.board_width_mm, spec.board_height_mm],
         "schematicComponents": [{"ref": item.ref, "catalogId": item.catalog_id, "x": item.x, "y": item.y, "bodyBBox": item.body_bbox.__dict__} for item in spec.schematic_components],
         "schematicWires": [{"net": item.net, "points": item.points} for item in spec.schematic_wires],
+        "schematicConnections": [{"net": net, "endpoints": endpoints} for net, endpoints in spec.schematic_connections],
         "pcbComponents": [{"ref": item.ref, "catalogId": item.catalog_id, "xMm": item.x_mm, "yMm": item.y_mm, "rotation": item.rotation, "locked": item.locked, "layer": item.layer} for item in spec.pcb_components],
         "pcbTraces": [{"net": item.net, "startMm": item.start_mm, "endMm": item.end_mm, "widthMil": item.width_mil, "locked": item.locked, "layer": item.layer} for item in spec.pcb_traces],
         "lockedRefs": spec.locked_refs,
