@@ -43,7 +43,7 @@ def _api_locked_snapshot(stage: dict[str, Any], spec) -> dict[str, Any]:
     }
     traces = {}
     for index, item in enumerate(state.get("traces", [])):
-        if item.get("net") in spec.locked_trace_nets:
+        if item.get("net") in spec.locked_trace_nets and item.get("locked", False):
             traces[str(index)] = [item.get("net"), item.get("start"), item.get("end"), item.get("width"), item.get("layer", "EPCB_LayerId.TOP")]
     return {"board": [spec.board_width_mm, spec.board_height_mm], "components": components, "traces": traces}
 
