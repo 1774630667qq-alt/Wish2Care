@@ -1,0 +1,754 @@
+{
+  "schema": "wish2care.eda-adapter-probe/v1",
+  "temporaryProject": null,
+  "writeRequested": false,
+  "checks": [
+    {
+      "name": "bridge",
+      "status": "pass"
+    },
+    {
+      "name": "current_project",
+      "status": "pass"
+    },
+    {
+      "name": "exact_lcsc_lookup",
+      "status": "pass"
+    }
+  ],
+  "connection": {
+    "health": {
+      "service": "easyeda-bridge",
+      "status": "ok",
+      "edaConnected": true,
+      "edaWindowCount": 2,
+      "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+      "pendingRequests": 0,
+      "timestamp": 1796558619595
+    },
+    "windows": {
+      "windows": [
+        {
+          "windowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+          "connected": true,
+          "active": true
+        },
+        {
+          "windowId": "818fac1c-4974-4fc0-964c-87767d27ab63",
+          "connected": true,
+          "active": false
+        }
+      ],
+      "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+      "count": 2
+    },
+    "selection": {
+      "success": true,
+      "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c"
+    }
+  },
+  "project": {
+    "success": true,
+    "result": {
+      "itemType": "Project",
+      "uuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+      "friendlyName": "Wish2Care 005 Low Voltage Probe",
+      "name": "/Wish2Care 005 Low Voltage Probe",
+      "teamUuid": "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+      "description": "Disposable low-voltage probe for Wish2Care 005",
+      "data": [
+        {
+          "itemType": "Board",
+          "name": "Board1",
+          "schematic": {
+            "itemType": "Schematic",
+            "uuid": "065a1aa92ed57f20",
+            "name": "Schematic1",
+            "page": [
+              {
+                "itemType": "Schematic Page",
+                "uuid": "93c3384b4f715095",
+                "name": "P1",
+                "parentSchematicUuid": "065a1aa92ed57f20",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Wish2Care 005 Low Voltage Probe"
+                  },
+                  "@Page Count": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": 1
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-06"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-06"
+                  },
+                  "@Schematic Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Schematic1"
+                  },
+                  "@Page No": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": 1
+                  },
+                  "@Page Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "P1"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "18:35:15"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "18:35:17"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 825
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Board1"
+                  },
+                  "ID": {}
+                }
+              }
+            ],
+            "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+            "parentBoardName": "Board1"
+          },
+          "pcb": {
+            "itemType": "PCB",
+            "name": "PCB1",
+            "uuid": "b4304d12b80115d7",
+            "parentBoardName": "Board1",
+            "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+          },
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+        },
+        {
+          "itemType": "Board",
+          "name": "Board2",
+          "schematic": {
+            "itemType": "Schematic",
+            "uuid": "63beab48db369046",
+            "name": "Schematic2",
+            "page": [
+              {
+                "itemType": "Schematic Page",
+                "uuid": "8d0eaa183a048692",
+                "name": "P1",
+                "parentSchematicUuid": "63beab48db369046",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Wish2Care 005 Low Voltage Probe"
+                  },
+                  "@Page Count": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": 1
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-06"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-06"
+                  },
+                  "@Schematic Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Schematic2"
+                  },
+                  "@Page No": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": 1
+                  },
+                  "@Page Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "P1"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "18:35:28"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "18:48:30"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 825
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Board2"
+                  },
+                  "ID": {}
+                }
+              }
+            ],
+            "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+            "parentBoardName": "Board2"
+          },
+          "pcb": {
+            "itemType": "PCB",
+            "name": "PCB2",
+            "uuid": "96aba03cc9e5329c",
+            "parentBoardName": "Board2",
+            "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+          },
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+        },
+        {
+          "itemType": "Panel",
+          "uuid": "3bcbecdd48465673",
+          "name": "Panel1",
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+        }
+      ]
+    },
+    "windowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c"
+  },
+  "library": {
+    "success": true,
+    "result": {
+      "C167321": {
+        "uuid": "20c0c4a9f2cb4545bc02203739c9d8f1",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "classification": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "libraryType": "3",
+          "primaryClassificationUuid": "5ba1dba2dd33484a861ea82e85bce4ea",
+          "secondaryClassificationUuid": "c63acb9a9c364dccb2c6a171f2a23a34"
+        },
+        "ordinal": 0,
+        "name": "918-418K2023S40001",
+        "symbolName": "USB3.1C16PFSMT",
+        "symbolUuid": "28739bea55514fad96138eb57ea66cdf",
+        "symbol": {
+          "name": "USB3.1C16PFSMT",
+          "uuid": "28739bea55514fad96138eb57ea66cdf",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "footprintName": "USB-C-SMD_TYPE-C-USB-17",
+        "footprintUuid": "3d6ad62c1867403184e41a3a64aa0cb9",
+        "footprint": {
+          "name": "USB-C-SMD_TYPE-C-USB-17",
+          "uuid": "3d6ad62c1867403184e41a3a64aa0cb9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "model3DName": "USB-3.1-SMD_16P-L8.9-W7.3-H3.3-P0.5",
+        "model3DUuid": "723f9981c26c4a8ebbd1194447206995",
+        "model3D": {
+          "name": "USB-3.1-SMD_16P-L8.9-W7.3-H3.3-P0.5",
+          "uuid": "723f9981c26c4a8ebbd1194447206995",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "description": "连接器类型:Type-C;标准:-;公母:母座;触点数量:16;端口数量:1;额定电流 - 电源:3A;",
+        "otherProperty": {
+          "LCSC Part Name": "Type-C 母座",
+          "Supplier Part": "C167321",
+          "Manufacturer": "精拓金",
+          "Manufacturer Part": "918-418K2023S40001",
+          "Supplier Footprint": "SMD",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20210305/C167321_3BB79E85CEB6874BF587E64926D16F83.pdf",
+          "Supplier": "LCSC",
+          "Add into BOM": "yes",
+          "Convert to PCB": "yes",
+          "Symbol": "28739bea55514fad96138eb57ea66cdf",
+          "Designator": "USBC?",
+          "Footprint": "3d6ad62c1867403184e41a3a64aa0cb9",
+          "3D Model": "723f9981c26c4a8ebbd1194447206995",
+          "3D Model Title": "USB-3.1-SMD_16P-L8.9-W7.3-H3.3-P0.5",
+          "3D Model Transform": "352,311,0,180,0,0,0,-48.8,-35.4",
+          "Connector Type": "Type-C",
+          "Standard": "-",
+          "Gender": "母座",
+          "Number of Contacts": "16",
+          "Number of Ports": "1",
+          "Current Rating - Power (Max)": "3A",
+          "Name": "={Manufacturer Part}"
+        }
+      },
+      "C6186": {
+        "uuid": "9f9c6cb41c7449fd8acf96aceed2661a",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "classification": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "libraryType": "3",
+          "primaryClassificationUuid": "ece417310c684f4d9fd2327fff310964",
+          "secondaryClassificationUuid": "ac1d6a215c684562b9dfb1aba1125800"
+        },
+        "ordinal": 0,
+        "name": "AMS1117-3.3_C6186",
+        "symbolName": "AMS1117-3.3",
+        "symbolUuid": "06f50e10ab7d460599b3fe3ee8717a78",
+        "symbol": {
+          "name": "AMS1117-3.3",
+          "uuid": "06f50e10ab7d460599b3fe3ee8717a78",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+        "footprintUuid": "20c29e37a9b84b4197418483096f9c05",
+        "footprint": {
+          "name": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+          "uuid": "20c29e37a9b84b4197418483096f9c05",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "model3DName": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+        "model3DUuid": "925194bf9823436183a3e0b978a8d076",
+        "model3D": {
+          "name": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+          "uuid": "925194bf9823436183a3e0b978a8d076",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "description": "输出类型:固定;输出极性:正;输出通道数:1;最大输入电压:-;输出电压:3.3V;压差:1.3V@(800mA);静态电流(地电流):-;输出电流:1A;电源纹波抑制比(PSRR):72dB@(120Hz);噪声:-;特性:-;工作温度:-;",
+        "otherProperty": {
+          "LCSC Part Name": "Vout=3.3V 1A 72dB@(120Hz)",
+          "Supplier Part": "C6186",
+          "Manufacturer": "美国AMS",
+          "Manufacturer Part": "AMS1117-3.3",
+          "Supplier Footprint": "SOT-223",
+          "JLCPCB Part Class": "Basic Part",
+          "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180727/C6186_7A095716F0823C02F1997A905E26C086.pdf",
+          "Supplier": "LCSC",
+          "Add into BOM": "yes",
+          "Convert to PCB": "yes",
+          "Symbol": "06f50e10ab7d460599b3fe3ee8717a78",
+          "Designator": "U?",
+          "Footprint": "20c29e37a9b84b4197418483096f9c05",
+          "3D Model": "925194bf9823436183a3e0b978a8d076",
+          "3D Model Title": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+          "3D Model Transform": "279.89794,255.905,0,180,0,0,-3.9385,-0.0005,0",
+          "Output Type": "固定",
+          "Output Polarity": "正",
+          "Number of Outputs": "1",
+          "Maximum Input Voltage": "-",
+          "Output Voltage": "3.3V",
+          "Dropout Voltage": "1.3V@(800mA)",
+          "Quiescent Current (Ground Current)": "-",
+          "Output Current": "1A",
+          "Power Supply Rejection Ratio (PSRR)": "72dB@(120Hz)",
+          "Noise": "-",
+          "Feature": "-",
+          "Operating Temperature": "-",
+          "Name": "={Manufacturer Part}"
+        }
+      },
+      "C77361": {
+        "uuid": "4fd87cda56704e2085b05f4db0d27ab4",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "classification": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "libraryType": "3",
+          "primaryClassificationUuid": "8479423d9172446b8bcbf2901bc23129",
+          "secondaryClassificationUuid": "e7c81ae29eb449e59f39d0c05f7f4cef"
+        },
+        "ordinal": 0,
+        "name": "SHT30-DIS-B2.5KS",
+        "symbolName": "SHT30-DIS-B",
+        "symbolUuid": "9c7a485831714821b0e033d23f6f15d4",
+        "symbol": {
+          "name": "SHT30-DIS-B",
+          "uuid": "9c7a485831714821b0e033d23f6f15d4",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "footprintName": "DFN-8_L2.5-W2.5-P0.50-BL-EP",
+        "footprintUuid": "cd5bd7d1bb3c4c42bd53c2e53a8981fb",
+        "footprint": {
+          "name": "DFN-8_L2.5-W2.5-P0.50-BL-EP",
+          "uuid": "cd5bd7d1bb3c4c42bd53c2e53a8981fb",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "model3DName": "DFN-8_L2.5-W2.5-H1.0-P0.50",
+        "model3DUuid": "bc1ff5dd6aff4b369d2fdcf934ef0d2a",
+        "model3D": {
+          "name": "DFN-8_L2.5-W2.5-H1.0-P0.50",
+          "uuid": "bc1ff5dd6aff4b369d2fdcf934ef0d2a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "description": "传感器类型:Humidity, Temperature;输出类型:I²C;温度范围:-;湿度范围:0 ~ 100% RH;精度:±3% RH;",
+        "otherProperty": {
+          "LCSC Part Name": "SHT30-DIS",
+          "Supplier Part": "C77361",
+          "Manufacturer": "Sensirion(瑞士盛思锐)",
+          "Manufacturer Part": "SHT30-DIS-B2.5KS",
+          "Supplier Footprint": "DFN-8",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20201211/C77361_018499A85E0276859515A560547DE544.pdf",
+          "Supplier": "LCSC",
+          "Add into BOM": "yes",
+          "Convert to PCB": "yes",
+          "Symbol": "9c7a485831714821b0e033d23f6f15d4",
+          "Designator": "U?",
+          "Footprint": "cd5bd7d1bb3c4c42bd53c2e53a8981fb",
+          "3D Model": "bc1ff5dd6aff4b369d2fdcf934ef0d2a",
+          "3D Model Title": "DFN-8_L2.5-W2.5-H1.0-P0.50",
+          "3D Model Transform": "99.2,98.4,0,90,0,0,0,0,0",
+          "Sensor Type": "Humidity, Temperature",
+          "Output Type": "I²C",
+          "Temperature Range": "-",
+          "Humidity Range": "0 ~ 100% RH",
+          "Response Time": "8s",
+          "Accuracy": "±3% RH",
+          "Voltage-Supply": "2.4 V ~ 5.5 V",
+          "Operating Temperature": "-40°C ~ 125°C",
+          "Name": "={Manufacturer Part}"
+        }
+      },
+      "C255327": {
+        "uuid": "625fecf25bb44c89b763d706fec018cf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "classification": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "libraryType": "3",
+          "primaryClassificationUuid": "64825e61891f44278ad105cf3525b7ef",
+          "secondaryClassificationUuid": "8fc20936953a445ca698b520c93625f4"
+        },
+        "ordinal": 0,
+        "name": "GSD9605YB-3V2800",
+        "symbolName": "GSD9605YB-3V2800",
+        "symbolUuid": "a1193594163348968d5fb1e3dcf0fd0e",
+        "symbol": {
+          "name": "GSD9605YB-3V2800",
+          "uuid": "a1193594163348968d5fb1e3dcf0fd0e",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "footprintName": "BUZ-SMD_GSD9605YB-3V2800",
+        "footprintUuid": "d518f45380d7451aa9040265b8e403ff",
+        "footprint": {
+          "name": "BUZ-SMD_GSD9605YB-3V2800",
+          "uuid": "d518f45380d7451aa9040265b8e403ff",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "model3DName": "BUZ-SMD_L9.6-W9.6-H5.0",
+        "model3DUuid": "d9f071f9511e4f7795b1f85db8085480",
+        "model3D": {
+          "name": "BUZ-SMD_L9.6-W9.6-H5.0",
+          "uuid": "d9f071f9511e4f7795b1f85db8085480",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "description": "驱动方式:有源(内含驱动线路);构造类型:电磁式;额定电压:3.3V;工作电压:2V~5V;频率:2700Hz;声压(SPL):80dB@3.3V,10cm;长度:9.6mm;宽度:9.6mm;高度:5.2mm;",
+        "otherProperty": {
+          "LCSC Part Name": "9.6*9.6*5mm电磁有源 3V",
+          "Supplier Part": "C255327",
+          "Manufacturer": "INGHAi(赢海)",
+          "Manufacturer Part": "GSD9605YB-3V2800",
+          "Supplier Footprint": "SMD",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20190625/C255327_0A267CF12B43AEBE37984B7E83B5206B.pdf",
+          "Supplier": "LCSC",
+          "Add into BOM": "yes",
+          "Convert to PCB": "yes",
+          "Symbol": "a1193594163348968d5fb1e3dcf0fd0e",
+          "Designator": "BUZZER?",
+          "Footprint": "d518f45380d7451aa9040265b8e403ff",
+          "3D Model": "d9f071f9511e4f7795b1f85db8085480",
+          "3D Model Title": "BUZ-SMD_L9.6-W9.6-H5.0",
+          "3D Model Transform": "393.7,378,0,270,0,0,0,0,0",
+          "Oscillator Circuit": "有源(内含驱动线路)",
+          "Technology Type": "电磁式",
+          "Rated Voltage": "3.3V",
+          "Operating Voltage": "2V~5V",
+          "Value": "2700Hz",
+          "Sound Pressure Level (SPL)": "80dB@3.3V,10cm",
+          "Length": "9.6mm",
+          "Width": "9.6mm",
+          "Height": "5.2mm",
+          "Name": "={Value}"
+        }
+      },
+      "C375449": {
+        "uuid": "10a922a00b2d42cd83789f72ba60d504",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "classification": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "libraryType": "3",
+          "primaryClassificationUuid": "ce735a516a874c6f95468b61a6362dd8",
+          "secondaryClassificationUuid": "957b3170ddc9408795c58c7566892d5b"
+        },
+        "ordinal": 0,
+        "name": "E6C0603YGAC1UDA",
+        "symbolName": "E6C0603YGAC1UDA",
+        "symbolUuid": "1134b63bdfb84eaeb0df0eadbdb22c0a",
+        "symbol": {
+          "name": "E6C0603YGAC1UDA",
+          "uuid": "1134b63bdfb84eaeb0df0eadbdb22c0a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "footprintName": "LED0603-R-RD_GREEN",
+        "footprintUuid": "6cafb6b5f3204444b7e4a87fb520152a",
+        "footprint": {
+          "name": "LED0603-R-RD_GREEN",
+          "uuid": "6cafb6b5f3204444b7e4a87fb520152a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "model3DName": "LED0603-RD_GREEN",
+        "model3DUuid": "7761174b67d9475ab0dbce38062fb2f9",
+        "model3D": {
+          "name": "LED0603-RD_GREEN",
+          "uuid": "7761174b67d9475ab0dbce38062fb2f9",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+        },
+        "description": "发光颜色:普绿/黄绿;二极管配置:-;透镜颜色:无色透明;主波长:570nm;峰值波长:-;色温:-;光通量(25℃时):-;测试电流:20mA;正向电压(VF):2V;发光强度:70mcd;功率:-;发光角度:120°;安装方式:-;工作温度:-40℃~+90℃;",
+        "otherProperty": {
+          "LCSC Part Name": "普绿/黄绿",
+          "Supplier Part": "C375449",
+          "Manufacturer": "ekinglux(亿晶源)",
+          "Manufacturer Part": "E6C0603YGAC1UDA",
+          "Supplier Footprint": "SMD,1.6x0.8x0.6mm",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220330/85D9FA0559FF391280426EB6F7778871.pdf",
+          "Supplier": "LCSC",
+          "Add into BOM": "yes",
+          "Convert to PCB": "yes",
+          "Symbol": "1134b63bdfb84eaeb0df0eadbdb22c0a",
+          "Designator": "LED?",
+          "Footprint": "6cafb6b5f3204444b7e4a87fb520152a",
+          "3D Model": "7761174b67d9475ab0dbce38062fb2f9",
+          "3D Model Title": "LED0603-RD_GREEN",
+          "3D Model Transform": "63.7794,31.496,0,0,0,0,0,0,0",
+          "Emitted Color": "普绿/黄绿",
+          "Diode Configuration": "-",
+          "Lens Color": "无色透明",
+          "Dominant Wavelength": "570nm",
+          "Peak Wavelength": "-",
+          "Color Temperature": "-",
+          "Luminous Flux (@25℃)": "-",
+          "Forward Current": "20mA",
+          "Forward Voltage (VF)": "2V",
+          "Luminous Intensity": "70mcd",
+          "Power Dissipation": "-",
+          "Viewing Angle": "120°",
+          "Mounting Sytle": "-",
+          "Operating Temperature": "-40℃~+90℃",
+          "Name": "={Manufacturer Part}"
+        }
+      }
+    },
+    "windowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c"
+  },
+  "outputSha256": "b4f130c321f2385b2a4e7c123343b2084d4b29888238f83707c3fd62852543d4",
+  "outputSha256Scope": "json_without_outputSha256_and_outputSha256Scope"
+}

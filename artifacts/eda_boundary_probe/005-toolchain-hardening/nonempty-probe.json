@@ -1,0 +1,1097 @@
+{
+  "schema": "wish2care.eda-adapter-nonempty-probe/v1",
+  "temporaryProject": "Wish2Care 005 Low Voltage Probe",
+  "board": "Board2",
+  "checks": [
+    {
+      "name": "bridge",
+      "status": "pass"
+    },
+    {
+      "name": "temporary_project_guard",
+      "status": "pass",
+      "project": "Wish2Care 005 Low Voltage Probe"
+    },
+    {
+      "name": "schematic_drc_positive",
+      "status": "pass",
+      "drc": {
+        "boolean": true,
+        "details": []
+      }
+    },
+    {
+      "name": "pcb_nonempty_and_60x40mm",
+      "status": "pass",
+      "dimensions": {
+        "widthMm": 59.99999937999999,
+        "heightMm": 39.99999874,
+        "source": [
+          -200,
+          0,
+          "L",
+          -200,
+          1574.8031,
+          2162.2047,
+          1574.8031,
+          2162.2047,
+          0,
+          -200,
+          0
+        ]
+      },
+      "pcbState": {
+        "info": {
+          "documentType": 3,
+          "uuid": "96aba03cc9e5329c",
+          "tabId": "96aba03cc9e5329c@b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+        },
+        "componentCount": 4,
+        "padCount": 24,
+        "trackCount": 27,
+        "outlineCount": 1,
+        "outlineId": "42b86e8cd21cfe31",
+        "outlineSource": [
+          -200,
+          0,
+          "L",
+          -200,
+          1574.8031,
+          2162.2047,
+          1574.8031,
+          2162.2047,
+          0,
+          -200,
+          0
+        ],
+        "components": [
+          {
+            "id": "f20de7dbe46035e9",
+            "designator": "D1",
+            "x": 1900,
+            "y": 1000
+          },
+          {
+            "id": "917158080f13ca27",
+            "designator": "J1",
+            "x": 500,
+            "y": 500
+          },
+          {
+            "id": "3349229d27983336",
+            "designator": "R1",
+            "x": 1500,
+            "y": 1000
+          },
+          {
+            "id": "969026da742c2f5a",
+            "designator": "U1",
+            "x": 1200,
+            "y": 500
+          }
+        ],
+        "nets": [
+          "3V3",
+          "GND",
+          "LED_A",
+          "VBUS"
+        ]
+      }
+    },
+    {
+      "name": "pcb_drc_positive",
+      "status": "pass",
+      "drc": {
+        "boolean": true,
+        "details": []
+      }
+    },
+    {
+      "name": "pcb_drc_negative",
+      "status": "pass",
+      "violationId": "ce29cf8c58046524",
+      "drc": [
+        {
+          "name": "Clearance Error",
+          "list": [
+            {
+              "name": "Track to Track",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Clearance Error",
+                  "errorObjType": "Track to Track",
+                  "ruleName": "copperThickness1oz",
+                  "ruleTypeName": "Safe Spacing",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(VBUS): e165"
+                  },
+                  "obj2": {
+                    "typeName": "Track",
+                    "suffix": "(GND): e133"
+                  },
+                  "layer": "Top Layer",
+                  "explanation": {
+                    "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                    "param": {
+                      "minDistance": "0mil",
+                      "shouldBe": ">= 4mil",
+                      "obj1": "Object 1",
+                      "obj2": "object 2",
+                      "type": "ClearanceError"
+                    },
+                    "errData": {
+                      "globalIndex": "err183",
+                      "position": {
+                        "x": 100,
+                        "y": 25
+                      },
+                      "name": "copperThickness1oz",
+                      "obj1": "ce29cf8c58046524",
+                      "obj1Type": "Track",
+                      "obj2": "68f54fbde0238d6b",
+                      "obj2Type": "Track",
+                      "minDistance": 0,
+                      "clearance": 0.40157,
+                      "errorType": "Safe Spacing",
+                      "isInSameComponent": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "obj1Suffix": "(VBUS): e165",
+                      "obj2Suffix": "(GND): e133"
+                    }
+                  },
+                  "objs": [
+                    "ce29cf8c58046524",
+                    "68f54fbde0238d6b"
+                  ],
+                  "globalIndex": "err183",
+                  "pos": {
+                    "x": 100,
+                    "y": 25
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Track"
+                }
+              ],
+              "count": 1,
+              "title": [
+                "Track",
+                "to",
+                "Track",
+                "(1)"
+              ],
+              "visible": true
+            }
+          ],
+          "visible": true,
+          "count": 1,
+          "title": [
+            "Clearance Error",
+            "(1)"
+          ]
+        },
+        {
+          "name": "Connection Error",
+          "list": [
+            {
+              "name": "VBUS",
+              "list": [
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "Track",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "Track",
+                    "suffix": "(VBUS): e165"
+                  },
+                  "isFree": false,
+                  "net": "VBUS",
+                  "explanation": {
+                    "str": "{obj1} is disconnected from other objects of the same network",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err184",
+                      "position": {
+                        "x": 100,
+                        "y": 30
+                      },
+                      "name": "Common",
+                      "obj1": "ce29cf8c58046524",
+                      "obj1Type": "Track",
+                      "net": "VBUS",
+                      "isFree": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(VBUS): e165"
+                    }
+                  },
+                  "objs": [
+                    "ce29cf8c58046524"
+                  ],
+                  "globalIndex": "err184",
+                  "pos": {
+                    "x": 100,
+                    "y": 30
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+                },
+                {
+                  "visible": true,
+                  "errorType": "Connection Error",
+                  "errorObjType": "SMD Pad",
+                  "ruleName": "Common",
+                  "obj1": {
+                    "typeName": "SMD Pad",
+                    "suffix": "(VBUS): U1_3"
+                  },
+                  "isFree": false,
+                  "net": "VBUS",
+                  "explanation": {
+                    "str": "{obj1} is disconnected from other objects of the same network",
+                    "param": {
+                      "obj1": "Object 1",
+                      "type": "ConnectError"
+                    },
+                    "errData": {
+                      "globalIndex": "err185",
+                      "position": {
+                        "x": 131.6927,
+                        "y": 59.055
+                      },
+                      "name": "Common",
+                      "obj1": "969026da742c2f5ae7",
+                      "obj1Type": "SMD Pad",
+                      "net": "VBUS",
+                      "isFree": false,
+                      "layerIds": [
+                        1
+                      ],
+                      "errorType": "No Connection",
+                      "obj1Suffix": "(VBUS): U1_3"
+                    }
+                  },
+                  "objs": [
+                    "969026da742c2f5ae7"
+                  ],
+                  "globalIndex": "err185",
+                  "pos": {
+                    "x": 131.6927,
+                    "y": 59.055
+                  },
+                  "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+                }
+              ],
+              "doNotTranslate": true,
+              "count": 2,
+              "title": "VBUS (2)",
+              "visible": true
+            }
+          ],
+          "visible": true,
+          "count": 2,
+          "title": [
+            "Connection Error",
+            "(2)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pcb_drc_negative_cleanup",
+      "status": "pass",
+      "cleanup": {
+        "deleted": true,
+        "saved": true,
+        "drc": []
+      }
+    },
+    {
+      "name": "manufacturing_and_png_exports",
+      "status": "pass",
+      "count": 8
+    }
+  ],
+  "exports": [
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\schematic.png",
+      "name": "schematic.png",
+      "sourceName": "Wish2Care005_Schematic.png",
+      "type": "image/png",
+      "sourceBytes": 300081,
+      "bytes": 300081,
+      "sha256": "eb2ae29baa281f8a2131f3db35d5f77260782944f9f324063fc42ebe3ce596a7"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\schematic-bom.csv",
+      "name": "schematic-bom.csv",
+      "sourceName": "Wish2Care005_Schematic_BOM.csv",
+      "type": "application/octet-stream",
+      "sourceBytes": 836,
+      "bytes": 836,
+      "sha256": "6687d9273e33e4e24b7c306c7d5f60321220da1020e0fbdaed3ad412fac18786"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\schematic-netlist.net",
+      "name": "schematic-netlist.net",
+      "sourceName": "Wish2Care005_Schematic_Netlist.enet",
+      "type": "text/plain",
+      "sourceBytes": 17179,
+      "bytes": 17179,
+      "sha256": "0e4d6cdceb29fecc66d223c7d82b96775ae4f3f6edda012092795639d4aba82d"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\pcb-bom.csv",
+      "name": "pcb-bom.csv",
+      "sourceName": "Wish2Care005_PCB_BOM.csv",
+      "type": "text/csv",
+      "sourceBytes": 836,
+      "bytes": 836,
+      "sha256": "6687d9273e33e4e24b7c306c7d5f60321220da1020e0fbdaed3ad412fac18786"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\pcb-netlist.net",
+      "name": "pcb-netlist.net",
+      "sourceName": "Wish2Care005_PCB_Netlist.enet",
+      "type": "application/octet-stream",
+      "sourceBytes": 11812,
+      "bytes": 11812,
+      "sha256": "18b9a9c956daed4d042c1f34dda51001da490b8ac7ce28504b82efabb615e9a7"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\gerber.zip",
+      "name": "gerber.zip",
+      "sourceName": "Wish2Care005_Gerber",
+      "type": "application/zip",
+      "sourceBytes": 25353,
+      "bytes": 25353,
+      "sha256": "c5e6cd2a5c3e493e541abe1b3a2620057ed5ad8c037dc1216dec1110e778e5fc"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\pick-and-place.csv",
+      "name": "pick-and-place.csv",
+      "sourceName": "Wish2Care005_PickAndPlace",
+      "type": "text/csv",
+      "sourceBytes": 2280,
+      "bytes": 2280,
+      "sha256": "c1e5762e20108648be429d80f4c7a71f5af0ad674d80f42da663a71e4eb06b21"
+    },
+    {
+      "path": "artifacts\\eda_boundary_probe\\005-toolchain-hardening\\nonempty-probe\\pcb.png",
+      "name": "pcb.png",
+      "sourceName": "export.bin",
+      "type": "image/png",
+      "sourceBytes": 112409,
+      "bytes": 112409,
+      "sha256": "cf2ff2367a25f3afc4299cdb4602932d215197c4936fc61145b1d605be4b98a7"
+    }
+  ],
+  "errors": [],
+  "connection": {
+    "health": {
+      "service": "easyeda-bridge",
+      "status": "ok",
+      "edaConnected": true,
+      "edaWindowCount": 2,
+      "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+      "pendingRequests": 0,
+      "timestamp": 1796558638449
+    },
+    "windows": {
+      "windows": [
+        {
+          "windowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+          "connected": true,
+          "active": true
+        },
+        {
+          "windowId": "818fac1c-4974-4fc0-964c-87767d27ab63",
+          "connected": true,
+          "active": false
+        }
+      ],
+      "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+      "count": 2
+    },
+    "selection": {
+      "success": true,
+      "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c"
+    }
+  },
+  "project": {
+    "itemType": "Project",
+    "uuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+    "friendlyName": "Wish2Care 005 Low Voltage Probe",
+    "name": "/Wish2Care 005 Low Voltage Probe",
+    "teamUuid": "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+    "description": "Disposable low-voltage probe for Wish2Care 005",
+    "data": [
+      {
+        "itemType": "Board",
+        "name": "Board1",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "065a1aa92ed57f20",
+          "name": "Schematic1",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "93c3384b4f715095",
+              "name": "P1",
+              "parentSchematicUuid": "065a1aa92ed57f20",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care 005 Low Voltage Probe"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-06"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-06"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic1"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "18:35:15"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "18:35:17"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Board1"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+          "parentBoardName": "Board1"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB1",
+          "uuid": "b4304d12b80115d7",
+          "parentBoardName": "Board1",
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+        },
+        "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+      },
+      {
+        "itemType": "Board",
+        "name": "Board2",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "63beab48db369046",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "8d0eaa183a048692",
+              "name": "P1",
+              "parentSchematicUuid": "63beab48db369046",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care 005 Low Voltage Probe"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-06"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-06"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "18:35:28"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "18:48:30"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Board2"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+          "parentBoardName": "Board2"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "96aba03cc9e5329c",
+          "parentBoardName": "Board2",
+          "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+        },
+        "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+      },
+      {
+        "itemType": "Panel",
+        "uuid": "3bcbecdd48465673",
+        "name": "Panel1",
+        "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+      }
+    ]
+  },
+  "documents": {
+    "pageUuid": "8d0eaa183a048692",
+    "pcbUuid": "96aba03cc9e5329c"
+  },
+  "schematicDrc": {
+    "boolean": true,
+    "details": []
+  },
+  "pcbState": {
+    "info": {
+      "documentType": 3,
+      "uuid": "96aba03cc9e5329c",
+      "tabId": "96aba03cc9e5329c@b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+      "parentProjectUuid": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+    },
+    "componentCount": 4,
+    "padCount": 24,
+    "trackCount": 27,
+    "outlineCount": 1,
+    "outlineId": "42b86e8cd21cfe31",
+    "outlineSource": [
+      -200,
+      0,
+      "L",
+      -200,
+      1574.8031,
+      2162.2047,
+      1574.8031,
+      2162.2047,
+      0,
+      -200,
+      0
+    ],
+    "components": [
+      {
+        "id": "f20de7dbe46035e9",
+        "designator": "D1",
+        "x": 1900,
+        "y": 1000
+      },
+      {
+        "id": "917158080f13ca27",
+        "designator": "J1",
+        "x": 500,
+        "y": 500
+      },
+      {
+        "id": "3349229d27983336",
+        "designator": "R1",
+        "x": 1500,
+        "y": 1000
+      },
+      {
+        "id": "969026da742c2f5a",
+        "designator": "U1",
+        "x": 1200,
+        "y": 500
+      }
+    ],
+    "nets": [
+      "3V3",
+      "GND",
+      "LED_A",
+      "VBUS"
+    ]
+  },
+  "boardOutline": {
+    "widthMm": 59.99999937999999,
+    "heightMm": 39.99999874,
+    "source": [
+      -200,
+      0,
+      "L",
+      -200,
+      1574.8031,
+      2162.2047,
+      1574.8031,
+      2162.2047,
+      0,
+      -200,
+      0
+    ]
+  },
+  "pcbDrcClean": {
+    "boolean": true,
+    "details": []
+  },
+  "pcbDrcNegative": {
+    "boolean": false,
+    "details": [
+      {
+        "name": "Clearance Error",
+        "list": [
+          {
+            "name": "Track to Track",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Track to Track",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VBUS): e165"
+                },
+                "obj2": {
+                  "typeName": "Track",
+                  "suffix": "(GND): e133"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mil",
+                    "shouldBe": ">= 4mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err183",
+                    "position": {
+                      "x": 100,
+                      "y": 25
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "ce29cf8c58046524",
+                    "obj1Type": "Track",
+                    "obj2": "68f54fbde0238d6b",
+                    "obj2Type": "Track",
+                    "minDistance": 0,
+                    "clearance": 0.40157,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(VBUS): e165",
+                    "obj2Suffix": "(GND): e133"
+                  }
+                },
+                "objs": [
+                  "ce29cf8c58046524",
+                  "68f54fbde0238d6b"
+                ],
+                "globalIndex": "err183",
+                "pos": {
+                  "x": 100,
+                  "y": 25
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Track"
+              }
+            ],
+            "count": 1,
+            "title": [
+              "Track",
+              "to",
+              "Track",
+              "(1)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 1,
+        "title": [
+          "Clearance Error",
+          "(1)"
+        ]
+      },
+      {
+        "name": "Connection Error",
+        "list": [
+          {
+            "name": "VBUS",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VBUS): e165"
+                },
+                "isFree": false,
+                "net": "VBUS",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err184",
+                    "position": {
+                      "x": 100,
+                      "y": 30
+                    },
+                    "name": "Common",
+                    "obj1": "ce29cf8c58046524",
+                    "obj1Type": "Track",
+                    "net": "VBUS",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VBUS): e165"
+                  }
+                },
+                "objs": [
+                  "ce29cf8c58046524"
+                ],
+                "globalIndex": "err184",
+                "pos": {
+                  "x": 100,
+                  "y": 30
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "SMD Pad",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VBUS): U1_3"
+                },
+                "isFree": false,
+                "net": "VBUS",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err185",
+                    "position": {
+                      "x": 131.6927,
+                      "y": 59.055
+                    },
+                    "name": "Common",
+                    "obj1": "969026da742c2f5ae7",
+                    "obj1Type": "SMD Pad",
+                    "net": "VBUS",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VBUS): U1_3"
+                  }
+                },
+                "objs": [
+                  "969026da742c2f5ae7"
+                ],
+                "globalIndex": "err185",
+                "pos": {
+                  "x": 131.6927,
+                  "y": 59.055
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 2,
+            "title": "VBUS (2)",
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 2,
+        "title": [
+          "Connection Error",
+          "(2)"
+        ]
+      }
+    ]
+  },
+  "pcbDrcCleanup": {
+    "deleted": true,
+    "saved": true,
+    "drc": []
+  },
+  "outputSha256": "809a807682730b3aa99b1be556370c2e4041878755765ea524128befa046ef94",
+  "outputSha256Scope": "json_without_outputSha256_and_outputSha256Scope"
+}

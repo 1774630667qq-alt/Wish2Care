@@ -60,9 +60,9 @@ artifacts/                 本地生成物，不提交生成缓存
 | A1 | 愿望 DSL 生成可审阅计划 | `tests/cases/night_care.json`、规划器输出 | 已通过 |
 | A2 | 高危执行器硬阻断 | `high_risk_request.json` 返回退出码 2 | 已通过 |
 | A3 | 增量改版保留锁定板框/逻辑电压 | `revision_of` Diff 与篡改阻断测试 | 已通过 |
-| A4 | PowerShell 5.1 边界探针 | `tools/eda_boundary/*.ps1` 兼容实现 | 待 Gemini 复跑 |
+| A4 | PowerShell 5.1 边界探针 | `tools/eda_boundary/*.ps1` 兼容实现 | PS 5.1 独立复跑通过 |
 | A5 | 精确 LCSC 器件绑定 | `catalog.py` + `getByLcscIds()` 证据 | 精确 C 编号已留证，待 Gemini 数据手册复核 |
-| A6 | 非空原理图/PCB、ERC/DRC、制造文件和 PNG | 临时探针工程证据 | 待 EDA 实机闭环 |
+| A6 | 非空原理图/PCB、ERC/DRC、制造文件和 PNG | `artifacts/eda_boundary_probe/005-toolchain-hardening/nonempty-probe/` | 真实临时 EDA 闭环通过，待 Gemini 视觉复核 |
 | A7 | 多厂商模型兼容运行记录 | `provider-matrix` 同一输入和脱敏 JSONL | 离线矩阵已通过，待端点实测 |
 
 ## 后续里程碑

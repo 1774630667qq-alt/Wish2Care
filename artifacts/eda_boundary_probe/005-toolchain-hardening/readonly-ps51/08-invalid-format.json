@@ -1,0 +1,68 @@
+﻿{
+    "name":  "08-invalid-format",
+    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+    "arguments":  [
+                      "format",
+                      "validate",
+                      "--file",
+                      "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\invalid.epcb2"
+                  ],
+    "startedAt":  "2026-12-06T19:54:55.1330391+08:00",
+    "finishedAt":  "2026-12-06T19:54:57.9229306+08:00",
+    "started":  true,
+    "exitCode":  0,
+    "timedOut":  false,
+    "error":  null,
+    "parseError":  null,
+    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\08-invalid-format.stdout",
+    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\08-invalid-format.stderr",
+    "stdoutBytes":  812,
+    "stderrBytes":  0,
+    "response":  {
+                     "ok":  true,
+                     "value":  {
+                                   "ok":  false,
+                                   "input":  {
+                                                 "kind":  "file",
+                                                 "bytes":  25,
+                                                 "records":  1,
+                                                 "bom":  false,
+                                                 "crlf":  true,
+                                                 "path":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\invalid.epcb2"
+                                             },
+                                   "docs":  [
+                                                {
+                                                    "index":  0,
+                                                    "uuid":  "",
+                                                    "docType":  "",
+                                                    "records":  1,
+                                                    "atoms":  0,
+                                                    "deleted":  false,
+                                                    "startLine":  1
+                                                }
+                                            ],
+                                   "summary":  {
+                                                   "error":  1,
+                                                   "warning":  0,
+                                                   "info":  0,
+                                                   "byCode":  {
+                                                                  "UNSUPPORTED_FORMAT":  1
+                                                              }
+                                               },
+                                   "problems":  [
+                                                    {
+                                                        "severity":  "error",
+                                                        "code":  "UNSUPPORTED_FORMAT",
+                                                        "message":  "输入不是 eprj3 记录流：整份内容是单个 JSON（folder 清单等）",
+                                                        "hint":  "本校验器只处理 DOCHEAD 记录流（整工程/整文件导出，或工程目录下的 .esch2 / .epcb2 / .epan2 / .ecfg）。2.x 的 JSON 行格式，以及 .eprj3 这种 folder 清单（它只是索引，不含记录）不在校验范围内。",
+                                                        "fileLine":  1,
+                                                        "offset":  0
+                                                    }
+                                                ]
+                               },
+                     "logs":  [
+
+                              ],
+                     "durationMs":  326
+                 }
+}

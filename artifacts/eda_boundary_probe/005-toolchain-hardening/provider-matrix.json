@@ -1,0 +1,99 @@
+{
+  "schema": "wish2care.provider-matrix/v1",
+  "network_enabled": false,
+  "input": {
+    "task": "provider_compatibility_smoke",
+    "input": {
+      "request": "Return a JSON object with the field ok=true.",
+      "locale": "zh-CN",
+      "safety": "No hardware action is requested."
+    }
+  },
+  "provider_count": 12,
+  "results": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "model": "gpt-4.1",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "azure_openai",
+      "name": "Azure OpenAI",
+      "model": "gpt-4.1",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "anthropic_gateway",
+      "name": "Anthropic gateway",
+      "model": "claude",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "google_gemini",
+      "name": "Google Gemini gateway",
+      "model": "gemini-2.5-pro",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "model": "deepseek-chat",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问",
+      "model": "qwen-plus",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱",
+      "model": "glm-4-plus",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot",
+      "model": "moonshot-v1-8k",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "model": "MiniMax-Text-01",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "model": "doubao-1-5-pro-32k",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "baichuan",
+      "name": "百川",
+      "model": "Baichuan4",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    },
+    {
+      "id": "siliconflow",
+      "name": "SiliconFlow",
+      "model": "deepseek-ai/DeepSeek-V3",
+      "status": "disabled",
+      "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+    }
+  ]
+}

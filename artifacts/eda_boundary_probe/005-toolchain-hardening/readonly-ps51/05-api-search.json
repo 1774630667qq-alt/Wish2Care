@@ -1,0 +1,42 @@
+﻿{
+    "name":  "05-api-search",
+    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+    "arguments":  [
+                      "doc",
+                      "api",
+                      "--search",
+                      "createBoard"
+                  ],
+    "startedAt":  "2026-12-06T19:54:45.6826617+08:00",
+    "finishedAt":  "2026-12-06T19:54:48.8954203+08:00",
+    "started":  true,
+    "exitCode":  0,
+    "timedOut":  false,
+    "error":  null,
+    "parseError":  null,
+    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\05-api-search.stdout",
+    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\05-api-search.stderr",
+    "stdoutBytes":  211,
+    "stderrBytes":  0,
+    "response":  {
+                     "ok":  true,
+                     "value":  {
+                                   "query":  "createBoard",
+                                   "total":  1,
+                                   "matches":  [
+                                                   {
+                                                       "name":  "DMT_Board",
+                                                       "comment":  "文档树 / 板子管理类",
+                                                       "visibility":  "public",
+                                                       "matchedMethods":  [
+                                                                              "createBoard"
+                                                                          ]
+                                                   }
+                                               ]
+                               },
+                     "logs":  [
+
+                              ],
+                     "durationMs":  486
+                 }
+}

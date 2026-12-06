@@ -26,4 +26,4 @@ python -m eda_adapter.probe `
   --output artifacts/eda_boundary_probe/005-toolchain-hardening/nonempty-probe.json
 ```
 
-输出 JSON 记录每一步的请求、返回值、等待屏障、导出文件元数据和失败原因。`project_info` 返回 `null` 时只表示当前窗口没有打开工程，探针会记录 `no_current_project`，不会把它当作已打开工程。PNG、BOM、网表、Gerber、贴片坐标等文件必须由 EasyEDA 返回后再落盘，未执行或失败时明确标记为 `blocked`。
+输出 JSON 记录每一步的请求、返回值、等待屏障、导出文件元数据和失败原因。`project_info` 返回 `null` 时只表示当前窗口没有打开工程，探针会记录 `no_current_project`，不会把它当作已打开工程。PNG、BOM、网表、Gerber、贴片坐标等文件必须由 EasyEDA 返回后再落盘，未执行或失败时明确标记为 `blocked`。JSON 中的 `outputSha256` 覆盖不含两个摘要字段的稳定载荷，最终文件字节哈希以 `sha256-manifest.json` 为准。

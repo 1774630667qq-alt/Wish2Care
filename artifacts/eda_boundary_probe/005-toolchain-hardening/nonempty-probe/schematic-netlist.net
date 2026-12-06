@@ -1,0 +1,457 @@
+{
+    "version": "2.0.0",
+    "projectId": "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+    "components": {
+        "gge1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "7b30ab5ccd708173",
+                "Footprint": "9892b541e4e7b8d0",
+                "PCB Layer": "Default",
+                "Symbol": "37f57cce323a42cf",
+                "Designator": "J1",
+                "Unique ID": "gge1",
+                "LCSC Part Name": "Type-C 母座",
+                "Supplier Part": "C167321",
+                "Manufacturer": "精拓金",
+                "Manufacturer Part": "918-418K2023S40001",
+                "Supplier Footprint": "SMD",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20210305/C167321_3BB79E85CEB6874BF587E64926D16F83.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "723f9981c26c4a8ebbd1194447206995",
+                "3D Model Title": "USB-3.1-SMD_16P-L8.9-W7.3-H3.3-P0.5",
+                "3D Model Transform": "352,311,0,180,0,0,0,-48.8,-35.4",
+                "Connector Type": "Type-C",
+                "Standard": "-",
+                "Gender": "母座",
+                "Number of Contacts": "16",
+                "Number of Ports": "1",
+                "Current Rating - Power (Max)": "3A",
+                "Name": "={Manufacturer Part}",
+                "Description": "连接器类型:Type-C;标准:-;公母:母座;触点数量:16;端口数量:1;额定电流 - 电源:3A;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I2",
+                "DeviceName": "918-418K2023S40001",
+                "FootprintName": "USB-C-SMD_TYPE-C-USB-17"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "0": {
+                    "name": "0",
+                    "number": "0",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "0"
+                    }
+                },
+                "B5": {
+                    "name": "CC2",
+                    "number": "B5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B5"
+                    }
+                },
+                "B6": {
+                    "name": "DP2",
+                    "number": "B6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B6"
+                    }
+                },
+                "B7": {
+                    "name": "DN2",
+                    "number": "B7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B7"
+                    }
+                },
+                "B8": {
+                    "name": "SBU2",
+                    "number": "B8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B8"
+                    }
+                },
+                "A1": {
+                    "name": "GND",
+                    "number": "A1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A1"
+                    }
+                },
+                "A4": {
+                    "name": "VBUS",
+                    "number": "A4",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A4"
+                    }
+                },
+                "A5": {
+                    "name": "CC1",
+                    "number": "A5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A5"
+                    }
+                },
+                "A6": {
+                    "name": "DP1",
+                    "number": "A6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A6"
+                    }
+                },
+                "A7": {
+                    "name": "DN1",
+                    "number": "A7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A7"
+                    }
+                },
+                "A8": {
+                    "name": "SBU1",
+                    "number": "A8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A8"
+                    }
+                },
+                "A9": {
+                    "name": "VBUS",
+                    "number": "A9",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A9"
+                    }
+                },
+                "A12": {
+                    "name": "GND",
+                    "number": "A12",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A12"
+                    }
+                }
+            }
+        },
+        "gge2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e2463a2ccc1f7e71",
+                "Footprint": "24b36b4085936413",
+                "PCB Layer": "Default",
+                "Symbol": "86702bb289b9f32f",
+                "Designator": "U1",
+                "Unique ID": "gge2",
+                "LCSC Part Name": "Vout=3.3V 1A 72dB@(120Hz)",
+                "Supplier Part": "C6186",
+                "Manufacturer": "美国AMS",
+                "Manufacturer Part": "AMS1117-3.3",
+                "Supplier Footprint": "SOT-223",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180727/C6186_7A095716F0823C02F1997A905E26C086.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "925194bf9823436183a3e0b978a8d076",
+                "3D Model Title": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+                "3D Model Transform": "279.89794,255.905,0,180,0,0,-3.9385,-0.0005,0",
+                "Output Type": "固定",
+                "Output Polarity": "正",
+                "Number of Outputs": "1",
+                "Maximum Input Voltage": "-",
+                "Output Voltage": "3.3V",
+                "Dropout Voltage": "1.3V@(800mA)",
+                "Quiescent Current (Ground Current)": "-",
+                "Output Current": "1A",
+                "Power Supply Rejection Ratio (PSRR)": "72dB@(120Hz)",
+                "Noise": "-",
+                "Feature": "-",
+                "Operating Temperature": "-",
+                "Name": "={Manufacturer Part}",
+                "Description": "输出类型:固定;输出极性:正;输出通道数:1;最大输入电压:-;输出电压:3.3V;压差:1.3V@(800mA);静态电流(地电流):-;输出电流:1A;电源纹波抑制比(PSRR):72dB@(120Hz);噪声:-;特性:-;工作温度:-;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I3",
+                "DeviceName": "AMS1117-3.3_C6186",
+                "FootprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "GND",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "VOUT",
+                    "number": "2",
+                    "net": "3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VIN",
+                    "number": "3",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "VOUT",
+                    "number": "4",
+                    "net": "3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "b5e62ffa972b23c3",
+                "Footprint": "97fbb760568296cf",
+                "PCB Layer": "Default",
+                "Symbol": "9715649f64a9b509",
+                "Designator": "R1",
+                "Unique ID": "gge3",
+                "LCSC Part Name": "1kΩ ±5%",
+                "Supplier Part": "C14676",
+                "Manufacturer": "YAGEO(国巨)",
+                "Manufacturer Part": "RC0603JR-071KL",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180312/878C51D17DCD6F9A3FE54FC2E3312A77.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "3281a289d46d4bb1877be1eabd090e13",
+                "3D Model Title": "R0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Type": "厚膜电阻",
+                "Value": "1kΩ",
+                "Tolerance": "±5%",
+                "Power(Watts)": "100mW",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Overload Voltage (Max)": "75V",
+                "Operating Temperature Range": "-55℃~+125℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±5%;功率:100mW;温度系数:±100ppm/℃;最大工作电压:75V;工作温度范围:-55℃~+125℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I4",
+                "DeviceName": "RC0603JR-071KL",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "cc4fd541bdb51ffd",
+                "Footprint": "869a340c0866fc9c",
+                "PCB Layer": "Default",
+                "Symbol": "bb1c89dcf40a8731",
+                "Designator": "D1",
+                "Unique ID": "gge4",
+                "LCSC Part Name": "普绿/黄绿",
+                "Supplier Part": "C375449",
+                "Manufacturer": "ekinglux(亿晶源)",
+                "Manufacturer Part": "E6C0603YGAC1UDA",
+                "Supplier Footprint": "SMD,1.6x0.8x0.6mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220330/85D9FA0559FF391280426EB6F7778871.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "7761174b67d9475ab0dbce38062fb2f9",
+                "3D Model Title": "LED0603-RD_GREEN",
+                "3D Model Transform": "63.7794,31.496,0,0,0,0,0,0,0",
+                "Emitted Color": "普绿/黄绿",
+                "Diode Configuration": "-",
+                "Lens Color": "无色透明",
+                "Dominant Wavelength": "570nm",
+                "Peak Wavelength": "-",
+                "Color Temperature": "-",
+                "Luminous Flux (@25℃)": "-",
+                "Forward Current": "20mA",
+                "Forward Voltage (VF)": "2V",
+                "Luminous Intensity": "70mcd",
+                "Power Dissipation": "-",
+                "Viewing Angle": "120°",
+                "Mounting Sytle": "-",
+                "Operating Temperature": "-40℃~+90℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "发光颜色:普绿/黄绿;二极管配置:-;透镜颜色:无色透明;主波长:570nm;峰值波长:-;色温:-;光通量(25℃时):-;测试电流:20mA;正向电压(VF):2V;发光强度:70mcd;功率:-;发光角度:120°;安装方式:-;工作温度:-40℃~+90℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I5",
+                "DeviceName": "E6C0603YGAC1UDA",
+                "FootprintName": "LED0603-R-RD_GREEN"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "+",
+                    "number": "1",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "-",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "3V3": {
+                "net": "3V3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_A": {
+                "net": "LED_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

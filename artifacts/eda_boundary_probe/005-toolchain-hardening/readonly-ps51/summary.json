@@ -1,0 +1,198 @@
+﻿{
+    "schema":  "wish2care.eda-readonly-probe/v1",
+    "runId":  "20261206-195420-855",
+    "generatedAt":  "2026-12-06T19:54:57.9693449+08:00",
+    "repository":  "E:\\Wish2Care",
+    "cli":  {
+                "path":  "E:\\lceda-pro\\lceda-pro.exe",
+                "productVersion":  "4.1.126",
+                "fileVersion":  "4.1.126",
+                "sha256":  "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4"
+            },
+    "inputs":  {
+                   "validFormatFile":  "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects\\Wish2Care CLI Probe 20261206\\sch\\Schematic1\\P1.esch2",
+                   "invalidFormatFile":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\invalid.epcb2",
+                   "commandTimeoutSeconds":  30,
+                   "failOnCheck":  false
+               },
+    "checks":  [
+                   {
+                       "name":  "01-help",
+                       "expectation":  "help",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "--help"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\01-help.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  null,
+                                      "businessOk":  null,
+                                      "stdoutBytes":  3717,
+                                      "parseError":  "Invalid JSON primitive: JLCEDA.",
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "02-doctor",
+                       "expectation":  "top",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "doctor"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\02-doctor.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  null,
+                                      "stdoutBytes":  174,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "03-mode-query",
+                       "expectation":  "top",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "mode",
+                                         "query"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\03-mode-query.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  null,
+                                      "stdoutBytes":  66,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "04-session-list",
+                       "expectation":  "top",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "session",
+                                         "list"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\04-session-list.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  null,
+                                      "stdoutBytes":  1376,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "05-api-search",
+                       "expectation":  "top",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "doc",
+                                         "api",
+                                         "--search",
+                                         "createBoard"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\05-api-search.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  null,
+                                      "stdoutBytes":  211,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "06-format-search",
+                       "expectation":  "top",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "doc",
+                                         "format",
+                                         "--search",
+                                         "DOCHEAD"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\06-format-search.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  null,
+                                      "stdoutBytes":  1090,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "07-valid-format",
+                       "expectation":  "valid-format",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "format",
+                                         "validate",
+                                         "--file",
+                                         "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects\\Wish2Care CLI Probe 20261206\\sch\\Schematic1\\P1.esch2"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\07-valid-format.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  true,
+                                      "stdoutBytes":  1432,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   },
+                   {
+                       "name":  "08-invalid-format",
+                       "expectation":  "invalid-format",
+                       "status":  "pass",
+                       "ok":  true,
+                       "arguments":  [
+                                         "format",
+                                         "validate",
+                                         "--file",
+                                         "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\invalid.epcb2"
+                                     ],
+                       "record":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\005-toolchain-hardening\\readonly-ps51\\08-invalid-format.json",
+                       "actual":  {
+                                      "started":  true,
+                                      "exitCode":  0,
+                                      "timedOut":  false,
+                                      "topLevelOk":  true,
+                                      "businessOk":  false,
+                                      "stdoutBytes":  812,
+                                      "parseError":  null,
+                                      "skipped":  false
+                                  }
+                   }
+               ],
+    "warnings":  [
+
+                 ],
+    "overallOk":  true
+}
