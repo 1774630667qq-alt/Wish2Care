@@ -19,6 +19,17 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _write_result(output: Path, result: dict[str, Any]) -> None:
+    """Write a result with a digest of the JSON payload before the digest field."""
+    payload = dict(result)
+    payload.pop("outputSha256", None)
+    payload.pop("outputSha256Scope", None)
+    canonical = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    result["outputSha256"] = hashlib.sha256(canonical).hexdigest()
+    result["outputSha256Scope"] = "json_without_outputSha256_and_outputSha256Scope"
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def _exact_library_probe(session: EdaSession) -> dict[str, Any]:
     ids = [item["lcsc_id"] for item in CATALOG.values() if item.get("lcsc_id")]
     code = f"const ids={json.dumps(ids)}; const out={{}}; for(const id of ids){{try{{out[id]=await eda.lib_Device.getByLcscIds(id)}}catch(e){{out[id]={{error:String(e)}}}}}} return out;"
@@ -49,9 +60,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             result["checks"].append({"name": "temporary_write_gate", "status": "blocked", "reason": "non-empty geometry probe requires an approved temporary project copy"})
     except BridgeError as exc:
         result["checks"].append({"name": "bridge", "status": "blocked", "error": str(exc)})
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    result["outputSha256"] = _sha256(output)
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_result(output, result)
     return result
 
 

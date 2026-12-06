@@ -22,6 +22,22 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _write_result(output: Path, result: dict[str, Any]) -> None:
+    """Write a result with a digest of the JSON payload before the digest field.
+
+    Hashing the final file would be self-referential because the digest is part
+    of that file. The recorded value therefore covers the stable result
+    payload, while the evidence manifest covers the final file bytes.
+    """
+    payload = dict(result)
+    payload.pop("outputSha256", None)
+    payload.pop("outputSha256Scope", None)
+    canonical = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    result["outputSha256"] = _sha256_bytes(canonical)
+    result["outputSha256Scope"] = "json_without_outputSha256_and_outputSha256Scope"
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def _encode_file(session: EdaSession, expression: str) -> dict[str, Any] | None:
     code = f"""
 const file = await ({expression});
@@ -244,9 +260,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "exports": [],
             "errors": [str(exc)],
         }
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    result["outputSha256"] = hashlib.sha256(output.read_bytes()).hexdigest()
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_result(output, result)
     return result
 
 
