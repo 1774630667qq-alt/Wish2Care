@@ -1,16 +1,11 @@
 ﻿{
     "schema":  "wish2care.sha256-manifest/v1",
-    "generatedAt":  "2026-12-06T20:27:38.8302543+08:00",
+    "generatedAt":  "2026-12-06T20:27:43.2491636+08:00",
     "repository":  "E:\\Wish2Care",
-    "gitCommit":  "e553f54fba01618aca7ea451d3ac268b483f0ff9",
-    "gitDirty":  true,
+    "gitCommit":  "9fd555745bd009386492caee98e33059b1e33291",
+    "gitDirty":  false,
     "gitStatus":  [
-                      " M AGENTS.md",
-                      " M docs/handoff-template.md",
-                      " M docs/handoffs/005-toolchain-hardening-and-eda-adapter.md",
-                      " M docs/workflow.md",
-                      "?? artifacts/eda_boundary_probe/006-gemini-audit-and-plan/",
-                      "?? docs/handoffs/006-gemini-audit-and-stage-plan.md"
+
                   ],
     "cli":  {
                 "path":  "E:\\lceda-pro\\lceda-pro.exe",
