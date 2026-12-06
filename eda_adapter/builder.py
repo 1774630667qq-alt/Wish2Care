@@ -412,7 +412,7 @@ def build_stage_script(
     expected_pcb_components = len(spec.pcb_components)
     return f"""
 const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase, "jobId": job_id})};
-if(spec.projectName.toLowerCase().includes('carenode-mini')||spec.projectName.toLowerCase().includes('care_node_mini')) throw new Error('formal CareNode-Mini project is forbidden');
+const normalizedProjectName=spec.projectName.toLowerCase().replace(/[^a-z0-9]/g,''); if(normalizedProjectName==='carenodemini') throw new Error('formal CareNode-Mini project is forbidden');
 let projectUuid=spec.projectUuid;
 if(spec.createProject){{ const teams=await eda.dmt_Team.getAllTeamsInfo(); const teamUuid=teams?.[0]?.uuid; if(!teamUuid) throw new Error('no local project team available'); const stamp=Date.now().toString(); projectUuid=await eda.dmt_Project.createProject(spec.projectName+' '+stamp,'wish2care-008-m1-builder-fixed-'+stamp,teamUuid); if(!projectUuid) throw new Error('createProject failed'); return {{projectUuid,created:true}}; }}
 let currentProject=await eda.dmt_Project.getCurrentProjectInfo();
