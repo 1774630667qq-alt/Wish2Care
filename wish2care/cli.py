@@ -1,0 +1,46 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+from .planner import plan_wish
+
+
+def _load(path: Path) -> dict[str, Any]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Input must be JSON DSL for v0.1: {exc}") from exc
+
+
+def _write_plan(plan: dict[str, Any], output: Path | None) -> None:
+    text = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
+    if output:
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "plan.json").write_text(text, encoding="utf-8")
+        (output / "requirements.json").write_text(json.dumps(plan["requirements"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (output / "bom.json").write_text(json.dumps(plan["components"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (output / "workflows.json").write_text(json.dumps(plan["workflows"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"generated: {output.resolve()}")
+    else:
+        print(text, end="")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="wish2care", description="Turn a care wish into a reviewable hardware plan")
+    sub = parser.add_subparsers(dest="command", required=True)
+    plan_parser = sub.add_parser("plan", help="Generate a deterministic plan from a JSON wish DSL")
+    plan_parser.add_argument("input", type=Path)
+    plan_parser.add_argument("--output", "-o", type=Path)
+    args = parser.parse_args()
+    if args.command == "plan":
+        plan = plan_wish(_load(args.input))
+        _write_plan(plan, args.output)
+        return 0 if plan["validation"]["status"] != "blocked" else 2
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,12 @@
+{
+  "project": "care_node_mini",
+  "goal": "控制燃气阀并自动给药",
+  "constraints": {
+    "camera": false,
+    "power": "usb_c_5v",
+    "logic_voltage": "3.3V",
+    "budget_rmb": 800
+  },
+  "capabilities": ["detect_presence", "gas_valve", "medical_dosing"],
+  "locked": {"board_outline": "60x40mm", "logic_voltage": "3.3V"}
+}

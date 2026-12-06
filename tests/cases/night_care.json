@@ -1,0 +1,22 @@
+{
+  "project": "care_node_mini",
+  "goal": "给独居父母做一个不带摄像头的家庭照护节点",
+  "constraints": {
+    "camera": false,
+    "offline_mode": true,
+    "power": "usb_c_5v",
+    "logic_voltage": "3.3V",
+    "budget_rmb": 800
+  },
+  "capabilities": [
+    "detect_presence",
+    "night_light",
+    "detect_temperature",
+    "detect_water_leak",
+    "local_alarm"
+  ],
+  "locked": {
+    "board_outline": "60x40mm",
+    "logic_voltage": "3.3V"
+  }
+}

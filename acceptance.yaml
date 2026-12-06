@@ -1,0 +1,20 @@
+version: 0.1
+project: Wish2Care
+status: scaffold
+checks:
+  - id: scaffold-01
+    name: JSON wish is accepted
+    command: python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care
+    expected: plan.json, requirements.json, bom.json and workflows.json are generated
+  - id: scaffold-02
+    name: Locked constraints are preserved in the plan
+    command: python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care
+    expected: locked board outline and logic voltage are present in plan.json
+  - id: scaffold-03
+    name: High-risk actuator is blocked
+    command: python -m wish2care.cli plan tests/cases/high_risk_request.json --output artifacts/generated/high_risk_request
+    expected: command exits with code 2 and validation status is blocked
+future_checks:
+  - Generate an editable .eprj3 project through the EDA adapter
+  - Run ERC and DRC on generated hardware
+  - Verify an incremental change without changing locked constraints
