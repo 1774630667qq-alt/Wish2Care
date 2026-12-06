@@ -191,13 +191,27 @@ def run(args: argparse.Namespace) -> int:
         step_a_place_schematic = step_a_place_schematic_response.get("result") or {}
         if not step_a_place_schematic.get("projectUuid") or not step_a_place_schematic.get("board"):
             raise BridgeError(f"Step A schematic placement returned no project/board: {step_a_place_schematic_response}")
-        stage_label = "step-a-schematic-wire"
-        step_a_wire_schematic_response = session.execute(
-            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="schematic_wire")
+        stage_label = "step-a-schematic-flags"
+        step_a_flags_schematic_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="schematic_flags")
         )
-        step_a_schematic = step_a_wire_schematic_response.get("result") or {}
+        step_a_flags_schematic = step_a_flags_schematic_response.get("result") or {}
+        if not step_a_flags_schematic.get("projectUuid") or not step_a_flags_schematic.get("board"):
+            raise BridgeError(f"Step A schematic flags returned no project/board: {step_a_flags_schematic_response}")
+        stage_label = "step-a-schematic-signals"
+        step_a_signals_schematic_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="schematic_signals")
+        )
+        step_a_signals_schematic = step_a_signals_schematic_response.get("result") or {}
+        if not step_a_signals_schematic.get("board"):
+            raise BridgeError(f"Step A schematic signals returned no board: {step_a_signals_schematic_response}")
+        stage_label = "step-a-schematic-drc"
+        step_a_drc_schematic_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="schematic_drc")
+        )
+        step_a_schematic = step_a_drc_schematic_response.get("result") or {}
         if not step_a_schematic.get("projectUuid") or not step_a_schematic.get("board"):
-            raise BridgeError(f"Step A schematic wiring returned no project/board: {step_a_wire_schematic_response}")
+            raise BridgeError(f"Step A schematic DRC returned no project/board: {step_a_drc_schematic_response}")
         stage_label = "step-a-pcb-open"
         step_a_open_response = session.execute(
             build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_open")
@@ -235,13 +249,27 @@ def run(args: argparse.Namespace) -> int:
         step_b_place_schematic = step_b_place_schematic_response.get("result") or {}
         if not step_b_place_schematic.get("board"):
             raise BridgeError(f"Step B schematic placement returned no board: {step_b_place_schematic_response}")
-        stage_label = "step-b-schematic-wire"
-        step_b_wire_schematic_response = session.execute(
-            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="schematic_wire")
+        stage_label = "step-b-schematic-flags"
+        step_b_flags_schematic_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="schematic_flags")
         )
-        step_b_schematic = step_b_wire_schematic_response.get("result") or {}
+        step_b_flags_schematic = step_b_flags_schematic_response.get("result") or {}
+        if not step_b_flags_schematic.get("board"):
+            raise BridgeError(f"Step B schematic flags returned no board: {step_b_flags_schematic_response}")
+        stage_label = "step-b-schematic-signals"
+        step_b_signals_schematic_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="schematic_signals")
+        )
+        step_b_signals_schematic = step_b_signals_schematic_response.get("result") or {}
+        if not step_b_signals_schematic.get("board"):
+            raise BridgeError(f"Step B schematic signals returned no board: {step_b_signals_schematic_response}")
+        stage_label = "step-b-schematic-drc"
+        step_b_drc_schematic_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="schematic_drc")
+        )
+        step_b_schematic = step_b_drc_schematic_response.get("result") or {}
         if not step_b_schematic.get("board"):
-            raise BridgeError(f"Step B schematic wiring returned no board: {step_b_wire_schematic_response}")
+            raise BridgeError(f"Step B schematic DRC returned no board: {step_b_drc_schematic_response}")
         stage_label = "step-b-pcb-open"
         step_b_open_response = session.execute(
             build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_open")

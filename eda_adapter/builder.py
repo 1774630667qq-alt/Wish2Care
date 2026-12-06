@@ -354,7 +354,7 @@ def build_stage_script(
 ) -> str:
     """Emit a Bridge script that performs one guarded stage on a temp project."""
     spec.validate()
-    if phase not in {"full", "schematic", "schematic_place", "schematic_wire", "pcb", "pcb_open", "pcb_import", "pcb_prepare", "pcb_place", "pcb_route", "create"}:
+    if phase not in {"full", "schematic", "schematic_place", "schematic_wire", "schematic_flags", "schematic_signals", "schematic_drc", "pcb", "pcb_open", "pcb_import", "pcb_prepare", "pcb_place", "pcb_route", "create"}:
         raise BuilderError(f"unsupported builder phase: {phase}")
     if incremental_from is not None:
         incremental_from.validate()
@@ -415,7 +415,7 @@ if(spec.phase==='create') return {{projectUuid,board,created:false}};
 let placed=[]; let schematicDrc=null;
 if(spec.phase!=='pcb'){{
 const pageTab=await eda.dmt_EditorControl.openDocument(page.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pageTab,60000)) throw new Error('schematic not ready');
-if(spec.phase!=='schematic_wire'){{
+if(!['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{
 const sysLib=await eda.lib_LibrariesList.getSystemLibraryUuid(); const devices={{}};
 for(const id of spec.deviceIds){{ const found=await eda.lib_Device.getByLcscIds(id); if(!found) throw new Error('LCSC device not found: '+id); devices[id]={{...found,libraryUuid:found.libraryUuid||sysLib}}; }}
 const existingComponents=await eda.sch_PrimitiveComponent.getAll();
@@ -423,17 +423,18 @@ for(const c of spec.components){{ const old=existingComponents.find(item=>item.g
 await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
 if(spec.phase==='schematic_place') return {{projectUuid,board,placed,schematicDrc}};
 }}
-if(spec.phase==='schematic_wire'){{ const existingComponents=await eda.sch_PrimitiveComponent.getAll(); for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); if(!old) throw new Error('component missing before schematic wiring: '+c.ref); placed.push({{ref:c.ref,id:old.getState_PrimitiveId()}}); }} }}
+if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{ const existingComponents=await eda.sch_PrimitiveComponent.getAll(); for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); if(!old) throw new Error('component missing before schematic wiring: '+c.ref); placed.push({{ref:c.ref,id:old.getState_PrimitiveId()}}); }} }}
 const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.getAll()){{ const ref=c.getState_Designator(); if(ref) componentByRef.set(ref,c); }}
 const pinIndex=new Map(); for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); if(!comp) throw new Error('placed component disappeared: '+ref); const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; for(const pin of pins){{ const key=ref+'|'+pin.pinNumber; if(!pinIndex.has(key)) pinIndex.set(key,[]); pinIndex.get(key).push({{...pin,ref}}); }} }}
 const endpointPins=(ref,number)=>{{ const pins=pinIndex.get(ref+'|'+number)||[]; if(pins.length)return pins; throw new Error('missing runtime pin '+ref+':'+number); }};
 const connectedIds=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) connectedIds.add(pin.primitiveId); }}
-if(!spec.incremental){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
+if(!spec.incremental&&['schematic_wire','schematic_flags'].includes(spec.phase)){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
 const cleanPoints=(values)=>{{ const out=[]; for(const point of values){{ const last=out[out.length-1]; if(!last||last[0]!==point[0]||last[1]!==point[1]) out.push(point); }} return out.flat(); }};
 const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:comp.getState_X(),y:comp.getState_Y()}}; }};
 const outwardStub=(pin)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-30,pin.y]; if(pin.x>center.x) return [pin.x+30,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-30]; return [pin.x,pin.y+30]; }};
-for(let groupIndex=0;groupIndex<spec.connections.length;groupIndex++){{ const group=spec.connections[groupIndex]; const identification=group.net==='GND'?'Ground':(['VBUS','3V3'].includes(group.net)?'Power':null); const pins=[]; for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) pins.push(pin); if(identification){{ for(const pin of pins){{ try{{ const flag=await eda.sch_PrimitiveComponent.createNetFlag(identification,group.net,pin.x,pin.y); if(!flag) throw new Error('returned empty'); }}catch(error){{ throw new Error('net flag '+group.net+' failed: '+error.message); }} }} }} else {{ for(const pin of pins){{ const stub=outwardStub(pin); try{{ const wire=await eda.sch_PrimitiveWire.create([pin.x,pin.y,stub[0],stub[1]],group.net); if(!wire) throw new Error('wire returned empty'); const port=await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,stub[0],stub[1],0,false); if(!port) throw new Error('port returned empty'); }}catch(error){{ throw new Error('signal stub '+group.net+' failed: '+error.message); }} }} }} }}
+for(let groupIndex=0;groupIndex<spec.connections.length;groupIndex++){{ const group=spec.connections[groupIndex]; const identification=group.net==='GND'?'Ground':(['VBUS','3V3'].includes(group.net)?'Power':null); if(spec.phase==='schematic_flags'&&!identification) continue; if(spec.phase==='schematic_signals'&&identification) continue; if(spec.phase==='schematic_drc') continue; const pins=[]; for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) pins.push(pin); if(identification){{ for(const pin of pins){{ try{{ const flag=await eda.sch_PrimitiveComponent.createNetFlag(identification,group.net,pin.x,pin.y); if(!flag) throw new Error('returned empty'); }}catch(error){{ throw new Error('net flag '+group.net+' failed: '+error.message); }} }} }} else {{ for(const pin of pins){{ const stub=outwardStub(pin); try{{ const wire=await eda.sch_PrimitiveWire.create([pin.x,pin.y,stub[0],stub[1]],group.net); if(!wire) throw new Error('wire returned empty'); const port=await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,stub[0],stub[1],0,false); if(!port) throw new Error('port returned empty'); }}catch(error){{ throw new Error('signal stub '+group.net+' failed: '+error.message); }} }} }} }}
 await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
+if(['schematic_flags','schematic_signals'].includes(spec.phase)) return {{projectUuid,board,placed,schematicDrc}};
 schematicDrc=await eda.sch_Drc.check(true,false,true);
 }}
 if(spec.phase==='schematic') return {{projectUuid,board,placed,schematicDrc}};
