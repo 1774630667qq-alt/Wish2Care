@@ -258,12 +258,27 @@ def run(args: argparse.Namespace) -> int:
         if not step_a_place.get("projectUuid") or not step_a_place.get("board"):
             raise BridgeError(f"Step A PCB placement returned no project/board: {step_a_place_response}")
         stage_label = "step-a-pcb-route"
-        step_a_route_response = session.execute(
-            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_route")
+        step_a_route_start_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_route_start")
         )
-        step_a_pcb = step_a_route_response.get("result") or {}
-        if not step_a_pcb.get("projectUuid") or not step_a_pcb.get("board"):
-            raise BridgeError(f"Step A PCB routing returned no project/board: {step_a_route_response}")
+        step_a_route_start = step_a_route_start_response.get("result") or {}
+        step_a_job_id = step_a_route_start.get("jobId")
+        if not step_a_job_id:
+            raise BridgeError(f"Step A PCB routing did not start: {step_a_route_start_response}")
+        step_a_pcb = {}
+        for _ in range(36):
+            step_a_route_poll_response = session.execute(
+                build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_route_poll", job_id=step_a_job_id)
+            )
+            step_a_pcb = step_a_route_poll_response.get("result") or {}
+            if step_a_pcb.get("routing", {}).get("success"):
+                break
+            state = (step_a_pcb.get("jobStatus") or {}).get("state")
+            if state in {"failed", "canceled"}:
+                raise BridgeError(f"Step A PCB routing failed: {step_a_pcb}")
+            time.sleep(5)
+        if not step_a_pcb.get("routing", {}).get("success"):
+            raise BridgeError(f"Step A PCB routing did not complete: {step_a_pcb}")
         step_a = {**step_a_pcb, "placed": step_a_schematic.get("placed", []), "schematicDrc": step_a_schematic.get("schematicDrc")}
         exports_a = export_stage(session, output / "step_a", "Wish2Care007_StepA", step_a["board"])
         stage_label = "step-b-schematic-place"
@@ -340,12 +355,27 @@ def run(args: argparse.Namespace) -> int:
         if not step_b_place.get("board"):
             raise BridgeError(f"Step B PCB placement returned no board: {step_b_place_response}")
         stage_label = "step-b-pcb-route"
-        step_b_pcb_response = session.execute(
-            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_route")
+        step_b_route_start_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_route_start")
         )
-        step_b_pcb = step_b_pcb_response.get("result") or {}
-        if not step_b_pcb.get("board"):
-            raise BridgeError(f"Step B PCB phase returned no board: {step_b_pcb_response}")
+        step_b_route_start = step_b_route_start_response.get("result") or {}
+        step_b_job_id = step_b_route_start.get("jobId")
+        if not step_b_job_id:
+            raise BridgeError(f"Step B PCB routing did not start: {step_b_route_start_response}")
+        step_b_pcb = {}
+        for _ in range(36):
+            step_b_route_poll_response = session.execute(
+                build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_route_poll", job_id=step_b_job_id)
+            )
+            step_b_pcb = step_b_route_poll_response.get("result") or {}
+            if step_b_pcb.get("routing", {}).get("success"):
+                break
+            state = (step_b_pcb.get("jobStatus") or {}).get("state")
+            if state in {"failed", "canceled"}:
+                raise BridgeError(f"Step B PCB routing failed: {step_b_pcb}")
+            time.sleep(5)
+        if not step_b_pcb.get("routing", {}).get("success"):
+            raise BridgeError(f"Step B PCB routing did not complete: {step_b_pcb}")
         step_b = {**step_b_pcb, "placed": step_b_schematic.get("placed", []), "schematicDrc": step_b_schematic.get("schematicDrc")}
         exports_b = export_stage(session, output / "step_b", "Wish2Care007_StepB", step_b["board"])
         locked_delta_spec = compare_locked_layout(baseline, incremental)
