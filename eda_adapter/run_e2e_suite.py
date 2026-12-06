@@ -40,7 +40,7 @@ def _wait(session: EdaSession, spec, phase: str, project_uuid: str, **kwargs: An
     return result
 
 
-def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path, *, project_uuid: str, board: dict[str, Any], baseline: SynthesizedDesign | None = None, eda_spec=None, eda_baseline=None) -> dict[str, Any]:
+def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path, *, project_uuid: str, board: dict[str, Any], baseline: SynthesizedDesign | None = None, eda_spec=None, eda_baseline=None, route_mode: str = "auto") -> dict[str, Any]:
     spec = eda_spec or design.board_spec
     phases = ["schematic_place", "schematic_flags", "schematic_signals", "schematic_drc"]
     staged: dict[str, Any] = {}
@@ -65,21 +65,24 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
     if not imported.get("ready"):
         raise BridgeError(f"PCB import did not become ready: {imported}")
     placed = _wait(session, spec, "pcb_place", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
-    route_start = _wait(session, spec, "pcb_route_start", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
-    job_id = route_start.get("jobId")
-    if not job_id:
-        raise BridgeError(f"auto-routing did not return a job id: {route_start}")
-    routed: dict[str, Any] = {}
-    for _ in range(36):
-        routed = _wait(session, spec, "pcb_route_poll", project_uuid, incremental_from=eda_baseline if eda_baseline else None, job_id=job_id)
-        if routed.get("routing", {}).get("success"):
-            break
-        state = (routed.get("jobStatus") or {}).get("state")
-        if state in {"failed", "canceled"}:
-            raise BridgeError(f"auto-routing failed: {routed}")
-        time.sleep(2)
-    if not routed.get("routing", {}).get("success"):
-        raise BridgeError(f"auto-routing did not complete: {routed}")
+    if route_mode == "manual":
+        routed = _wait(session, spec, "pcb_route", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
+    else:
+        route_start = _wait(session, spec, "pcb_route_start", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
+        job_id = route_start.get("jobId")
+        if not job_id:
+            raise BridgeError(f"auto-routing did not return a job id: {route_start}")
+        routed = {}
+        for _ in range(36):
+            routed = _wait(session, spec, "pcb_route_poll", project_uuid, incremental_from=eda_baseline if eda_baseline else None, job_id=job_id)
+            if routed.get("routing", {}).get("success"):
+                break
+            state = (routed.get("jobStatus") or {}).get("state")
+            if state in {"failed", "canceled"}:
+                raise BridgeError(f"auto-routing failed: {routed}")
+            time.sleep(2)
+        if not routed.get("routing", {}).get("success"):
+            raise BridgeError(f"auto-routing did not complete: {routed}")
     if eda_baseline is not None:
         # The auto-router can leave only the incremental WATER_SENSE net a
         # fraction of a mil short of a pad. Patch that net after the normal
@@ -187,7 +190,7 @@ def run(args: argparse.Namespace) -> int:
             _reconnect(session)
             project_uuid, project_file, connection = _create_project(session, designs["case_3_door_and_panic_care"], team_root)
             try:
-                report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, designs["case_3_door_and_panic_care"], output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0])
+                report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, designs["case_3_door_and_panic_care"], output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], route_mode="manual")
             finally:
                 _close_owned_project(project_file, STAGING_PREFIX)
         accepted_statuses = {"offline_validated", "pass"}
