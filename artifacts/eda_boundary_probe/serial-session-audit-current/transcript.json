@@ -1,0 +1,1136 @@
+﻿{
+    "schema":  "wish2care.eda-preflight-transcript/v1",
+    "runId":  "20261207-010815-144",
+    "generatedAt":  "2026-12-07T01:08:22.3253083+08:00",
+    "cli":  [
+                {
+                    "name":  "01-doctor",
+                    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+                    "arguments":  [
+                                      "doctor"
+                                  ],
+                    "startedAt":  "2026-12-07T01:08:15.3434340+08:00",
+                    "finishedAt":  "2026-12-07T01:08:17.6143385+08:00",
+                    "started":  true,
+                    "exitCode":  0,
+                    "timedOut":  false,
+                    "error":  null,
+                    "parseError":  null,
+                    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\01-doctor.stdout",
+                    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\01-doctor.stderr",
+                    "stdoutBytes":  174,
+                    "stderrBytes":  0,
+                    "response":  {
+                                     "ok":  true,
+                                     "value":  {
+                                                   "endpoint":  "JLCEDAPro8c051334",
+                                                   "connected":  true,
+                                                   "bridgeVersion":  "4.1.126.e878aa07",
+                                                   "versionMatch":  true,
+                                                   "resultChannel":  true
+                                               },
+                                     "logs":  [
+
+                                              ],
+                                     "durationMs":  10
+                                 }
+                },
+                {
+                    "name":  "02-mode-query",
+                    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+                    "arguments":  [
+                                      "mode",
+                                      "query"
+                                  ],
+                    "startedAt":  "2026-12-07T01:08:17.6578677+08:00",
+                    "finishedAt":  "2026-12-07T01:08:19.5447427+08:00",
+                    "started":  true,
+                    "exitCode":  0,
+                    "timedOut":  false,
+                    "error":  null,
+                    "parseError":  null,
+                    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\02-mode-query.stdout",
+                    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\02-mode-query.stderr",
+                    "stdoutBytes":  66,
+                    "stderrBytes":  0,
+                    "response":  {
+                                     "ok":  true,
+                                     "value":  {
+                                                   "mode":  "OFFLINE"
+                                               },
+                                     "logs":  [
+
+                                              ],
+                                     "durationMs":  0
+                                 }
+                },
+                {
+                    "name":  "03-session-list",
+                    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+                    "arguments":  [
+                                      "session",
+                                      "list"
+                                  ],
+                    "startedAt":  "2026-12-07T01:08:19.5575957+08:00",
+                    "finishedAt":  "2026-12-07T01:08:21.3557600+08:00",
+                    "started":  true,
+                    "exitCode":  0,
+                    "timedOut":  false,
+                    "error":  null,
+                    "parseError":  null,
+                    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\03-session-list.stdout",
+                    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\03-session-list.stderr",
+                    "stdoutBytes":  256,
+                    "stderrBytes":  0,
+                    "response":  {
+                                     "ok":  true,
+                                     "value":  [
+                                                   {
+                                                       "sessionId":  "a827d5fe-9aca-4f53-8d8a-63007e948156",
+                                                       "renderId":  2,
+                                                       "status":  "alive",
+                                                       "headless":  false,
+                                                       "origin":  "user",
+                                                       "path":  null,
+                                                       "title":  "Wish2Care 005 Low Voltage Probe | 嘉立创EDA(专业版) - V4.1.126"
+                                                   }
+                                               ],
+                                     "logs":  [
+
+                                              ],
+                                     "durationMs":  0
+                                 }
+                }
+            ],
+    "bridge":  {
+                   "health":  {
+                                  "port":  49620,
+                                  "health":  {
+                                                 "service":  "easyeda-bridge",
+                                                 "status":  "ok",
+                                                 "edaConnected":  true,
+                                                 "edaWindowCount":  1,
+                                                 "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                                 "pendingRequests":  0,
+                                                 "timestamp":  1796576901534
+                                             },
+                                  "reused":  true,
+                                  "processId":  null,
+                                  "originProbe":  {
+                                                      "statusCode":  403,
+                                                      "guarded":  true,
+                                                      "error":  "远程服务器返回错误: (403) 已禁止。"
+                                                  },
+                                  "restarted":  false
+                              },
+                   "windows":  {
+                                   "ok":  true,
+                                   "response":  {
+                                                    "windows":  [
+                                                                    {
+                                                                        "windowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                                                        "connected":  true,
+                                                                        "active":  true
+                                                                    }
+                                                                ],
+                                                    "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                                    "count":  1
+                                                },
+                                   "error":  null
+                               },
+                   "selection":  {
+                                     "ok":  true,
+                                     "reusedActiveWindow":  true,
+                                     "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b"
+                                 },
+                   "probe":  {
+                                 "ok":  true,
+                                 "response":  {
+                                                  "success":  true,
+                                                  "result":  {
+                                                                 "client":  true,
+                                                                 "halfOffline":  false,
+                                                                 "version":  "4.1.126",
+                                                                 "project":  {
+                                                                                 "itemType":  "Project",
+                                                                                 "uuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                 "friendlyName":  "Wish2Care 005 Low Voltage Probe",
+                                                                                 "name":  "/Wish2Care 005 Low Voltage Probe",
+                                                                                 "teamUuid":  "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+                                                                                 "description":  "Disposable low-voltage probe for Wish2Care 005",
+                                                                                 "data":  [
+                                                                                              {
+                                                                                                  "itemType":  "Board",
+                                                                                                  "name":  "Board1",
+                                                                                                  "schematic":  {
+                                                                                                                    "itemType":  "Schematic",
+                                                                                                                    "uuid":  "065a1aa92ed57f20",
+                                                                                                                    "name":  "Schematic1",
+                                                                                                                    "page":  [
+                                                                                                                                 {
+                                                                                                                                     "itemType":  "Schematic Page",
+                                                                                                                                     "uuid":  "93c3384b4f715095",
+                                                                                                                                     "name":  "P1",
+                                                                                                                                     "parentSchematicUuid":  "065a1aa92ed57f20",
+                                                                                                                                     "showTitleBlock":  true,
+                                                                                                                                     "titleBlockData":  {
+                                                                                                                                                            "Symbol":  {
+                                                                                                                                                                           "showTitle":  false,
+                                                                                                                                                                           "showValue":  false,
+                                                                                                                                                                           "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                       },
+                                                                                                                                                            "Company":  {
+                                                                                                                                                                            "showTitle":  false,
+                                                                                                                                                                            "showValue":  false,
+                                                                                                                                                                            "value":  "åç«åEDA"
+                                                                                                                                                                        },
+                                                                                                                                                            "Drawed":  {
+                                                                                                                                                                           "showTitle":  false,
+                                                                                                                                                                           "showValue":  true,
+                                                                                                                                                                           "value":  ""
+                                                                                                                                                                       },
+                                                                                                                                                            "Reviewed":  {
+                                                                                                                                                                             "showTitle":  false,
+                                                                                                                                                                             "showValue":  true,
+                                                                                                                                                                             "value":  ""
+                                                                                                                                                                         },
+                                                                                                                                                            "Part Number":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  true,
+                                                                                                                                                                                "value":  ""
+                                                                                                                                                                            },
+                                                                                                                                                            "Version":  {
+                                                                                                                                                                            "showTitle":  false,
+                                                                                                                                                                            "showValue":  false,
+                                                                                                                                                                            "value":  "V1.0"
+                                                                                                                                                                        },
+                                                                                                                                                            "Page Size":  {
+                                                                                                                                                                              "showTitle":  false,
+                                                                                                                                                                              "showValue":  false,
+                                                                                                                                                                              "value":  "A4"
+                                                                                                                                                                          },
+                                                                                                                                                            "@Project Name":  {
+                                                                                                                                                                                  "showTitle":  false,
+                                                                                                                                                                                  "showValue":  false,
+                                                                                                                                                                                  "value":  "Wish2Care 005 Low Voltage Probe"
+                                                                                                                                                                              },
+                                                                                                                                                            "@Page Count":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  false,
+                                                                                                                                                                                "value":  1
+                                                                                                                                                                            },
+                                                                                                                                                            "@Update Date":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "2026-12-06"
+                                                                                                                                                                             },
+                                                                                                                                                            "@Create Date":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "2026-12-06"
+                                                                                                                                                                             },
+                                                                                                                                                            "@Schematic Name":  {
+                                                                                                                                                                                    "showTitle":  false,
+                                                                                                                                                                                    "showValue":  false,
+                                                                                                                                                                                    "value":  "Schematic1"
+                                                                                                                                                                                },
+                                                                                                                                                            "@Page No":  {
+                                                                                                                                                                             "showTitle":  false,
+                                                                                                                                                                             "showValue":  false,
+                                                                                                                                                                             "value":  1
+                                                                                                                                                                         },
+                                                                                                                                                            "@Page Name":  {
+                                                                                                                                                                               "showTitle":  false,
+                                                                                                                                                                               "showValue":  false,
+                                                                                                                                                                               "value":  "P1"
+                                                                                                                                                                           },
+                                                                                                                                                            "Device":  {
+                                                                                                                                                                           "showTitle":  null,
+                                                                                                                                                                           "showValue":  null,
+                                                                                                                                                                           "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                       },
+                                                                                                                                                            "Description":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  ""
+                                                                                                                                                                            },
+                                                                                                                                                            "Name":  {
+                                                                                                                                                                         "showTitle":  null,
+                                                                                                                                                                         "showValue":  null,
+                                                                                                                                                                         "value":  ""
+                                                                                                                                                                     },
+                                                                                                                                                            "@Create Time":  {
+                                                                                                                                                                                 "showTitle":  null,
+                                                                                                                                                                                 "showValue":  null,
+                                                                                                                                                                                 "value":  "18:35:15"
+                                                                                                                                                                             },
+                                                                                                                                                            "@Update Time":  {
+                                                                                                                                                                                 "showTitle":  null,
+                                                                                                                                                                                 "showValue":  null,
+                                                                                                                                                                                 "value":  "18:35:17"
+                                                                                                                                                                             },
+                                                                                                                                                            "Border":  {
+                                                                                                                                                                           "showTitle":  null,
+                                                                                                                                                                           "showValue":  null,
+                                                                                                                                                                           "value":  "1"
+                                                                                                                                                                       },
+                                                                                                                                                            "Width":  {
+                                                                                                                                                                          "showTitle":  null,
+                                                                                                                                                                          "showValue":  null,
+                                                                                                                                                                          "value":  1170
+                                                                                                                                                                      },
+                                                                                                                                                            "Height":  {
+                                                                                                                                                                           "showTitle":  null,
+                                                                                                                                                                           "showValue":  null,
+                                                                                                                                                                           "value":  825
+                                                                                                                                                                       },
+                                                                                                                                                            "Region Start":  {
+                                                                                                                                                                                 "showTitle":  null,
+                                                                                                                                                                                 "showValue":  null,
+                                                                                                                                                                                 "value":  "1"
+                                                                                                                                                                             },
+                                                                                                                                                            "X Region Count":  {
+                                                                                                                                                                                   "showTitle":  null,
+                                                                                                                                                                                   "showValue":  null,
+                                                                                                                                                                                   "value":  6
+                                                                                                                                                                               },
+                                                                                                                                                            "Y Region Count":  {
+                                                                                                                                                                                   "showTitle":  null,
+                                                                                                                                                                                   "showValue":  null,
+                                                                                                                                                                                   "value":  4
+                                                                                                                                                                               },
+                                                                                                                                                            "Blade Width":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  10
+                                                                                                                                                                            },
+                                                                                                                                                            "Color":  {
+                                                                                                                                                                          "showTitle":  null,
+                                                                                                                                                                          "showValue":  null,
+                                                                                                                                                                          "value":  ""
+                                                                                                                                                                      },
+                                                                                                                                                            "Title Block Position":  {
+                                                                                                                                                                                         "showTitle":  null,
+                                                                                                                                                                                         "showValue":  null,
+                                                                                                                                                                                         "value":  "3"
+                                                                                                                                                                                     },
+                                                                                                                                                            "Title Block":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "1"
+                                                                                                                                                                            },
+                                                                                                                                                            "@Board Name":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "Board1"
+                                                                                                                                                                            },
+                                                                                                                                                            "ID":  {
+
+                                                                                                                                                                   }
+                                                                                                                                                        }
+                                                                                                                                 }
+                                                                                                                             ],
+                                                                                                                    "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                                                    "parentBoardName":  "Board1"
+                                                                                                                },
+                                                                                                  "pcb":  {
+                                                                                                              "itemType":  "PCB",
+                                                                                                              "name":  "PCB1",
+                                                                                                              "uuid":  "b4304d12b80115d7",
+                                                                                                              "parentBoardName":  "Board1",
+                                                                                                              "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                          },
+                                                                                                  "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                              },
+                                                                                              {
+                                                                                                  "itemType":  "Board",
+                                                                                                  "name":  "Board2",
+                                                                                                  "schematic":  {
+                                                                                                                    "itemType":  "Schematic",
+                                                                                                                    "uuid":  "63beab48db369046",
+                                                                                                                    "name":  "Schematic2",
+                                                                                                                    "page":  [
+                                                                                                                                 {
+                                                                                                                                     "itemType":  "Schematic Page",
+                                                                                                                                     "uuid":  "8d0eaa183a048692",
+                                                                                                                                     "name":  "P1",
+                                                                                                                                     "parentSchematicUuid":  "63beab48db369046",
+                                                                                                                                     "showTitleBlock":  true,
+                                                                                                                                     "titleBlockData":  {
+                                                                                                                                                            "Symbol":  {
+                                                                                                                                                                           "showTitle":  false,
+                                                                                                                                                                           "showValue":  false,
+                                                                                                                                                                           "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                       },
+                                                                                                                                                            "Company":  {
+                                                                                                                                                                            "showTitle":  false,
+                                                                                                                                                                            "showValue":  false,
+                                                                                                                                                                            "value":  "åç«åEDA"
+                                                                                                                                                                        },
+                                                                                                                                                            "Drawed":  {
+                                                                                                                                                                           "showTitle":  false,
+                                                                                                                                                                           "showValue":  true,
+                                                                                                                                                                           "value":  ""
+                                                                                                                                                                       },
+                                                                                                                                                            "Reviewed":  {
+                                                                                                                                                                             "showTitle":  false,
+                                                                                                                                                                             "showValue":  true,
+                                                                                                                                                                             "value":  ""
+                                                                                                                                                                         },
+                                                                                                                                                            "Part Number":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  true,
+                                                                                                                                                                                "value":  ""
+                                                                                                                                                                            },
+                                                                                                                                                            "Version":  {
+                                                                                                                                                                            "showTitle":  false,
+                                                                                                                                                                            "showValue":  false,
+                                                                                                                                                                            "value":  "V1.0"
+                                                                                                                                                                        },
+                                                                                                                                                            "Page Size":  {
+                                                                                                                                                                              "showTitle":  false,
+                                                                                                                                                                              "showValue":  false,
+                                                                                                                                                                              "value":  "A4"
+                                                                                                                                                                          },
+                                                                                                                                                            "@Project Name":  {
+                                                                                                                                                                                  "showTitle":  false,
+                                                                                                                                                                                  "showValue":  false,
+                                                                                                                                                                                  "value":  "Wish2Care 005 Low Voltage Probe"
+                                                                                                                                                                              },
+                                                                                                                                                            "@Page Count":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  false,
+                                                                                                                                                                                "value":  1
+                                                                                                                                                                            },
+                                                                                                                                                            "@Update Date":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "2026-12-06"
+                                                                                                                                                                             },
+                                                                                                                                                            "@Create Date":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "2026-12-06"
+                                                                                                                                                                             },
+                                                                                                                                                            "@Schematic Name":  {
+                                                                                                                                                                                    "showTitle":  false,
+                                                                                                                                                                                    "showValue":  false,
+                                                                                                                                                                                    "value":  "Schematic2"
+                                                                                                                                                                                },
+                                                                                                                                                            "@Page No":  {
+                                                                                                                                                                             "showTitle":  false,
+                                                                                                                                                                             "showValue":  false,
+                                                                                                                                                                             "value":  1
+                                                                                                                                                                         },
+                                                                                                                                                            "@Page Name":  {
+                                                                                                                                                                               "showTitle":  false,
+                                                                                                                                                                               "showValue":  false,
+                                                                                                                                                                               "value":  "P1"
+                                                                                                                                                                           },
+                                                                                                                                                            "Device":  {
+                                                                                                                                                                           "showTitle":  null,
+                                                                                                                                                                           "showValue":  null,
+                                                                                                                                                                           "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                       },
+                                                                                                                                                            "Description":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  ""
+                                                                                                                                                                            },
+                                                                                                                                                            "Name":  {
+                                                                                                                                                                         "showTitle":  null,
+                                                                                                                                                                         "showValue":  null,
+                                                                                                                                                                         "value":  ""
+                                                                                                                                                                     },
+                                                                                                                                                            "@Create Time":  {
+                                                                                                                                                                                 "showTitle":  null,
+                                                                                                                                                                                 "showValue":  null,
+                                                                                                                                                                                 "value":  "18:35:28"
+                                                                                                                                                                             },
+                                                                                                                                                            "@Update Time":  {
+                                                                                                                                                                                 "showTitle":  null,
+                                                                                                                                                                                 "showValue":  null,
+                                                                                                                                                                                 "value":  "18:48:30"
+                                                                                                                                                                             },
+                                                                                                                                                            "Border":  {
+                                                                                                                                                                           "showTitle":  null,
+                                                                                                                                                                           "showValue":  null,
+                                                                                                                                                                           "value":  "1"
+                                                                                                                                                                       },
+                                                                                                                                                            "Width":  {
+                                                                                                                                                                          "showTitle":  null,
+                                                                                                                                                                          "showValue":  null,
+                                                                                                                                                                          "value":  1170
+                                                                                                                                                                      },
+                                                                                                                                                            "Height":  {
+                                                                                                                                                                           "showTitle":  null,
+                                                                                                                                                                           "showValue":  null,
+                                                                                                                                                                           "value":  825
+                                                                                                                                                                       },
+                                                                                                                                                            "Region Start":  {
+                                                                                                                                                                                 "showTitle":  null,
+                                                                                                                                                                                 "showValue":  null,
+                                                                                                                                                                                 "value":  "1"
+                                                                                                                                                                             },
+                                                                                                                                                            "X Region Count":  {
+                                                                                                                                                                                   "showTitle":  null,
+                                                                                                                                                                                   "showValue":  null,
+                                                                                                                                                                                   "value":  6
+                                                                                                                                                                               },
+                                                                                                                                                            "Y Region Count":  {
+                                                                                                                                                                                   "showTitle":  null,
+                                                                                                                                                                                   "showValue":  null,
+                                                                                                                                                                                   "value":  4
+                                                                                                                                                                               },
+                                                                                                                                                            "Blade Width":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  10
+                                                                                                                                                                            },
+                                                                                                                                                            "Color":  {
+                                                                                                                                                                          "showTitle":  null,
+                                                                                                                                                                          "showValue":  null,
+                                                                                                                                                                          "value":  ""
+                                                                                                                                                                      },
+                                                                                                                                                            "Title Block Position":  {
+                                                                                                                                                                                         "showTitle":  null,
+                                                                                                                                                                                         "showValue":  null,
+                                                                                                                                                                                         "value":  "3"
+                                                                                                                                                                                     },
+                                                                                                                                                            "Title Block":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "1"
+                                                                                                                                                                            },
+                                                                                                                                                            "@Board Name":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "Board2"
+                                                                                                                                                                            },
+                                                                                                                                                            "ID":  {
+
+                                                                                                                                                                   }
+                                                                                                                                                        }
+                                                                                                                                 }
+                                                                                                                             ],
+                                                                                                                    "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                                                    "parentBoardName":  "Board2"
+                                                                                                                },
+                                                                                                  "pcb":  {
+                                                                                                              "itemType":  "PCB",
+                                                                                                              "name":  "PCB2",
+                                                                                                              "uuid":  "96aba03cc9e5329c",
+                                                                                                              "parentBoardName":  "Board2",
+                                                                                                              "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                          },
+                                                                                                  "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                              },
+                                                                                              {
+                                                                                                  "itemType":  "Panel",
+                                                                                                  "uuid":  "3bcbecdd48465673",
+                                                                                                  "name":  "Panel1",
+                                                                                                  "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                              }
+                                                                                          ]
+                                                                             },
+                                                                 "document":  {
+                                                                                  "documentType":  3,
+                                                                                  "uuid":  "96aba03cc9e5329c",
+                                                                                  "tabId":  "96aba03cc9e5329c@b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                  "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                              }
+                                                             },
+                                                  "windowId":  "17732104-6cd3-4351-9f7a-602760720a6b"
+                                              },
+                                 "error":  null
+                             }
+               },
+    "checks":  [
+                   {
+                       "name":  "cliVersion",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "actual":  "4.1.126",
+                                      "expected":  "4.1.126"
+                                  },
+                       "evidence":  "E:\\lceda-pro\\lceda-pro.exe"
+                   },
+                   {
+                       "name":  "cliDoctor",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "ok":  true,
+                                      "value":  {
+                                                    "endpoint":  "JLCEDAPro8c051334",
+                                                    "connected":  true,
+                                                    "bridgeVersion":  "4.1.126.e878aa07",
+                                                    "versionMatch":  true,
+                                                    "resultChannel":  true
+                                                },
+                                      "logs":  [
+
+                                               ],
+                                      "durationMs":  10
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\01-doctor.json"
+                   },
+                   {
+                       "name":  "cliModeQuery",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "ok":  true,
+                                      "value":  {
+                                                    "mode":  "OFFLINE"
+                                                },
+                                      "logs":  [
+
+                                               ],
+                                      "durationMs":  0
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\02-mode-query.json"
+                   },
+                   {
+                       "name":  "cliSessionList",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "ok":  true,
+                                      "value":  [
+                                                    {
+                                                        "sessionId":  "a827d5fe-9aca-4f53-8d8a-63007e948156",
+                                                        "renderId":  2,
+                                                        "status":  "alive",
+                                                        "headless":  false,
+                                                        "origin":  "user",
+                                                        "path":  null,
+                                                        "title":  "Wish2Care 005 Low Voltage Probe | 嘉立创EDA(专业版) - V4.1.126"
+                                                    }
+                                                ],
+                                      "logs":  [
+
+                                               ],
+                                      "durationMs":  0
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\03-session-list.json"
+                   },
+                   {
+                       "name":  "bridgeService",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "port":  49620,
+                                      "health":  {
+                                                     "service":  "easyeda-bridge",
+                                                     "status":  "ok",
+                                                     "edaConnected":  true,
+                                                     "edaWindowCount":  1,
+                                                     "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                                     "pendingRequests":  0,
+                                                     "timestamp":  1796576901534
+                                                 },
+                                      "reused":  true,
+                                      "processId":  null,
+                                      "originProbe":  {
+                                                          "statusCode":  403,
+                                                          "guarded":  true,
+                                                          "error":  "远程服务器返回错误: (403) 已禁止。"
+                                                      },
+                                      "restarted":  false
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-health.json"
+                   },
+                   {
+                       "name":  "bridgeOriginGuard",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "statusCode":  403,
+                                      "guarded":  true,
+                                      "error":  "远程服务器返回错误: (403) 已禁止。"
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-health.json"
+                   },
+                   {
+                       "name":  "nodeRuntime",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "path":  "C:\\Program Files\\nodejs\\node.exe",
+                                      "version":  "v24.22.1",
+                                      "major":  24,
+                                      "minimum":  18
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-health.json"
+                   },
+                   {
+                       "name":  "bridgeWindow",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "requestedWindowId":  "",
+                                      "selectedWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                      "windows":  {
+                                                      "windows":  [
+                                                                      {
+                                                                          "windowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                                                          "connected":  true,
+                                                                          "active":  true
+                                                                      }
+                                                                  ],
+                                                      "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                                      "count":  1
+                                                  }
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-windows.json"
+                   },
+                   {
+                       "name":  "bridgeWindowSelection",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "ok":  true,
+                                      "reusedActiveWindow":  true,
+                                      "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b"
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-selection.json"
+                   },
+                   {
+                       "name":  "bridgeProbe",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "ok":  true,
+                                      "response":  {
+                                                       "success":  true,
+                                                       "result":  {
+                                                                      "client":  true,
+                                                                      "halfOffline":  false,
+                                                                      "version":  "4.1.126",
+                                                                      "project":  {
+                                                                                      "itemType":  "Project",
+                                                                                      "uuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                      "friendlyName":  "Wish2Care 005 Low Voltage Probe",
+                                                                                      "name":  "/Wish2Care 005 Low Voltage Probe",
+                                                                                      "teamUuid":  "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+                                                                                      "description":  "Disposable low-voltage probe for Wish2Care 005",
+                                                                                      "data":  [
+                                                                                                   {
+                                                                                                       "itemType":  "Board",
+                                                                                                       "name":  "Board1",
+                                                                                                       "schematic":  {
+                                                                                                                         "itemType":  "Schematic",
+                                                                                                                         "uuid":  "065a1aa92ed57f20",
+                                                                                                                         "name":  "Schematic1",
+                                                                                                                         "page":  [
+                                                                                                                                      {
+                                                                                                                                          "itemType":  "Schematic Page",
+                                                                                                                                          "uuid":  "93c3384b4f715095",
+                                                                                                                                          "name":  "P1",
+                                                                                                                                          "parentSchematicUuid":  "065a1aa92ed57f20",
+                                                                                                                                          "showTitleBlock":  true,
+                                                                                                                                          "titleBlockData":  {
+                                                                                                                                                                 "Symbol":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  false,
+                                                                                                                                                                                "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                            },
+                                                                                                                                                                 "Company":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "åç«åEDA"
+                                                                                                                                                                             },
+                                                                                                                                                                 "Drawed":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  true,
+                                                                                                                                                                                "value":  ""
+                                                                                                                                                                            },
+                                                                                                                                                                 "Reviewed":  {
+                                                                                                                                                                                  "showTitle":  false,
+                                                                                                                                                                                  "showValue":  true,
+                                                                                                                                                                                  "value":  ""
+                                                                                                                                                                              },
+                                                                                                                                                                 "Part Number":  {
+                                                                                                                                                                                     "showTitle":  false,
+                                                                                                                                                                                     "showValue":  true,
+                                                                                                                                                                                     "value":  ""
+                                                                                                                                                                                 },
+                                                                                                                                                                 "Version":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "V1.0"
+                                                                                                                                                                             },
+                                                                                                                                                                 "Page Size":  {
+                                                                                                                                                                                   "showTitle":  false,
+                                                                                                                                                                                   "showValue":  false,
+                                                                                                                                                                                   "value":  "A4"
+                                                                                                                                                                               },
+                                                                                                                                                                 "@Project Name":  {
+                                                                                                                                                                                       "showTitle":  false,
+                                                                                                                                                                                       "showValue":  false,
+                                                                                                                                                                                       "value":  "Wish2Care 005 Low Voltage Probe"
+                                                                                                                                                                                   },
+                                                                                                                                                                 "@Page Count":  {
+                                                                                                                                                                                     "showTitle":  false,
+                                                                                                                                                                                     "showValue":  false,
+                                                                                                                                                                                     "value":  1
+                                                                                                                                                                                 },
+                                                                                                                                                                 "@Update Date":  {
+                                                                                                                                                                                      "showTitle":  false,
+                                                                                                                                                                                      "showValue":  false,
+                                                                                                                                                                                      "value":  "2026-12-06"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "@Create Date":  {
+                                                                                                                                                                                      "showTitle":  false,
+                                                                                                                                                                                      "showValue":  false,
+                                                                                                                                                                                      "value":  "2026-12-06"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "@Schematic Name":  {
+                                                                                                                                                                                         "showTitle":  false,
+                                                                                                                                                                                         "showValue":  false,
+                                                                                                                                                                                         "value":  "Schematic1"
+                                                                                                                                                                                     },
+                                                                                                                                                                 "@Page No":  {
+                                                                                                                                                                                  "showTitle":  false,
+                                                                                                                                                                                  "showValue":  false,
+                                                                                                                                                                                  "value":  1
+                                                                                                                                                                              },
+                                                                                                                                                                 "@Page Name":  {
+                                                                                                                                                                                    "showTitle":  false,
+                                                                                                                                                                                    "showValue":  false,
+                                                                                                                                                                                    "value":  "P1"
+                                                                                                                                                                                },
+                                                                                                                                                                 "Device":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                            },
+                                                                                                                                                                 "Description":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  ""
+                                                                                                                                                                                 },
+                                                                                                                                                                 "Name":  {
+                                                                                                                                                                              "showTitle":  null,
+                                                                                                                                                                              "showValue":  null,
+                                                                                                                                                                              "value":  ""
+                                                                                                                                                                          },
+                                                                                                                                                                 "@Create Time":  {
+                                                                                                                                                                                      "showTitle":  null,
+                                                                                                                                                                                      "showValue":  null,
+                                                                                                                                                                                      "value":  "18:35:15"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "@Update Time":  {
+                                                                                                                                                                                      "showTitle":  null,
+                                                                                                                                                                                      "showValue":  null,
+                                                                                                                                                                                      "value":  "18:35:17"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "Border":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "1"
+                                                                                                                                                                            },
+                                                                                                                                                                 "Width":  {
+                                                                                                                                                                               "showTitle":  null,
+                                                                                                                                                                               "showValue":  null,
+                                                                                                                                                                               "value":  1170
+                                                                                                                                                                           },
+                                                                                                                                                                 "Height":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  825
+                                                                                                                                                                            },
+                                                                                                                                                                 "Region Start":  {
+                                                                                                                                                                                      "showTitle":  null,
+                                                                                                                                                                                      "showValue":  null,
+                                                                                                                                                                                      "value":  "1"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "X Region Count":  {
+                                                                                                                                                                                        "showTitle":  null,
+                                                                                                                                                                                        "showValue":  null,
+                                                                                                                                                                                        "value":  6
+                                                                                                                                                                                    },
+                                                                                                                                                                 "Y Region Count":  {
+                                                                                                                                                                                        "showTitle":  null,
+                                                                                                                                                                                        "showValue":  null,
+                                                                                                                                                                                        "value":  4
+                                                                                                                                                                                    },
+                                                                                                                                                                 "Blade Width":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  10
+                                                                                                                                                                                 },
+                                                                                                                                                                 "Color":  {
+                                                                                                                                                                               "showTitle":  null,
+                                                                                                                                                                               "showValue":  null,
+                                                                                                                                                                               "value":  ""
+                                                                                                                                                                           },
+                                                                                                                                                                 "Title Block Position":  {
+                                                                                                                                                                                              "showTitle":  null,
+                                                                                                                                                                                              "showValue":  null,
+                                                                                                                                                                                              "value":  "3"
+                                                                                                                                                                                          },
+                                                                                                                                                                 "Title Block":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  "1"
+                                                                                                                                                                                 },
+                                                                                                                                                                 "@Board Name":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  "Board1"
+                                                                                                                                                                                 },
+                                                                                                                                                                 "ID":  {
+
+                                                                                                                                                                        }
+                                                                                                                                                             }
+                                                                                                                                      }
+                                                                                                                                  ],
+                                                                                                                         "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                                                         "parentBoardName":  "Board1"
+                                                                                                                     },
+                                                                                                       "pcb":  {
+                                                                                                                   "itemType":  "PCB",
+                                                                                                                   "name":  "PCB1",
+                                                                                                                   "uuid":  "b4304d12b80115d7",
+                                                                                                                   "parentBoardName":  "Board1",
+                                                                                                                   "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                               },
+                                                                                                       "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "itemType":  "Board",
+                                                                                                       "name":  "Board2",
+                                                                                                       "schematic":  {
+                                                                                                                         "itemType":  "Schematic",
+                                                                                                                         "uuid":  "63beab48db369046",
+                                                                                                                         "name":  "Schematic2",
+                                                                                                                         "page":  [
+                                                                                                                                      {
+                                                                                                                                          "itemType":  "Schematic Page",
+                                                                                                                                          "uuid":  "8d0eaa183a048692",
+                                                                                                                                          "name":  "P1",
+                                                                                                                                          "parentSchematicUuid":  "63beab48db369046",
+                                                                                                                                          "showTitleBlock":  true,
+                                                                                                                                          "titleBlockData":  {
+                                                                                                                                                                 "Symbol":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  false,
+                                                                                                                                                                                "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                            },
+                                                                                                                                                                 "Company":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "åç«åEDA"
+                                                                                                                                                                             },
+                                                                                                                                                                 "Drawed":  {
+                                                                                                                                                                                "showTitle":  false,
+                                                                                                                                                                                "showValue":  true,
+                                                                                                                                                                                "value":  ""
+                                                                                                                                                                            },
+                                                                                                                                                                 "Reviewed":  {
+                                                                                                                                                                                  "showTitle":  false,
+                                                                                                                                                                                  "showValue":  true,
+                                                                                                                                                                                  "value":  ""
+                                                                                                                                                                              },
+                                                                                                                                                                 "Part Number":  {
+                                                                                                                                                                                     "showTitle":  false,
+                                                                                                                                                                                     "showValue":  true,
+                                                                                                                                                                                     "value":  ""
+                                                                                                                                                                                 },
+                                                                                                                                                                 "Version":  {
+                                                                                                                                                                                 "showTitle":  false,
+                                                                                                                                                                                 "showValue":  false,
+                                                                                                                                                                                 "value":  "V1.0"
+                                                                                                                                                                             },
+                                                                                                                                                                 "Page Size":  {
+                                                                                                                                                                                   "showTitle":  false,
+                                                                                                                                                                                   "showValue":  false,
+                                                                                                                                                                                   "value":  "A4"
+                                                                                                                                                                               },
+                                                                                                                                                                 "@Project Name":  {
+                                                                                                                                                                                       "showTitle":  false,
+                                                                                                                                                                                       "showValue":  false,
+                                                                                                                                                                                       "value":  "Wish2Care 005 Low Voltage Probe"
+                                                                                                                                                                                   },
+                                                                                                                                                                 "@Page Count":  {
+                                                                                                                                                                                     "showTitle":  false,
+                                                                                                                                                                                     "showValue":  false,
+                                                                                                                                                                                     "value":  1
+                                                                                                                                                                                 },
+                                                                                                                                                                 "@Update Date":  {
+                                                                                                                                                                                      "showTitle":  false,
+                                                                                                                                                                                      "showValue":  false,
+                                                                                                                                                                                      "value":  "2026-12-06"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "@Create Date":  {
+                                                                                                                                                                                      "showTitle":  false,
+                                                                                                                                                                                      "showValue":  false,
+                                                                                                                                                                                      "value":  "2026-12-06"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "@Schematic Name":  {
+                                                                                                                                                                                         "showTitle":  false,
+                                                                                                                                                                                         "showValue":  false,
+                                                                                                                                                                                         "value":  "Schematic2"
+                                                                                                                                                                                     },
+                                                                                                                                                                 "@Page No":  {
+                                                                                                                                                                                  "showTitle":  false,
+                                                                                                                                                                                  "showValue":  false,
+                                                                                                                                                                                  "value":  1
+                                                                                                                                                                              },
+                                                                                                                                                                 "@Page Name":  {
+                                                                                                                                                                                    "showTitle":  false,
+                                                                                                                                                                                    "showValue":  false,
+                                                                                                                                                                                    "value":  "P1"
+                                                                                                                                                                                },
+                                                                                                                                                                 "Device":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "Drawing-Symbol_A4"
+                                                                                                                                                                            },
+                                                                                                                                                                 "Description":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  ""
+                                                                                                                                                                                 },
+                                                                                                                                                                 "Name":  {
+                                                                                                                                                                              "showTitle":  null,
+                                                                                                                                                                              "showValue":  null,
+                                                                                                                                                                              "value":  ""
+                                                                                                                                                                          },
+                                                                                                                                                                 "@Create Time":  {
+                                                                                                                                                                                      "showTitle":  null,
+                                                                                                                                                                                      "showValue":  null,
+                                                                                                                                                                                      "value":  "18:35:28"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "@Update Time":  {
+                                                                                                                                                                                      "showTitle":  null,
+                                                                                                                                                                                      "showValue":  null,
+                                                                                                                                                                                      "value":  "18:48:30"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "Border":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  "1"
+                                                                                                                                                                            },
+                                                                                                                                                                 "Width":  {
+                                                                                                                                                                               "showTitle":  null,
+                                                                                                                                                                               "showValue":  null,
+                                                                                                                                                                               "value":  1170
+                                                                                                                                                                           },
+                                                                                                                                                                 "Height":  {
+                                                                                                                                                                                "showTitle":  null,
+                                                                                                                                                                                "showValue":  null,
+                                                                                                                                                                                "value":  825
+                                                                                                                                                                            },
+                                                                                                                                                                 "Region Start":  {
+                                                                                                                                                                                      "showTitle":  null,
+                                                                                                                                                                                      "showValue":  null,
+                                                                                                                                                                                      "value":  "1"
+                                                                                                                                                                                  },
+                                                                                                                                                                 "X Region Count":  {
+                                                                                                                                                                                        "showTitle":  null,
+                                                                                                                                                                                        "showValue":  null,
+                                                                                                                                                                                        "value":  6
+                                                                                                                                                                                    },
+                                                                                                                                                                 "Y Region Count":  {
+                                                                                                                                                                                        "showTitle":  null,
+                                                                                                                                                                                        "showValue":  null,
+                                                                                                                                                                                        "value":  4
+                                                                                                                                                                                    },
+                                                                                                                                                                 "Blade Width":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  10
+                                                                                                                                                                                 },
+                                                                                                                                                                 "Color":  {
+                                                                                                                                                                               "showTitle":  null,
+                                                                                                                                                                               "showValue":  null,
+                                                                                                                                                                               "value":  ""
+                                                                                                                                                                           },
+                                                                                                                                                                 "Title Block Position":  {
+                                                                                                                                                                                              "showTitle":  null,
+                                                                                                                                                                                              "showValue":  null,
+                                                                                                                                                                                              "value":  "3"
+                                                                                                                                                                                          },
+                                                                                                                                                                 "Title Block":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  "1"
+                                                                                                                                                                                 },
+                                                                                                                                                                 "@Board Name":  {
+                                                                                                                                                                                     "showTitle":  null,
+                                                                                                                                                                                     "showValue":  null,
+                                                                                                                                                                                     "value":  "Board2"
+                                                                                                                                                                                 },
+                                                                                                                                                                 "ID":  {
+
+                                                                                                                                                                        }
+                                                                                                                                                             }
+                                                                                                                                      }
+                                                                                                                                  ],
+                                                                                                                         "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                                                         "parentBoardName":  "Board2"
+                                                                                                                     },
+                                                                                                       "pcb":  {
+                                                                                                                   "itemType":  "PCB",
+                                                                                                                   "name":  "PCB2",
+                                                                                                                   "uuid":  "96aba03cc9e5329c",
+                                                                                                                   "parentBoardName":  "Board2",
+                                                                                                                   "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                               },
+                                                                                                       "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "itemType":  "Panel",
+                                                                                                       "uuid":  "3bcbecdd48465673",
+                                                                                                       "name":  "Panel1",
+                                                                                                       "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                                   }
+                                                                                               ]
+                                                                                  },
+                                                                      "document":  {
+                                                                                       "documentType":  3,
+                                                                                       "uuid":  "96aba03cc9e5329c",
+                                                                                       "tabId":  "96aba03cc9e5329c@b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908",
+                                                                                       "parentProjectUuid":  "b0a0ef5e30ae2682728d975de2399923172162ee0fcadd1b21943b93946f0908"
+                                                                                   }
+                                                                  },
+                                                       "windowId":  "17732104-6cd3-4351-9f7a-602760720a6b"
+                                                   },
+                                      "error":  null
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-probe.json"
+                   },
+                   {
+                       "name":  "projectPresence",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "projectPath":  null,
+                                      "projectName":  "Wish2Care 005 Low Voltage Probe",
+                                      "expectedProjectPath":  "",
+                                      "expectedProjectName":  ""
+                                  },
+                       "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\bridge-probe.json"
+                   },
+                   {
+                       "name":  "bridgePatch",
+                       "status":  "pass",
+                       "ok":  true,
+                       "detail":  {
+                                      "path":  "C:\\Users\\17746\\.agents\\skills\\easyeda-api\\scripts\\bridge-server.mjs",
+                                      "expected":  "activeWindowId: activeEdaWindowId"
+                                  },
+                       "evidence":  "C:\\Users\\17746\\.agents\\skills\\easyeda-api\\scripts\\bridge-server.mjs"
+                   }
+               ],
+    "warnings":  [
+
+                 ],
+    "fatalErrors":  [
+
+                    ]
+}

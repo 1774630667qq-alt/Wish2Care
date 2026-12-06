@@ -1,0 +1,32 @@
+﻿{
+    "name":  "01-doctor",
+    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+    "arguments":  [
+                      "doctor"
+                  ],
+    "startedAt":  "2026-12-07T01:08:15.3434340+08:00",
+    "finishedAt":  "2026-12-07T01:08:17.6143385+08:00",
+    "started":  true,
+    "exitCode":  0,
+    "timedOut":  false,
+    "error":  null,
+    "parseError":  null,
+    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\01-doctor.stdout",
+    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\01-doctor.stderr",
+    "stdoutBytes":  174,
+    "stderrBytes":  0,
+    "response":  {
+                     "ok":  true,
+                     "value":  {
+                                   "endpoint":  "JLCEDAPro8c051334",
+                                   "connected":  true,
+                                   "bridgeVersion":  "4.1.126.e878aa07",
+                                   "versionMatch":  true,
+                                   "resultChannel":  true
+                               },
+                     "logs":  [
+
+                              ],
+                     "durationMs":  10
+                 }
+}

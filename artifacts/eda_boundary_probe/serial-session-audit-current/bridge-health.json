@@ -1,0 +1,29 @@
+﻿{
+    "generatedAt":  "2026-12-07T01:08:21.5865772+08:00",
+    "bridge":  {
+                   "port":  49620,
+                   "health":  {
+                                  "service":  "easyeda-bridge",
+                                  "status":  "ok",
+                                  "edaConnected":  true,
+                                  "edaWindowCount":  1,
+                                  "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
+                                  "pendingRequests":  0,
+                                  "timestamp":  1796576901534
+                              },
+                   "reused":  true,
+                   "processId":  null,
+                   "originProbe":  {
+                                       "statusCode":  403,
+                                       "guarded":  true,
+                                       "error":  "远程服务器返回错误: (403) 已禁止。"
+                                   },
+                   "restarted":  false
+               },
+    "node":  {
+                 "path":  "C:\\Program Files\\nodejs\\node.exe",
+                 "version":  "v24.22.1",
+                 "major":  24
+             },
+    "skillBridge":  "C:\\Users\\17746\\.agents\\skills\\easyeda-api\\scripts\\bridge-server.mjs"
+}

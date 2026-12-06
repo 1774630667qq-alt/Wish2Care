@@ -1,0 +1,37 @@
+﻿{
+    "name":  "03-session-list",
+    "file":  "E:\\lceda-pro\\lceda-pro.exe",
+    "arguments":  [
+                      "session",
+                      "list"
+                  ],
+    "startedAt":  "2026-12-07T01:08:19.5575957+08:00",
+    "finishedAt":  "2026-12-07T01:08:21.3557600+08:00",
+    "started":  true,
+    "exitCode":  0,
+    "timedOut":  false,
+    "error":  null,
+    "parseError":  null,
+    "stdoutPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\03-session-list.stdout",
+    "stderrPath":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\serial-session-audit-current\\03-session-list.stderr",
+    "stdoutBytes":  256,
+    "stderrBytes":  0,
+    "response":  {
+                     "ok":  true,
+                     "value":  [
+                                   {
+                                       "sessionId":  "a827d5fe-9aca-4f53-8d8a-63007e948156",
+                                       "renderId":  2,
+                                       "status":  "alive",
+                                       "headless":  false,
+                                       "origin":  "user",
+                                       "path":  null,
+                                       "title":  "Wish2Care 005 Low Voltage Probe | 嘉立创EDA(专业版) - V4.1.126"
+                                   }
+                               ],
+                     "logs":  [
+
+                              ],
+                     "durationMs":  0
+                 }
+}
