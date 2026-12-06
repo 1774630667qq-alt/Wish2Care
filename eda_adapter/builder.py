@@ -255,8 +255,8 @@ def baseline_spec(project_name: str = TEMPORARY_PROJECT_PREFIX) -> BoardBuildSpe
         PcbComponentSpec("U1", "reg_3v3", 28.0, 20.0),
         PcbComponentSpec("C1", "cap_10uf_basic", 23.0, 14.0),
         PcbComponentSpec("C2", "cap_100nf_basic", 23.0, 17.0),
-        PcbComponentSpec("C3", "cap_10uf_basic", 33.0, 14.0),
-        PcbComponentSpec("C4", "cap_100nf_basic", 33.0, 17.0),
+        PcbComponentSpec("C3", "cap_10uf_basic", 37.0, 10.0),
+        PcbComponentSpec("C4", "cap_100nf_basic", 37.0, 15.0),
         PcbComponentSpec("R3", "res_1k_basic", 43.0, 20.0),
         PcbComponentSpec("D1", "status_led", 50.0, 20.0),
     )
@@ -302,7 +302,7 @@ def incremental_spec(baseline: BoardBuildSpec) -> BoardBuildSpec:
         SchematicWireSpec("WATER_SENSE", ((420, 108), (410, 108), (410, 150), (415, 150))),
     )
     pcb_components = baseline.pcb_components + (
-        PcbComponentSpec("J2", "water_leak", 58.0, 30.0),
+        PcbComponentSpec("J2", "water_leak", 55.0, 30.0),
         PcbComponentSpec("R4", "res_1k_basic", 51.0, 30.0),
         PcbComponentSpec("C5", "cap_100nf_basic", 51.0, 34.0),
     )
@@ -430,7 +430,7 @@ const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.
 const pinIndex=new Map(); for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); if(!comp) throw new Error('placed component disappeared: '+ref); const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; for(const pin of pins){{ const key=ref+'|'+pin.pinNumber; if(!pinIndex.has(key)) pinIndex.set(key,[]); pinIndex.get(key).push({{...pin,ref}}); }} }}
 const endpointPins=(ref,number)=>{{ const pins=pinIndex.get(ref+'|'+number)||[]; if(pins.length)return pins; throw new Error('missing runtime pin '+ref+':'+number); }};
 const connectedIds=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) connectedIds.add(pin.primitiveId); }}
-if(!spec.incremental&&['schematic_wire','schematic_flags'].includes(spec.phase)){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
+if(['schematic_wire','schematic_flags'].includes(spec.phase)){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
 const cleanPoints=(values)=>{{ const out=[]; for(const point of values){{ const last=out[out.length-1]; if(!last||last[0]!==point[0]||last[1]!==point[1]) out.push(point); }} return out.flat(); }};
 const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:comp.getState_X(),y:comp.getState_Y()}}; }};
 const outwardStub=(pin)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-30,pin.y]; if(pin.x>center.x) return [pin.x+30,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-30]; return [pin.x,pin.y+30]; }};
