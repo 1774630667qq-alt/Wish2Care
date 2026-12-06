@@ -265,9 +265,60 @@ function Find-Bridge {
     return $null
 }
 
+function Get-BridgeOriginProbe {
+    param([Parameter(Mandatory = $true)][int]$Port)
+    try {
+        $response = Invoke-WebRequest -UseBasicParsing -Uri ("http://127.0.0.1:{0}/health" -f $Port) -Headers @{ Origin = 'http://invalid.example' } -TimeoutSec $BridgeTimeoutSeconds
+        return [ordered]@{ statusCode = [int]$response.StatusCode; guarded = ([int]$response.StatusCode -eq 403); error = $null }
+    } catch {
+        $statusCode = $null
+        try { $statusCode = [int]$_.Exception.Response.StatusCode.value__ } catch {}
+        return [ordered]@{ statusCode = $statusCode; guarded = ($statusCode -eq 403); error = $_.Exception.Message }
+    }
+}
+
+function Get-BridgeOwner {
+    param([Parameter(Mandatory = $true)][int]$Port)
+    try {
+        $connection = Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort $Port -State Listen -ErrorAction Stop | Select-Object -First 1
+        if ($null -eq $connection) { return $null }
+        $processId = [int]$connection.OwningProcess
+        $process = Get-CimInstance Win32_Process -Filter ("ProcessId = {0}" -f $processId) -ErrorAction Stop
+        return [ordered]@{ processId = $processId; commandLine = [string]$process.CommandLine; name = [string]$process.Name }
+    } catch { return $null }
+}
+
+function Stop-StaleBridge {
+    param([Parameter(Mandatory = $true)][int]$Port)
+    $owner = Get-BridgeOwner -Port $Port
+    if ($null -eq $owner) { throw "Bridge on port $Port failed Origin guard, but its process owner could not be resolved; refusing to stop an unknown process" }
+    if ([string]::IsNullOrWhiteSpace($owner.commandLine) -or $owner.commandLine -notmatch '(?i)bridge-server\.mjs') {
+        throw "Port $Port failed Origin guard and is owned by a process that is not bridge-server.mjs; refusing to stop PID $($owner.processId)"
+    }
+    Stop-Process -Id $owner.processId -Force -ErrorAction Stop
+    $deadline = [DateTimeOffset]::Now.AddSeconds(5)
+    do {
+        Start-Sleep -Milliseconds 200
+        $health = Invoke-HttpGet -Uri ("http://127.0.0.1:{0}/health" -f $Port)
+        if (-not $health.ok) { return $owner }
+    } while ([DateTimeOffset]::Now -lt $deadline)
+    throw "Stale Bridge PID $($owner.processId) did not release port $Port"
+}
+
 function Start-BridgeIfNeeded {
     $existing = Find-Bridge
-    if ($null -ne $existing) { return $existing }
+    if ($null -ne $existing) {
+        $originProbe = Get-BridgeOriginProbe -Port ([int]$existing.port)
+        if ($originProbe.guarded) {
+            $existing.originProbe = $originProbe
+            $existing.restarted = $false
+            return $existing
+        }
+        $owner = Stop-StaleBridge -Port ([int]$existing.port)
+        $existing.originProbeBeforeRestart = $originProbe
+        $existing.previousOwner = $owner
+        $existing.restarted = $true
+    }
     if ($NoStartBridge) {
         return [ordered]@{ port = $null; health = $null; reused = $false; processId = $null; error = 'Bridge not found and -NoStartBridge was specified' }
     }
@@ -295,6 +346,13 @@ function Start-BridgeIfNeeded {
         if ($null -ne $bridge) {
             $bridge.reused = $false
             $bridge.processId = $process.Id
+            $bridge.restarted = ($null -ne $existing -and (Get-PropertyValue $existing 'restarted') -eq $true)
+            $bridge.previousOwner = if ($null -eq $existing) { $null } else { Get-PropertyValue $existing 'previousOwner' }
+            $bridge.originProbe = Get-BridgeOriginProbe -Port ([int]$bridge.port)
+            if (-not $bridge.originProbe.guarded) {
+                try { if (-not $process.HasExited) { $process.Kill() } } catch {}
+                return [ordered]@{ port = $null; health = $null; reused = $false; processId = $process.Id; restarted = $bridge.restarted; error = 'Bridge started but invalid Origin was not rejected with HTTP 403'; originProbe = $bridge.originProbe }
+            }
             return $bridge
         }
     } while ([DateTimeOffset]::Now -lt $deadline)
@@ -338,6 +396,7 @@ $windows = [ordered]@{ windows = @(); activeWindowId = $null; count = 0 }
 $windowsResponse = $null
 $selection = $null
 $bridgeProbe = $null
+$bridgeOriginProbe = $null
 $projectPath = $null
 $projectName = $null
 $targetWindow = $WindowId
@@ -389,6 +448,7 @@ try {
     $bridge = Start-BridgeIfNeeded
     $bridgePort = Get-PropertyValue $bridge 'port'
     $bridgeHealth = Get-PropertyValue $bridge 'health'
+    $bridgeOriginProbe = Get-PropertyValue $bridge 'originProbe'
     Save-Json -Path (Join-Path $OutputDir 'bridge-health.json') -Value ([ordered]@{
         generatedAt = [DateTimeOffset]::Now.ToString('o')
         bridge = $bridge
@@ -400,6 +460,9 @@ try {
     $bridgeServiceStatus = if ($bridgeServiceOk) { 'pass' } elseif ($bridgeRequired) { 'fail' } else { 'warn' }
     $checks += New-Check -Name 'bridgeService' -Status $bridgeServiceStatus -Detail $bridge -Evidence (Join-Path $OutputDir 'bridge-health.json')
     if (-not $bridgeServiceOk -and -not $bridgeRequired) { $warnings += 'Bridge service is unavailable; CLI-only checks passed, but EDA operations are not ready.' }
+    $originGuardStatus = if ($bridgeServiceOk -and $bridgeOriginProbe -and (ConvertTo-Boolean (Get-PropertyValue $bridgeOriginProbe 'guarded'))) { 'pass' } elseif ($bridgeServiceOk -or $bridgeRequired) { 'fail' } else { 'warn' }
+    $checks += New-Check -Name 'bridgeOriginGuard' -Status $originGuardStatus -Detail $bridgeOriginProbe -Evidence (Join-Path $OutputDir 'bridge-health.json')
+    if ($originGuardStatus -eq 'warn') { $warnings += 'Bridge Origin guard was not exercised because the Bridge service is unavailable.' }
     $nodeStatus = if ($null -ne $nodeMajor -and $nodeMajor -ge 18) { 'pass' } elseif ($bridgeRequired) { 'fail' } else { 'warn' }
     $checks += New-Check -Name 'nodeRuntime' -Status $nodeStatus -Detail ([ordered]@{ path = if ($null -eq $nodeCommand) { $null } else { $nodeCommand.Source }; version = $nodeVersionText; major = $nodeMajor; minimum = 18 }) -Evidence (Join-Path $OutputDir 'bridge-health.json')
 
