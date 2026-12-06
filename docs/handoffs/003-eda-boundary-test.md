@@ -7,7 +7,7 @@
 - 最后更新：`2026-12-06 16:00 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）
 - 下一阶段接手者/Agent：EDA 工程生成 Agent
-- 关联 Commit / PR：`2be4ba0`（已推送 `origin/main`）
+- 关联 Commit / PR：`3bb2d9b`（本次工具优化；基础边界验证 `2be4ba0`；已推送 `origin/main`）
 
 ## 1. 本阶段目标
 
