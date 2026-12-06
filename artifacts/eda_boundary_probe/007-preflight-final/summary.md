@@ -1,7 +1,7 @@
 ﻿# Wish2Care EDA preflight
 
-- Run: `20261206-234713-151`
-- Generated: `2026-12-06T23:47:21.4578983+08:00`
+- Run: `20261206-235940-011`
+- Generated: `2026-12-06T23:59:45.7185593+08:00`
 - Result: **PASS**
 - CLI: `E:\lceda-pro\lceda-pro.exe` (4.1.126)
 - Bridge port: `49620`
@@ -11,10 +11,10 @@
 | Check | Status | Detail |
 |---|---|---|
 | cliVersion | pass | {"actual":"4.1.126","expected":"4.1.126"} |
-| cliDoctor | pass | {"ok":true,"value":{"endpoint":"JLCEDAPro8c051334","connected":true,"bridgeVersion":"4.1.126.e878aa07","versionMatch":true,"resultChannel":true},"logs":[],"durationMs":4} |
+| cliDoctor | pass | {"ok":true,"value":{"endpoint":"JLCEDAPro8c051334","connected":true,"bridgeVersion":"4.1.126.e878aa07","versionMatch":true,"resultChannel":true},"logs":[],"durationMs":8} |
 | cliModeQuery | pass | {"ok":true,"value":{"mode":"OFFLINE"},"logs":[],"durationMs":0} |
 | cliSessionList | pass | {"ok":true,"value":[{"sessionId":"a827d5fe-9aca-4f53-8d8a-63007e948156","renderId":2,"status":"alive","headless":false,"origin":"user","path":null,"title":"Wish2Care 005 Low Voltage Probe \| 嘉立创EDA(专业版) - V4.1.126"}],"logs":[],"durationMs":0} |
-| bridgeService | pass | {"port":49620,"health":{"service":"easyeda-bridge","status":"ok","edaConnected":true,"edaWindowCount":1,"activeWindowId":"17732104-6cd3-4351-9f7a-602760720a6b","pendingRequests":0,"timestamp":1796572040985},"reused":true,"processId":null,"originProbe":{"statusCode":403,"guarded":true,"error":"远程服务器返回错误: (403) 已禁止。"},"restarted":false} |
+| bridgeService | pass | {"port":49620,"health":{"service":"easyeda-bridge","status":"ok","edaConnected":true,"edaWindowCount":1,"activeWindowId":"17732104-6cd3-4351-9f7a-602760720a6b","pendingRequests":0,"timestamp":1796572785563},"reused":true,"processId":null,"originProbe":{"statusCode":403,"guarded":true,"error":"远程服务器返回错误: (403) 已禁止。"},"restarted":false} |
 | bridgeOriginGuard | pass | {"statusCode":403,"guarded":true,"error":"远程服务器返回错误: (403) 已禁止。"} |
 | nodeRuntime | pass | {"path":"C:\\Program Files\\nodejs\\node.exe","version":"v24.22.1","major":24,"minimum":18} |
 | bridgeWindow | pass | {"requestedWindowId":"","selectedWindowId":"17732104-6cd3-4351-9f7a-602760720a6b","windows":{"windows":[{"windowId":"17732104-6cd3-4351-9f7a-602760720a6b","connected":true,"active":true}],"activeWindowId":"17732104-6cd3-4351-9f7a-602760720a6b","count":1}} |

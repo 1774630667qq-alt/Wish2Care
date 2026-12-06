@@ -1,7 +1,7 @@
 ﻿{
     "schema":  "wish2care.eda-preflight/v1",
-    "runId":  "20261206-234713-151",
-    "generatedAt":  "2026-12-06T23:47:21.4578983+08:00",
+    "runId":  "20261206-235940-011",
+    "generatedAt":  "2026-12-06T23:59:45.7185593+08:00",
     "repository":  "E:\\Wish2Care",
     "inputs":  {
                    "cliPath":  "E:\\lceda-pro\\lceda-pro.exe",
@@ -54,7 +54,7 @@
                                   "edaWindowCount":  1,
                                   "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
                                   "pendingRequests":  0,
-                                  "timestamp":  1796572040985
+                                  "timestamp":  1796572785563
                               },
                    "windows":  {
                                    "windows":  [
@@ -508,7 +508,7 @@
                                       "logs":  [
 
                                                ],
-                                      "durationMs":  4
+                                      "durationMs":  8
                                   },
                        "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\007-preflight-final\\01-doctor.json"
                    },
@@ -565,7 +565,7 @@
                                                      "edaWindowCount":  1,
                                                      "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
                                                      "pendingRequests":  0,
-                                                     "timestamp":  1796572040985
+                                                     "timestamp":  1796572785563
                                                  },
                                       "reused":  true,
                                       "processId":  null,

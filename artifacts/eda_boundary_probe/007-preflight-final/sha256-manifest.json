@@ -1,16 +1,18 @@
 ﻿{
     "schema":  "wish2care.sha256-manifest/v1",
-    "generatedAt":  "2026-12-06T23:47:23.9671694+08:00",
+    "generatedAt":  "2026-12-06T23:59:46.7188248+08:00",
     "repository":  "E:\\Wish2Care",
-    "gitCommit":  "6d1f058ee8d11613f1d9aaa34d393fc14b9f0e1f",
+    "gitCommit":  "e54681b57affb8bc000b2d273330018ad02de868",
     "gitDirty":  true,
     "gitStatus":  [
-                      " M eda_adapter/bridge.py",
-                      "?? artifacts/eda_boundary_probe/007-builder-and-eco/",
-                      "?? artifacts/eda_boundary_probe/007-preflight-final/",
-                      "?? eda_adapter/build_demo.py",
-                      "?? eda_adapter/builder.py",
-                      "?? tests/test_builder.py"
+                      " M artifacts/eda_boundary_probe/007-preflight-final/01-doctor.json",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/01-doctor.stdout",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/02-mode-query.json",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/03-session-list.json",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/bridge-health.json",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/summary.json",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/summary.md",
+                      " M artifacts/eda_boundary_probe/007-preflight-final/transcript.json"
                   ],
     "cli":  {
                 "path":  "E:\\lceda-pro\\lceda-pro.exe",
@@ -25,7 +27,7 @@
                   {
                       "path":  "01-doctor.json",
                       "bytes":  1220,
-                      "sha256":  "f0d94a1b081dc016bde92496863cff894d2818cdfb8dc0d99872ac811e040b71"
+                      "sha256":  "9d9e69a0b225181f97df0b6aba54c33d062a2cc337e62fa2826355411f093788"
                   },
                   {
                       "path":  "01-doctor.stderr",
@@ -35,12 +37,12 @@
                   {
                       "path":  "01-doctor.stdout",
                       "bytes":  178,
-                      "sha256":  "4c7c9523658aee90ca1c4eb4a3a929cd3fa3f3fb8a50f550efa09db8e3facabd"
+                      "sha256":  "1c0f913450cb3c9a4a21226424b302393e5bc9a1f51f72818a96dadff8c85818"
                   },
                   {
                       "path":  "02-mode-query.json",
                       "bytes":  998,
-                      "sha256":  "59efae04104cad75ef79563cf411757b5830745a300916bcf3bef5a63dfb5da6"
+                      "sha256":  "f4d7d9355092fe5308fa06080687420da4bedfd8137a536e724607860dac2467"
                   },
                   {
                       "path":  "02-mode-query.stderr",
@@ -55,7 +57,7 @@
                   {
                       "path":  "03-session-list.json",
                       "bytes":  1533,
-                      "sha256":  "b33badbf968f8e1f445c73e5ff68fb0ebdfb944bc8037da4f859011f0a0daa17"
+                      "sha256":  "dd89b57fd8336b34309e60a270ea674492321b0a1a0b764e84be7b47a68a4651"
                   },
                   {
                       "path":  "03-session-list.stderr",
@@ -70,7 +72,7 @@
                   {
                       "path":  "bridge-health.json",
                       "bytes":  1336,
-                      "sha256":  "034fcb9fd5cad8df707af920a7c9dd75ee1271469fd7a153a1d275e0b730aac4"
+                      "sha256":  "6b6e2565c138c9c1c5bba81b6e434eac6f185b56f0a15344021dd42e5f68121d"
                   },
                   {
                       "path":  "bridge-probe.json",
@@ -90,17 +92,17 @@
                   {
                       "path":  "summary.json",
                       "bytes":  153824,
-                      "sha256":  "e0c7ce2853d03bd3200078682030df24cbf4edfc19a5024ea7c98332c6b5a196"
+                      "sha256":  "bbb439bb1ab146be948e7ff305a97cb6d2ff5a496c95595c15e55db2b2fc1762"
                   },
                   {
                       "path":  "summary.md",
                       "bytes":  8482,
-                      "sha256":  "0f91a9e91f4cba381017acd0e09450053f8e01db112ef7547136bbbcd9215811"
+                      "sha256":  "0961a46a87ffec4d47ed38a39cef2d2f1a537ffce1832899c15f1bc641a55563"
                   },
                   {
                       "path":  "transcript.json",
                       "bytes":  157828,
-                      "sha256":  "8ca946faa303d50930b72871c2b53cf1e2fa798c3a4a4f7d1d600698e687368b"
+                      "sha256":  "cbcc3cfc847aaf42ae6f1ef14b2fb2941a3e649ec3fa840b24bbeb488b576ee1"
                   }
               ]
 }

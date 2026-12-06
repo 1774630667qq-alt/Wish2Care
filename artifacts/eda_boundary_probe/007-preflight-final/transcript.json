@@ -1,7 +1,7 @@
 ﻿{
     "schema":  "wish2care.eda-preflight-transcript/v1",
-    "runId":  "20261206-234713-151",
-    "generatedAt":  "2026-12-06T23:47:23.1579563+08:00",
+    "runId":  "20261206-235940-011",
+    "generatedAt":  "2026-12-06T23:59:46.3589163+08:00",
     "cli":  [
                 {
                     "name":  "01-doctor",
@@ -9,8 +9,8 @@
                     "arguments":  [
                                       "doctor"
                                   ],
-                    "startedAt":  "2026-12-06T23:47:13.4430990+08:00",
-                    "finishedAt":  "2026-12-06T23:47:15.5671253+08:00",
+                    "startedAt":  "2026-12-06T23:59:40.1951224+08:00",
+                    "finishedAt":  "2026-12-06T23:59:42.1351373+08:00",
                     "started":  true,
                     "exitCode":  0,
                     "timedOut":  false,
@@ -32,7 +32,7 @@
                                      "logs":  [
 
                                               ],
-                                     "durationMs":  4
+                                     "durationMs":  8
                                  }
                 },
                 {
@@ -42,8 +42,8 @@
                                       "mode",
                                       "query"
                                   ],
-                    "startedAt":  "2026-12-06T23:47:15.6023880+08:00",
-                    "finishedAt":  "2026-12-06T23:47:18.1693765+08:00",
+                    "startedAt":  "2026-12-06T23:59:42.1705530+08:00",
+                    "finishedAt":  "2026-12-06T23:59:43.7603351+08:00",
                     "started":  true,
                     "exitCode":  0,
                     "timedOut":  false,
@@ -71,8 +71,8 @@
                                       "session",
                                       "list"
                                   ],
-                    "startedAt":  "2026-12-06T23:47:18.1793679+08:00",
-                    "finishedAt":  "2026-12-06T23:47:20.6896174+08:00",
+                    "startedAt":  "2026-12-06T23:59:43.7663743+08:00",
+                    "finishedAt":  "2026-12-06T23:59:45.4059676+08:00",
                     "started":  true,
                     "exitCode":  0,
                     "timedOut":  false,
@@ -112,7 +112,7 @@
                                                  "edaWindowCount":  1,
                                                  "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
                                                  "pendingRequests":  0,
-                                                 "timestamp":  1796572040985
+                                                 "timestamp":  1796572785563
                                              },
                                   "reused":  true,
                                   "processId":  null,
@@ -572,7 +572,7 @@
                                       "logs":  [
 
                                                ],
-                                      "durationMs":  4
+                                      "durationMs":  8
                                   },
                        "evidence":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\007-preflight-final\\01-doctor.json"
                    },
@@ -629,7 +629,7 @@
                                                      "edaWindowCount":  1,
                                                      "activeWindowId":  "17732104-6cd3-4351-9f7a-602760720a6b",
                                                      "pendingRequests":  0,
-                                                     "timestamp":  1796572040985
+                                                     "timestamp":  1796572785563
                                                  },
                                       "reused":  true,
                                       "processId":  null,
