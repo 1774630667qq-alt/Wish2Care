@@ -46,6 +46,30 @@ CATALOG = {
         "lcsc_id": "C21190", "package": "R0603", "library_class": "Basic Part", "rated_voltage": "50V",
         "rated_current_ma": None, "datasheet": None, "selection_status": "exact-offline-library-match",
     },
+    "res_4k7_basic": {
+        "name": "4.7kΩ 0603 Basic Part", "kind": "passive", "cost_rmb": 0.2, "voltage": "3.3V", "power_ma": 1,
+        "lcsc_id": "C23162", "package": "R0603", "library_class": "Basic Part", "rated_voltage": "50V",
+        "rated_current_ma": None, "datasheet": None, "selection_status": "exact-offline-library-match",
+        "role": "digital_input_pullup",
+    },
+    "res_10k_basic": {
+        "name": "10kΩ 0603 Basic Part", "kind": "passive", "cost_rmb": 0.2, "voltage": "3.3V", "power_ma": 1,
+        "lcsc_id": "C25804", "package": "R0603", "library_class": "Basic Part", "rated_voltage": "50V",
+        "rated_current_ma": None, "datasheet": None, "selection_status": "exact-offline-library-match",
+        "role": "mosfet_gate_resistor",
+    },
+    "nmos_2n7002": {
+        "name": "2N7002", "kind": "transistor", "cost_rmb": 0.5, "voltage": "60V", "power_ma": 500,
+        "lcsc_id": "C8545", "package": "SOT-23-3", "library_class": "Basic Part",
+        "rated_voltage": "60V drain-source maximum", "rated_current_ma": 115,
+        "datasheet": None, "selection_status": "exact-offline-library-match", "role": "low_side_load_switch",
+    },
+    "diode_1n4148w": {
+        "name": "1N4148W", "kind": "diode", "cost_rmb": 0.2, "voltage": "100V", "power_ma": 150,
+        "lcsc_id": "C81598", "package": "SOD-123F", "library_class": "Basic Part",
+        "rated_voltage": "100V reverse voltage", "rated_current_ma": 150,
+        "datasheet": None, "selection_status": "exact-offline-library-match", "role": "flyback_protection",
+    },
     "cap_100nf_basic": {
         "name": "100nF 50V 0603 Basic Part", "kind": "passive", "cost_rmb": 0.2, "voltage": "50V", "power_ma": 0,
         "lcsc_id": "C14663", "package": "C0603", "library_class": "Basic Part", "rated_voltage": "50V",
