@@ -220,8 +220,15 @@ def run(args: argparse.Namespace) -> int:
         if not step_a_open.get("projectUuid") or not step_a_open.get("board"):
             raise BridgeError(f"Step A PCB open returned no project/board: {step_a_open_response}")
         stage_label = "step-a-pcb-import"
+        step_a_import_start_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_import_start")
+        )
+        step_a_import_start = step_a_import_start_response.get("result") or {}
+        if not step_a_import_start.get("projectUuid") or not step_a_import_start.get("board"):
+            raise BridgeError(f"Step A PCB import did not start: {step_a_import_start_response}")
+        time.sleep(5)
         step_a_import_response = session.execute(
-            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_import")
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_import_wait")
         )
         step_a_import = step_a_import_response.get("result") or {}
         if not step_a_import.get("projectUuid") or not step_a_import.get("board"):
@@ -278,8 +285,15 @@ def run(args: argparse.Namespace) -> int:
         if not step_b_open.get("board"):
             raise BridgeError(f"Step B PCB open returned no board: {step_b_open_response}")
         stage_label = "step-b-pcb-import"
+        step_b_import_start_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_import_start")
+        )
+        step_b_import_start = step_b_import_start_response.get("result") or {}
+        if not step_b_import_start.get("board"):
+            raise BridgeError(f"Step B PCB import did not start: {step_b_import_start_response}")
+        time.sleep(5)
         step_b_import_response = session.execute(
-            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_import")
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_import_wait")
         )
         step_b_import = step_b_import_response.get("result") or {}
         if not step_b_import.get("board"):
