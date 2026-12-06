@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .planner import plan_wish
+from .providers.matrix import run_provider_matrix
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -34,11 +35,19 @@ def main() -> int:
     plan_parser = sub.add_parser("plan", help="Generate a deterministic plan from a JSON wish DSL")
     plan_parser.add_argument("input", type=Path)
     plan_parser.add_argument("--output", "-o", type=Path)
+    matrix_parser = sub.add_parser("provider-matrix", help="Run one safe smoke input across configured OpenAI-compatible provider slots")
+    matrix_parser.add_argument("--config", type=Path, default=Path("config/provider-matrix.json"))
+    matrix_parser.add_argument("--input", type=Path, default=Path("tests/cases/provider_smoke.json"))
+    matrix_parser.add_argument("--output", "-o", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
         _write_plan(plan, args.output)
         return 0 if plan["validation"]["status"] != "blocked" else 2
+    if args.command == "provider-matrix":
+        result = run_provider_matrix(args.config, args.input, output_path=args.output)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if all(item["status"] in {"disabled", "pass"} for item in result["results"]) else 2
     return 1
 
 

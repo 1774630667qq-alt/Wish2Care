@@ -1,0 +1,8 @@
+{
+  "task": "provider_compatibility_smoke",
+  "input": {
+    "request": "Return a JSON object with the field ok=true.",
+    "locale": "zh-CN",
+    "safety": "No hardware action is requested."
+  }
+}

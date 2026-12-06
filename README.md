@@ -6,16 +6,17 @@ Wish2Care 是一个面向“许愿式硬件开发”的 AI Agent 项目。第一
 
 ## 当前状态
 
-当前版本是 **v0.1 项目骨架**，已经包含：
+当前版本是 **v0.1 工具链加固阶段**，已经包含：
 
 - 愿望 DSL（JSON）输入格式；
 - 确定性的需求和器件规划器；
 - 基础 BOM、成本估算和照护工作流输出；
 - 锁定约束和高风险能力检查；
 - 示例输入和自动化单元测试结构；
-- 嘉立创 EDA 适配器和固件目录占位。
+- 嘉立创 EDA CLI/Bridge 边界探针、PowerShell 5.1 兼容层和受控 `eda_adapter`；
+- 配置驱动的模型路由、OpenAI-Compatible Provider 接口和脱敏运行记录。
 
-尚未接入嘉立创 EDA CLI，也尚未生成真实 `.eprj3` 工程。接入工具前会先固定 DSL、组件目录和验收规则。
+当前仍未生成正式 `CareNode-Mini` `.eprj3` 工程；所有写入实验必须使用临时副本，并由 ERC/DRC、制造文件和 Gemini 4 独立审查放行。
 
 ## 快速开始
 
@@ -52,6 +53,18 @@ docs/                      设计和验收文档
 artifacts/                 本地生成物，不提交生成缓存
 ```
 
+## 目标验收表（中文初稿）
+
+| 编号 | 目标 | 当前证据 | 状态 |
+|---|---|---|---|
+| A1 | 愿望 DSL 生成可审阅计划 | `tests/cases/night_care.json`、规划器输出 | 已通过 |
+| A2 | 高危执行器硬阻断 | `high_risk_request.json` 返回退出码 2 | 已通过 |
+| A3 | 增量改版保留锁定板框/逻辑电压 | `revision_of` Diff 与篡改阻断测试 | 已通过 |
+| A4 | PowerShell 5.1 边界探针 | `tools/eda_boundary/*.ps1` 兼容实现 | 待 Gemini 复跑 |
+| A5 | 精确 LCSC 器件绑定 | `catalog.py` + `getByLcscIds()` 证据 | 精确 C 编号已留证，待 Gemini 数据手册复核 |
+| A6 | 非空原理图/PCB、ERC/DRC、制造文件和 PNG | 临时探针工程证据 | 待 EDA 实机闭环 |
+| A7 | 多厂商模型兼容运行记录 | `provider-matrix` 同一输入和脱敏 JSONL | 离线矩阵已通过，待端点实测 |
+
 ## 后续里程碑
 
 1. 完善需求 DSL 和器件目录；
@@ -65,6 +78,8 @@ artifacts/                 本地生成物，不提交生成缓存
 
 本仓库从赛事期间的新项目开始，持续记录设计决策、代码变更、测试结果和硬件验证。提交参赛材料时会补充中文验收表、模型版本、运行命令和演示视频。
 
+赛事标签：`#嘉立创EDA AI生态热身赛`
+
 ## License
 
 MIT
@@ -75,9 +90,9 @@ MIT
 
 - 路由配置：`config/model-routing.yaml`
 - 路由和权限检查：`wish2care/model_router.py`
-- Provider 占位接口：`wish2care/providers/`
+- Provider 与运行记录：`wish2care/providers/`
 - 工作流说明：`docs/workflow.md`
 - 交接模板：`docs/handoff-template.md`
-- 当前交接：`docs/handoffs/001-model-routing-scaffold.md`
+- 当前交接：`docs/handoffs/005-toolchain-hardening-and-eda-adapter.md`
 
-每完成一个阶段，都要创建或更新交接文档，写清已完成内容、验证证据、待审核问题和下一位接手者。Provider 当前默认 fail closed，不会自动联网。
+每完成一个阶段，都要创建或更新交接文档，写清已完成内容、验证证据、待审核问题和下一位接手者。Provider 当前默认 fail closed，只有显式设置网络模式和环境变量后才会联网。

@@ -107,7 +107,7 @@ PowerShell 直接捕获该 GUI 子系统程序的标准输出会得到空结果�
 | 检查与导出 | 空白 DRC、BOM、网表 | 接口可用，空白通过不代表非空设计正确 | `document-and-checks.json`、`SCH_Manufacture_*.json`、`PCB_Manufacture_*.json` |
 | 格式校验 | 有效 `.esch2/.epcb2` 与非法输入 | 结构级校验可用；顶层 `ok=true` 时仍需查看 `value.ok` | `validate-*.json` |
 | 离线器件库 | 已知 C 编号查询 | `getByLcscIds` 可用 | `device-by-lcsc.json` |
-| 离线器件搜索 | `batchSearchDevices`、库列表 | 当前离线模式不支持批量搜索，库列表为空 | `LIB_Device_batchSearch.json`、`libraries-list.json` |
+| 离线器件搜索 | `batchSearchDevices`、`lib_Device.search()`、库列表 | 当前离线模式下批量搜索和库列表可能不可用，但 `lib_Device.search(keyword)` 可返回候选；搜索结果不能按首条直接选型 | `LIB_Device_batchSearch.json`、`LIB_Device_search.json`、`libraries-list.json` |
 | 文件系统 | 项目路径、目录遍历、读取和保存 | 受项目路径白名单约束 | `library-and-files.json`、`SYS_FileSystem_paths.json` |
 
 ## 明确的使用边界
@@ -122,7 +122,7 @@ PowerShell 直接捕获该 GUI 子系统程序的标准输出会得到空结果�
 ### 当前已发现的限制
 
 - `createBoard()` 创建的关联 Schematic/PCB 不一定随 `deleteBoard()` 级联删除。必须记录关联 UUID，删除 Board 后回读工程树并显式清理残留。
-- 全离线模式下 `batchSearchDevices()` 返回 `UNSUPPORTED`，`getAllLibrariesList()` 返回空列表。自动选型只能使用已知 C 编号、本地快照或经用户确认切换到半离线/在线模式。
+- 全离线模式下 `batchSearchDevices()` 可能返回 `UNSUPPORTED`，`getAllLibrariesList()` 可能为空。`lib_Device.search(keyword)` 仍可用于发现候选，但会发生型号偏移，例如搜索 `ESP32-S3-WROOM-1` 的首条结果可能是 `ESP32-WROOM-32 (C82899)`。生产绑定必须使用经过复核的精确 C 编号调用 `getByLcscIds()`，并校验名称、封装和库分类，禁止直接使用 `search()[0]`。
 - `format validate` 只做结构、字段和引用检查，不能代替 ERC、DRC、功耗、热、绝缘和制造审核。
 - 当前验证只覆盖空白工程和简单图元，尚未证明真实多器件网络、原理图到 PCB 同步、Gerber、坐标、STEP、在线库存价格或模型 MCP 调用可用。
 - `PATH` 中仍可见 3.2.214 旧客户端。复测必须显式指定 `E:\lceda-pro\lceda-pro.exe`，不要混用两个版本的 bridge 或文档。

@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, asdict
 from typing import Any
+import json
+from pathlib import Path
 import re
 
 from .catalog import BASE_COMPONENTS, CAPABILITY_COMPONENTS, CATALOG
@@ -53,11 +55,72 @@ def normalize_wish(raw: dict[str, Any]) -> dict[str, Any]:
     return wish
 
 
-def plan_wish(raw: dict[str, Any]) -> dict[str, Any]:
+def _locked_values(document: dict[str, Any]) -> dict[str, Any]:
+    locked = document.get("locked_constraints")
+    if isinstance(locked, dict):
+        return dict(locked)
+    locked = document.get("locked")
+    return dict(locked) if isinstance(locked, dict) else {}
+
+
+def _resolve_baseline(reference: Any) -> tuple[dict[str, Any] | None, str | None]:
+    """Load a local baseline without making network calls.
+
+    ``revision_of`` may be an inline plan, a JSON path, or a case name. The
+    case-name lookup is intentionally limited to repository-local fixtures so
+    an LLM cannot cause an arbitrary file read.
+    """
+    if isinstance(reference, dict):
+        return reference, "inline"
+    if not isinstance(reference, str) or not reference.strip():
+        return None, None
+    value = reference.strip()
+    candidates = []
+    path = Path(value)
+    if path.suffix.lower() == ".json":
+        candidates.append(path)
+    else:
+        candidates.extend((Path("tests/cases") / f"{value}.json", Path("artifacts/generated") / value / "plan.json"))
+    for candidate in candidates:
+        try:
+            resolved = candidate.resolve()
+            if not resolved.is_file() or len(resolved.parts) < 2:
+                continue
+            if not ("tests" in resolved.parts or "artifacts" in resolved.parts):
+                continue
+            return json.loads(resolved.read_text(encoding="utf-8")), str(resolved)
+        except (OSError, json.JSONDecodeError):
+            continue
+    return None, value
+
+
+def _component_diff(baseline: dict[str, Any], current_ids: list[str]) -> dict[str, Any]:
+    base_items = {item.get("id"): item for item in baseline.get("components", []) if isinstance(item, dict) and item.get("id")}
+    current_items = {cid: dict(CATALOG[cid], id=cid) for cid in current_ids}
+    added = sorted(set(current_items) - set(base_items))
+    removed = sorted(set(base_items) - set(current_items))
+    changed = []
+    for cid in sorted(set(current_items) & set(base_items)):
+        before = {k: v for k, v in base_items[cid].items() if k != "id"}
+        after = {k: v for k, v in current_items[cid].items() if k != "id"}
+        if before != after:
+            changed.append({"id": cid, "before": before, "after": after})
+    return {"added": added, "removed": removed, "changed": changed}
+
+
+def plan_wish(raw: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, Any]:
     wish = normalize_wish(raw)
     constraints = wish["constraints"]
     capabilities = list(dict.fromkeys(wish["capabilities"]))
     issues: list[Issue] = []
+
+    baseline_reference = wish.get("revision_of")
+    resolved_baseline = baseline
+    resolved_reference = "argument" if baseline is not None else None
+    if resolved_baseline is None and baseline_reference is not None:
+        resolved_baseline, resolved_reference = _resolve_baseline(baseline_reference)
+        if resolved_baseline is None:
+            issues.append(Issue("error", "baseline_not_found", f"Cannot load revision baseline: {baseline_reference}"))
 
     component_ids = list(BASE_COMPONENTS)
     unknown = []
@@ -116,6 +179,21 @@ def plan_wish(raw: dict[str, Any]) -> dict[str, Any]:
         item["id"] = cid
         components.append(item)
 
+    locked_constraints = dict(wish.get("locked", {}))
+    revision = None
+    if resolved_baseline is not None:
+        baseline_locked = _locked_values(resolved_baseline)
+        for key, expected in baseline_locked.items():
+            actual = locked_constraints.get(key)
+            if actual != expected:
+                issues.append(Issue("error", "locked_constraint_changed", f"Revision cannot change locked constraint '{key}': expected {expected!r}, got {actual!r}."))
+                locked_constraints[key] = expected
+        revision = {
+            "revision_of": baseline_reference,
+            "baseline_reference": resolved_reference,
+            "diff": _component_diff(resolved_baseline, component_ids),
+        }
+
     status = "blocked" if any(i.level == "error" for i in issues) else "ready_for_review"
     return {
         "schema": "wish2care.plan/v0.1",
@@ -125,7 +203,8 @@ def plan_wish(raw: dict[str, Any]) -> dict[str, Any]:
         "requirements": requirements,
         "components": components,
         "estimated_cost_rmb": round(total_cost, 2),
-        "locked_constraints": wish.get("locked", {}),
+        "locked_constraints": locked_constraints,
+        "revision": revision,
         "workflows": workflows,
         "validation": {"status": status, "issues": [i.to_dict() for i in issues]},
         "next_steps": ["Review the plan", "Generate or update the EDA project", "Run ERC/DRC and hardware tests"],

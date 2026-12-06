@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "description": "Named OpenAI-compatible compatibility slots. Endpoints and keys are local environment variables.",
+  "providers": [
+    {"id": "openai", "name": "OpenAI", "model_env": "WISH2CARE_PROVIDER_OPENAI_MODEL", "base_url_env": "WISH2CARE_PROVIDER_OPENAI_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_OPENAI_API_KEY", "default_model": "gpt-4.1"},
+    {"id": "azure_openai", "name": "Azure OpenAI", "model_env": "WISH2CARE_PROVIDER_AZURE_OPENAI_MODEL", "base_url_env": "WISH2CARE_PROVIDER_AZURE_OPENAI_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_AZURE_OPENAI_API_KEY", "default_model": "gpt-4.1"},
+    {"id": "anthropic_gateway", "name": "Anthropic gateway", "model_env": "WISH2CARE_PROVIDER_ANTHROPIC_MODEL", "base_url_env": "WISH2CARE_PROVIDER_ANTHROPIC_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_ANTHROPIC_API_KEY", "default_model": "claude"},
+    {"id": "google_gemini", "name": "Google Gemini gateway", "model_env": "WISH2CARE_PROVIDER_GOOGLE_MODEL", "base_url_env": "WISH2CARE_PROVIDER_GOOGLE_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_GOOGLE_API_KEY", "default_model": "gemini-2.5-pro"},
+    {"id": "deepseek", "name": "DeepSeek", "model_env": "WISH2CARE_PROVIDER_DEEPSEEK_MODEL", "base_url_env": "WISH2CARE_PROVIDER_DEEPSEEK_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_DEEPSEEK_API_KEY", "default_model": "deepseek-chat"},
+    {"id": "qwen", "name": "通义千问", "model_env": "WISH2CARE_PROVIDER_QWEN_MODEL", "base_url_env": "WISH2CARE_PROVIDER_QWEN_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_QWEN_API_KEY", "default_model": "qwen-plus"},
+    {"id": "zhipu", "name": "智谱", "model_env": "WISH2CARE_PROVIDER_ZHIPU_MODEL", "base_url_env": "WISH2CARE_PROVIDER_ZHIPU_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_ZHIPU_API_KEY", "default_model": "glm-4-plus"},
+    {"id": "moonshot", "name": "Moonshot", "model_env": "WISH2CARE_PROVIDER_MOONSHOT_MODEL", "base_url_env": "WISH2CARE_PROVIDER_MOONSHOT_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_MOONSHOT_API_KEY", "default_model": "moonshot-v1-8k"},
+    {"id": "minimax", "name": "MiniMax", "model_env": "WISH2CARE_PROVIDER_MINIMAX_MODEL", "base_url_env": "WISH2CARE_PROVIDER_MINIMAX_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_MINIMAX_API_KEY", "default_model": "MiniMax-Text-01"},
+    {"id": "doubao", "name": "豆包", "model_env": "WISH2CARE_PROVIDER_DOUBAO_MODEL", "base_url_env": "WISH2CARE_PROVIDER_DOUBAO_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_DOUBAO_API_KEY", "default_model": "doubao-1-5-pro-32k"},
+    {"id": "baichuan", "name": "百川", "model_env": "WISH2CARE_PROVIDER_BAICHUAN_MODEL", "base_url_env": "WISH2CARE_PROVIDER_BAICHUAN_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_BAICHUAN_API_KEY", "default_model": "Baichuan4"},
+    {"id": "siliconflow", "name": "SiliconFlow", "model_env": "WISH2CARE_PROVIDER_SILICONFLOW_MODEL", "base_url_env": "WISH2CARE_PROVIDER_SILICONFLOW_BASE_URL", "api_key_env": "WISH2CARE_PROVIDER_SILICONFLOW_API_KEY", "default_model": "deepseek-ai/DeepSeek-V3"}
+  ]
+}
