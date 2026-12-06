@@ -103,7 +103,8 @@ def _close_owned_project(project_file: Path | None, project_prefix: str | None =
 
 
 def _open_and_select_project(session: EdaSession, project_uuid: str, project_file: Path) -> dict[str, Any]:
-    if "carenode-mini" in str(project_file).lower() or "care_node_mini" in str(project_file).lower():
+    normalized_path = "".join(char for char in str(project_file).lower() if char.isalnum())
+    if "carenodemini" in normalized_path and "staging" not in normalized_path:
         raise BridgeError("formal CareNode-Mini path rejected")
     subprocess.Popen(
         ["E:\\lceda-pro\\lceda-pro.exe", "open", "--path", str(project_file)],
