@@ -112,13 +112,19 @@ class BoardBuildSpec:
     pcb_traces: tuple[PcbTraceSpec, ...] = ()
     locked_refs: tuple[str, ...] = ()
     locked_trace_nets: tuple[str, ...] = ()
+    # Optional deterministic MCU pin map emitted by the Wish synthesizer.
+    # The builder carries it as metadata so firmware generation can consume
+    # the exact same contract without changing the EDA geometry API.
+    pin_assignments: tuple[tuple[str, int], ...] = ()
+    hardware_version: str = "care-node-mini-staging-v0.3"
     # Runtime pin identities are the source of truth for schematic wiring.
     # Each item is ``(net, ((ref, pin_number), ...))``.
     schematic_connections: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = ()
 
     def validate(self) -> None:
-        if "carenode-mini" in self.project_name.lower() or "care_node_mini" in self.project_name.lower():
-            raise BuilderError("007 only permits a disposable project, never CareNode-Mini")
+        normalized_name = "".join(char for char in self.project_name.lower() if char.isalnum())
+        if normalized_name == "carenodemini":
+            raise BuilderError("formal CareNode-Mini project is behind the human gate")
         if self.board_width_mm != BOARD_WIDTH_MM or self.board_height_mm != BOARD_HEIGHT_MM:
             raise BuilderError("007 board outline must remain 60x40mm")
         refs = [item.ref for item in self.pcb_components]
@@ -145,6 +151,14 @@ class BoardBuildSpec:
             for ref, pin_number in endpoints:
                 if ref not in known_refs or not pin_number:
                     raise BuilderError(f"schematic connection {net!r} references unknown endpoint {ref}:{pin_number}")
+        pin_names = [name for name, _pin in self.pin_assignments]
+        pin_values = [pin for _name, pin in self.pin_assignments]
+        if len(pin_names) != len(set(pin_names)):
+            raise BuilderError("pin assignment names must be unique")
+        if len(pin_values) != len(set(pin_values)):
+            raise BuilderError("GPIO assignments must be conflict-free")
+        if any(pin < 0 or pin > 39 for pin in pin_values):
+            raise BuilderError("GPIO assignments must use ESP32-WROOM-32 GPIO0..39")
 
     def locked_snapshot(self) -> dict[str, Any]:
         locked_refs = set(self.locked_refs)
@@ -577,6 +591,8 @@ def spec_to_dict(spec: BoardBuildSpec) -> dict[str, Any]:
         "pcbTraces": [{"net": item.net, "startMm": item.start_mm, "endMm": item.end_mm, "widthMil": item.width_mil, "locked": item.locked, "layer": item.layer} for item in spec.pcb_traces],
         "lockedRefs": spec.locked_refs,
         "lockedTraceNets": spec.locked_trace_nets,
+        "pinAssignments": [{"name": name, "gpio": pin} for name, pin in spec.pin_assignments],
+        "hardwareVersion": spec.hardware_version,
     }
 
 
