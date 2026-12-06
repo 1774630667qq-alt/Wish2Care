@@ -1,0 +1,26 @@
+{
+    "schema":  "wish2care.sha256-manifest/v1",
+    "generatedAt":  "2026-12-06T17:20:48.8905280+08:00",
+    "repository":  "E:\\Wish2Care",
+    "gitCommit":  "07a8a17130a48b1a61107f1ef4ed8ffb88c71811",
+    "gitDirty":  false,
+    "gitStatus":  [
+
+                  ],
+    "cli":  {
+                "path":  "E:\\lceda-pro\\lceda-pro.exe",
+                "available":  true,
+                "productVersion":  "4.1.126",
+                "fileVersion":  "4.1.126",
+                "length":  222989936,
+                "sha256":  "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4"
+            },
+    "evidenceRoot":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\gemini-audit-20261206",
+    "files":  [
+                  {
+                      "path":  "audit-evidence.json",
+                      "bytes":  2967,
+                      "sha256":  "ba88992a8bf4a47ee52f1ec9c08bc0cd4eeb943d717f90e86bed6c1c6e689815"
+                  }
+              ]
+}

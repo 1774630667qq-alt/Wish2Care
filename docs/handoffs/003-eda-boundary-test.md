@@ -2,11 +2,11 @@
 
 - 文档编号：`003`
 - 阶段名称：EDA 工具工程边界验证
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-06 12:00 Asia/Shanghai`
-- 最后更新：`2026-12-06 16:00 Asia/Shanghai`
+- 最后更新：`2026-12-06 17:20 Asia/Shanghai`
 - 当前负责人：Codex（项目主控）
-- 下一阶段接手者/Agent：EDA 工程生成 Agent
+- 下一阶段接手者/Agent：Gemini 4（独立审查已完成，见 `docs/handoffs/004-gemini-boundary-and-completeness-audit.md`）-> Codex（`005` 工具链加固与适配器开发）
 - 关联 Commit / PR：`3bb2d9b`、`3ebde76`（本次工具优化及交接更新；基础边界验证 `2be4ba0`；已推送 `origin/main`）
 
 ## 1. 本阶段目标
@@ -125,4 +125,4 @@ Source 写入返回成功只代表进入队列。依赖磁盘时使用 `waitForP
 - [x] 未提交 API Key 或敏感数据；
 - [x] 工程残留已清理；
 - [x] 用户知道哪些能力已经验证、哪些仍未验证；
-- [ ] 用户审核并决定是否开始正式 EDA 工程生成。
+- [x] 用户审核并决定是否开始正式 EDA 工程生成（已由 Gemini 4 审查并经用户拍板：暂不创建正式 CareNode-Mini 工程，先按 `004-gemini-boundary-and-completeness-audit.md` 完成工具链修复与 `eda_adapter` 探针闭环）。

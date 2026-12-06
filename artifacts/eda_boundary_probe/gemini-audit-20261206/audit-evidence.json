@@ -1,0 +1,67 @@
+{
+  "schema": "wish2care.gemini-audit-evidence/v1",
+  "generatedAt": "2026-12-06T17:19:30+08:00",
+  "auditor": "Gemini 4 (Read-Only & Boundary Compliance Reviewer)",
+  "baselineCommit": "07a8a17130a48b1a61107f1ef4ed8ffb88c71811",
+  "formalProjectTouched": false,
+  "environmentChecks": {
+    "defaultWindowsPowerShell": "5.1.26100.10068",
+    "pwshOnPath": false,
+    "ps51ProcessStartInfoArgumentListExists": false,
+    "ps51PathGetRelativePathExists": false,
+    "pythonVersion": "3.12.10",
+    "pytestInstalled": false,
+    "nodeVersion": "v24.22.1",
+    "pathLcedaProCollision": "E:\\Programs\\lceda-pro\\lceda-pro.exe"
+  },
+  "liveCliAndBridgeReadonlyProbes": {
+    "auditedCliPath": "E:\\lceda-pro\\lceda-pro.exe",
+    "auditedCliVersion": "4.1.126",
+    "doctor": {
+      "ok": true,
+      "connected": true,
+      "bridgeVersion": "4.1.126.e878aa07",
+      "versionMatch": true,
+      "resultChannel": true
+    },
+    "mode": "OFFLINE",
+    "bridgePort": 49620,
+    "bridgeService": "easyeda-bridge",
+    "connectedWindowCount": 2,
+    "activeWindowId": "1da4ce5e-4a3d-4630-a275-3011152cff1c",
+    "activeWindowOpenProject": null,
+    "offlineSearchVerification": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "libDeviceSearch100nFCount": 10,
+      "libDeviceSearchEsp32S3Count": 10,
+      "libDeviceSearchEsp32S3FirstHitWarning": "First hit returned ESP32-WROOM-32 (C82899); exact LCSC C-ID binding via getByLcscIds is mandatory in catalog.py",
+      "libDeviceSearchSht40Count": 8,
+      "conclusion": "lib_Device.search(keyword) and getSystemLibraryUuid() work in OFFLINE mode; only batchSearchDevices is unsupported"
+    },
+    "stage4RequiredApisVerifiedInDocApi": [
+      "SCH_SourcePrimitiveComponent.addNetFlag",
+      "SCH_SourcePrimitiveWire",
+      "SCH_PrimitiveWire",
+      "SCH_Document.autoRouting",
+      "SCH_Document.renderRegion",
+      "SCH_ManufactureData.getPngFile",
+      "SCH_Drc",
+      "PCB_Document.importChanges",
+      "PCB_Document.beginCommandGroup",
+      "PCB_Document.commitCommandGroup",
+      "PCB_Document.rollbackCommandGroup",
+      "PCB_Drc.check",
+      "PCB_ManufactureData.getGerberFile",
+      "PCB_ManufactureData.getPickAndPlaceFile",
+      "PCB_ManufactureData.getBomFile",
+      "PCB_ManufactureData.get3DFile",
+      "DMT_EditorControl.getCurrentRenderedAreaImage",
+      "PCB_RayTracerEngine.exportImage"
+    ]
+  },
+  "userApprovedDecisions": {
+    "executionOwnership": "GPT (Codex) implements fixes and eda_adapter; Gemini 4 performs post-fix independent audit and datasheet/PNG visual review",
+    "edaLibraryMode": "Keep OFFLINE mode; bind exact LCSC C-numbers in wish2care/catalog.py + use lib_Device.search() as discovery aid + Gemini datasheet verification",
+    "modelRoutingEvolution": "Preserve role write-guards while upgrading wish2care/providers/ to an OpenAI-Compatible + native multi-vendor adapter base to benchmark 10+ model vendors on the unified test suite"
+  }
+}
