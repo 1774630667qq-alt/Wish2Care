@@ -1,14 +1,11 @@
 ﻿{
     "schema":  "wish2care.sha256-manifest/v1",
-    "generatedAt":  "2026-12-06T20:08:51.9153043+08:00",
+    "generatedAt":  "2026-12-06T20:10:57.4862164+08:00",
     "repository":  "E:\\Wish2Care",
-    "gitCommit":  "6e54853cb8e4f7700a75ccabb7e1b849d53912bc",
-    "gitDirty":  true,
+    "gitCommit":  "2add38485b98cb3874e7e7565172dc306c5b3ec1",
+    "gitDirty":  false,
     "gitStatus":  [
-                      " M README.md",
-                      " M docs/handoffs/005-toolchain-hardening-and-eda-adapter.md",
-                      " M eda_adapter/README.md",
-                      "?? artifacts/eda_boundary_probe/005-toolchain-hardening/"
+
                   ],
     "cli":  {
                 "path":  "E:\\lceda-pro\\lceda-pro.exe",
