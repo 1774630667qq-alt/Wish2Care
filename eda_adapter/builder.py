@@ -350,9 +350,12 @@ def build_stage_script(
     create_project: bool = False,
     project_uuid: str | None = None,
     incremental_from: BoardBuildSpec | None = None,
+    phase: str = "full",
 ) -> str:
     """Emit a Bridge script that performs one guarded stage on a temp project."""
     spec.validate()
+    if phase not in {"full", "schematic", "pcb", "create"}:
+        raise BuilderError(f"unsupported builder phase: {phase}")
     if incremental_from is not None:
         incremental_from.validate()
         if spec.project_name != incremental_from.project_name or spec.board_name != incremental_from.board_name:
@@ -393,7 +396,7 @@ def build_stage_script(
             connection_groups.append({"net": net, "endpoints": [[ref, pin] for ref, pin in endpoints]})
     expected_pcb_components = len(spec.pcb_components)
     return f"""
-const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs)})};
+const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase})};
 if(spec.projectName.toLowerCase().includes('carenode-mini')||spec.projectName.toLowerCase().includes('care_node_mini')) throw new Error('formal CareNode-Mini project is forbidden');
 let projectUuid=spec.projectUuid;
 if(spec.createProject){{ const teams=await eda.dmt_Team.getAllTeamsInfo(); const teamUuid=teams?.[0]?.uuid; if(!teamUuid) throw new Error('no local project team available'); const stamp=Date.now().toString(); projectUuid=await eda.dmt_Project.createProject(spec.projectName+' '+stamp,'wish2care-008-m1-builder-fixed-'+stamp,teamUuid); if(!projectUuid) throw new Error('createProject failed'); return {{projectUuid,created:true}}; }}
@@ -408,10 +411,13 @@ if(!board?.schematic?.page?.[0]||!board?.pcb){{ const refreshed=await eda.dmt_Pr
 if(!board) throw new Error('temporary board not found: '+JSON.stringify(boards));
 const page=(board.schematic?.page||[])[0]; const pcb=board.pcb;
 if(!page||!pcb) throw new Error('temporary board documents not found: '+JSON.stringify(board));
+if(spec.phase==='create') return {{projectUuid,board,created:false}};
+let placed=[]; let schematicDrc=null;
+if(spec.phase!=='pcb'){{
 const pageTab=await eda.dmt_EditorControl.openDocument(page.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pageTab,60000)) throw new Error('schematic not ready');
 const sysLib=await eda.lib_LibrariesList.getSystemLibraryUuid(); const devices={{}};
 for(const id of spec.deviceIds){{ const found=await eda.lib_Device.getByLcscIds(id); if(!found) throw new Error('LCSC device not found: '+id); devices[id]={{...found,libraryUuid:found.libraryUuid||sysLib}}; }}
-const placed=[]; const existingComponents=await eda.sch_PrimitiveComponent.getAll();
+const existingComponents=await eda.sch_PrimitiveComponent.getAll();
 for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); let comp=old; if(!comp){{ try{{ comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],c.x,c.y,'',c.rotation,false,true,true); }}catch(error){{ throw new Error('component '+c.ref+' create failed: '+error.message); }} }} if(!comp) throw new Error('failed to place '+c.ref); try{{ const updated=await eda.sch_PrimitiveComponent.modify(comp.getState_PrimitiveId(),{{x:c.x,y:c.y,rotation:c.rotation,designator:c.ref,addIntoBom:true,addIntoPcb:true}}); if(updated) comp=updated; }}catch(error){{ throw new Error('component '+c.ref+' properties failed: '+error.message); }} placed.push({{ref:c.ref,id:comp.getState_PrimitiveId()}}); }}
 await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
 const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.getAll()){{ const ref=c.getState_Designator(); if(ref) componentByRef.set(ref,c); }}
@@ -424,7 +430,9 @@ const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:c
 const outwardStub=(pin)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-30,pin.y]; if(pin.x>center.x) return [pin.x+30,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-30]; return [pin.x,pin.y+30]; }};
 for(let groupIndex=0;groupIndex<spec.connections.length;groupIndex++){{ const group=spec.connections[groupIndex]; const identification=group.net==='GND'?'Ground':(['VBUS','3V3'].includes(group.net)?'Power':null); const pins=[]; for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) pins.push(pin); if(identification){{ for(const pin of pins){{ try{{ const flag=await eda.sch_PrimitiveComponent.createNetFlag(identification,group.net,pin.x,pin.y); if(!flag) throw new Error('returned empty'); }}catch(error){{ throw new Error('net flag '+group.net+' failed: '+error.message); }} }} }} else {{ for(const pin of pins){{ const stub=outwardStub(pin); try{{ const wire=await eda.sch_PrimitiveWire.create([pin.x,pin.y,stub[0],stub[1]],group.net); if(!wire) throw new Error('wire returned empty'); const port=await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,stub[0],stub[1],0,false); if(!port) throw new Error('port returned empty'); }}catch(error){{ throw new Error('signal stub '+group.net+' failed: '+error.message); }} }} }} }}
 await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
-const schematicDrc=await eda.sch_Drc.check(true,false,true);
+schematicDrc=await eda.sch_Drc.check(true,false,true);
+}}
+if(spec.phase==='schematic') return {{projectUuid,board,placed,schematicDrc}};
 const pcbTab=await eda.dmt_EditorControl.openDocument(pcb.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pcbTab,60000)) throw new Error('PCB not ready');
 const imported=await eda.pcb_Document.importChanges(board.schematic.uuid,true); if(!imported) throw new Error('PCB importChanges returned false'); await new Promise(r=>setTimeout(r,1500));
 const group=await eda.pcb_Document.beginCommandGroup('wish2care-007-builder'); if(!group?.groupId) throw new Error('PCB command group was not created');
@@ -433,7 +441,7 @@ const outline=eda.pcb_MathPolygon.createPolygon(['L',0,0,spec.boardWidthMil,0,sp
 const layerEnum=globalThis.EPCB_LayerId||{{}}; const pcbLayers=await eda.pcb_Layer.getAllLayers(); const topLayer=layerEnum.TOP??pcbLayers.find(item=>item.name==='Top Layer')?.id; const outlineLayer=layerEnum.BOARD_OUTLINE??pcbLayers.find(item=>item.name==='Board Outline Layer')?.id; if(topLayer==null||outlineLayer==null) throw new Error('PCB layer enum is unavailable');
 if((await eda.pcb_PrimitivePolyline.getAll('',outlineLayer)).length===0) await eda.pcb_PrimitivePolyline.create('',outlineLayer,outline,0,true);
 const stageRefs=new Set(spec.newRefs); const padGroups={{}}; for(const c of await eda.pcb_PrimitiveComponent.getAll()){{ const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId())||[]; for(const pad of pins){{ const net=pad.getState_Net(); if(!net) continue; if(!padGroups[net]) padGroups[net]=[]; padGroups[net].push({{x:pad.getState_X(),y:pad.getState_Y(),id:pad.getState_PrimitiveId(),ref:c.getState_Designator(),number:pad.getState_PadNumber()}}); }} }}
-const routedBefore=new Set((await eda.pcb_PrimitiveLine.getAll()).map(line=>line.getState_PrimitiveId())); const routeNets=Object.keys(padGroups).filter(net=>padGroups[net].length>1); const addPadTrack=async(net,a,b,locked)=>{{ const width=['VBUS','3V3'].includes(net)?24:10; const midX=Math.round((a.x+b.x)/2); const segments=a.x===b.x||a.y===b.y?[[a.x,a.y,b.x,b.y]]:[[a.x,a.y,midX,a.y],[midX,a.y,midX,b.y],[midX,b.y,b.x,b.y]]; for(const segment of segments){{ if(segment[0]===segment[2]&&segment[1]===segment[3]) continue; const line=await eda.pcb_PrimitiveLine.create(net,topLayer,segment[0],segment[1],segment[2],segment[3],width,locked); if(!line) throw new Error('failed to create pad-driven track '+net); }} }}; for(const net of routeNets){{ const pads=padGroups[net].slice().sort((a,b)=>a.x-b.x||a.y-b.y); for(let index=1;index<pads.length;index++) await addPadTrack(net,pads[index-1],pads[index],!spec.incremental); }}
+const stageNets=new Set(Object.keys(padGroups).filter(net=>padGroups[net].some(pad=>stageRefs.has(pad.ref)))); const routedBefore=new Set((await eda.pcb_PrimitiveLine.getAll()).map(line=>line.getState_PrimitiveId())); const routeNets=Object.keys(padGroups).filter(net=>padGroups[net].length>1&&(!spec.incremental||stageNets.has(net))); const addPadTrack=async(net,a,b,locked)=>{{ const width=['VBUS','3V3'].includes(net)?24:10; const midX=Math.round((a.x+b.x)/2); const segments=a.x===b.x||a.y===b.y?[[a.x,a.y,b.x,b.y]]:[[a.x,a.y,midX,a.y],[midX,a.y,midX,b.y],[midX,b.y,b.x,b.y]]; for(const segment of segments){{ if(segment[0]===segment[2]&&segment[1]===segment[3]) continue; const line=await eda.pcb_PrimitiveLine.create(net,topLayer,segment[0],segment[1],segment[2],segment[3],width,locked); if(!line) throw new Error('failed to create pad-driven track '+net); }} }}; for(const net of routeNets){{ let pads=padGroups[net].slice().filter(pad=>!spec.incremental||stageRefs.has(pad.ref)).sort((a,b)=>a.x-b.x||a.y-b.y); if(spec.incremental){{ const existing=padGroups[net].filter(pad=>!stageRefs.has(pad.ref)); for(const pad of pads){{ const nearest=existing.slice().sort((a,b)=>((a.x-pad.x)**2+(a.y-pad.y)**2)-((b.x-pad.x)**2+(b.y-pad.y)**2))[0]; if(nearest&&!pads.some(item=>item.id===nearest.id)) pads.push(nearest); }} }} for(let index=1;index<pads.length;index++) await addPadTrack(net,pads[index-1],pads[index],!spec.incremental); }}
 await new Promise(r=>setTimeout(r,1200)); const linesAfter=await eda.pcb_PrimitiveLine.getAll(); for(const line of linesAfter){{ const isNew=!routedBefore.has(line.getState_PrimitiveId()); const asyncLine=line.toAsync(); const width=['VBUS','3V3'].includes(line.getState_Net())?24:10; asyncLine.setState_LineWidth(width); if(!spec.incremental||!isNew) asyncLine.setState_PrimitiveLock(true); await asyncLine.done(); }}
 await eda.pcb_Document.commitCommandGroup(group.groupId); }}catch(error){{ try{{ await eda.pcb_Document.rollbackCommandGroup(group.groupId); }}catch(_rollbackError){{}} throw error; }}
 await eda.pcb_Document.save(); await new Promise(r=>setTimeout(r,1000));

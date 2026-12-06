@@ -176,21 +176,39 @@ def run(args: argparse.Namespace) -> int:
             created = {"projectUuid": project_connection["project"]["uuid"], "reused": True}
         else:
             created_at = time.time()
-            create_response = session.execute(build_stage_script(baseline, create_project=True))
+            create_response = session.execute(build_stage_script(baseline, create_project=True, phase="create"))
             created = create_response.get("result") or {}
             if not created.get("projectUuid"):
                 raise BridgeError(f"Step A project creation returned no UUID: {create_response}")
             project_file = _find_project_file(team_root, baseline.project_name, created_at)
             project_connection = _open_and_select_project(session, created["projectUuid"], project_file)
-        step_a_response = session.execute(build_stage_script(baseline, project_uuid=created["projectUuid"]))
-        step_a = step_a_response.get("result") or {}
-        if not step_a.get("projectUuid") or not step_a.get("board"):
-            raise BridgeError(f"Step A returned no project/board: {step_a_response}")
+        step_a_schematic_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="schematic")
+        )
+        step_a_schematic = step_a_schematic_response.get("result") or {}
+        if not step_a_schematic.get("projectUuid") or not step_a_schematic.get("board"):
+            raise BridgeError(f"Step A schematic phase returned no project/board: {step_a_schematic_response}")
+        step_a_pcb_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb")
+        )
+        step_a_pcb = step_a_pcb_response.get("result") or {}
+        if not step_a_pcb.get("projectUuid") or not step_a_pcb.get("board"):
+            raise BridgeError(f"Step A PCB phase returned no project/board: {step_a_pcb_response}")
+        step_a = {**step_a_pcb, "placed": step_a_schematic.get("placed", []), "schematicDrc": step_a_schematic.get("schematicDrc")}
         exports_a = export_stage(session, output / "step_a", "Wish2Care007_StepA", step_a["board"])
-        step_b_response = session.execute(build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline))
-        step_b = step_b_response.get("result") or {}
-        if not step_b.get("board"):
-            raise BridgeError(f"Step B returned no board: {step_b_response}")
+        step_b_schematic_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="schematic")
+        )
+        step_b_schematic = step_b_schematic_response.get("result") or {}
+        if not step_b_schematic.get("board"):
+            raise BridgeError(f"Step B schematic phase returned no board: {step_b_schematic_response}")
+        step_b_pcb_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb")
+        )
+        step_b_pcb = step_b_pcb_response.get("result") or {}
+        if not step_b_pcb.get("board"):
+            raise BridgeError(f"Step B PCB phase returned no board: {step_b_pcb_response}")
+        step_b = {**step_b_pcb, "placed": step_b_schematic.get("placed", []), "schematicDrc": step_b_schematic.get("schematicDrc")}
         exports_b = export_stage(session, output / "step_b", "Wish2Care007_StepB", step_b["board"])
         locked_delta_spec = compare_locked_layout(baseline, incremental)
         locked_delta_api = 0
