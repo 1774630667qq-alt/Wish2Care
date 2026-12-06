@@ -354,7 +354,7 @@ def build_stage_script(
 ) -> str:
     """Emit a Bridge script that performs one guarded stage on a temp project."""
     spec.validate()
-    if phase not in {"full", "schematic", "pcb", "pcb_import", "pcb_prepare", "pcb_place", "pcb_route", "create"}:
+    if phase not in {"full", "schematic", "pcb", "pcb_open", "pcb_import", "pcb_prepare", "pcb_place", "pcb_route", "create"}:
         raise BuilderError(f"unsupported builder phase: {phase}")
     if incremental_from is not None:
         incremental_from.validate()
@@ -433,7 +433,8 @@ await eda.sch_Document.save(); await new Promise(r=>setTimeout(r,1200));
 schematicDrc=await eda.sch_Drc.check(true,false,true);
 }}
 if(spec.phase==='schematic') return {{projectUuid,board,placed,schematicDrc}};
-const pcbTab=await eda.dmt_EditorControl.openDocument(pcb.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pcbTab,60000)) throw new Error('PCB not ready');
+let pcbTab=null; if(!['pcb_import','pcb_place','pcb_route'].includes(spec.phase)){{ pcbTab=await eda.dmt_EditorControl.openDocument(pcb.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(pcbTab,60000)) throw new Error('PCB not ready'); }}
+if(spec.phase==='pcb_open') return {{projectUuid,board,placed,schematicDrc,imported:false,pcbDrc:null,pcbState:null,routing:{{success:false,mode:'opened'}}}};
 if(spec.phase==='pcb_route'){{
 const layerEnum=globalThis.EPCB_LayerId||{{}}; const pcbLayers=await eda.pcb_Layer.getAllLayers(); const topLayer=layerEnum.TOP??pcbLayers.find(item=>item.name==='Top Layer')?.id; const outlineLayer=layerEnum.BOARD_OUTLINE??pcbLayers.find(item=>item.name==='Board Outline Layer')?.id; if(topLayer==null||outlineLayer==null) throw new Error('PCB layer enum is unavailable');
 const stageRefs=new Set(spec.newRefs); const padGroups={{}}; for(const c of await eda.pcb_PrimitiveComponent.getAll()){{ const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId())||[]; for(const pad of pins){{ const net=pad.getState_Net(); if(!net) continue; if(!padGroups[net]) padGroups[net]=[]; padGroups[net].push({{x:pad.getState_X(),y:pad.getState_Y(),id:pad.getState_PrimitiveId(),ref:c.getState_Designator(),number:pad.getState_PadNumber()}}); }} }}
