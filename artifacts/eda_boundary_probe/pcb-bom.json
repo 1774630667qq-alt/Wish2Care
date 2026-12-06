@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"query":"getBomFile","total":2,"matches":[{"name":"PCB_ManufactureData","comment":"PCB & 封装 / 生产资料类","visibility":"public","matchedMethods":["getBomFile"]},{"name":"SCH_ManufactureData","comment":"原理图 & 符号 / 生产资料类","visibility":"public","matchedMethods":["getBomFile"]}]},"logs":[],"durationMs":5161}

@@ -1,0 +1,51 @@
+﻿{
+    "generatedAt":  "2026-12-06T13:07:14.2958093+08:00",
+    "cli":  "E:\\lceda-pro\\lceda-pro.exe",
+    "outputDir":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\readonly-rerun-validation",
+    "checks":  [
+                   {
+                       "name":  "01-help",
+                       "topLevelOk":  null,
+                       "businessOk":  null
+                   },
+                   {
+                       "name":  "02-doctor",
+                       "topLevelOk":  true,
+                       "businessOk":  null
+                   },
+                   {
+                       "name":  "03-mode-query",
+                       "topLevelOk":  true,
+                       "businessOk":  null
+                   },
+                   {
+                       "name":  "04-session-list",
+                       "topLevelOk":  true,
+                       "businessOk":  null
+                   },
+                   {
+                       "name":  "05-api-search",
+                       "topLevelOk":  true,
+                       "businessOk":  null
+                   },
+                   {
+                       "name":  "06-format-search",
+                       "topLevelOk":  true,
+                       "businessOk":  null
+                   },
+                   {
+                       "name":  "07-valid-format",
+                       "topLevelOk":  true,
+                       "businessOk":  true
+                   },
+                   {
+                       "name":  "08-invalid-format",
+                       "topLevelOk":  true,
+                       "businessOk":  false
+                   }
+               ],
+    "interpretation":  [
+                           "valid format: topLevelOk=true and businessOk=true",
+                           "invalid format: topLevelOk=true and businessOk=false"
+                       ]
+}

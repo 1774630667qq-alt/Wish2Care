@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"query":"getAllNetsName","total":1,"matches":[{"name":"PCB_Net","comment":"PCB & 封装 / 网络类","visibility":"public","matchedMethods":["getAllNetsName"]}]},"logs":[],"durationMs":5438}

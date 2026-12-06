@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"query":"getCurrentDocumentInfo","total":1,"matches":[{"name":"DMT_SelectControl","comment":"文档树 / 选择控制类","visibility":"public","matchedMethods":["getCurrentDocumentInfo"]}]},"logs":[],"durationMs":5777}

@@ -1,0 +1,81 @@
+# EasyEDA 工程边界工具
+
+本目录记录当前设备上中国版嘉立创EDA（英文产品名为 EasyEDA）的 CLI/API 能力边界，并提供不修改正式项目的只读复测入口。
+
+## 固定环境
+
+- 客户端：`E:\lceda-pro\lceda-pro.exe`
+- 版本：嘉立创EDA 4.1.126（构建 `4.1.126.e878aa07`）
+- 当前模式：`OFFLINE`
+- 临时测试工程：`C:\Users\17746\Documents\LCEDA-Pro\projects\Wish2Care CLI Probe 20261206`
+- 测试工程 UUID：`aa25600712b76c9ba07f7151428bdafe82cfd10ee3cc04711a46aeebedc6214d`
+- 证据目录：`artifacts/eda_boundary_probe/`
+
+PowerShell 直接捕获该 GUI 子系统程序的标准输出会得到空结果。运行脚本使用 `Start-Process -Wait -RedirectStandardOutput`，并且所有命令都通过绝对路径调用 4.1.126。当前 `PATH` 中的 `E:\Programs\lceda-pro\lceda-pro.exe` 是 3.2.214，不能作为本阶段的验证客户端。
+
+## 运行只读探针
+
+```powershell
+.\tools\eda_boundary\run-readonly-probe.ps1
+```
+
+默认输出到 `artifacts/eda_boundary_probe/readonly-rerun-<时间戳>/`。可以显式指定客户端和输出目录：
+
+```powershell
+.\tools\eda_boundary\run-readonly-probe.ps1 `
+  -CliPath 'E:\lceda-pro\lceda-pro.exe' `
+  -OutputDir 'artifacts/eda_boundary_probe/readonly-rerun-manual'
+```
+
+脚本只执行帮助、诊断、模式查询、会话列表、API/格式文档搜索和格式验证。它不会打开、写入、保存或删除 EDA 工程，也不会关闭用户会话。
+
+生成复跑证据后，可以用下面的命令为每个文件和客户端生成 SHA-256 清单：
+
+```powershell
+.\tools\eda_boundary\collect-manifest.ps1 `
+  -EvidenceDir 'artifacts/eda_boundary_probe/readonly-rerun-validation'
+```
+
+## 边界矩阵
+
+| 层级 | 已验证能力 | 当前结论 | 证据 |
+|---|---|---|---|
+| CLI | `--help`、`doctor`、`mode query`、headless `open`、`session list/close` | 4.1.126 可用，必须检查 JSON envelope | `commands.md`、只读复测目录 |
+| 文档发现 | `doc api`、`doc format`、精确签名查询 | 可发现当前版本签名，不能沿用旧示例 | `DMT_*.json`、`SCH_*.json`、`PCB_*.json` |
+| 工程树 | Project、Board、Schematic、Page、PCB、Panel 的读取 | 可读 | `current-project-tree.json` |
+| 文档生命周期 | 创建、打开、就绪等待、删除 | standalone 文档可用；Board 删除可能留下关联游离文档 | `create-delete-docs.json`、`cleanup-orphans.json` |
+| 原理图 Source | 放置器件、读取器件和引脚几何、删除、落盘等待 | 可用；写入后要区分磁盘落盘和画布一致性 | `source-write-remove.json`、`SCH_Source*.json` |
+| PCB 基础图元 | 通孔创建、读取、保存、删除 | 可用；真实元件、焊盘、网络、走线仍未验证 | `pcb-write-save-remove.json` |
+| 检查与导出 | 空白 DRC、BOM、网表 | 接口可用，空白通过不代表非空设计正确 | `document-and-checks.json`、`SCH_Manufacture_*.json`、`PCB_Manufacture_*.json` |
+| 格式校验 | 有效 `.esch2/.epcb2` 与非法输入 | 结构级校验可用；顶层 `ok=true` 时仍需查看 `value.ok` | `validate-*.json` |
+| 离线器件库 | 已知 C 编号查询 | `getByLcscIds` 可用 | `device-by-lcsc.json` |
+| 离线器件搜索 | `batchSearchDevices`、库列表 | 当前离线模式不支持批量搜索，库列表为空 | `LIB_Device_batchSearch.json`、`libraries-list.json` |
+| 文件系统 | 项目路径、目录遍历、读取和保存 | 受项目路径白名单约束 | `library-and-files.json`、`SYS_FileSystem_paths.json` |
+
+## 明确的使用边界
+
+### 必须先做的状态检查
+
+1. 确认 `dmt_Project.getCurrentProjectInfo()` 返回目标工程。
+2. 用 `dmt_EditorControl.openDocument()` 打开目标页，并等待 `waitForDocumentReady()`。
+3. 用 `dmt_SelectControl.getCurrentDocumentInfo()` 确认当前文档类型与 API 域一致。
+4. Source 写入后需要 `waitForPersistReady()` 才能依赖磁盘文件，依赖网表、DRC 或画布时还要等待 `waitForAllDocsConsistent()`。
+
+### 当前已发现的限制
+
+- `createBoard()` 创建的关联 Schematic/PCB 不一定随 `deleteBoard()` 级联删除。必须记录关联 UUID，删除 Board 后回读工程树并显式清理残留。
+- 全离线模式下 `batchSearchDevices()` 返回 `UNSUPPORTED`，`getAllLibrariesList()` 返回空列表。自动选型只能使用已知 C 编号、本地快照或经用户确认切换到半离线/在线模式。
+- `format validate` 只做结构、字段和引用检查，不能代替 ERC、DRC、功耗、热、绝缘和制造审核。
+- 当前验证只覆盖空白工程和简单图元，尚未证明真实多器件网络、原理图到 PCB 同步、Gerber、坐标、STEP、在线库存价格或模型 MCP 调用可用。
+- `PATH` 中仍可见 3.2.214 旧客户端。复测必须显式指定 `E:\lceda-pro\lceda-pro.exe`，不要混用两个版本的 bridge 或文档。
+
+## 安全和回滚边界
+
+- 工具不自动接入燃气阀、市电开关、门锁、自动给药等执行器。
+- 尚未通过独立安全评审、器件级验证和人工批准的高风险动作必须被上层 Agent 阻止。
+- 正式工程生成前，应在副本中完成写入、落盘等待、重开、网表/BOM/DRC/渲染图回读和前后差异检查。
+- 一次成功的 API 返回只表示调用被接受。必须保存原始 JSON、检查文件存在性，并验证对象数量、网络和检查结果。
+
+## 下一阶段前置条件
+
+正式 EDA 工程开始前要完成用户审核，并新建 `docs/handoffs/004-eda-design-contract.md`。首个正式目标应限制为低风险的电源/传感器子板，继续保留当前临时工程作为回归夹具。

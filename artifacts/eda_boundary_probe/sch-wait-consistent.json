@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"query":"waitForAllDocsConsistent","total":4,"matches":[{"name":"ISCH_DocumentWaitForAllDocsConsistentDocDetail","comment":"文档一致性超时诊断条目","visibility":"public"},{"name":"ISCH_DocumentWaitForAllDocsConsistentParams","comment":"文档一致性等待参数","visibility":"public"},{"name":"ISCH_DocumentWaitForAllDocsConsistentResult","comment":"文档一致性等待结果","visibility":"public"},{"name":"SCH_Document","comment":"原理图 & 符号 / 文档操作类","visibility":"public","matchedMethods":["waitForAllDocsConsistent"]}]},"logs":[],"durationMs":5594}

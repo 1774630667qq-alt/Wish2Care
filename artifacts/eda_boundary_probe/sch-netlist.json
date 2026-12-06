@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"query":"getNetlistFile","total":2,"matches":[{"name":"PCB_ManufactureData","comment":"PCB & 封装 / 生产资料类","visibility":"public","matchedMethods":["getNetlistFile"]},{"name":"SCH_ManufactureData","comment":"原理图 & 符号 / 生产资料类","visibility":"public","matchedMethods":["getNetlistFile"]}]},"logs":[],"durationMs":3664}

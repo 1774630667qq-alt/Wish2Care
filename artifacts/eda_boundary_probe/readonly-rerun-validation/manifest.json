@@ -1,0 +1,97 @@
+﻿[
+    {
+        "Name":  "01-help.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533620339)\/"
+    },
+    {
+        "Name":  "01-help.stdout",
+        "Length":  3717,
+        "LastWriteTime":  "\/Date(1796533621612)\/"
+    },
+    {
+        "Name":  "02-doctor.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533621747)\/"
+    },
+    {
+        "Name":  "02-doctor.stdout",
+        "Length":  173,
+        "LastWriteTime":  "\/Date(1796533622960)\/"
+    },
+    {
+        "Name":  "03-mode-query.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533623081)\/"
+    },
+    {
+        "Name":  "03-mode-query.stdout",
+        "Length":  66,
+        "LastWriteTime":  "\/Date(1796533624232)\/"
+    },
+    {
+        "Name":  "04-session-list.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533624349)\/"
+    },
+    {
+        "Name":  "04-session-list.stdout",
+        "Length":  1342,
+        "LastWriteTime":  "\/Date(1796533625658)\/"
+    },
+    {
+        "Name":  "05-api-search.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533625751)\/"
+    },
+    {
+        "Name":  "05-api-search.stdout",
+        "Length":  211,
+        "LastWriteTime":  "\/Date(1796533627116)\/"
+    },
+    {
+        "Name":  "06-format-search.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533627233)\/"
+    },
+    {
+        "Name":  "06-format-search.stdout",
+        "Length":  1090,
+        "LastWriteTime":  "\/Date(1796533628710)\/"
+    },
+    {
+        "Name":  "07-valid-format.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533628892)\/"
+    },
+    {
+        "Name":  "07-valid-format.stdout",
+        "Length":  1432,
+        "LastWriteTime":  "\/Date(1796533631231)\/"
+    },
+    {
+        "Name":  "08-invalid-format.stderr",
+        "Length":  0,
+        "LastWriteTime":  "\/Date(1796533631410)\/"
+    },
+    {
+        "Name":  "08-invalid-format.stdout",
+        "Length":  812,
+        "LastWriteTime":  "\/Date(1796533633757)\/"
+    },
+    {
+        "Name":  "manifest.json",
+        "Length":  2157,
+        "LastWriteTime":  "\/Date(1796533463395)\/"
+    },
+    {
+        "Name":  "sha256-manifest.json",
+        "Length":  4871,
+        "LastWriteTime":  "\/Date(1796533570049)\/"
+    },
+    {
+        "Name":  "summary.json",
+        "Length":  1976,
+        "LastWriteTime":  "\/Date(1796533463644)\/"
+    }
+]

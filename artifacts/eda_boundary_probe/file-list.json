@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"title":"查看文件系统路径下的文件列表","remarks":"注意 1：本接口仅客户端有效，在浏览器环境内调用将始终 `throw Error`\n\n注意 2：本接口需要使用者启用扩展的外部交互权限，如若未启用将始终 `throw Error`","visibility":"beta","params":[{"name":"folderPath","type":"string","description":"目录路径","required":true},{"name":"recursive","type":"boolean","description":"是否递归获取所有子文件","required":false}],"returns":{"type":"Array<ISYS_FileSystemFileList>","description":"当前目录下的文件列表"},"isAsync":true},"logs":[],"durationMs":2637}
