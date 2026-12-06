@@ -1,0 +1,20 @@
+{
+  "project": "care_node_mini",
+  "goal": "门磁和紧急呼救按钮的本地照护告警节点",
+  "constraints": {
+    "camera": false,
+    "offline_mode": true,
+    "power": "usb_c_5v",
+    "logic_voltage": "3.3V",
+    "budget_rmb": 800
+  },
+  "capabilities": [
+    "detect_door",
+    "emergency_button",
+    "local_alarm"
+  ],
+  "locked": {
+    "board_outline": "60x40mm",
+    "logic_voltage": "3.3V"
+  }
+}
