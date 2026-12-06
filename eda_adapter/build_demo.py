@@ -213,12 +213,23 @@ def run(args: argparse.Namespace) -> int:
         if not step_a_schematic.get("projectUuid") or not step_a_schematic.get("board"):
             raise BridgeError(f"Step A schematic DRC returned no project/board: {step_a_drc_schematic_response}")
         stage_label = "step-a-pcb-open"
-        step_a_open_response = session.execute(
-            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_open")
+        step_a_open_start_response = session.execute(
+            build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_open_start")
         )
-        step_a_open = step_a_open_response.get("result") or {}
-        if not step_a_open.get("projectUuid") or not step_a_open.get("board"):
-            raise BridgeError(f"Step A PCB open returned no project/board: {step_a_open_response}")
+        step_a_open_start = step_a_open_start_response.get("result") or {}
+        if not step_a_open_start.get("projectUuid") or not step_a_open_start.get("board"):
+            raise BridgeError(f"Step A PCB open did not start: {step_a_open_start_response}")
+        step_a_open = {}
+        for _ in range(12):
+            step_a_open_response = session.execute(
+                build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_open_wait")
+            )
+            step_a_open = step_a_open_response.get("result") or {}
+            if step_a_open.get("ready"):
+                break
+            time.sleep(5)
+        if not step_a_open.get("ready"):
+            raise BridgeError(f"Step A PCB did not become ready: {step_a_open}")
         stage_label = "step-a-pcb-import"
         step_a_import_start_response = session.execute(
             build_stage_script(baseline, project_uuid=created["projectUuid"], phase="pcb_import_start")
@@ -284,12 +295,23 @@ def run(args: argparse.Namespace) -> int:
         if not step_b_schematic.get("board"):
             raise BridgeError(f"Step B schematic DRC returned no board: {step_b_drc_schematic_response}")
         stage_label = "step-b-pcb-open"
-        step_b_open_response = session.execute(
-            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_open")
+        step_b_open_start_response = session.execute(
+            build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_open_start")
         )
-        step_b_open = step_b_open_response.get("result") or {}
-        if not step_b_open.get("board"):
-            raise BridgeError(f"Step B PCB open returned no board: {step_b_open_response}")
+        step_b_open_start = step_b_open_start_response.get("result") or {}
+        if not step_b_open_start.get("board"):
+            raise BridgeError(f"Step B PCB open did not start: {step_b_open_start_response}")
+        step_b_open = {}
+        for _ in range(12):
+            step_b_open_response = session.execute(
+                build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_open_wait")
+            )
+            step_b_open = step_b_open_response.get("result") or {}
+            if step_b_open.get("ready"):
+                break
+            time.sleep(5)
+        if not step_b_open.get("ready"):
+            raise BridgeError(f"Step B PCB did not become ready: {step_b_open}")
         stage_label = "step-b-pcb-import"
         step_b_import_start_response = session.execute(
             build_stage_script(incremental, project_uuid=step_a["projectUuid"], incremental_from=baseline, phase="pcb_import_start")
