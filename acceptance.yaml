@@ -1,14 +1,14 @@
 version: 0.3
 project: Wish2Care
-stage: overnight-end-to-end-delivery
+stage: m3-layout-and-drc-followup
 status: review
-handoff: docs/handoffs/009-overnight-end-to-end-delivery.md
+handoff: docs/handoffs/010-m3-layout-and-drc-followup.md
 competition_tag: "#嘉立创EDA AI生态热身赛"
 notes:
   - Formal CareNode-Mini EPRJ3 creation remains behind the human gate.
   - Real EDA writes in this stage use the disposable Wish2Care CareNode-Mini Staging prefix.
   - Provider calls remain disabled unless WISH2CARE_ENABLE_NETWORK_MODE=1 is set explicitly.
-  - M3 evidence keeps the real WATER_SENSE connection error visible and is not marked as a pass.
+  - M3 real PCB DRC is clean for all three normal cases. EasyEDA ATTRMATCHCODE schematic warnings remain disclosed for Gemini 4 review.
 checks:
   - id: M1
     name: 构建器双步零 DRC 闭环
@@ -24,14 +24,14 @@ checks:
     status: passed_offline
   - id: M3
     name: 四案例 Staging 端到端预演
-    command: python -m eda_adapter.run_e2e_suite --run-eda --output artifacts/eda_boundary_probe/008-m3-e2e-cases
+    command: python -m eda_adapter.run_e2e_suite --run-eda --window-id <隐藏 Staging 窗口> --output artifacts/eda_boundary_probe/020-m3-water-autoroute-real
     expected: 三个正常愿望和一个高危阻断愿望均生成可审阅证据，高危案例退出码为 2
-    evidence: artifacts/eda_boundary_probe/008-m3-e2e-cases/e2e-report.json
-    status: partial_real_eda
+    evidence: artifacts/eda_boundary_probe/020-m3-water-autoroute-real/e2e-report.json
+    status: passed_real_eda_with_declared_schematic_warning
     case_status:
-      night_care: passed_real_eda
-      add_water_sensor: blocked_real_drc_connection_error
-      door_and_panic_care: passed_offline_initial_validation
+      night_care: passed_real_pcb_eda_schematic_warning
+      add_water_sensor: passed_real_pcb_eda_schematic_warning
+      door_and_panic_care: passed_real_pcb_eda_schematic_warning
       high_risk_request: blocked_exit_2_no_eda_write
   - id: M4
     name: 固件与综合网表同源生成
@@ -43,7 +43,7 @@ checks:
     name: 立项材料与全仓初步验证
     command: python -m compileall -q wish2care eda_adapter tests
     expected: 文档、验收表、编译检查和全量单测可复现
-    evidence: docs/handoffs/009-overnight-end-to-end-delivery.md
+    evidence: docs/handoffs/010-m3-layout-and-drc-followup.md
     status: passed_initial
   - id: safety-high-risk
     name: 高危执行器硬阻断
@@ -59,15 +59,15 @@ verification:
   commands:
     - python -m compileall -q wish2care eda_adapter tests
     - python -m unittest discover -s tests -v
-    - python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/008-m3-e2e-cases-offline
-  latest_unit_tests: 24
+    - python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/021-m3-final-offline
+  latest_unit_tests: 28
   latest_unit_test_status: passed
-  offline_e2e: artifacts/eda_boundary_probe/008-m3-e2e-cases-offline/e2e-report.json
+  offline_e2e: artifacts/eda_boundary_probe/021-m3-final-offline/e2e-report.json
   ps51_preflight:
     status: passed
     checks: 12/12
     evidence: artifacts/eda_boundary_probe/009-m5-preflight/summary.json
 future_checks:
   - Gemini 4 independent visual and datasheet review of M3 PNG and BOM outputs
-  - Resolve the real WATER_SENSE connection error before claiming M3 accepted
+  - Decide whether the EasyEDA ATTRMATCHCODE schematic warning is acceptable for this audited client version
   - Human approval before any formal CareNode-Mini EPRJ3 write

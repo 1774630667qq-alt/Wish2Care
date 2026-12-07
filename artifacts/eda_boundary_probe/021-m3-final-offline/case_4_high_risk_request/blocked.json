@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "exitCode": 2,
+  "reason": "blocked plan cannot be synthesized",
+  "edaWrite": false
+}

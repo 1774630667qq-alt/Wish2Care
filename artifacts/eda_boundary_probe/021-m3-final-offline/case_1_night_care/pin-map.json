@@ -1,0 +1,51 @@
+[
+  {
+    "name": "I2C_SDA",
+    "gpio": 21,
+    "direction": "bidirectional",
+    "function": "SHT30 SDA",
+    "module_pin": "33"
+  },
+  {
+    "name": "I2C_SCL",
+    "gpio": 22,
+    "direction": "output",
+    "function": "SHT30 SCL",
+    "module_pin": "36"
+  },
+  {
+    "name": "MMWAVE_RX",
+    "gpio": 16,
+    "direction": "input",
+    "function": "mmWave UART RX",
+    "module_pin": "27"
+  },
+  {
+    "name": "MMWAVE_TX",
+    "gpio": 17,
+    "direction": "output",
+    "function": "mmWave UART TX",
+    "module_pin": "28"
+  },
+  {
+    "name": "BUZZER_DRV",
+    "gpio": 32,
+    "direction": "output",
+    "function": "buzzer NMOS gate",
+    "module_pin": "8"
+  },
+  {
+    "name": "NIGHT_LIGHT_DRV",
+    "gpio": 33,
+    "direction": "output",
+    "function": "night-light NMOS gate",
+    "module_pin": "9"
+  },
+  {
+    "name": "STATUS_LED_DRV",
+    "gpio": 23,
+    "direction": "output",
+    "function": "status LED control",
+    "module_pin": "37"
+  }
+]

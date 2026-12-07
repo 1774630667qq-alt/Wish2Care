@@ -48,7 +48,7 @@
 
 - `python -m compileall -q wish2care eda_adapter tests`：通过。
 - `python -m unittest discover -s tests -v`：`28/28 OK`。
-- `python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/020-m3-water-autoroute-real`：离线综合通过，三个正常案例与高危阻断案例均有证据。
+- `python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/021-m3-final-offline`：离线综合通过，三个正常案例与高危阻断案例均有证据。
 
 ### 最新真实 Staging 验证
 
@@ -83,9 +83,9 @@ python -m eda_adapter.run_e2e_suite --run-eda --window-id <单个隐藏 Staging 
 
 ## 4. 证据与清理
 
-- 最终离线证据：`artifacts/eda_boundary_probe/020-m3-water-autoroute-real/`
+- 最终离线证据：`artifacts/eda_boundary_probe/021-m3-final-offline/`
 - 最新真实证据：`artifacts/eda_boundary_probe/020-m3-water-autoroute-real/`
-- 该目录包含 `e2e-report.json` 和 `sha256-manifest.json`，真实导出包括原理图 PNG、PCB PNG、BOM、Gerber 和 Pick-and-Place。
+- 两个目录均包含 `e2e-report.json` 和 `sha256-manifest.json`。真实目录还包含原理图 PNG、PCB PNG、BOM、Gerber 和 Pick-and-Place。
 - 历史 `009`–`017` 重跑目录已从仓库工作区清理，仅保留本轮最终离线/真实证据及已有审计目录。
 - 本轮结束时 Bridge 没有连接的隐藏 CLI 窗口。用户原有的 005 与 STC8H8K64U 会话保持不变。
 

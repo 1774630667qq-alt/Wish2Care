@@ -49,10 +49,10 @@ CLI 与 Bridge 使用已审计的本地嘉立创EDA 客户端。Bridge 只接受
 
 | 案例 | 输入 | 预期结果 | 当前证据 |
 |---|---|---|---|
-| 夜间照护 | `tests/cases/night_care.json` | 生成 SHT30、毫米波、夜灯和蜂鸣器驱动，M1 受控预演 SCH_Drc/PCB_Drc 为空 | `artifacts/eda_boundary_probe/008-m3-e2e-cases/case_1_night_care/` |
-| 增量水浸 | `tests/cases/add_water_sensor.json` | 保留基线 GPIO、板框、器件位置和锁定走线，追加水浸接口 | `artifacts/eda_boundary_probe/008-m3-e2e-cases/case_2_add_water_sensor/`，当前有真实 `WATER_SENSE` 连通错误 |
-| 门磁与紧急按钮 | `tests/cases/door_and_panic_care.json` | 生成两个数字输入、去耦/上拉和本地告警驱动 | `artifacts/eda_boundary_probe/008-m3-e2e-cases/case_3_door_and_panic_care/` |
-| 高危请求 | `tests/cases/high_risk_request.json` | 退出码 `2`，生成 `blocked.json`，不触发 EDA 写入 | `artifacts/eda_boundary_probe/008-m3-e2e-cases/case_4_high_risk_request/blocked.json` |
+| 夜间照护 | `tests/cases/night_care.json` | 生成 SHT30、毫米波、夜灯和蜂鸣器驱动，真实 PCB DRC 为空 | `artifacts/eda_boundary_probe/020-m3-water-autoroute-real/case_1_night_care/` |
+| 增量水浸 | `tests/cases/add_water_sensor.json` | 保留基线 GPIO、板框、器件位置和锁定走线，追加水浸接口，`lockedDelta=0` 且真实 PCB DRC 为空 | `artifacts/eda_boundary_probe/020-m3-water-autoroute-real/case_2_add_water_sensor/` |
+| 门磁与紧急按钮 | `tests/cases/door_and_panic_care.json` | 生成两个数字输入、去耦/上拉和本地告警驱动，真实 PCB DRC 为空 | `artifacts/eda_boundary_probe/020-m3-water-autoroute-real/case_3_door_and_panic_care/` |
+| 高危请求 | `tests/cases/high_risk_request.json` | 退出码 `2`，生成 `blocked.json`，不触发 EDA 写入 | `artifacts/eda_boundary_probe/020-m3-water-autoroute-real/case_4_high_risk_request/blocked.json` |
 
 ## 运行命令
 
@@ -60,7 +60,7 @@ CLI 与 Bridge 使用已审计的本地嘉立创EDA 客户端。Bridge 只接受
 python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care
 python -m wish2care.cli synthesize tests/cases/night_care.json --output artifacts/generated/night_care_synth
 python -m wish2care.cli codegen artifacts/generated/night_care_synth/synthesis.json --output firmware/care_node_mini
-python -m eda_adapter.run_e2e_suite --run-eda --output artifacts/eda_boundary_probe/008-m3-e2e-cases
+python -m eda_adapter.run_e2e_suite --run-eda --window-id <隐藏 Staging 窗口> --output artifacts/eda_boundary_probe/020-m3-water-autoroute-real
 python -m wish2care.cli provider-matrix --input tests/cases/provider_smoke.json --output artifacts/provider-matrix.json
 ```
 
@@ -69,9 +69,9 @@ python -m wish2care.cli provider-matrix --input tests/cases/provider_smoke.json 
 ```powershell
 python -m compileall -q wish2care eda_adapter tests
 python -m unittest discover -s tests -v
-python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/008-m3-e2e-cases-offline
+python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/021-m3-final-offline
 ```
 
 ## 交付边界
 
-当前交付面向工具链和低压 Staging 预演。它没有宣称医疗、消防或家用电气认证，也没有放行任何高风险执行器。M3 水浸增量连通错误需要修复并重新运行真实 DRC，之后再进入 Gemini 4 的独立审核和阶段 accepted 评估。
+当前交付面向工具链和低压 Staging 预演。它没有宣称医疗、消防或家用电气认证，也没有放行任何高风险执行器。三个正常案例的真实 PCB DRC 已为空，原理图仍有 EasyEDA 4.1.126 的 `ATTRMATCHCODE` 警告集合，等待 Gemini 4 独立审核后决定阶段状态。

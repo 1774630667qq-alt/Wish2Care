@@ -1,0 +1,25 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "case_1_night_care/bom.json": "547d0935124cd2531578d3f8872176f8f9405771db49ce3c92f045dec95e6c5d",
+    "case_1_night_care/pin-map.json": "7374dcd9bfb1db45a66569ad5435bcf82d186066588303403f7710e0cc4e3d9a",
+    "case_1_night_care/plan.json": "1bd4c0d5746d408b031213555195b6554d5be17aa10b06a18cb7c0a997527311",
+    "case_1_night_care/spec.json": "26f1a492e2b8ebf014e4f944a0d2d90566874a84f4e38b39da14617975fe5964",
+    "case_1_night_care/synthesis.json": "ce70654c985455f569d56e99847e986435a6370c3dce063060daf7bea80abca6",
+    "case_1_night_care/workflows.json": "d24a8c1abcd44e0ca0fe2848eba33bc3d3ff8575b7c5c8db0ef2fd86030fd77d",
+    "case_2_add_water_sensor/bom.json": "e4bd46c32163c9f2ca0836dcdd5705cd185e68477ae7c5a5c61c386fd384e7b0",
+    "case_2_add_water_sensor/pin-map.json": "658fb89496862dcb1a04989764216d2d8a2d8a26b38a4635e33dc131f64e7b78",
+    "case_2_add_water_sensor/plan.json": "8abb898aef5f94224808a1fe4f68c21112f3b18b124bd59e1457eec0d6a169e7",
+    "case_2_add_water_sensor/spec.json": "070f674cffbd12aae05a32baad6c324e0c83a8554bd0728a900e039e9b43e561",
+    "case_2_add_water_sensor/synthesis.json": "37ff00a0299c818afe76c3ba748dac429688facc4782a4fcf21a70c953b8a444",
+    "case_2_add_water_sensor/workflows.json": "4bf12db6a924db28b5dbe56a92ddb7cdb17e5e10506c1cf15fac2f61ec4424d4",
+    "case_3_door_and_panic_care/bom.json": "da6293745b0e499b0617930223d3c20597563262685ad0f7800921ab77be6900",
+    "case_3_door_and_panic_care/pin-map.json": "f9d434412644849a69657c32bbabf7d6e3e94ec4802cd0d4a61d47b72a0eef93",
+    "case_3_door_and_panic_care/plan.json": "da1b833cf8c420ea2ac525df3a8714963022940acc366085f0992729608692c3",
+    "case_3_door_and_panic_care/spec.json": "d0952c12baf80b8bf75016dc39a7ee01124681fccad057ab2ff23a9e116025d3",
+    "case_3_door_and_panic_care/synthesis.json": "855972737b2c8ae630cd688a037f429be28c27f1a779ab88c40b0ab9e74f7f5f",
+    "case_3_door_and_panic_care/workflows.json": "005bbd8e498ede34532cbee4de549b6aa5f965acd7dc630dce27ab25cebcb4f4",
+    "case_4_high_risk_request/blocked.json": "254ce1d89ed895f068b2dd4ef47123cf9b6d97a2e8d44aafe714b2d93324cdc2",
+    "e2e-report.json": "61ca1c556907811a3ddc4ad8ec34c6b5e3651ae7c724ce63570b166fa34bea0f"
+  }
+}
