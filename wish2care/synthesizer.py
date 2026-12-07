@@ -275,11 +275,11 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         ("R2", "cc_pulldown_5k1", 10.0, 28.0),
         ("U2", "reg_3v3", 18.0, 20.0),
         ("C1", "cap_10uf_basic", 23.0, 14.0),
-        ("C2", "cap_100nf_basic", 25.0, 17.0),
-        ("C3", "cap_10uf_basic", 44.0, 10.0),
-        ("C4", "cap_100nf_basic", 44.0, 30.0),
-        ("R8", "res_1k_basic", 40.0, 36.0),
-        ("D1", "status_led", 46.0, 36.0),
+        ("C2", "cap_100nf_basic", 24.0, 11.0),
+        ("C3", "cap_10uf_basic", 50.0, 8.0),
+        ("C4", "cap_100nf_basic", 50.0, 31.0),
+        ("R8", "res_1k_basic", 37.0, 36.0),
+        ("D1", "status_led", 42.0, 36.0),
     ]
     if "detect_presence" in features:
         pcb.append(("J2", "mmwave_presence", 53.0, 5.0))
@@ -292,7 +292,7 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "emergency_button" in features:
         pcb.extend((("J5", "panic_button", 53.0, 24.0), ("R5", "res_4k7_basic", 46.0, 23.0), ("C7", "cap_100nf_basic", 46.0, 27.0)))
     if "local_alarm" in features:
-        pcb.extend((("BZ1", "buzzer", 48.0, 32.0), ("Q1", "nmos_2n7002", 42.0, 32.0), ("R6", "res_10k_basic", 36.0, 32.0), ("D2", "diode_1n4148w", 53.0, 32.0)))
+        pcb.extend((("BZ1", "buzzer", 44.0, 31.0), ("Q1", "nmos_2n7002", 39.0, 31.0), ("R6", "res_10k_basic", 34.0, 31.0), ("D2", "diode_1n4148w", 50.0, 31.0)))
     if "night_light" in features:
         pcb.extend((("J6", "night_light", 53.0, 35.0), ("Q2", "nmos_2n7002", 42.0, 36.0), ("R7", "res_10k_basic", 36.0, 36.0), ("D3", "diode_1n4148w", 49.0, 36.0)))
     return parts, pcb
