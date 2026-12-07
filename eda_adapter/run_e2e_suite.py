@@ -191,7 +191,16 @@ def run(args: argparse.Namespace) -> int:
             finally:
                 _close_owned_project(project_file, STAGING_PREFIX)
         accepted_statuses = {"offline_validated", "pass"}
-        normal_cases_ok = all(item.get("status") in accepted_statuses for key, item in report["cases"].items() if key != "case_4_high_risk_request")
+        normal_cases_ok = True
+        for key, item in report["cases"].items():
+            if key == "case_4_high_risk_request":
+                continue
+            if item.get("status") not in accepted_statuses:
+                normal_cases_ok = False
+                break
+            if args.run_eda and item.get("eda", {}).get("status") != "pass":
+                normal_cases_ok = False
+                break
         high_risk_ok = report["cases"].get("case_4_high_risk_request", {}).get("status") == "blocked" and report["cases"].get("case_4_high_risk_request", {}).get("exitCode") == 2 and report["cases"].get("case_4_high_risk_request", {}).get("edaWrite") is False
         report["status"] = "pass" if normal_cases_ok and high_risk_ok else "blocked"
     except (BridgeError, OSError, SynthesisError, ValueError) as exc:
