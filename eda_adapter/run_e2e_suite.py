@@ -172,10 +172,10 @@ def run(args: argparse.Namespace) -> int:
             _reconnect(session)
             teams = session.execute("return await eda.dmt_Team.getAllTeamsInfo();").get("result") or []
             team_root = Path(str(teams[0].get("name"))) if teams and teams[0].get("name") else Path.home() / "Documents" / "LCEDA-Pro" / "projects"
-            real_base = baseline_spec(project_name=f"{STAGING_PREFIX} - Case 1")
-            real_incremental = incremental_spec(real_base)
             project_uuid, project_file, connection = _create_project(session, designs["case_1_night_care"], team_root)
             try:
+                real_base = designs["case_1_night_care"].board_spec
+                real_incremental = designs["case_2_add_water_sensor"].board_spec
                 report["cases"]["case_1_night_care"]["eda"] = _run_real_case(session, designs["case_1_night_care"], output / "case_1_night_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], eda_spec=real_base)
                 report["cases"]["case_2_add_water_sensor"]["eda"] = _run_real_case(session, designs["case_2_add_water_sensor"], output / "case_2_add_water_sensor", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], baseline=designs["case_1_night_care"], eda_spec=real_incremental, eda_baseline=real_base)
             finally:
