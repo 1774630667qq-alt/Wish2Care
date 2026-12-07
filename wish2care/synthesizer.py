@@ -252,7 +252,7 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         ("C4", "cap_100nf_basic", 540, 190),
         ("R9", "res_10k_basic", 400, 620),
         ("C8", "cap_1uf_basic", 400, 740),
-        ("R8", "res_1k_basic", 700, 500),
+        ("R8", "res_1k_basic", 700, 470),
         ("D1", "status_led", 820, 500),
     ]
     if "detect_presence" in features:
