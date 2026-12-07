@@ -75,6 +75,12 @@ CATALOG = {
         "lcsc_id": "C14663", "package": "C0603", "library_class": "Basic Part", "rated_voltage": "50V",
         "rated_current_ma": None, "datasheet": None, "selection_status": "exact-offline-library-match",
     },
+    "cap_1uf_basic": {
+        "name": "1µF 50V 0603 Basic Part", "kind": "passive", "cost_rmb": 0.2, "voltage": "50V", "power_ma": 0,
+        "lcsc_id": "C15849", "package": "C0603", "library_class": "Basic Part", "rated_voltage": "50V",
+        "rated_current_ma": None, "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160103/1457707679084.pdf",
+        "selection_status": "exact-offline-library-match",
+    },
     "cap_10uf_basic": {
         "name": "10µF 25V 0805 Basic Part", "kind": "passive", "cost_rmb": 0.4, "voltage": "25V", "power_ma": 0,
         "lcsc_id": "C15850", "package": "C0805", "library_class": "Basic Part", "rated_voltage": "25V",

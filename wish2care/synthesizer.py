@@ -34,9 +34,9 @@ class SynthesisError(ValueError):
 # The allocator uses GPIO numbers as its public contract and this table is
 # only used when emitting schematic endpoint identities.
 GPIO_MODULE_PINS = {
-    0: "26", 1: "36", 2: "25", 3: "35", 4: "27", 5: "30",
-    12: "14", 13: "16", 14: "13", 15: "24", 16: "28", 17: "29",
-    18: "31", 19: "32", 21: "34", 22: "37", 23: "38", 25: "10",
+    0: "25", 1: "35", 2: "24", 3: "34", 4: "26", 5: "29",
+    12: "14", 13: "16", 14: "13", 15: "23", 16: "27", 17: "28",
+    18: "30", 19: "31", 21: "33", 22: "36", 23: "37", 25: "10",
     26: "11", 27: "12", 32: "8", 33: "9", 34: "6", 35: "7",
     36: "4", 39: "5",
 }
@@ -246,17 +246,20 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         ("R1", "cc_pulldown_5k1", 300, 320),
         ("R2", "cc_pulldown_5k1", 300, 520),
         ("U2", "reg_3v3", 390, 420),
-        ("C1", "cap_10uf_basic", 460, 300),
-        ("C2", "cap_100nf_basic", 460, 350),
-        ("C3", "cap_10uf_basic", 460, 490),
-        ("C4", "cap_100nf_basic", 460, 540),
+        ("C1", "cap_10uf_basic", 180, 190),
+        ("C2", "cap_100nf_basic", 300, 190),
+        ("C3", "cap_10uf_basic", 420, 190),
+        ("C4", "cap_100nf_basic", 540, 190),
+        ("R9", "res_10k_basic", 400, 620),
+        ("C8", "cap_1uf_basic", 400, 680),
         ("R8", "res_1k_basic", 700, 580),
         ("D1", "status_led", 820, 580),
     ]
     if "detect_presence" in features:
         parts.append(("J2", "mmwave_presence", 900, 240))
     if "detect_temperature" in features or "detect_humidity" in features:
-        parts.append(("U3", "temp_humidity", 720, 280))
+        parts.extend((("U3", "temp_humidity", 760, 270), ("R12", "res_4k7_basic", 540, 90),
+                      ("R13", "res_4k7_basic", 670, 90), ("C9", "cap_100nf_basic", 800, 90)))
     if "detect_water_leak" in features:
         parts.extend((("J3", "water_leak", 940, 360), ("R3", "res_4k7_basic", 820, 340), ("C5", "cap_100nf_basic", 820, 410)))
     if "detect_door" in features:
@@ -267,34 +270,44 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         parts.extend((("BZ1", "buzzer", 780, 730), ("Q1", "nmos_2n7002", 640, 730), ("R6", "res_10k_basic", 570, 730), ("D2", "diode_1n4148w", 860, 730)))
     if "night_light" in features:
         parts.extend((("J6", "night_light", 940, 700), ("Q2", "nmos_2n7002", 640, 790), ("R7", "res_10k_basic", 570, 790), ("D3", "diode_1n4148w", 860, 790)))
+    if "local_alarm" in features:
+        parts.append(("R10", "res_1k_basic", 440, 730))
+    if "night_light" in features:
+        parts.append(("R11", "res_1k_basic", 440, 790))
 
     pcb = [
-        ("U1", "mcu_esp32_wroom_32", 30.0, 20.0),
-        ("J1", "usb_c_input", 6.0, 20.0),
-        ("R1", "cc_pulldown_5k1", 10.0, 12.0),
-        ("R2", "cc_pulldown_5k1", 10.0, 28.0),
-        ("U2", "reg_3v3", 18.0, 20.0),
-        ("C1", "cap_10uf_basic", 23.0, 14.0),
-        ("C2", "cap_100nf_basic", 24.0, 11.0),
-        ("C3", "cap_10uf_basic", 50.0, 8.0),
-        ("C4", "cap_100nf_basic", 50.0, 31.0),
-        ("R8", "res_1k_basic", 37.0, 36.0),
-        ("D1", "status_led", 42.0, 36.0),
+        ("U1", "mcu_esp32_wroom_32", 17, 29),
+        ("J1", "usb_c_input", 5.3, 10),
+        ("R1", "cc_pulldown_5k1", 8, 4),
+        ("R2", "cc_pulldown_5k1", 9, 16),
+        ("U2", "reg_3v3", 15, 11),
+        ("C1", "cap_10uf_basic", 12, 5),
+        ("C2", "cap_100nf_basic", 13, 17),
+        ("C3", "cap_10uf_basic", 20, 12),
+        ("C4", "cap_100nf_basic", 17, 18),
+        ("R9", "res_10k_basic", 21, 16), ("C8", "cap_1uf_basic", 25, 16),
+        ("R8", "res_1k_basic", 29, 33),
+        ("D1", "status_led", 30, 37),
     ]
     if "detect_presence" in features:
-        pcb.append(("J2", "mmwave_presence", 53.0, 5.0))
+        pcb.append(("J2", "mmwave_presence", 51, 4.5))
     if "detect_temperature" in features or "detect_humidity" in features:
-        pcb.append(("U3", "temp_humidity", 39.0, 8.0))
+        pcb.extend((("U3", "temp_humidity", 31, 9), ("R12", "res_4k7_basic", 27, 7),
+                    ("R13", "res_4k7_basic", 27, 11), ("C9", "cap_100nf_basic", 35, 9)))
     if "detect_water_leak" in features:
-        pcb.extend((("J3", "water_leak", 53.0, 12.0), ("R3", "res_4k7_basic", 45.0, 11.0), ("C5", "cap_100nf_basic", 45.0, 14.0)))
+        pcb.extend((("J3", "water_leak", 54, 13), ("R3", "res_4k7_basic", 46, 11), ("C5", "cap_100nf_basic", 46, 14)))
     if "detect_door" in features:
-        pcb.extend((("J4", "door_contact", 53.0, 16.0), ("R4", "res_4k7_basic", 46.0, 15.0), ("C6", "cap_100nf_basic", 46.0, 19.0)))
+        pcb.extend((("J4", "door_contact", 36, 4.5), ("R4", "res_4k7_basic", 34, 13), ("C6", "cap_100nf_basic", 38, 12)))
     if "emergency_button" in features:
-        pcb.extend((("J5", "panic_button", 53.0, 24.0), ("R5", "res_4k7_basic", 46.0, 23.0), ("C7", "cap_100nf_basic", 46.0, 27.0)))
+        pcb.extend((("J5", "panic_button", 54, 23), ("R5", "res_4k7_basic", 46, 20), ("C7", "cap_100nf_basic", 46, 24)))
     if "local_alarm" in features:
-        pcb.extend((("BZ1", "buzzer", 44.0, 31.0), ("Q1", "nmos_2n7002", 39.0, 31.0), ("R6", "res_10k_basic", 34.0, 31.0), ("D2", "diode_1n4148w", 50.0, 31.0)))
+        pcb.extend((("BZ1", "buzzer", 35, 29), ("Q1", "nmos_2n7002", 33, 20), ("R6", "res_10k_basic", 29, 20), ("D2", "diode_1n4148w", 39, 21)))
     if "night_light" in features:
-        pcb.extend((("J6", "night_light", 53.0, 35.0), ("Q2", "nmos_2n7002", 42.0, 36.0), ("R7", "res_10k_basic", 36.0, 36.0), ("D3", "diode_1n4148w", 49.0, 36.0)))
+        pcb.extend((("J6", "night_light", 54, 35), ("Q2", "nmos_2n7002", 44, 32), ("R7", "res_10k_basic", 43, 28), ("D3", "diode_1n4148w", 46, 36)))
+    if "local_alarm" in features:
+        pcb.append(("R10", "res_1k_basic", 30, 24))
+    if "night_light" in features:
+        pcb.append(("R11", "res_1k_basic", 40, 37))
     return parts, pcb
 
 
@@ -307,27 +320,35 @@ def _base_connections(features: set[str], pins: Mapping[str, int]) -> list[tuple
 
     conns: list[tuple[str, tuple[tuple[str, str], ...]]] = [
         ("VBUS", (("J1", "A4"), ("J1", "A9"), ("U2", "3"), ("C1", "1"), ("C2", "1"))),
-        ("GND", (("J1", "A1"), ("J1", "A12"), ("U1", "1"), ("U2", "1"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"), ("D1", "2"))),
-        ("3V3", (("U1", "2"), ("U2", "2"), ("C3", "1"), ("C4", "1"), ("R1", "2"), ("R2", "2"))),
+        ("GND", (("J1", "A1"), ("J1", "A12"), ("J1", "0"), ("U1", "1"), ("U1", "15"),
+                 ("U1", "38"), ("U1", "39"), ("U2", "1"), ("C1", "2"), ("C2", "2"),
+                 ("C3", "2"), ("C4", "2"), ("C8", "2"), ("D1", "2"), ("R1", "2"), ("R2", "2"))),
+        ("3V3", (("U1", "2"), ("U2", "2"), ("U2", "4"), ("C3", "1"), ("C4", "1"), ("R9", "1"))),
+        ("MCU_EN", (("U1", "3"), ("R9", "2"), ("C8", "1"))),
         ("CC1", (("J1", "A5"), ("R1", "1"))),
         ("CC2", (("J1", "B5"), ("R2", "1"))),
         ("STATUS_LED", (mcu("STATUS_LED_DRV"), ("R8", "1"))),
         ("LED_A", (("R8", "2"), ("D1", "1"))),
     ]
     if "detect_presence" in features:
-        conns.extend((("MMWAVE_VCC", (("J2", "1"),)), ("GND", (("J2", "2"),)), ("MMWAVE_TX", (("J2", "3"), mcu("MMWAVE_RX"))), ("MMWAVE_RX", (("J2", "4"), mcu("MMWAVE_TX")))))
+        conns.extend((("VBUS", (("J2", "1"),)), ("GND", (("J2", "2"),)), ("MMWAVE_TX", (("J2", "3"), mcu("MMWAVE_RX"))), ("MMWAVE_RX", (("J2", "4"), mcu("MMWAVE_TX")))))
     if "detect_temperature" in features or "detect_humidity" in features:
-        conns.extend((("3V3", (("U3", "1"),)), ("GND", (("U3", "2"),)), ("I2C_SDA", (("U3", "3"), mcu("I2C_SDA"))), ("I2C_SCL", (("U3", "4"), mcu("I2C_SCL")))))
+        conns.extend((("3V3", (("U3", "5"), ("R12", "1"), ("R13", "1"), ("C9", "1"))),
+                      ("GND", (("U3", "2"), ("U3", "7"), ("U3", "8"), ("U3", "9"), ("C9", "2"))),
+                      ("I2C_SDA", (("U3", "1"), ("R12", "2"), mcu("I2C_SDA"))),
+                      ("I2C_SCL", (("U3", "4"), ("R13", "2"), mcu("I2C_SCL")))))
     for capability, ref, role in (("detect_water_leak", "J3", "WATER_LEAK_IN"), ("detect_door", "J4", "DOOR_CONTACT_IN"), ("emergency_button", "J5", "PANIC_BUTTON_IN")):
         if capability in features:
             resistor = {"J3": "R3", "J4": "R4", "J5": "R5"}[ref]
             capacitor = {"J3": "C5", "J4": "C6", "J5": "C7"}[ref]
             net = {"J3": "WATER_SENSE", "J4": "DOOR_SENSE", "J5": "PANIC_SENSE"}[ref]
-            conns.extend((("3V3", ((ref, "1"), (resistor, "1"))), (net, ((ref, "2"), (resistor, "2"), mcu(role))), ("GND", ((capacitor, "2"),)), (net, ((capacitor, "1"),))))
+            conns.extend((("3V3", ((resistor, "1"),)), (net, ((ref, "2"), (resistor, "2"), (capacitor, "1"), mcu(role))), ("GND", ((ref, "1"), (capacitor, "2")))))
     if "local_alarm" in features:
-        conns.extend((("3V3", (("BZ1", "1"), ("D2", "2"))), ("BUZZER_SW", (("BZ1", "2"), ("Q1", "2"), ("D2", "1"))), ("BUZZER_GATE", (mcu("BUZZER_DRV"), ("R6", "1"), ("Q1", "1"))), ("GND", (("Q1", "3"), ("R6", "2")))))
+        conns.extend((("3V3", (("BZ1", "1"), ("D2", "1"))), ("BUZZER_SW", (("BZ1", "2"), ("Q1", "3"), ("D2", "2"))),
+                      ("BUZZER_DRV", (mcu("BUZZER_DRV"), ("R10", "1"))), ("BUZZER_GATE", (("R10", "2"), ("R6", "1"), ("Q1", "1"))), ("GND", (("Q1", "2"), ("R6", "2")))))
     if "night_light" in features:
-        conns.extend((("VBUS", (("J6", "1"), ("D3", "2"))), ("NIGHT_LIGHT_SW", (("J6", "2"), ("Q2", "2"), ("D3", "1"))), ("NIGHT_LIGHT_GATE", (mcu("NIGHT_LIGHT_DRV"), ("R7", "1"), ("Q2", "1"))), ("GND", (("Q2", "3"), ("R7", "2")))))
+        conns.extend((("VBUS", (("J6", "1"), ("D3", "1"))), ("NIGHT_LIGHT_SW", (("J6", "2"), ("Q2", "3"), ("D3", "2"))),
+                      ("NIGHT_LIGHT_DRV", (mcu("NIGHT_LIGHT_DRV"), ("R11", "1"))), ("NIGHT_LIGHT_GATE", (("R11", "2"), ("R7", "1"), ("Q2", "1"))), ("GND", (("Q2", "2"), ("R7", "2")))))
     return conns
 
 
