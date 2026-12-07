@@ -364,6 +364,7 @@ def build_stage_script(
     create_project: bool = False,
     project_uuid: str | None = None,
     incremental_from: BoardBuildSpec | None = None,
+    component_refs: Sequence[str] | None = None,
     phase: str = "full",
     job_id: str | None = None,
 ) -> str:
@@ -382,8 +383,27 @@ def build_stage_script(
     else:
         components_for_stage = spec.schematic_components
         wires_for_stage = spec.schematic_wires
+    if component_refs is not None:
+        selected_refs = set(component_refs)
+        components_for_stage = tuple(item for item in components_for_stage if item.ref in selected_refs)
+    component_ordinals = {
+        item.ref: index + 1 for index, item in enumerate(spec.schematic_components)
+    }
     refs = [
-        {"ref": item.ref, "catalogId": item.catalog_id, "lcscId": CATALOG[item.catalog_id]["lcsc_id"], "x": item.x, "y": item.y, "rotation": item.rotation}
+        {
+            "ref": item.ref,
+            "catalogId": item.catalog_id,
+            "lcscId": CATALOG[item.catalog_id]["lcsc_id"],
+            "x": item.x,
+            "y": item.y,
+            "rotation": item.rotation,
+            # EasyEDA uses the same deterministic identity pair when it
+            # transfers a schematic component to PCB.  Supplying both
+            # attributes on the schematic prevents ATTRMATCHCODE warnings
+            # during the subsequent real DRC.
+            "uniqueId": f"gge{component_ordinals[item.ref]}",
+            "channelId": f"$1I{component_ordinals[item.ref] + 1}",
+        }
         for item in components_for_stage
     ]
     device_ids = []
@@ -417,6 +437,9 @@ def build_stage_script(
             # in the new-only pin index and fail.  The new endpoint only needs
             # a same-named anchor to join the already existing net.
             stage_endpoints = tuple((ref, pin) for ref, pin in endpoints if ref in new_refs)
+        if component_refs is not None:
+            selected_refs = set(component_refs)
+            stage_endpoints = tuple((ref, pin) for ref, pin in stage_endpoints if ref in selected_refs)
         if stage_endpoints:
             connection_groups.append({"net": net, "endpoints": [[ref, pin] for ref, pin in stage_endpoints]})
     expected_pcb_components = len(spec.pcb_components)
@@ -445,8 +468,8 @@ if(!['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].inc
 const sysLib=await eda.lib_LibrariesList.getSystemLibraryUuid(); const devices={{}};
 for(const id of spec.deviceIds){{ const found=await eda.lib_Device.getByLcscIds(id); if(!found) throw new Error('LCSC device not found: '+id); devices[id]={{...found,libraryUuid:found.libraryUuid||sysLib}}; }}
 const existingComponents=await eda.sch_PrimitiveComponent.getAll();
-for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); let comp=old; if(!comp){{ try{{ comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],c.x,c.y,'',c.rotation,false,true,true); }}catch(error){{ throw new Error('component '+c.ref+' create failed: '+error.message); }} }} if(!comp) throw new Error('failed to place '+c.ref); try{{ const updated=await eda.sch_PrimitiveComponent.modify(comp.getState_PrimitiveId(),{{x:c.x,y:c.y,rotation:c.rotation,designator:c.ref,addIntoBom:true,addIntoPcb:true}}); if(updated) comp=updated; }}catch(error){{ throw new Error('component '+c.ref+' properties failed: '+error.message); }} placed.push({{ref:c.ref,id:comp.getState_PrimitiveId()}}); }}
-  await eda.sch_Document.save(); const schematicConsistency=await eda.sch_Document.waitForAllDocsConsistent({{timeoutMs:60000}}); if(!schematicConsistency?.ok) throw new Error('schematic consistency barrier did not converge: '+JSON.stringify(schematicConsistency)); await new Promise(r=>setTimeout(r,300));
+  for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); let comp=old; if(!comp){{ try{{ comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],c.x,c.y,'',c.rotation,false,true,true); }}catch(error){{ throw new Error('component '+c.ref+' create failed: '+error.message); }} }} if(!comp) throw new Error('failed to place '+c.ref); try{{ const updated=await eda.sch_PrimitiveComponent.modify(comp.getState_PrimitiveId(),{{x:c.x,y:c.y,rotation:c.rotation,designator:c.ref,uniqueId:c.uniqueId,addIntoBom:true,addIntoPcb:true}}); if(updated) comp=updated; }}catch(error){{ throw new Error('component '+c.ref+' properties failed: '+error.message); }} placed.push({{ref:c.ref,id:comp.getState_PrimitiveId(),uniqueId:c.uniqueId,channelId:c.channelId}}); }} const persistedComponents=await eda.sch_PrimitiveComponent.getAll(); for(const c of spec.components){{ const refreshed=persistedComponents.find(item=>item.getState_Designator()===c.ref); if(!refreshed||refreshed.getState_UniqueId()!==c.uniqueId) throw new Error('component '+c.ref+' unique ID did not persist'); }}
+  await eda.sch_Document.save(); const schematicConsistency=await eda.sch_Document.waitForAllDocsConsistent({{timeoutMs:60000}}); if(!schematicConsistency?.ok) throw new Error('schematic consistency barrier did not converge: '+JSON.stringify(schematicConsistency)); const persistResult=await eda.sch_SourceDocument.waitForPersistReady({{projectId:projectUuid,timeoutMs:60000}}); if(persistResult===false) throw new Error('schematic source did not become persistent: '+JSON.stringify(persistResult)); await new Promise(r=>setTimeout(r,300));
 if(spec.phase==='schematic_place') return {{projectUuid,board,placed,schematicDrc}};
 }}
 if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{ const existingComponents=await eda.sch_PrimitiveComponent.getAll(); for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); if(!old) throw new Error('component missing before schematic wiring: '+c.ref); placed.push({{ref:c.ref,id:old.getState_PrimitiveId()}}); }} }}

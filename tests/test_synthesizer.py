@@ -1,4 +1,5 @@
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -56,6 +57,32 @@ class SynthesizerTests(unittest.TestCase):
         self.assertEqual(refs["D3"], "diode_1n4148w")
         self.assertEqual(refs["R6"], "res_10k_basic")
         self.assertEqual(refs["R7"], "res_10k_basic")
+
+    def test_case3_door_filter_clears_status_led_corridor(self):
+        design = synthesize_wish(load_case("door_and_panic_care.json"))
+        components = {item.ref: item for item in design.board_spec.schematic_components}
+        c6 = components["C6"]
+        d1 = components["D1"]
+        self.assertLess(c6.body_bbox.bottom, d1.body_bbox.top)
+
+    def test_case2_water_island_clears_mmwave_corridor(self):
+        design = synthesize_wish(load_case("add_water_sensor.json"))
+        components = {item.ref: item for item in design.board_spec.pcb_components}
+        mmwave_start = (components["J2"].x_mm, components["J2"].y_mm)
+        mmwave_end = (components["U1"].x_mm, components["U1"].y_mm)
+
+        def distance_to_segment(point, start, end):
+            dx = end[0] - start[0]
+            dy = end[1] - start[1]
+            length_sq = dx * dx + dy * dy
+            t = ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / length_sq
+            t = max(0.0, min(1.0, t))
+            nearest = (start[0] + t * dx, start[1] + t * dy)
+            return math.dist(point, nearest)
+
+        for ref in ("J3", "R3", "C5"):
+            point = (components[ref].x_mm, components[ref].y_mm)
+            self.assertGreaterEqual(distance_to_segment(point, mmwave_start, mmwave_end), 5.0, ref)
 
 
 if __name__ == "__main__":

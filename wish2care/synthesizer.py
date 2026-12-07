@@ -263,7 +263,12 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "detect_water_leak" in features:
         parts.extend((("J3", "water_leak", 940, 360), ("R3", "res_4k7_basic", 820, 340), ("C5", "cap_100nf_basic", 820, 410)))
     if "detect_door" in features:
-        parts.extend((("J4", "door_contact", 940, 460), ("R4", "res_4k7_basic", 820, 450), ("C6", "cap_100nf_basic", 820, 500)))
+        # Keep C6 away from the status LED at (820, 500).  Sharing that
+        # coordinate makes the generated GND and DOOR_SENSE stubs touch.
+        # Keep the door filter above the status LED.  At y=500 the capacitor
+        # pin stub shares the LED's horizontal pin corridor and merges
+        # DOOR_SENSE with LED_A in the real schematic canvas.
+        parts.extend((("J4", "door_contact", 940, 460), ("R4", "res_4k7_basic", 820, 450), ("C6", "cap_100nf_basic", 860, 380)))
     if "emergency_button" in features:
         parts.extend((("J5", "panic_button", 940, 560), ("R5", "res_4k7_basic", 820, 530), ("C7", "cap_100nf_basic", 820, 630)))
     if "local_alarm" in features:
@@ -292,12 +297,23 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "detect_presence" in features:
         pcb.append(("J2", "mmwave_presence", 51, 7))
     if "detect_temperature" in features or "detect_humidity" in features:
-        pcb.extend((("U3", "temp_humidity", 31, 9), ("R12", "res_4k7_basic", 27, 7),
-                    ("R13", "res_4k7_basic", 29, 11), ("C9", "cap_100nf_basic", 35, 9)))
+        # Leave at least a few millimetres between the DFN-8 sensor and the
+        # 0603 pull-ups.  The previous diagonal placement put R13_2 next to
+        # the sensor's exposed/ground pad in the real PCB DRC.
+        pcb.extend((("U3", "temp_humidity", 34, 8), ("R12", "res_4k7_basic", 29, 5),
+                    ("R13", "res_4k7_basic", 29, 12), ("C9", "cap_100nf_basic", 40, 8)))
     if "detect_water_leak" in features:
-        pcb.extend((("J3", "water_leak", 54, 13), ("R3", "res_4k7_basic", 46, 11), ("C5", "cap_100nf_basic", 46, 14)))
+        # Keep the complete water-sensor island in the middle-right expansion
+        # area.  The mmWave UART route leaves J2 at the lower-right edge and
+        # crosses the middle of the board, so the island stays clear of the
+        # locked RF corridor as far as the current footprint geometry allows.
+        # Keep the connector and filter pads clear of the base-board ground
+        # corridor and leave a full footprint gap between J3 and C5.
+        pcb.extend((("J3", "water_leak", 44, 20), ("R3", "res_4k7_basic", 48, 20), ("C5", "cap_100nf_basic", 50, 25)))
     if "detect_door" in features:
-        pcb.extend((("J4", "door_contact", 36, 4.5), ("R4", "res_4k7_basic", 34, 13), ("C6", "cap_100nf_basic", 38, 12)))
+        # XH-2P's lower mounting pad extends below the component centre.
+        # y=8mm keeps both mounting pads outside the board-outline clearance.
+        pcb.extend((("J4", "door_contact", 36, 8), ("R4", "res_4k7_basic", 34, 13), ("C6", "cap_100nf_basic", 38, 12)))
     if "emergency_button" in features:
         pcb.extend((("J5", "panic_button", 54, 23), ("R5", "res_4k7_basic", 46, 20), ("C7", "cap_100nf_basic", 46, 24)))
     if "local_alarm" in features:

@@ -34,7 +34,10 @@ def _clean_drc(value: Any) -> bool:
 
 
 def _wait(session: EdaSession, spec, phase: str, project_uuid: str, **kwargs: Any) -> dict[str, Any]:
-    response = session.execute(build_stage_script(spec, project_uuid=project_uuid, phase=phase, **kwargs))
+    try:
+        response = session.execute(build_stage_script(spec, project_uuid=project_uuid, phase=phase, **kwargs))
+    except BridgeError as exc:
+        raise BridgeError(f"{phase} failed: {exc}") from exc
     result = response.get("result") or {}
     if not result.get("board"):
         raise BridgeError(f"{phase} returned no board: {response}")
@@ -46,7 +49,21 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
     phases = ["schematic_place", "schematic_flags", "schematic_signals", "schematic_drc"]
     staged: dict[str, Any] = {}
     for phase in phases:
-        staged[phase] = _wait(session, spec, phase, project_uuid, incremental_from=eda_baseline if eda_baseline else None)
+        if phase in {"schematic_place", "schematic_flags"}:
+            baseline_refs = {item.ref for item in (eda_baseline.schematic_components if eda_baseline else ())}
+            stage_refs = [item.ref for item in spec.schematic_components if item.ref not in baseline_refs]
+            batches = [stage_refs[index:index + 6] for index in range(0, len(stage_refs), 6)] or [[]]
+            for batch in batches:
+                staged[phase] = _wait(
+                    session,
+                    spec,
+                    phase,
+                    project_uuid,
+                    incremental_from=eda_baseline if eda_baseline else None,
+                    component_refs=batch if batch else None,
+                )
+        else:
+            staged[phase] = _wait(session, spec, phase, project_uuid, incremental_from=eda_baseline if eda_baseline else None)
     open_start = _wait(session, spec, "pcb_open_start", project_uuid, incremental_from=eda_baseline if eda_baseline else None)
     open_wait: dict[str, Any] = {}
     for _ in range(12):
@@ -112,7 +129,14 @@ def _create_project(session: EdaSession, design: SynthesizedDesign, team_root: P
     if not project_uuid:
         raise BridgeError(f"staging project creation returned no UUID: {result}")
     project_file = _find_project_file(team_root, STAGING_PREFIX, created_at)
-    connection = _open_and_select_project(session, project_uuid, project_file)
+    try:
+        connection = _open_and_select_project(session, project_uuid, project_file)
+    except Exception:
+        # The project file is known even when the bridge handoff races.  Close
+        # the owned CLI session before surfacing the error so a retry cannot
+        # accumulate another hidden EasyEDA window.
+        _close_owned_project(project_file, STAGING_PREFIX)
+        raise
     # Opening the persisted project in a separate CLI session can materialize
     # a new project UUID.  The selected window is the source of truth for all
     # following document calls, so carry that UUID forward.

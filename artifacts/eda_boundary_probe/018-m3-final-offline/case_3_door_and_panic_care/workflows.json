@@ -1,0 +1,11 @@
+[
+  {
+    "name": "emergency_button",
+    "trigger": "button_pressed",
+    "actions": [
+      "sound_local_alarm",
+      "notify_caregiver"
+    ],
+    "fallback": "local_alarm"
+  }
+]

@@ -111,7 +111,11 @@ def _open_and_select_project(session: EdaSession, project_uuid: str, project_fil
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
-    deadline = time.time() + 30
+    # A headless project may need several seconds to materialize its bridge
+    # window after the CLI process has returned.  Keep polling the authoritative
+    # window/session registries long enough to avoid abandoning a live staging
+    # session and then opening another one on the next retry.
+    deadline = time.time() + 90
     selected = None
     expected_friendly_name = project_file.parent.name
     while time.time() < deadline:

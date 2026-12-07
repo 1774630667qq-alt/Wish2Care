@@ -1,0 +1,30 @@
+[
+  {
+    "name": "DOOR_CONTACT_IN",
+    "gpio": 27,
+    "direction": "input",
+    "function": "detect_door digital input",
+    "module_pin": "12"
+  },
+  {
+    "name": "PANIC_BUTTON_IN",
+    "gpio": 26,
+    "direction": "input",
+    "function": "emergency_button digital input",
+    "module_pin": "11"
+  },
+  {
+    "name": "BUZZER_DRV",
+    "gpio": 32,
+    "direction": "output",
+    "function": "buzzer NMOS gate",
+    "module_pin": "8"
+  },
+  {
+    "name": "STATUS_LED_DRV",
+    "gpio": 33,
+    "direction": "output",
+    "function": "status LED control",
+    "module_pin": "9"
+  }
+]

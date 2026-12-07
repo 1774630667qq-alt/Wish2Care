@@ -51,6 +51,21 @@ class BuilderTests(unittest.TestCase):
             payload['connections'],
         )
 
+    def test_schematic_components_emit_matching_transfer_identity(self):
+        baseline = baseline_spec()
+        script = build_stage_script(baseline, phase='schematic_place')
+        payload_start = script.index('const spec=') + len('const spec=')
+        payload_end = script.index('}; const normalizedProjectName') + 1
+        payload = json.loads(script[payload_start:payload_end])
+        self.assertEqual(payload['components'][0]['uniqueId'], 'gge1')
+        self.assertEqual(payload['components'][0]['channelId'], '$1I2')
+        self.assertEqual(payload['components'][-1]['uniqueId'], 'gge10')
+        self.assertEqual(payload['components'][-1]['channelId'], '$1I11')
+        self.assertIn("persistedComponents", script)
+        self.assertIn("getState_UniqueId", script)
+        self.assertNotIn("setState_OtherProperty", script)
+        self.assertIn("waitForPersistReady", script)
+
     def test_formal_project_is_blocked(self):
         with self.assertRaises(BuilderError):
             BoardBuildSpec('CareNode-Mini', 'Board').validate()
