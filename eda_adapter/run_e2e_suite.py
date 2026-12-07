@@ -113,7 +113,11 @@ def _create_project(session: EdaSession, design: SynthesizedDesign, team_root: P
         raise BridgeError(f"staging project creation returned no UUID: {result}")
     project_file = _find_project_file(team_root, STAGING_PREFIX, created_at)
     connection = _open_and_select_project(session, project_uuid, project_file)
-    return project_uuid, project_file, connection
+    # Opening the persisted project in a separate CLI session can materialize
+    # a new project UUID.  The selected window is the source of truth for all
+    # following document calls, so carry that UUID forward.
+    selected_uuid = (connection.get("project") or {}).get("uuid") or project_uuid
+    return selected_uuid, project_file, connection
 
 
 def _reconnect(session: EdaSession) -> None:

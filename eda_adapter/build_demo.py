@@ -113,6 +113,7 @@ def _open_and_select_project(session: EdaSession, project_uuid: str, project_fil
     )
     deadline = time.time() + 30
     selected = None
+    expected_friendly_name = project_file.parent.name
     while time.time() < deadline:
         windows = session.bridge.windows().get("windows", [])
         for item in windows:
@@ -120,7 +121,7 @@ def _open_and_select_project(session: EdaSession, project_uuid: str, project_fil
                 continue
             info = session.bridge.execute("return await eda.dmt_Project.getCurrentProjectInfo();", item.get("windowId"))
             current = info.get("result") or {}
-            if current.get("uuid") == project_uuid:
+            if current.get("uuid") == project_uuid or current.get("friendlyName") == expected_friendly_name:
                 selected = item.get("windowId")
                 break
         if selected:
@@ -131,7 +132,7 @@ def _open_and_select_project(session: EdaSession, project_uuid: str, project_fil
                 try:
                     project = session.project_info().get("result") or {}
                     boards = session.bridge.execute("return await eda.dmt_Board.getAllBoardsInfo();", selected).get("result") or []
-                    if project.get("uuid") == project_uuid and boards:
+                    if (project.get("uuid") == project_uuid or project.get("friendlyName") == expected_friendly_name) and boards:
                         return {"windowId": selected, "project": project, "boards": boards}
                 except BridgeError:
                     pass
