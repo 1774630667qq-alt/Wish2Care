@@ -387,7 +387,7 @@ def _compile_board(plan: dict[str, Any], baseline: SynthesizedDesign | None = No
         traces = base_traces + [trace for trace in trace_candidates if trace.net not in existing_nets]
     else:
         traces = trace_candidates
-    connections = _base_connections(features, pin_map)
+    connections = _merge_connections(_base_connections(features, pin_map))
     if baseline:
         connections = list(_merge_connections(baseline.board_spec.schematic_connections, connections))
     spec = BoardBuildSpec(
