@@ -25,7 +25,7 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(plan["locked_constraints"], {"board_outline": "60x40mm", "logic_voltage": "3.3V"})
         self.assertTrue(any(item["id"] == "water_leak" for item in plan["components"]))
         self.assertEqual(plan["revision"]["revision_of"], "night_care")
-        self.assertIn("water_leak", plan["revision"]["diff"]["added"])
+        self.assertEqual(plan["revision"]["diff"]["added"], ["water_leak"])
 
     def test_incremental_case_blocks_locked_constraint_tampering(self):
         wish = load_case("add_water_sensor.json")

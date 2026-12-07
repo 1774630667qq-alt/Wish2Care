@@ -23,8 +23,11 @@ class FirmwareGenerationTests(unittest.TestCase):
             self.assertIn("care_rule_engine_step", (output / "main" / "care_rule_engine.c").read_text(encoding="utf-8"))
 
     def test_incremental_water_pin_is_additive_and_old_macros_are_stable(self):
-        base = synthesize_wish(ROOT / "cases" / "door_and_panic_care.json")
-        current = synthesize_wish(ROOT / "cases" / "night_care.json", revision_of=base)
+        base = synthesize_wish(ROOT / "cases" / "night_care.json")
+        current = synthesize_wish(ROOT / "cases" / "add_water_sensor.json")
+        self.assertEqual(set(current.pin_map) - set(base.pin_map), {"WATER_LEAK_IN"})
+        base_refs = {item.ref for item in base.board_spec.pcb_components}
+        self.assertEqual({item.ref for item in current.board_spec.pcb_components} - base_refs, {"J3", "R3", "C5"})
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             generate_firmware(current, output)

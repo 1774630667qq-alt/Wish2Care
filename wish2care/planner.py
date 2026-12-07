@@ -95,7 +95,11 @@ def _resolve_baseline(reference: Any) -> tuple[dict[str, Any] | None, str | None
 
 
 def _component_diff(baseline: dict[str, Any], current_ids: list[str]) -> dict[str, Any]:
-    base_items = {item.get("id"): item for item in baseline.get("components", []) if isinstance(item, dict) and item.get("id")}
+    if "components" not in baseline and "capabilities" in baseline:
+        ids = BASE_COMPONENTS + [part for feature in baseline["capabilities"] for part in CAPABILITY_COMPONENTS.get(feature, [])]
+        base_items = {part: dict(CATALOG[part], id=part) for part in ids}
+    else:
+        base_items = {item["id"]: item for item in baseline.get("components", []) if isinstance(item, dict) and item.get("id")}
     current_items = {cid: dict(CATALOG[cid], id=cid) for cid in current_ids}
     added = sorted(set(current_items) - set(base_items))
     removed = sorted(set(base_items) - set(current_items))
