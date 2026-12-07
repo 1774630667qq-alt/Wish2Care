@@ -407,8 +407,18 @@ def build_stage_script(
         new_refs = {item.ref for item in components_for_stage}
     connection_groups = []
     for net, endpoints in spec.schematic_connections:
-        if incremental_from is None or any(ref in new_refs for ref, _pin in endpoints):
-            connection_groups.append({"net": net, "endpoints": [[ref, pin] for ref, pin in endpoints]})
+        if incremental_from is None:
+            stage_endpoints = endpoints
+        else:
+            # Existing schematic primitives remain in the staging project and
+            # are deliberately excluded from ``components_for_stage``.  A
+            # merged net may still contain those old endpoints, so emitting
+            # them here would make the incremental wiring phase look them up
+            # in the new-only pin index and fail.  The new endpoint only needs
+            # a same-named anchor to join the already existing net.
+            stage_endpoints = tuple((ref, pin) for ref, pin in endpoints if ref in new_refs)
+        if stage_endpoints:
+            connection_groups.append({"net": net, "endpoints": [[ref, pin] for ref, pin in stage_endpoints]})
     expected_pcb_components = len(spec.pcb_components)
     return f"""
 const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase, "jobId": job_id})};
