@@ -304,12 +304,11 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
                     ("R13", "res_4k7_basic", 29, 12), ("C9", "cap_100nf_basic", 40, 8)))
     if "detect_water_leak" in features:
         # Keep the complete water-sensor island in the middle-right expansion
-        # area.  The mmWave UART route leaves J2 at the lower-right edge and
-        # crosses the middle of the board, so the island stays clear of the
-        # locked RF corridor as far as the current footprint geometry allows.
-        # Keep the connector and filter pads clear of the base-board ground
-        # corridor and leave a full footprint gap between J3 and C5.
-        pcb.extend((("J3", "water_leak", 44, 20), ("R3", "res_4k7_basic", 48, 20), ("C5", "cap_100nf_basic", 50, 25)))
+        # area.  Keep the connector above the locked buzzer/driver cluster,
+        # with the filter parts to its right and below.  This leaves a clear
+        # pad-to-pad corridor for the incremental water net and keeps the
+        # connector mounting pads away from the locked BUZZER_SW route.
+        pcb.extend((("J3", "water_leak", 53, 15), ("R3", "res_4k7_basic", 48, 15), ("C5", "cap_100nf_basic", 53, 21)))
     if "detect_door" in features:
         # XH-2P's lower mounting pad extends below the component centre.
         # y=8mm keeps both mounting pads outside the board-outline clearance.

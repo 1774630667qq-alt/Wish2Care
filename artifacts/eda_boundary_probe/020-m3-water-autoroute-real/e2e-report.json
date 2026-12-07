@@ -1,0 +1,318 @@
+{
+  "schema": "wish2care.e2e-suite/v1",
+  "stagingPrefix": "Wish2Care CareNode-Mini Staging",
+  "cases": {
+    "case_1_night_care": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 28,
+      "pinMap": {
+        "I2C_SDA": 21,
+        "I2C_SCL": 22,
+        "MMWAVE_RX": 16,
+        "MMWAVE_TX": 17,
+        "BUZZER_DRV": 32,
+        "NIGHT_LIGHT_DRV": 33,
+        "STATUS_LED_DRV": 23
+      },
+      "lockedDelta": 0,
+      "eda": {
+        "status": "blocked",
+        "projectUuid": "fed85495e7505e5d8baa6a9c7261add2832be26828e1fffba528c51e007f8c13",
+        "board": {
+          "name": "Board1",
+          "schematicUuid": "97d2a63201f6c969",
+          "pcbUuid": "6725c3ff01727106"
+        },
+        "schematicDrc": [
+          {
+            "type": "warn",
+            "rule": "ATTRMATCHCODE",
+            "primitives": [
+              {
+                "primitiveId": "7fc4201265f80823",
+                "sheet": "bd50c807a548cccf",
+                "name": "U1($1I2)"
+              },
+              {
+                "primitiveId": "a313d0ea00bafde4",
+                "sheet": "bd50c807a548cccf",
+                "name": "J1($1I3)"
+              },
+              {
+                "primitiveId": "d600a32ab0b82d85",
+                "sheet": "bd50c807a548cccf",
+                "name": "U2($1I6)"
+              },
+              {
+                "primitiveId": "7b28decb8d26e05a",
+                "sheet": "bd50c807a548cccf",
+                "name": "R8($1I13)"
+              },
+              {
+                "primitiveId": "cf5d47402a1d0e57",
+                "sheet": "bd50c807a548cccf",
+                "name": "R12($1I17)"
+              },
+              {
+                "primitiveId": "3d4412da6c8db1e1",
+                "sheet": "bd50c807a548cccf",
+                "name": "R13($1I18)"
+              },
+              {
+                "primitiveId": "41c7a7a5a39653d2",
+                "sheet": "bd50c807a548cccf",
+                "name": "BZ1($1I20)"
+              },
+              {
+                "primitiveId": "a40d1daf5b00607d",
+                "sheet": "bd50c807a548cccf",
+                "name": "Q1($1I21)"
+              },
+              {
+                "primitiveId": "3c393d1a3e3e5be0",
+                "sheet": "bd50c807a548cccf",
+                "name": "Q2($1I25)"
+              },
+              {
+                "primitiveId": "e7729e49e3024ec2",
+                "sheet": "bd50c807a548cccf",
+                "name": "R10($1I28)"
+              },
+              {
+                "primitiveId": "9455d4dcb35ad607",
+                "sheet": "bd50c807a548cccf",
+                "name": "R11($1I29)"
+              }
+            ]
+          }
+        ],
+        "pcbDrc": [],
+        "pcbComponentCount": 28,
+        "exports": {
+          "schematic.png": 438120,
+          "bom.csv": 2886,
+          "pcbDrc": [],
+          "pcb.png": 121775,
+          "gerber.zip": 44027,
+          "pick-and-place.csv": 12736
+        },
+        "stageModes": {
+          "open": "open-started",
+          "import": "import-started",
+          "place": "prepared",
+          "route": "auto-job-completed"
+        }
+      }
+    },
+    "case_2_add_water_sensor": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 31,
+      "pinMap": {
+        "I2C_SDA": 21,
+        "I2C_SCL": 22,
+        "MMWAVE_RX": 16,
+        "MMWAVE_TX": 17,
+        "BUZZER_DRV": 32,
+        "NIGHT_LIGHT_DRV": 33,
+        "STATUS_LED_DRV": 23,
+        "WATER_LEAK_IN": 27
+      },
+      "lockedDelta": 0,
+      "eda": {
+        "status": "blocked",
+        "projectUuid": "fed85495e7505e5d8baa6a9c7261add2832be26828e1fffba528c51e007f8c13",
+        "board": {
+          "name": "Board1",
+          "schematicUuid": "97d2a63201f6c969",
+          "pcbUuid": "6725c3ff01727106"
+        },
+        "schematicDrc": [
+          {
+            "type": "warn",
+            "rule": "ATTRMATCHCODE",
+            "primitives": [
+              {
+                "primitiveId": "7fc4201265f80823",
+                "sheet": "bd50c807a548cccf",
+                "name": "U1($1I2)"
+              },
+              {
+                "primitiveId": "a313d0ea00bafde4",
+                "sheet": "bd50c807a548cccf",
+                "name": "J1($1I3)"
+              },
+              {
+                "primitiveId": "d600a32ab0b82d85",
+                "sheet": "bd50c807a548cccf",
+                "name": "U2($1I6)"
+              },
+              {
+                "primitiveId": "7b28decb8d26e05a",
+                "sheet": "bd50c807a548cccf",
+                "name": "R8($1I13)"
+              },
+              {
+                "primitiveId": "cf5d47402a1d0e57",
+                "sheet": "bd50c807a548cccf",
+                "name": "R12($1I17)"
+              },
+              {
+                "primitiveId": "3d4412da6c8db1e1",
+                "sheet": "bd50c807a548cccf",
+                "name": "R13($1I18)"
+              },
+              {
+                "primitiveId": "41c7a7a5a39653d2",
+                "sheet": "bd50c807a548cccf",
+                "name": "BZ1($1I20)"
+              },
+              {
+                "primitiveId": "a40d1daf5b00607d",
+                "sheet": "bd50c807a548cccf",
+                "name": "Q1($1I21)"
+              },
+              {
+                "primitiveId": "3c393d1a3e3e5be0",
+                "sheet": "bd50c807a548cccf",
+                "name": "Q2($1I25)"
+              },
+              {
+                "primitiveId": "e7729e49e3024ec2",
+                "sheet": "bd50c807a548cccf",
+                "name": "R10($1I28)"
+              },
+              {
+                "primitiveId": "9455d4dcb35ad607",
+                "sheet": "bd50c807a548cccf",
+                "name": "R11($1I29)"
+              },
+              {
+                "primitiveId": "920e5d39a4b4f513",
+                "sheet": "bd50c807a548cccf",
+                "name": "R3($1I60)"
+              }
+            ]
+          }
+        ],
+        "pcbDrc": [],
+        "pcbComponentCount": 31,
+        "exports": {
+          "schematic.png": 449833,
+          "bom.csv": 2904,
+          "pcbDrc": [],
+          "pcb.png": 129237,
+          "gerber.zip": 45945,
+          "pick-and-place.csv": 14030
+        },
+        "stageModes": {
+          "open": "open-started",
+          "import": "import-started",
+          "place": "prepared",
+          "route": "water-pad-contact-patch"
+        }
+      }
+    },
+    "case_3_door_and_panic_care": {
+      "status": "offline_validated",
+      "realDrc": "not_run",
+      "projectName": "Wish2Care CareNode-Mini Staging - care_node_mini",
+      "componentCount": 24,
+      "pinMap": {
+        "DOOR_CONTACT_IN": 27,
+        "PANIC_BUTTON_IN": 26,
+        "BUZZER_DRV": 32,
+        "STATUS_LED_DRV": 33
+      },
+      "lockedDelta": 0,
+      "eda": {
+        "status": "blocked",
+        "projectUuid": "fed85495e7505e5d8baa6a9c7261add2832be26828e1fffba528c51e007f8c13",
+        "board": {
+          "name": "Board2",
+          "schematicUuid": "0aa412afbf280718",
+          "pcbUuid": "686d4f19ea904289"
+        },
+        "schematicDrc": [
+          {
+            "type": "warn",
+            "rule": "ATTRMATCHCODE",
+            "primitives": [
+              {
+                "primitiveId": "ff4a0a4c0743b0fd",
+                "sheet": "2a53af600e4962bd",
+                "name": "U1($1I2)"
+              },
+              {
+                "primitiveId": "88e3c7eda430b764",
+                "sheet": "2a53af600e4962bd",
+                "name": "J1($1I3)"
+              },
+              {
+                "primitiveId": "42588aa98dc953a3",
+                "sheet": "2a53af600e4962bd",
+                "name": "U2($1I6)"
+              },
+              {
+                "primitiveId": "d08725eb040e61da",
+                "sheet": "2a53af600e4962bd",
+                "name": "R8($1I13)"
+              },
+              {
+                "primitiveId": "18ff6c7f7d723418",
+                "sheet": "2a53af600e4962bd",
+                "name": "R4($1I16)"
+              },
+              {
+                "primitiveId": "fc68f5fecc62e6df",
+                "sheet": "2a53af600e4962bd",
+                "name": "R5($1I19)"
+              },
+              {
+                "primitiveId": "cb1d8f5b5fb8d3eb",
+                "sheet": "2a53af600e4962bd",
+                "name": "BZ1($1I21)"
+              },
+              {
+                "primitiveId": "60d335926c127e3c",
+                "sheet": "2a53af600e4962bd",
+                "name": "Q1($1I22)"
+              },
+              {
+                "primitiveId": "0d332ba035a623c9",
+                "sheet": "2a53af600e4962bd",
+                "name": "R10($1I25)"
+              }
+            ]
+          }
+        ],
+        "pcbDrc": [],
+        "pcbComponentCount": 24,
+        "exports": {
+          "schematic.png": 405364,
+          "bom.csv": 2506,
+          "pcbDrc": [],
+          "pcb.png": 106417,
+          "gerber.zip": 41187,
+          "pick-and-place.csv": 10874
+        },
+        "stageModes": {
+          "open": "open-started",
+          "import": "import-started",
+          "place": "prepared",
+          "route": "auto-job-completed"
+        }
+      }
+    },
+    "case_4_high_risk_request": {
+      "status": "blocked",
+      "exitCode": 2,
+      "edaWrite": false,
+      "reason": "blocked plan cannot be synthesized"
+    }
+  },
+  "status": "blocked"
+}
