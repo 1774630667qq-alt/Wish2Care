@@ -251,9 +251,9 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         ("C3", "cap_10uf_basic", 420, 190),
         ("C4", "cap_100nf_basic", 540, 190),
         ("R9", "res_10k_basic", 400, 620),
-        ("C8", "cap_1uf_basic", 400, 680),
-        ("R8", "res_1k_basic", 700, 580),
-        ("D1", "status_led", 820, 580),
+        ("C8", "cap_1uf_basic", 400, 740),
+        ("R8", "res_1k_basic", 700, 500),
+        ("D1", "status_led", 820, 500),
     ]
     if "detect_presence" in features:
         parts.append(("J2", "mmwave_presence", 900, 240))
@@ -267,9 +267,9 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "emergency_button" in features:
         parts.extend((("J5", "panic_button", 940, 560), ("R5", "res_4k7_basic", 820, 530), ("C7", "cap_100nf_basic", 820, 630)))
     if "local_alarm" in features:
-        parts.extend((("BZ1", "buzzer", 780, 560), ("Q1", "nmos_2n7002", 640, 560), ("R6", "res_10k_basic", 570, 560), ("D2", "diode_1n4148w", 860, 560)))
+        parts.extend((("BZ1", "buzzer", 780, 560), ("Q1", "nmos_2n7002", 640, 560), ("R6", "res_10k_basic", 570, 520), ("D2", "diode_1n4148w", 920, 560)))
     if "night_light" in features:
-        parts.extend((("J6", "night_light", 940, 680), ("Q2", "nmos_2n7002", 640, 680), ("R7", "res_10k_basic", 570, 680), ("D3", "diode_1n4148w", 860, 680)))
+        parts.extend((("J6", "night_light", 940, 680), ("Q2", "nmos_2n7002", 640, 680), ("R7", "res_10k_basic", 570, 640), ("D3", "diode_1n4148w", 860, 680)))
     if "local_alarm" in features:
         parts.append(("R10", "res_1k_basic", 440, 560))
     if "night_light" in features:
@@ -293,7 +293,7 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         pcb.append(("J2", "mmwave_presence", 51, 7))
     if "detect_temperature" in features or "detect_humidity" in features:
         pcb.extend((("U3", "temp_humidity", 31, 9), ("R12", "res_4k7_basic", 27, 7),
-                    ("R13", "res_4k7_basic", 27, 11), ("C9", "cap_100nf_basic", 35, 9)))
+                    ("R13", "res_4k7_basic", 29, 11), ("C9", "cap_100nf_basic", 35, 9)))
     if "detect_water_leak" in features:
         pcb.extend((("J3", "water_leak", 54, 13), ("R3", "res_4k7_basic", 46, 11), ("C5", "cap_100nf_basic", 46, 14)))
     if "detect_door" in features:
