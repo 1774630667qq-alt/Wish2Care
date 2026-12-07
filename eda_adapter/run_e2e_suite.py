@@ -7,6 +7,7 @@ EasyEDA project at a time.  The formal CareNode-Mini project is never opened.
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 import time
@@ -15,7 +16,7 @@ from typing import Any
 from wish2care.synthesizer import SynthesisError, SynthesizedDesign, synthesize_wish, write_synthesis_artifacts
 
 from .bridge import BridgeClient, BridgeError, EdaSession
-from .builder import baseline_spec, build_stage_script, compare_locked_layout, export_stage, incremental_spec, write_sha256_manifest
+from .builder import build_stage_script, compare_locked_layout, export_stage, write_sha256_manifest
 from .build_demo import _find_project_file, _open_and_select_project, _close_owned_project
 
 
@@ -178,16 +179,18 @@ def run(args: argparse.Namespace) -> int:
                 real_incremental = designs["case_2_add_water_sensor"].board_spec
                 report["cases"]["case_1_night_care"]["eda"] = _run_real_case(session, designs["case_1_night_care"], output / "case_1_night_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], eda_spec=real_base)
                 report["cases"]["case_2_add_water_sensor"]["eda"] = _run_real_case(session, designs["case_2_add_water_sensor"], output / "case_2_add_water_sensor", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], baseline=designs["case_1_night_care"], eda_spec=real_incremental, eda_baseline=real_base)
-            finally:
-                _close_owned_project(project_file, STAGING_PREFIX)
-            # Closing the disposable CLI session removes its Bridge window.
-            # Reconnect so the next staging project is created from the user's
-            # surviving EasyEDA window instead of a stale window id.
-            time.sleep(1)
-            _reconnect(session)
-            project_uuid, project_file, connection = _create_project(session, designs["case_3_door_and_panic_care"], team_root)
-            try:
-                report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, designs["case_3_door_and_panic_care"], output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0])
+                # Keep the same hidden CLI session for the independent Case 3
+                # board.  A second disposable session made the Bridge window
+                # list grow during a single suite run and obscured which
+                # window was safe to select.  Board2 keeps the project
+                # boundary explicit while reusing the temporary project.
+                case3_spec = replace(designs["case_3_door_and_panic_care"].board_spec, board_name="Board2")
+                case3_create = session.execute(build_stage_script(case3_spec, project_uuid=project_uuid, phase="create"))
+                case3_board = (case3_create.get("result") or {}).get("board")
+                if not case3_board:
+                    raise BridgeError(f"case 3 staging board creation returned no board: {case3_create}")
+                case3_design = replace(designs["case_3_door_and_panic_care"], board_spec=case3_spec)
+                report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, case3_design, output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=case3_board, eda_spec=case3_spec)
             finally:
                 _close_owned_project(project_file, STAGING_PREFIX)
         accepted_statuses = {"offline_validated", "pass"}

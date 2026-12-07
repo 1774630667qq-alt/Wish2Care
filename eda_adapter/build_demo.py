@@ -107,7 +107,7 @@ def _open_and_select_project(session: EdaSession, project_uuid: str, project_fil
     if "carenodemini" in normalized_path and "staging" not in normalized_path:
         raise BridgeError("formal CareNode-Mini path rejected")
     subprocess.Popen(
-        ["E:\\lceda-pro\\lceda-pro.exe", "open", "--path", str(project_file)],
+        ["E:\\lceda-pro\\lceda-pro.exe", "open", "--headless", "true", "--path", str(project_file)],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
