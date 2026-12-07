@@ -267,13 +267,13 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "emergency_button" in features:
         parts.extend((("J5", "panic_button", 940, 560), ("R5", "res_4k7_basic", 820, 530), ("C7", "cap_100nf_basic", 820, 630)))
     if "local_alarm" in features:
-        parts.extend((("BZ1", "buzzer", 780, 730), ("Q1", "nmos_2n7002", 640, 730), ("R6", "res_10k_basic", 570, 730), ("D2", "diode_1n4148w", 860, 730)))
+        parts.extend((("BZ1", "buzzer", 780, 560), ("Q1", "nmos_2n7002", 640, 560), ("R6", "res_10k_basic", 570, 560), ("D2", "diode_1n4148w", 860, 560)))
     if "night_light" in features:
-        parts.extend((("J6", "night_light", 940, 700), ("Q2", "nmos_2n7002", 640, 790), ("R7", "res_10k_basic", 570, 790), ("D3", "diode_1n4148w", 860, 790)))
+        parts.extend((("J6", "night_light", 940, 680), ("Q2", "nmos_2n7002", 640, 680), ("R7", "res_10k_basic", 570, 680), ("D3", "diode_1n4148w", 860, 680)))
     if "local_alarm" in features:
-        parts.append(("R10", "res_1k_basic", 440, 730))
+        parts.append(("R10", "res_1k_basic", 440, 560))
     if "night_light" in features:
-        parts.append(("R11", "res_1k_basic", 440, 790))
+        parts.append(("R11", "res_1k_basic", 440, 680))
 
     pcb = [
         ("U1", "mcu_esp32_wroom_32", 17, 29),
@@ -283,14 +283,14 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
         ("U2", "reg_3v3", 15, 11),
         ("C1", "cap_10uf_basic", 12, 5),
         ("C2", "cap_100nf_basic", 13, 17),
-        ("C3", "cap_10uf_basic", 20, 12),
+        ("C3", "cap_10uf_basic", 24, 12),
         ("C4", "cap_100nf_basic", 17, 18),
         ("R9", "res_10k_basic", 21, 16), ("C8", "cap_1uf_basic", 25, 16),
         ("R8", "res_1k_basic", 29, 33),
         ("D1", "status_led", 30, 37),
     ]
     if "detect_presence" in features:
-        pcb.append(("J2", "mmwave_presence", 51, 4.5))
+        pcb.append(("J2", "mmwave_presence", 51, 7))
     if "detect_temperature" in features or "detect_humidity" in features:
         pcb.extend((("U3", "temp_humidity", 31, 9), ("R12", "res_4k7_basic", 27, 7),
                     ("R13", "res_4k7_basic", 27, 11), ("C9", "cap_100nf_basic", 35, 9)))
