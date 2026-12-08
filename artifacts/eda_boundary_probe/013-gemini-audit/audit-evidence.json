@@ -1,0 +1,59 @@
+{
+  "schema": "wish2care.gemini-audit/v1",
+  "auditId": "013-gemini-audit-of-012",
+  "auditedAt": "2026-12-08T12:23:00+08:00",
+  "auditor": "Gemini 4 (Antigravity)",
+  "auditedBaselineCommit": "e635622",
+  "auditedHandoffs": [
+    "docs/handoffs/012-engineering-implementation-review.md"
+  ],
+  "verdict": "changes_requested",
+  "commitGovernanceCheck": {
+    "commitsInStage": [
+      "e635622"
+    ],
+    "count": 1,
+    "noDebuggingSpam": true,
+    "noHashPingPong": true,
+    "coachingNote": "Zero spam achieved; prefer 2-4 milestone-scoped commits rather than 1 combined commit in next round."
+  },
+  "verifiedClosuresFrom011": {
+    "unitTests": "34/34 passed in 0.820s",
+    "manifest022N1": "38/38 SHA-256 hashes match",
+    "p0_1_waterSenseMcuPin": "VERIFIED FIXED: designs/staging/care_node_mini_e2e/pcb/PCB1.epcb2 U1 pad 12 == 'WATER_SENSE'",
+    "p0_2_firmwarePolarityAndRules": "VERIFIED FIXED: PIN_ACTIVE_LOW_SENSORS=1, gpio_get_level()==0, configure_pins() initializes outputs LOW, quiet_hours && presence fixed",
+    "a4TitleBlockAndCase3Courtyard": "VERIFIED FIXED: all 3 schematics clear A4 Title Block; D2/J5 separated; Case 3 PCB J4 courtyard clear",
+    "n2TempProjectsCleanup": "VERIFIED FIXED: 110+ stale trial dirs removed; all user projects and 003/005 baselines preserved untouched",
+    "n3BenchmarkModels": "VERIFIED FIXED: 12 vendor slots, dual normal/high-risk guard check, gateway fallback, strict endpoint/secret redaction"
+  },
+  "remainingFindings": [
+    {
+      "id": "P0-ARCHIVE-1",
+      "category": "eprj3_persistence_and_single_run_consistency",
+      "locations": [
+        "designs/staging/care_node_mini_e2e/pcb/PCB2.epcb2",
+        "artifacts/eda_boundary_probe/022-n1-verified-staging/",
+        "eda_adapter/run_e2e_suite.py:30-60,253-280"
+      ],
+      "summary": "Archived PCB2.epcb2 is truncated at 318 bytes (2 header lines, no trailing newline, 0 COMPONENT/PAD_NET records), and 022-n1-verified-staging mixes case_1/2 from project 3f9950b7... (1796700643849) with e2e-report.json & case_3 from project 39c39bd4... (1796699574277). Also CLI headless session b7b66a4e-4b8c-4d58-a696-b7e32d6b3b9c (renderId=131, origin='cli') remained alive."
+    },
+    {
+      "id": "P1-GEOM-1",
+      "category": "schematic_j1_vertical_envelope",
+      "locations": [
+        "eda_adapter/builder.py:229-230",
+        "wish2care/synthesizer.py:245,274,276,310"
+      ],
+      "summary": "USB-C symbol J1 at (80, 550) spans ~220 vertical schematic units including top/bottom shield GND pins and stubs, overlapping R10 (80, 450) and R11 (80, 650); increase usb_c_input envelope height to >=230 and relocate R10/R11. Optional PCB polish: nudge Case 3 R4 from (34, 18) to (34, 16) for cleaner silkscreen margin from Q1 (33, 20)."
+    },
+    {
+      "id": "P1-DOC-1",
+      "category": "competition_weighted_acceptance_and_readme_link",
+      "locations": [
+        "acceptance.yaml",
+        "README.md:82"
+      ],
+      "summary": "Restore explicit numeric weight (sum=100) and completion fields + weighted_completion_percent (>=80%) in acceptance.yaml for automated competition audit, and update stale hardcoded 011 handoff reference in README.md."
+    }
+  ]
+}

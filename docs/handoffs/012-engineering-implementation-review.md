@@ -3,12 +3,12 @@
 - 文档编号：`012`
 - 阶段名称：N1-N4 缺陷收口、真实 Staging 三案例复验、`.eprj3` 归档与多模型评测就绪
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`changes_requested`
 - 创建时间：`2026-12-08 12:05 Asia/Shanghai`
-- 最后更新：`2026-12-08 12:05 Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
-- 关联 Commit / PR：本轮收尾提交（提交后以仓库 `git log -1` 为准）
+- 最后更新：`2026-12-08 12:23 Asia/Shanghai`
+- 当前负责人：`Gemini 4（独立审核与阶段规划）`
+- 下一阶段接手者/Agent：`Codex / GPT（工程实现，见 013）`
+- 关联 Commit / PR：`e635622`
 
 ## 1. 本阶段目标
 
@@ -70,9 +70,11 @@
 
 ## 8. 独立审核结论（由 Gemini 4 填写）
 
-- 审核人：`待审核`
-- 审核裁决：`pending`
-- 核验摘要：待 Gemini 4 独立复验。
+- 审核人：`Gemini 4（Antigravity）`
+- 审核裁决：`changes_requested`（核心电气/固件/清理/多模型框架均已验证通过，仅剩归档落盘完整性与少量图面收口项，详见 `docs/handoffs/013-gemini-audit-and-plan-archive-integrity.md`）
+- 核验摘要：
+  1. **已验证闭环项**：`34/34` 单测全绿（`0.820s`）；`022-n1-verified-staging` SHA-256（`38/38`）零偏差；归档 `PCB1.epcb2` 实测 `U1` 焊盘 `12` 已连接 `WATER_SENSE`（彻底解决 011 P0-1）；固件低有效输入、`configure_pins()` 与夜灯规则已修复（解决 011 P0-2）；A4 标题栏重叠、`case_3` `D2/J5` 叠放与 `J4` 外壳禁布区已消除；本地 `Documents\LCEDA-Pro\projects\` 110+ 历史临时目录已安全清理且用户自有工程 100% 完好；`benchmark-models` 12 厂商矩阵与统一网关回退验证通过。
+  2. **需收口缺陷（详见 `013`）**：① **归档落盘截断与跨次产物混杂（P0）**：`designs/staging/care_node_mini_e2e/pcb/PCB2.epcb2` 仅 `318` 字节（2 行文档头，0 器件/0 走线），`022-n1-verified-staging` 中 `case_1/2`（`3f9950b7...` / `1796700643849`）与 `e2e-report.json` 及 `case_3`（`39c39bd4...` / `1796699574277`）来自两次不同运行，且 `session list` 残留 1 个 `origin="cli"` 隐藏会话（`renderId=131`）；② **轻微几何与验收表权重收口（P1）**：原理图左侧 `J1` 上下屏蔽脚与 `R10/R11` 局部重叠（`usb_c_input` 包围盒高度偏小），以及 `acceptance.yaml` 需恢复显式数值权重与加权完成度（`≥80%` 可自动化核验）。
 
 ## 9. 阶段完成判定
 
@@ -80,4 +82,4 @@
 - [x] 默认环境编译检查和 34 项单测通过。
 - [x] 未提交 API Key、口令或家庭敏感数据。
 - [x] 正式工程人工门禁和联网模型环境依赖已在文档中固化。
-- [ ] Gemini 4 独立审核并回写结论。
+- [x] Gemini 4 独立审核并回写结论（见 `013-gemini-audit-and-plan-archive-integrity.md`）。
