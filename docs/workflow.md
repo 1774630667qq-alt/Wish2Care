@@ -62,9 +62,9 @@
 
 ---
 
-## 三、 模型路由环境变量约定
+## 三、 模型路由与本机外部工具链环境变量约定
 
-仓库内严禁保存任何 API Key。运行时模型与网关通过本机环境变量注入（兼容 OpenAI-Compatible 多厂商网关以支持十余家模型统一评测）：
+仓库内严禁保存任何 API Key。运行时模型与网关通过本机环境变量注入（兼容 OpenAI-Compatible 多厂商网关以支持十余家模型统一评测）；同时 **Wish2Care 2.0 引入的外部工业工具链与虚拟环境在本机必须严格落盘于 `D:` 或 `E:` 盘（默认 `D:\Wish2Care_Toolchains`），严禁挤占 `C:` 盘空间**：
 
 ```text
 WISH2CARE_GPT_MODEL=gpt-4.1
@@ -73,5 +73,10 @@ WISH2CARE_OPENAI_BASE_URL=          # 可选：指向 OpenAI-Compatible 统一�
 WISH2CARE_OPENAI_API_KEY=           # 仅存于本机环境变量，严禁入库
 WISH2CARE_GEMINI_API_KEY=           # 仅存于本机环境变量，严禁入库
 WISH2CARE_ENABLE_NETWORK_MODE=0     # 默认关闭联网调用（fail closed），实测模型时显式置为 1
+
+# Wish2Care 2.0 外部工业工具链非 C 盘落盘约定（Windows 本机默认锚定 D:\Wish2Care_Toolchains）
+WISH2CARE_TOOLCHAIN_ROOT=D:\Wish2Care_Toolchains
+PLATFORMIO_CORE_DIR=D:\Wish2Care_Toolchains\platformio
+PIP_CACHE_DIR=D:\Wish2Care_Toolchains\pip-cache
 ```
 

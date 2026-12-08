@@ -35,12 +35,15 @@
 项目总体工程演进路线图（由 Gemini 4 动态规划维护）：
 
 ```text
-01 需求与愿望 DSL 骨架 (001: accepted)
-  -> 02 EDA CLI 与双通道边界探测 (002-004: 已审查收敛)
-  -> 03 工具链 PS 5.1 加固、多厂商底座与临时探针验证 (005: accepted)
-  -> 04 声明式电路构建器与增量保锁初探 (007: changes_requested -> 修复项并入 008 规划单 M1)
-  -> 05 构建器零违例收口 + Wish综合编译器 + 预演整板4案例 + ESP32同源固件 + 立项文档 (008 已统一规划 M1-M5 -> 待 GPT 实施并提交 009)
-  -> 06 审核验收与正式 CareNode-Mini 工程门禁放行、十余家模型联网实测与正式参赛发布
+[v0.3 基线已封版通过 (001-020: accepted, CareNode-Mini 归档保留)]
+  -> Overnight Sprint A (021 -> 022): 夜间五里程碑连续施工 M1~M5 (一次贯通 30/48 项无 GUI 阻塞核心任务):
+       * M1 (E0: T-001~T-004): GitHub CI 推绿 + D:\Wish2Care_Toolchains 六大外部工业工具链底座
+       * M2 (E1: T-005~T-010): 36颗 lceda-std.elib 只读对账器件库 + 多板 CircuitGraph IR + 三大模拟/UPS/总线子电路库
+       * M3 (E2+E3几何: T-011~T-015, T-016a, T-017): Z3 形式化多板拆分/引脚/SMT换料费寻优 + ngspice 闭环验证 + 帕累托三方案 + Shapely/A* 离线自动布局布线几何内核
+       * M4 (E5: T-028~T-032): 离线 .epcb2 解析器 + 跨域静默缺陷猎手 (SBH-001~010，含实抓 v0.3 直流蜂鸣器旧 Bug)
+       * M5 (E6: T-033~T-039): 双目标 care_hal + 六大物理闭环 C99 生产固件 + GCC 15.2 单测 + PlatformIO 真实编译三板 ESP32 .elf/.bin
+  -> Daytime Sprint B (023 -> 024): [Human Gate 1 确认帕累托定型] + E3/E4 嘉立创EDA 4.1.126 实机生成「三板一面板」(DSN->FreeRouting->SES + 双面铺铜 + DRC自愈 + 制造/3D导出) [Human Gate 2]
+  -> Finale Sprint C (025 -> 026): E7 .epcb2 驱动 ngspice<->GCC 五幕混合信号灾难剧场 + E8 MorphECO (SHT30<->HDC1080) 等价证明 + E9 毫米级万用表首调台 + CPA真模型基准 + CareMesh-Pro 正式归档 [Human Gate 3]
 ```
 
 ---
@@ -51,8 +54,8 @@
 
 | 协作角色 | 核心职责 | 允许写入的路径与动作 | 严禁越界的红线 |
 |---|---|---|---|
-| **Gemini 4（Antigravity，阶段规划与独立审核方）** | **规划**：制定后续阶段路线图、模块接口契约、器件选型边界、版图几何规范与量化验收标准；<br>**审核**：源码/脚本缺陷审计、默认终端独立复跑、数据手册核对、原理图/PCB 导出 PNG 视觉审查、赛事合规把关 | `docs/handoffs/NNN-*.md`（签发审核结论与下一阶段规划单，回写前序交接单状态为 `accepted` / `changes_requested` / `blocked`）、`artifacts/*audit*/` 只读核验证据，以及治理与规划规范文档（`AGENTS.md`、`docs/workflow.md`、`docs/handoff-template.md`） | **严禁直接新增或修改业务工程代码**（`wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`）**及任何嘉立创EDA `.eprj3` 工程**；实机核验与选型探针只允许执行只读命令或输出至仓库外沙箱 |
-| **GPT（Codex，工程实现方）** | 按 Gemini 4 签发的阶段规划编写业务与工具代码、修复缺陷、调用嘉立创EDA CLI/Bridge 生成与验证工程、编写自动化测试与发布文档 | `wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`、`config/`、项目文档、`artifacts/`、经批准的 EDA 工程、`docs/handoffs/NNN-*.md`（置为 `in_progress` / `review`） | **严禁自行将 `review` 改为 `accepted`**；严禁脱离当前交接单规划擅自跨越阶段；严禁绕过确定性 Guard；未经用户与前序规划单明确放行，严禁创建或修改正式 `CareNode-Mini` 工程 |
+| **Gemini 4（Antigravity，阶段规划与独立审核方）** | **规划**：制定后续阶段路线图、模块接口契约、器件选型边界、版图几何规范与量化验收标准；<br>**审核**：源码/脚本缺陷审计、默认终端独立复跑、数据手册核对、原理图/PCB 导出 PNG 视觉审查、赛事合规把关 | `docs/handoffs/NNN-*.md`（签发审核结论与下一阶段规划单，回写前序交接单状态为 `accepted` / `changes_requested` / `blocked`）、`artifacts/*audit*/` 只读核验证据，以及治理与总体规划规范文档（`AGENTS.md`、`docs/workflow.md`、`docs/handoff-template.md`、`docs/architecture.md`、`docs/v2-master-blueprint.md`、`docs/v2-long-horizon-wbs.md`） | **严禁直接新增或修改业务工程代码**（`wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`）**及任何嘉立创EDA `.eprj3` 工程**；实机核验与选型探针只允许执行只读命令或输出至仓库外沙箱 |
+| **GPT（Codex，工程实现方）** | 按 Gemini 4 签发的阶段规划编写业务与工具代码、修复缺陷、调用嘉立创EDA CLI/Bridge 生成与验证工程、编写自动化测试与发布文档 | `wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`、`config/`、项目文档、`artifacts/`、经批准的 EDA 工程、`docs/handoffs/NNN-*.md`（置为 `in_progress` / `review`）；本机外部工具链统一落盘于 `D:\Wish2Care_Toolchains\`（备选 `E:\Wish2Care_Toolchains\`） | **严禁自行将 `review` 改为 `accepted`**；严禁脱离当前交接单规划擅自跨越阶段；严禁绕过确定性 Guard；**严禁向 `C:` 盘安装外部工具链、全局 pip 包或 `~/.platformio` 缓存**；严禁破坏已归档的 `designs/care_node_mini/CareNode-Mini.eprj3`；未经用户与前序规划单明确放行，严禁创建或覆盖正式 `designs/care_mesh_pro/CareMesh-Pro.eprj3` |
 | **确定性代码与嘉立创EDA内核** | 预算、电压/功耗、`locked` 锁定约束 Diff、ERC/DRC、格式校验、高危执行器阻断 | 返回结构化判定与退出码 | 任何大模型输出均不能覆盖确定性规则报错 |
 
 ### 2.2 软件运行时模型路由（面向赛事十余家厂商兼容性加分）
