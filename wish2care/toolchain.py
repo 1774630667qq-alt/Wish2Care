@@ -49,7 +49,7 @@ def ensure_layout(root: str | Path | None = None, *, ci: bool = False) -> dict[s
 
 
 def _command_version(command: str, args: tuple[str, ...] = ("--version",)) -> dict[str, Any]:
-    path = shutil.which(command)
+    path = str(command) if Path(command).is_file() else shutil.which(command)
     if not path:
         return {"found": False, "command": command, "path": None, "version": None}
     try:
@@ -84,19 +84,31 @@ def doctor(*, ci: bool = False, strict: bool = False, root: str | Path | None = 
     pio_root = Path(paths["platformio"])
     lceda = Path("E:/lceda-pro/lceda-pro.exe")
     elib = Path("E:/lceda-pro/resources/app/assets/db/lceda-std.elib")
+    modules = _python_modules()
+    # PlatformIO stores its package cache below PLATFORMIO_CORE_DIR.  The
+    # report exposes the resolved location so CI and local runs can assert
+    # that no implicit C:\Users\...\.platformio cache was created.
+    platformio_import = importlib.util.find_spec("platformio") is not None
+    expected_modules = ("z3", "shapely", "networkx", "scipy", "yaml", "pytest")
+    python_deps_ok = all(modules[name]["found"] for name in expected_modules)
     report: dict[str, Any] = {
         "schema": "wish2care.toolchain-doctor/v1",
         "platform": platform.platform(),
         "root": str(toolchain_root(ci) if root is None else Path(root)),
         "paths": paths,
         "non_c_drive_verified": ci or os.name != "nt" or Path(paths["tmp"]).drive.upper() != "C:",
-        "python": _python_modules(),
+        "python": modules,
         "commands": commands,
         "freerouting": {"found": freerouting.is_file(), "path": str(freerouting)},
-        "platformio": {"found": importlib.util.find_spec("platformio") is not None, "core_dir": str(pio_root)},
+        "platformio": {"found": platformio_import, "core_dir": str(pio_root), "core_dir_on_c_drive": pio_root.drive.upper() == "C:"},
         "lceda": {"found": lceda.is_file(), "path": str(lceda), "elib_found": elib.is_file(), "status": "skipped_on_ci" if ci else "probed"},
     }
-    report["ok"] = all(item.get("found") for item in commands.values()) and report["non_c_drive_verified"]
+    # CI intentionally skips GUI-only lceda and FreeRouting.  Native ngspice
+    # is still required there because the CI job installs it explicitly.
+    native_ok = all(item.get("found") for item in commands.values())
+    external_ok = ci or (freerouting.is_file() and lceda.is_file() and elib.is_file())
+    report["checks"] = {"python_dependencies": python_deps_ok, "native_commands": native_ok, "external_artifacts": external_ok}
+    report["ok"] = python_deps_ok and native_ok and report["non_c_drive_verified"] and (ci or external_ok)
     if strict and not report["ok"]:
         report["strict_failure"] = True
     return report

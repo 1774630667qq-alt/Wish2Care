@@ -1,0 +1,71 @@
+{
+  "board": "CareSentinel-Wet",
+  "width_mm": 55,
+  "height_mm": 42,
+  "components": [
+    {
+      "ref": "U_ENV",
+      "catalog_id": "temp_hum_hdc1080",
+      "x_mm": 28,
+      "y_mm": 20,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": true,
+      "courtyard": []
+    },
+    {
+      "ref": "U2",
+      "catalog_id": "mcu_esp32_wroom_32",
+      "x_mm": 42,
+      "y_mm": 28,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": true,
+      "courtyard": []
+    }
+  ],
+  "test_points": [
+    {
+      "name": "TP_3V3",
+      "net": "3V3",
+      "x_mm": 4,
+      "y_mm": 5,
+      "expected_voltage": "3.3V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_GND",
+      "net": "GND",
+      "x_mm": 9,
+      "y_mm": 5,
+      "expected_voltage": "0V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_SDA",
+      "net": "I2C_SDA",
+      "x_mm": 14,
+      "y_mm": 5,
+      "expected_voltage": "3.3V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_SCL",
+      "net": "I2C_SCL",
+      "x_mm": 19,
+      "y_mm": 5,
+      "expected_voltage": "3.3V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_RS485_A",
+      "net": "RS485_A",
+      "x_mm": 24,
+      "y_mm": 5,
+      "expected_voltage": "1.65V",
+      "tolerance": "±5%"
+    }
+  ]
+}

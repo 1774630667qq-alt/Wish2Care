@@ -1,0 +1,523 @@
+{
+  "schema": "wish2care.family-firmware/v2",
+  "family": "CareMesh Pro",
+  "boards": [
+    {
+      "name": "CareCore-Hub",
+      "path": "carecore_hub",
+      "flash_bytes": 0,
+      "ram_bytes": 0
+    },
+    {
+      "name": "CareSentinel-Wet",
+      "path": "caresentinel_wet",
+      "flash_bytes": 0,
+      "ram_bytes": 0
+    },
+    {
+      "name": "CarePager-Mate",
+      "path": "carepager_mate",
+      "flash_bytes": 0,
+      "ram_bytes": 0
+    }
+  ],
+  "ir": {
+    "name": "CareMesh Pro",
+    "boards": [
+      {
+        "name": "CareCore-Hub",
+        "width_mm": 85,
+        "height_mm": 60,
+        "components": [
+          {
+            "ref": "U1",
+            "catalog_id": "mcu_esp32_wroom_32",
+            "x_mm": 42,
+            "y_mm": 30,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": true,
+            "courtyard": []
+          },
+          {
+            "ref": "U_AFE",
+            "catalog_id": "opamp_mcp6002",
+            "x_mm": 25,
+            "y_mm": 30,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": []
+          }
+        ],
+        "nets": [
+          {
+            "name": "GND",
+            "pins": [],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "3V3",
+            "pins": [],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          }
+        ],
+        "zones": [],
+        "test_points": [
+          {
+            "name": "TP_VBUS",
+            "net": "VBUS",
+            "x_mm": 4,
+            "y_mm": 5,
+            "expected_voltage": "5V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_VBAT",
+            "net": "VBAT",
+            "x_mm": 9,
+            "y_mm": 5,
+            "expected_voltage": "3.7V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_3V3",
+            "net": "3V3",
+            "x_mm": 14,
+            "y_mm": 5,
+            "expected_voltage": "3.3V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_VREF_1V32",
+            "net": "VREF_1V32",
+            "x_mm": 19,
+            "y_mm": 5,
+            "expected_voltage": "1.32V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_EOLR",
+            "net": "EOLR_ADC",
+            "x_mm": 24,
+            "y_mm": 5,
+            "expected_voltage": "1.345V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_GND",
+            "net": "GND",
+            "x_mm": 29,
+            "y_mm": 5,
+            "expected_voltage": "0V",
+            "tolerance": "±5%"
+          }
+        ],
+        "holes": [
+          {
+            "name": "H1",
+            "x_mm": 3,
+            "y_mm": 3,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H2",
+            "x_mm": 82,
+            "y_mm": 3,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H3",
+            "x_mm": 82,
+            "y_mm": 57,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H4",
+            "x_mm": 3,
+            "y_mm": 57,
+            "diameter_mm": 3.2,
+            "plated": false
+          }
+        ],
+        "keepouts": [
+          {
+            "name": "RF_ANTENNA_KEEP_OUT",
+            "polygon": [
+              [
+                67,
+                56
+              ],
+              [
+                84,
+                56
+              ],
+              [
+                84,
+                59
+              ],
+              [
+                67,
+                59
+              ]
+            ],
+            "layers": [
+              "top",
+              "bottom"
+            ],
+            "reason": "ESP32 2.4GHz antenna"
+          }
+        ]
+      },
+      {
+        "name": "CareSentinel-Wet",
+        "width_mm": 55,
+        "height_mm": 42,
+        "components": [
+          {
+            "ref": "U_ENV",
+            "catalog_id": "temp_hum_hdc1080",
+            "x_mm": 28,
+            "y_mm": 20,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": true,
+            "courtyard": []
+          },
+          {
+            "ref": "U2",
+            "catalog_id": "mcu_esp32_wroom_32",
+            "x_mm": 42,
+            "y_mm": 28,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": true,
+            "courtyard": []
+          }
+        ],
+        "nets": [
+          {
+            "name": "GND",
+            "pins": [],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "3V3",
+            "pins": [],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          }
+        ],
+        "zones": [],
+        "test_points": [
+          {
+            "name": "TP_3V3",
+            "net": "3V3",
+            "x_mm": 4,
+            "y_mm": 5,
+            "expected_voltage": "3.3V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_GND",
+            "net": "GND",
+            "x_mm": 9,
+            "y_mm": 5,
+            "expected_voltage": "0V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_SDA",
+            "net": "I2C_SDA",
+            "x_mm": 14,
+            "y_mm": 5,
+            "expected_voltage": "3.3V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_SCL",
+            "net": "I2C_SCL",
+            "x_mm": 19,
+            "y_mm": 5,
+            "expected_voltage": "3.3V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_RS485_A",
+            "net": "RS485_A",
+            "x_mm": 24,
+            "y_mm": 5,
+            "expected_voltage": "1.65V",
+            "tolerance": "±5%"
+          }
+        ],
+        "holes": [
+          {
+            "name": "H1",
+            "x_mm": 3,
+            "y_mm": 3,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H2",
+            "x_mm": 52,
+            "y_mm": 3,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H3",
+            "x_mm": 52,
+            "y_mm": 39,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H4",
+            "x_mm": 3,
+            "y_mm": 39,
+            "diameter_mm": 3.2,
+            "plated": false
+          }
+        ],
+        "keepouts": [
+          {
+            "name": "RF_ANTENNA_KEEP_OUT",
+            "polygon": [
+              [
+                37,
+                38
+              ],
+              [
+                54,
+                38
+              ],
+              [
+                54,
+                41
+              ],
+              [
+                37,
+                41
+              ]
+            ],
+            "layers": [
+              "top",
+              "bottom"
+            ],
+            "reason": "ESP32 2.4GHz antenna"
+          }
+        ]
+      },
+      {
+        "name": "CarePager-Mate",
+        "width_mm": 60,
+        "height_mm": 45,
+        "components": [
+          {
+            "ref": "U3",
+            "catalog_id": "mcu_esp32_wroom_32",
+            "x_mm": 30,
+            "y_mm": 22,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": true,
+            "courtyard": []
+          },
+          {
+            "ref": "J_RS485",
+            "catalog_id": "conn_xh_3p",
+            "x_mm": 55,
+            "y_mm": 22,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": []
+          }
+        ],
+        "nets": [
+          {
+            "name": "GND",
+            "pins": [],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "3V3",
+            "pins": [],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          }
+        ],
+        "zones": [],
+        "test_points": [
+          {
+            "name": "TP_3V3",
+            "net": "3V3",
+            "x_mm": 4,
+            "y_mm": 5,
+            "expected_voltage": "3.3V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_GND",
+            "net": "GND",
+            "x_mm": 9,
+            "y_mm": 5,
+            "expected_voltage": "0V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_A",
+            "net": "RS485_A",
+            "x_mm": 14,
+            "y_mm": 5,
+            "expected_voltage": "1.65V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_B",
+            "net": "RS485_B",
+            "x_mm": 19,
+            "y_mm": 5,
+            "expected_voltage": "1.65V",
+            "tolerance": "±5%"
+          },
+          {
+            "name": "TP_ACK",
+            "net": "ACK",
+            "x_mm": 24,
+            "y_mm": 5,
+            "expected_voltage": "3.3V",
+            "tolerance": "±5%"
+          }
+        ],
+        "holes": [
+          {
+            "name": "H1",
+            "x_mm": 3,
+            "y_mm": 3,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H2",
+            "x_mm": 57,
+            "y_mm": 3,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H3",
+            "x_mm": 57,
+            "y_mm": 42,
+            "diameter_mm": 3.2,
+            "plated": false
+          },
+          {
+            "name": "H4",
+            "x_mm": 3,
+            "y_mm": 42,
+            "diameter_mm": 3.2,
+            "plated": false
+          }
+        ],
+        "keepouts": [
+          {
+            "name": "RF_ANTENNA_KEEP_OUT",
+            "polygon": [
+              [
+                42,
+                41
+              ],
+              [
+                59,
+                41
+              ],
+              [
+                59,
+                44
+              ],
+              [
+                42,
+                44
+              ]
+            ],
+            "layers": [
+              "top",
+              "bottom"
+            ],
+            "reason": "ESP32 2.4GHz antenna"
+          }
+        ]
+      }
+    ],
+    "panel": {
+      "name": "CarePager-Panel",
+      "width_mm": 60,
+      "height_mm": 45,
+      "controls": [
+        "ACK",
+        "SOS",
+        "STATUS"
+      ]
+    },
+    "harness_links": [
+      {
+        "name": "RS485_1_3",
+        "source_board": "CareCore-Hub",
+        "target_board": "CarePager-Mate",
+        "pins": [
+          "A",
+          "B",
+          "GND"
+        ],
+        "keyed": true
+      }
+    ],
+    "schema": "wish2care.family-ir/v1"
+  }
+}

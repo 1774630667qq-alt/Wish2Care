@@ -1,4 +1,17 @@
 {
+  "schema": "wish2care.silent-bug-hunter-benchmark/v2",
+  "rules": [
+    "SBH-001",
+    "SBH-002",
+    "SBH-003",
+    "SBH-004",
+    "SBH-005",
+    "SBH-006",
+    "SBH-007",
+    "SBH-008",
+    "SBH-009",
+    "SBH-010"
+  ],
   "historical_v03": {
     "schema": "wish2care.silent-bug-hunter/v1",
     "pcb": "designs/care_node_mini/pcb/PCB1.epcb2",
@@ -28,11 +41,13 @@
     }
   },
   "caremesh_pro": {
-    "violations": [],
-    "status": "pass"
+    "status": "not_run",
+    "reason": "FamilyDesignIR has no native .epcb2 artifact in this milestone; audit-project was not given a fabricated PCB input",
+    "ir_validation_errors": [],
+    "firmware_generation": "platformio_success_reported_separately"
   },
   "theater": {
-    "schema": "wish2care.theater-trace/v1",
+    "schema": "wish2care.theater-trace/v2",
     "duration_ms": 4200,
     "acts": [
       {
@@ -44,7 +59,7 @@
       {
         "act": 2,
         "name": "fall-blackout-ack",
-        "v3v3_min_v": 3.24,
+        "ups_voltage_measurement": "blocked_ngspice",
         "night_light_duty": 12,
         "wifi": "OFF",
         "esp_now": "ON",
@@ -78,4 +93,4 @@
       }
     ]
   }
-}\n
+}

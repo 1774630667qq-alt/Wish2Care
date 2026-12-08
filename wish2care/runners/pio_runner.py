@@ -10,7 +10,9 @@ def run_platformio(project_dir: str | Path, *, environment: str | None = None, e
     root = toolchain_root(ci=os.environ.get("CI") == "true")
     env = os.environ.copy()
     env["PLATFORMIO_CORE_DIR"] = str(root / "platformio")
-    command = ["pio", "run", "--project-dir", str(Path(project_dir))]
+    pio_candidates = [root / "venv" / "Scripts" / "pio.exe", root / "venv" / "bin" / "pio"]
+    pio = next((candidate for candidate in pio_candidates if candidate.is_file()), Path("pio"))
+    command = [str(pio), "run", "--project-dir", str(Path(project_dir))]
     if environment:
         command.extend(["-e", environment])
     command.extend(extra_args or [])

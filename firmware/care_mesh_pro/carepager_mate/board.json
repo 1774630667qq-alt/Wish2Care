@@ -1,0 +1,71 @@
+{
+  "board": "CarePager-Mate",
+  "width_mm": 60,
+  "height_mm": 45,
+  "components": [
+    {
+      "ref": "U3",
+      "catalog_id": "mcu_esp32_wroom_32",
+      "x_mm": 30,
+      "y_mm": 22,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": true,
+      "courtyard": []
+    },
+    {
+      "ref": "J_RS485",
+      "catalog_id": "conn_xh_3p",
+      "x_mm": 55,
+      "y_mm": 22,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": []
+    }
+  ],
+  "test_points": [
+    {
+      "name": "TP_3V3",
+      "net": "3V3",
+      "x_mm": 4,
+      "y_mm": 5,
+      "expected_voltage": "3.3V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_GND",
+      "net": "GND",
+      "x_mm": 9,
+      "y_mm": 5,
+      "expected_voltage": "0V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_A",
+      "net": "RS485_A",
+      "x_mm": 14,
+      "y_mm": 5,
+      "expected_voltage": "1.65V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_B",
+      "net": "RS485_B",
+      "x_mm": 19,
+      "y_mm": 5,
+      "expected_voltage": "1.65V",
+      "tolerance": "±5%"
+    },
+    {
+      "name": "TP_ACK",
+      "net": "ACK",
+      "x_mm": 24,
+      "y_mm": 5,
+      "expected_voltage": "3.3V",
+      "tolerance": "±5%"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "wish2care.silent-bug-hunter/v1",
-  "pcb": "designs\\care_node_mini\\pcb\\PCB1.epcb2",
-  "firmware": "firmware\\care_node_mini",
+  "pcb": "designs/care_node_mini/pcb/PCB1.epcb2",
+  "firmware": "firmware/care_node_mini",
   "rules": [
     "SBH-001",
     "SBH-002",

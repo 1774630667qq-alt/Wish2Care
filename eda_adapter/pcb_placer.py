@@ -1,12 +1,17 @@
 from __future__ import annotations
 import math
 from typing import Any, Iterable
+from shapely.geometry import Polygon, box
 
 
 def _bounds(item):
     courtyard = item.get("courtyard") or [(-1, -1), (1, 1)]
     xs = [point[0] for point in courtyard]; ys = [point[1] for point in courtyard]
     return min(xs), min(ys), max(xs), max(ys)
+
+def _courtyard(item):
+    points = item.get("courtyard") or [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+    return Polygon([(x + item.get("x_mm", 0), y + item.get("y_mm", 0)) for x, y in points])
 
 
 def place_components(components: Iterable[dict[str, Any]], *, width_mm: float, height_mm: float, margin_mm: float = 1.0) -> list[dict[str, Any]]:
@@ -27,10 +32,8 @@ def place_components(components: Iterable[dict[str, Any]], *, width_mm: float, h
 def courtyard_intersections(components: Iterable[dict[str, Any]]) -> list[tuple[str, str, float]]:
     items = list(components); overlaps = []
     for i, first in enumerate(items):
-        ax0, ay0, ax1, ay1 = _bounds(first); ax0 += first.get("x_mm", 0); ax1 += first.get("x_mm", 0); ay0 += first.get("y_mm", 0); ay1 += first.get("y_mm", 0)
         for second in items[i + 1:]:
-            bx0, by0, bx1, by1 = _bounds(second); bx0 += second.get("x_mm", 0); bx1 += second.get("x_mm", 0); by0 += second.get("y_mm", 0); by1 += second.get("y_mm", 0)
-            area = max(0, min(ax1, bx1)-max(ax0, bx0)) * max(0, min(ay1, by1)-max(ay0, by0))
+            area = _courtyard(first).intersection(_courtyard(second)).area
             if area:
                 overlaps.append((first.get("ref", "?"), second.get("ref", "?"), area))
     return overlaps

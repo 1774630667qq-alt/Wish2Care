@@ -14,28 +14,28 @@
   "non_c_drive_verified": true,
   "python": {
     "z3": {
-      "found": false,
-      "origin": null
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\z3\\__init__.py"
     },
     "shapely": {
-      "found": false,
-      "origin": null
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\shapely\\__init__.py"
     },
     "networkx": {
-      "found": false,
-      "origin": null
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\networkx\\__init__.py"
     },
     "scipy": {
-      "found": false,
-      "origin": null
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\scipy\\__init__.py"
     },
     "yaml": {
       "found": true,
-      "origin": "C:\\Users\\17746\\AppData\\Roaming\\Python\\Python312\\site-packages\\yaml\\__init__.py"
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\yaml\\__init__.py"
     },
     "pytest": {
-      "found": false,
-      "origin": null
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\pytest\\__init__.py"
     }
   },
   "commands": {
@@ -63,14 +63,20 @@
     "path": "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.jar"
   },
   "platformio": {
-    "found": false,
-    "core_dir": "D:\\Wish2Care_Toolchains\\platformio"
+    "found": true,
+    "core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+    "core_dir_on_c_drive": false
   },
   "lceda": {
     "found": true,
     "path": "E:\\lceda-pro\\lceda-pro.exe",
     "elib_found": true,
     "status": "probed"
+  },
+  "checks": {
+    "python_dependencies": true,
+    "native_commands": false,
+    "external_artifacts": false
   },
   "ok": false
 }

@@ -184,6 +184,12 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
         for item in board.components:
             if not (0 <= item.x_mm <= board.width_mm and 0 <= item.y_mm <= board.height_mm):
                 errors.append(f"{board.name}:{item.ref}: component outside board")
+        for hole in board.holes:
+            if not (0 <= hole.x_mm <= board.width_mm and 0 <= hole.y_mm <= board.height_mm and hole.diameter_mm > 0): errors.append(f"{board.name}:{hole.name}: invalid mechanical hole")
+        for point in board.test_points:
+            if not (0 <= point.x_mm <= board.width_mm and 0 <= point.y_mm <= board.height_mm): errors.append(f"{board.name}:{point.name}: test point outside board")
+        for keepout in board.keepouts:
+            if len(keepout.polygon) < 3: errors.append(f"{board.name}:{keepout.name}: keepout needs three points")
         refset = set(refs)
         for net in board.nets:
             for pin in net.pins:

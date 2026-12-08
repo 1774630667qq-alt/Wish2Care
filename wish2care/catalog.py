@@ -217,3 +217,15 @@ for _key, (_name, _lcsc, _class, _package, _extra) in _V2_PARTS.items():
 
 # Backward-compatible aliases used by early v0.3 fixtures.
 CATALOG["reg_3v3"].update({"jlcpcb_class": CATALOG["reg_3v3"].get("library_class", "Basic Part"), "pin_roles": {"1": "GND", "2": "VOUT", "3": "VIN", "4": "VOUT"}, "v_dropout_mv": 1100, "iq_ua": 5000, "spice_model_kind": "ldo"})
+
+for _record in CATALOG.values():
+    _record.setdefault("jlcpcb_class", _record.get("library_class", "unverified"))
+    _record.setdefault("iq_ua", 0)
+    _record.setdefault("v_dropout_mv", 0)
+    _record.setdefault("r_theta_ja", None)
+    _record.setdefault("pin_roles", {})
+    _record.setdefault("requires_ac_pwm", False)
+    _record.setdefault("i2c_addr", None)
+    _record.setdefault("spice_model_kind", "behavioral")
+
+CATALOG.setdefault("temp_hum_sht30", CATALOG["temp_humidity"])

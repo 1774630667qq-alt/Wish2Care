@@ -1,11 +1,60 @@
 {
-  "schema": "wish2care.pio-build-report/v1",
-  "status": "blocked_external_tool",
-  "platformio_core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+  "schema": "wish2care.pio-build-report/v2",
+  "status": "success",
+  "platformio_core_dir": "D:/Wish2Care_Toolchains/platformio",
+  "platformio_version": "PlatformIO Core, version 6.2.0",
+  "command": "D:/Wish2Care_Toolchains/venv/Scripts/pio.exe run --project-dir firmware/care_mesh_pro",
+  "toolchain": "Espressif 32 9.0.0 / GCC 15.2.0 / Arduino ESP32 4.0.0",
   "boards": [
-    {"name": "CareCore-Hub", "elf": null, "bin": null, "flash_bytes": null, "ram_bytes": null},
-    {"name": "CareSentinel-Wet", "elf": null, "bin": null, "flash_bytes": null, "ram_bytes": null},
-    {"name": "CarePager-Mate", "elf": null, "bin": null, "flash_bytes": null, "ram_bytes": null}
+    {
+      "name": "CareCore-Hub",
+      "environment": "carecore_hub",
+      "elf": {
+        "path": "firmware\\care_mesh_pro\\.pio\\build\\carecore_hub\\firmware.elf",
+        "bytes": 5762380,
+        "sha256": "c8ac89052a5ab801e65e2fa289fdc279e54b673af3e296b3e9a2edc2f58386df"
+      },
+      "bin": {
+        "path": "firmware\\care_mesh_pro\\.pio\\build\\carecore_hub\\firmware.bin",
+        "bytes": 260880,
+        "sha256": "3d54e631e6517364042cc8f970bb54fface9ef31a5bc48f7ce46c1efa6074fee"
+      },
+      "flash_bytes": 257593,
+      "ram_bytes": 22844
+    },
+    {
+      "name": "CareSentinel-Wet",
+      "environment": "caresentinel_wet",
+      "elf": {
+        "path": "firmware\\care_mesh_pro\\.pio\\build\\caresentinel_wet\\firmware.elf",
+        "bytes": 5762392,
+        "sha256": "65067a58aac9b0a29d6e5889ec51e55bbdb9a22967408586ff29b26f5279c116"
+      },
+      "bin": {
+        "path": "firmware\\care_mesh_pro\\.pio\\build\\caresentinel_wet\\firmware.bin",
+        "bytes": 260880,
+        "sha256": "0f55968f79293b5085617bd5739c2414913fa4812e69af6ffb6bf32d79fb9f2a"
+      },
+      "flash_bytes": 257593,
+      "ram_bytes": 22844
+    },
+    {
+      "name": "CarePager-Mate",
+      "environment": "carepager_mate",
+      "elf": {
+        "path": "firmware\\care_mesh_pro\\.pio\\build\\carepager_mate\\firmware.elf",
+        "bytes": 5762392,
+        "sha256": "4befe68f440c3aab55201d1a5ce691d59f6b4f13aaf1d4b9fb8d7d0893931d4d"
+      },
+      "bin": {
+        "path": "firmware\\care_mesh_pro\\.pio\\build\\carepager_mate\\firmware.bin",
+        "bytes": 260880,
+        "sha256": "cbcee44c2a1620e625eb517aac5ded1635800b5050e374a89ffddaddf225a366"
+      },
+      "flash_bytes": 257593,
+      "ram_bytes": 22844
+    }
   ],
-  "reason": "PlatformIO is not installed in the current host image; no fake binaries or sizes were recorded."
+  "artifacts_retained": false,
+  "artifact_retention_note": ".pio build intermediates and binaries were removed from the repository after SHA-256/size capture"
 }

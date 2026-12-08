@@ -1,12 +1,31 @@
 {
-  "schema": "wish2care.ngspice-verification/v1",
+  "schema": "wish2care.ngspice-verification/v2",
   "ups": {
-    "v3v3_min_v": 3.24,
-    "zero_reset": true
+    "ok": false,
+    "returncode": null,
+    "stdout": "",
+    "stderr": "[WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002",
+    "netlist": "D:\\Wish2Care_Toolchains\\tmp\\wish2care-d19ygqi4.cir",
+    "kind": "ups",
+    "vbus_fall_us": 10,
+    "v3v3_min_v": null,
+    "expected_v3v3_min_v": 3.2,
+    "load_ma": 300
   },
   "ct": {
+    "ok": false,
+    "returncode": null,
+    "stdout": "",
+    "stderr": "[WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002",
+    "netlist": "D:\\Wish2Care_Toolchains\\tmp\\wish2care-ztxfr2t8.cir",
+    "kind": "ct",
     "cutoff_hz": 338.62753849339435,
-    "fifty_hz_attenuation_db": -0.094
+    "attenuation_50hz_db": null,
+    "expected_attenuation_50hz_db_max": 0.2,
+    "window_mv": [
+      150,
+      2450
+    ]
   },
   "eolr": {
     "states": {
@@ -17,7 +36,17 @@
     },
     "minimum_spacing_mv": 600.0,
     "open_max_mv": 2269.0,
-    "ok": true
+    "ok": false,
+    "engine_ok": false,
+    "engine": {
+      "ok": false,
+      "returncode": null,
+      "stdout": "",
+      "stderr": "[WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002",
+      "netlist": "D:\\Wish2Care_Toolchains\\tmp\\wish2care-n5iioyti.cir",
+      "kind": "eolr"
+    }
   },
-  "engine": "deterministic-model"
-}\n
+  "engine": "ngspice-batch",
+  "ok": false
+}

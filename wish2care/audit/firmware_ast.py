@@ -9,12 +9,23 @@ def parse_firmware(path: str | Path) -> dict[str, Any]:
     sources = list(root.rglob("*.c")) + list(root.rglob("*.h")) if root.is_dir() else [root]
     text = "\n".join(source.read_text(encoding="utf-8", errors="replace") for source in sources if source.is_file())
     gpio_writes = []
+    gpio_config: dict[str, dict[str, Any]] = {}
+    macros = {name: int(value) for name, value in re.findall(r"#define\s+(PIN_[A-Za-z0-9_]+|GPIO_?\d+)\s+(\d+)", text)}
     for match in re.finditer(r"gpio_set_level\s*\(\s*(PIN_[A-Za-z0-9_]+|GPIO_?\d+|\d+)\s*,\s*(\d+)\s*\)", text):
         raw_pin, level = match.groups()
         digits = re.fullmatch(r"(?:GPIO_?)?(\d+)", raw_pin)
         gpio_writes.append({"gpio": int(digits.group(0)) if digits else raw_pin, "pin_macro": raw_pin, "level": int(level), "line": text[:match.start()].count("\n") + 1})
-    pwm = bool(re.search(r"ledc_(?:timer|channel)_config|pwm_set|pwm_set_tone", text))
+    for match in re.finditer(r"gpio_set_direction\s*\(\s*([^,]+),\s*([^\)]+)\)", text):
+        pin, direction = match.groups(); gpio_config[pin.strip()] = {"direction": direction.strip(), "gpio": macros.get(pin.strip(), pin.strip())}
+    for match in re.finditer(r"gpio_set_pull_mode\s*\(\s*([^,]+),\s*([^\)]+)\)", text):
+        pin, pull = match.groups(); gpio_config.setdefault(pin.strip(), {"gpio": macros.get(pin.strip(), pin.strip())})["pull"] = pull.strip()
+    pwm_matches = list(re.finditer(r"ledc_(?:timer|channel)_config|pwm_set|pwm_set_tone", text))
+    pwm = bool(pwm_matches)
+    pwm_frequencies = [int(value) for value in re.findall(r"(?:freq_hz|frequency|hz)\s*[:=]\s*(\d+)", text, re.I)]
     adc_channels = sorted({int(value) for value in re.findall(r"ADC1_CHANNEL_(\d+)", text)})
     adc2_channels = sorted({int(value) for value in re.findall(r"ADC2_CHANNEL_(\d+)", text)})
-    i2c_addresses = sorted(set(re.findall(r"0x[0-9A-Fa-f]{2}", text)))
-    return {"schema": "wish2care.firmware-ast/v1", "sources": [str(path) for path in sources], "gpio_writes": gpio_writes, "pwm": pwm, "adc1_channels": adc_channels, "adc2_channels": adc2_channels, "i2c_addresses": i2c_addresses, "wifi": bool(re.search(r"esp_wifi|WIFI", text)), "esp_now": bool(re.search(r"esp_now|ESP_NOW", text)), "deep_sleep": bool(re.search(r"deep_sleep|RTC_GPIO", text)), "text": text}
+    i2c_addresses = sorted(re.findall(r"0x[0-9A-Fa-f]{2}", text))
+    polarity = []
+    for match in re.finditer(r"gpio_get_level\s*\(\s*([^\)]+)\)\s*==\s*(0|1)", text): polarity.append({"pin": match.group(1).strip(), "active_level": int(match.group(2))})
+    attenuations = {int(channel): value for channel, value in re.findall(r"ADC\d+_CHANNEL_(\d+).*?ADC_ATTEN_([A-Z0-9_]+)", text)}
+    return {"schema": "wish2care.firmware-ast/v2", "sources": [str(path) for path in sources], "gpio_writes": gpio_writes, "gpio_config": gpio_config, "pin_macros": macros, "polarity_checks": polarity, "pwm": pwm, "pwm_frequencies_hz": pwm_frequencies, "adc1_channels": adc_channels, "adc2_channels": adc2_channels, "adc_attenuation": attenuations, "i2c_addresses": i2c_addresses, "wifi": bool(re.search(r"esp_wifi|WIFI", text)), "esp_now": bool(re.search(r"esp_now|ESP_NOW", text)), "deep_sleep": bool(re.search(r"deep_sleep|RTC_GPIO", text)), "text": text}

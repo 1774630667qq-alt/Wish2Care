@@ -1,72 +1,100 @@
-﻿{
-    "schema":  "wish2care.sha256-manifest/v1",
-    "generatedAt":  "2026-12-09T01:26:05.5934550+08:00",
-    "repository":  "E:\\Wish2Care",
-    "gitCommit":  "9cd2afbca1bb702a941135e6d4078604dfcc3b75",
-    "gitDirty":  true,
-    "gitStatus":  [
-                      " M artifacts/eda_boundary_probe/022-overnight-m1-m5/github-ci-green.json",
-                      " M docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md"
-                  ],
-    "cli":  {
-                "path":  "E:\\lceda-pro\\lceda-pro.exe",
-                "available":  true,
-                "productVersion":  "4.1.126",
-                "fileVersion":  "4.1.126",
-                "length":  222989936,
-                "sha256":  "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4"
-            },
-    "evidenceRoot":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\022-overnight-m1-m5",
-    "files":  [
-                  {
-                      "path":  "care_core_host.exe",
-                      "bytes":  69497,
-                      "sha256":  "bfe90003b787374ae587dd4eff9eb43ed07eb59e3b00165e0ee1968b75789dc0"
-                  },
-                  {
-                      "path":  "care_core_host.main.c",
-                      "bytes":  27,
-                      "sha256":  "9c7d53b0b7381d8db9170ca5e765036760523c7e0ab520da9d21447c63dd38ed"
-                  },
-                  {
-                      "path":  "engineering-workbench.html",
-                      "bytes":  4722,
-                      "sha256":  "d068f6f488303e4bc5e113e50e6192235e8b83466fb2c1470c03a5e6a93bcb77"
-                  },
-                  {
-                      "path":  "github-ci-green.json",
-                      "bytes":  259,
-                      "sha256":  "22611a68e45ada8d84dc9761a5a725375f71131e0437b3bec48b11b11a23bb73"
-                  },
-                  {
-                      "path":  "historical-v03-audit.json",
-                      "bytes":  542,
-                      "sha256":  "fa12940ded6438495d2f2db8c13f7f8d6acfee1ad0f9cb0f926422da8985bdc4"
-                  },
-                  {
-                      "path":  "ngspice-verification.json",
-                      "bytes":  460,
-                      "sha256":  "dfc89bc55e00ec468ba13c961fed2c3d8a7c8897c0310362ff290a4e506955bb"
-                  },
-                  {
-                      "path":  "pareto-and-smt-economics.json",
-                      "bytes":  1632,
-                      "sha256":  "41eef4319b132b33767f7902562b83297eed40c59f0781420690862f21d03c23"
-                  },
-                  {
-                      "path":  "pio-esp32-binaries-report.json",
-                      "bytes":  573,
-                      "sha256":  "b1816dcb227452788b11ce50103d696fb541c844d7bc95f05234e1f8141c1735"
-                  },
-                  {
-                      "path":  "silent-bug-hunter-benchmark.json",
-                      "bytes":  1778,
-                      "sha256":  "bf4cb64bd29cbd707c42804e37e31f6978f534d6baf0f0e656a8f2991a286bc0"
-                  },
-                  {
-                      "path":  "toolchain-doctor.json",
-                      "bytes":  1933,
-                      "sha256":  "2dbd95e72034571c09aeace6e9ebd7326aa55a07a8c213d152854686568e70bf"
-                  }
-              ]
+{
+  "schema": "wish2care.sha256-manifest/v2",
+  "generatedAt": "2026-12-09T03:27:27.244993+08:00",
+  "repository": "E:\\Wish2Care",
+  "gitCommit": "88b035147a8f640a28d05d28d06cfa993402e4dc",
+  "gitDirty": true,
+  "gitStatus": [
+    " M .github/workflows/ci.yml",
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/historical-v03-audit.json",
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/ngspice-verification.json",
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/pareto-and-smt-economics.json",
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/pio-esp32-binaries-report.json",
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/silent-bug-hunter-benchmark.json",
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/toolchain-doctor.json",
+    " M docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md",
+    " M eda_adapter/pcb_placer.py",
+    " M eda_adapter/sch_layout.py",
+    " M tests/test_acceptance.py",
+    " M tools/bootstrap_external_tools.py",
+    " M tools/eda_boundary/verify_elib_catalog.py",
+    " M wish2care/audit/engine.py",
+    " M wish2care/audit/epcb_parser.py",
+    " M wish2care/audit/firmware_ast.py",
+    " M wish2care/audit/rules_electrical.py",
+    " M wish2care/catalog.py",
+    " M wish2care/families/care_mesh_pro.py",
+    " M wish2care/firmware_gen.py",
+    " M wish2care/firmware_templates/care_env_drivers.c",
+    " M wish2care/ir.py",
+    " M wish2care/runners/pio_runner.py",
+    " M wish2care/smt_optimizer.py",
+    " M wish2care/spice_verifier.py",
+    " M wish2care/toolchain.py",
+    " M wish2care/z3_architect.py",
+    "?? artifacts/eda_boundary_probe/022-overnight-m1-m5/elib_verified_snapshot.json",
+    "?? firmware/care_mesh_pro/"
+  ],
+  "evidenceRoot": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\022-overnight-m1-m5",
+  "files": [
+    {
+      "path": "care_core_host.exe",
+      "bytes": 69497,
+      "sha256": "2676ac0c4bda568f8141f2ae51301804ed1b8d6ab2fe92b09a0c5f483b3af406"
+    },
+    {
+      "path": "care_core_host.main.c",
+      "bytes": 27,
+      "sha256": "9c7d53b0b7381d8db9170ca5e765036760523c7e0ab520da9d21447c63dd38ed"
+    },
+    {
+      "path": "elib_verified_snapshot.json",
+      "bytes": 32401,
+      "sha256": "0b9ee7d1e2cd48dc40687f9aaf29bcabd7fed644a737483489bcc1f363a47c38"
+    },
+    {
+      "path": "engineering-workbench.html",
+      "bytes": 4722,
+      "sha256": "d068f6f488303e4bc5e113e50e6192235e8b83466fb2c1470c03a5e6a93bcb77"
+    },
+    {
+      "path": "github-ci-green.json",
+      "bytes": 259,
+      "sha256": "22611a68e45ada8d84dc9761a5a725375f71131e0437b3bec48b11b11a23bb73"
+    },
+    {
+      "path": "historical-v03-audit.json",
+      "bytes": 538,
+      "sha256": "a244a675273f8d5d3c42d05bd283d52456517d00b8287b7f8f376a3869583a21"
+    },
+    {
+      "path": "ngspice-verification.json",
+      "bytes": 1437,
+      "sha256": "f1c39241b8e0b674880656a481a0b0587977a701426f2b5b47543037b0c7d657"
+    },
+    {
+      "path": "pareto-and-smt-economics.json",
+      "bytes": 2532,
+      "sha256": "56d0f889d89d84c2c224966c262028b5bbe8516dd53ee04bd287dbfa264ece07"
+    },
+    {
+      "path": "pio-esp32-binaries-report.json",
+      "bytes": 2342,
+      "sha256": "84db8e772509dd3405e1038da7a5d9b24844938ceaa08b6b51e35b2e085c8ef2"
+    },
+    {
+      "path": "silent-bug-hunter-benchmark.json",
+      "bytes": 2256,
+      "sha256": "be2bac570b0db94ef694a3ea1ea579c382bbf1f2ef3a201fe4d97498a6f0bae3"
+    },
+    {
+      "path": "toolchain-doctor.json",
+      "bytes": 2406,
+      "sha256": "1ffd863ba6344d325bbc46ca911c986f5bad0e77923af5cadd671fb36bdfe8c8"
+    }
+  ],
+  "externalBlockers": [
+    "ngspice_con.exe missing on host",
+    "D:/Wish2Care_Toolchains/freerouting/freerouting-cli.jar missing on host"
+  ]
 }
