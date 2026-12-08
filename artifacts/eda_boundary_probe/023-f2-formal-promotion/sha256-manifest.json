@@ -1,0 +1,15 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "CareNode-Mini.eprj3": "6b957c4e933c8ada84215970cff51825435b01da029620b899b04ad4e563213b",
+    "eprj3-intro.md": "06c13d37f23aeacbb52218f78ca5ec57413ba232bea5a5b3cf8c0e14a1ee19ff",
+    "panel/Panel1.epan2": "cfa3a82f34a9b09e47b433e6749f6befa073f81498a70ac0c05a5ef656079e4e",
+    "pcb/PCB1.epcb2": "5a54ae67b9f4715c3a8a9ea5f567539f749247c964362267e75216f891fdaa03",
+    "pcb/PCB2.epcb2": "4eccb97131a0e9bd2a3bb24ca0173c9f8b95534bc1340b0d885952959038f479",
+    "README.md": "81e9d719b33488877e2a680cb4719f0c85f28ce27a5299269f0066751b00cb38",
+    "sch/Schematic1/P1.esch2": "1a2a6a46e09eabb244889e008b258df8d04a53e6b87672266fd5518c6132cce6",
+    "sch/Schematic1/Schematic1.ecfg": "3306c9b7b2a57852fc9a8b56a17ae978b55ebf45c05eefb2cdbacfebcca24f46",
+    "sch/Schematic2/P1.esch2": "cb3deab43c0e5459d8a0b626d34849cb89dd5f6ab6ca6239062ba860d8db8726",
+    "sch/Schematic2/Schematic2.ecfg": "55ed4a3cd56caeef93fb716814af3c94c4ff56fbdec979f9a69454e5869d165c"
+  }
+}

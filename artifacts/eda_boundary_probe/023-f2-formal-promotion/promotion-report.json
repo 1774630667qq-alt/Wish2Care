@@ -1,0 +1,83 @@
+{
+  "schema": "wish2care.formal-promotion/v1",
+  "status": "validated",
+  "source": "E:\\Wish2Care\\designs\\staging\\care_node_mini_e2e",
+  "destination": "E:\\Wish2Care\\designs\\care_node_mini",
+  "sourceProjectName": "Wish2Care CareNode-Mini Staging - care_node_mini 1796716782646",
+  "targetProjectName": "CareNode-Mini",
+  "sourceRecordCounts": {
+    "pcb/PCB1.epcb2": 31,
+    "sch/Schematic1/P1.esch2": 64,
+    "pcb/PCB2.epcb2": 24,
+    "sch/Schematic2/P1.esch2": 45
+  },
+  "sourceFormatValidation": [
+    {
+      "file": "pcb/PCB1.epcb2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    },
+    {
+      "file": "pcb/PCB2.epcb2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    },
+    {
+      "file": "sch/Schematic1/P1.esch2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    },
+    {
+      "file": "sch/Schematic2/P1.esch2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    }
+  ],
+  "humanApprovalFlag": true,
+  "projectRecordCounts": {
+    "pcb/PCB1.epcb2": 31,
+    "sch/Schematic1/P1.esch2": 64,
+    "pcb/PCB2.epcb2": 24,
+    "sch/Schematic2/P1.esch2": 45
+  },
+  "formatValidation": [
+    {
+      "file": "pcb/PCB1.epcb2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    },
+    {
+      "file": "pcb/PCB2.epcb2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    },
+    {
+      "file": "sch/Schematic1/P1.esch2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    },
+    {
+      "file": "sch/Schematic2/P1.esch2",
+      "exitCode": 0,
+      "ok": true,
+      "valueOk": true,
+      "error": null
+    }
+  ],
+  "manifest": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\023-f2-formal-promotion\\sha256-manifest.json",
+  "fileCount": 10
+}

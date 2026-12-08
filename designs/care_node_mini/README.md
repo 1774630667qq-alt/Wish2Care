@@ -1,15 +1,12 @@
-# CareNode-Mini
+# CareNode-Mini 正式工程
 
-首个目标硬件：面向家庭照护场景的低压传感节点。
+这是通过 014 独立审核和人工门禁 A 晋升的正式嘉立创EDA工程。
 
-计划接口：
+- 工程索引：`CareNode-Mini.eprj3`
+- 板框：60 x 40 mm
+- Board1：Case 1 夜间照护与 Case 2 水浸增量结果，PCB1 主文档 31 个器件
+- Board2：Case 3 门磁与紧急按钮结果，PCB2 主文档 24 个器件
+- 正式工程来源：`designs/staging/care_node_mini_e2e/`
+- 原始验证报告：`artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json`
 
-- ESP32-S3 主控；
-- Type-C 5V 输入；
-- 3.3V 逻辑电源；
-- 毫米波模块 UART 接口；
-- 温湿度 I2C 接口；
-- 水浸、门磁、紧急按钮输入；
-- 蜂鸣器、状态灯和低压夜灯输出。
-
-真实原理图和 PCB 将在 EDA 适配器完成后加入。当前文件只记录设计边界，不代表已经打样。
+高危执行器仍由 Wish2Care Guard 阻断。该工程用于赛事展示和低压原型评审，不代表医疗、消防或家用电气认证。
