@@ -10,6 +10,8 @@ import argparse
 from dataclasses import replace
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import time
 from typing import Any
 
@@ -17,12 +19,45 @@ from wish2care.synthesizer import SynthesisError, SynthesizedDesign, synthesize_
 
 from .bridge import BridgeClient, BridgeError, EdaSession
 from .builder import build_stage_script, compare_locked_layout, export_stage, write_sha256_manifest
-from .build_demo import _find_project_file, _open_and_select_project, _close_owned_project
+from .build_demo import _find_project_file, _open_and_select_project, _close_owned_project, _api_locked_snapshot
 
 
 OUTPUT_DEFAULT = Path("artifacts/eda_boundary_probe/008-m3-e2e-cases")
 STAGING_PREFIX = "Wish2Care CareNode-Mini Staging"
 
+
+
+def _archive_staging_project(project_file: Path, destination: Path) -> dict[str, Any]:
+    """Copy a closed disposable project and validate every source file offline."""
+    project_file = project_file.resolve()
+    if not project_file.is_file() or project_file.suffix.lower() != ".eprj3":
+        raise ValueError(f"staging project file is missing or not an .eprj3: {project_file}")
+    source_dir = project_file.parent
+    destination = destination.resolve()
+    expected = Path(__file__).resolve().parents[1] / "designs" / "staging" / "care_node_mini_e2e"
+    if destination != expected:
+        raise ValueError(f"archive path must be the staging archive {expected}")
+    if source_dir == destination:
+        raise ValueError("source and archive paths must be different")
+    if destination.exists():
+        shutil.rmtree(destination)
+    shutil.copytree(source_dir, destination)
+    files = sorted(path for path in destination.rglob("*") if path.suffix.lower() in {".esch2", ".epcb2"})
+    if not files:
+        raise ValueError("archived project contains no .esch2 or .epcb2 source files")
+    checks = []
+    cli = Path(r"E:\lceda-pro\lceda-pro.exe")
+    for source in files:
+        completed = subprocess.run([str(cli), "format", "validate", "--file", str(source), "--lenient", "true"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=False)
+        try:
+            envelope = json.loads(completed.stdout)
+        except json.JSONDecodeError:
+            envelope = {"ok": False, "parseError": "stdout is not JSON", "stdout": completed.stdout[-500:]}
+        value = envelope.get("value") if isinstance(envelope, dict) else None
+        checks.append({"file": str(source.relative_to(destination)).replace("\\", "/"), "exitCode": completed.returncode, "ok": envelope.get("ok") is True, "valueOk": isinstance(value, dict) and value.get("ok") is True, "error": envelope.get("error"), "response": envelope})
+    if not all(item["ok"] and item["valueOk"] and item["exitCode"] == 0 for item in checks):
+        raise ValueError("archived project format validation failed")
+    return {"source": str(source_dir), "destination": str(destination), "fileCount": len(files), "formatValidation": checks}
 
 def _write(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -33,7 +68,15 @@ def _clean_drc(value: Any) -> bool:
     return isinstance(value, list) and not value
 
 
+def _schematic_drc_clean(value: Any) -> bool:
+    if not isinstance(value, list):
+        return False
+    return all(isinstance(item, dict) and item.get("type") == "warn" and item.get("rule") == "ATTRMATCHCODE" for item in value)
+
+
 def _wait(session: EdaSession, spec, phase: str, project_uuid: str, **kwargs: Any) -> dict[str, Any]:
+    if phase != "pcb_route_poll":
+        print(f"{spec.board_name}: {phase}", flush=True)
     try:
         response = session.execute(build_stage_script(spec, project_uuid=project_uuid, phase=phase, **kwargs))
     except BridgeError as exc:
@@ -104,9 +147,12 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
         # incremental route, without redrawing the existing power and ground
         # geometry.
         routed = _wait(session, spec, "pcb_route_water_patch", project_uuid, incremental_from=eda_baseline)
+    snapshot = session.execute("return {components:(await eda.pcb_PrimitiveComponent.getAll()).map(c=>({ref:c.getState_Designator(),x:c.getState_X(),y:c.getState_Y(),locked:c.getState_PrimitiveLock()})),traces:(await eda.pcb_PrimitiveLine.getAll()).map(t=>({id:t.getState_PrimitiveId(),net:t.getState_Net(),start:[t.getState_StartX(),t.getState_StartY()],end:[t.getState_EndX(),t.getState_EndY()],width:t.getState_LineWidth(),locked:t.getState_PrimitiveLock()}))};").get("result")
+    routed["pcbState"] = snapshot
+    _write(output / "pcb-verification.json", routed)
     exports = export_stage(session, output, "Wish2Care_CareNodeMini_Staging", routed["board"])
     return {
-        "status": "pass" if _clean_drc(staged["schematic_drc"].get("schematicDrc")) and _clean_drc(routed.get("pcbDrc")) else "blocked",
+        "status": "pass" if _schematic_drc_clean(staged["schematic_drc"].get("schematicDrc")) and _clean_drc(routed.get("pcbDrc")) and routed.get("netlistParity") is True else "blocked",
         "projectUuid": project_uuid,
         "board": {
             "name": routed["board"].get("name"),
@@ -115,6 +161,9 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
         },
         "schematicDrc": staged["schematic_drc"].get("schematicDrc"),
         "pcbDrc": routed.get("pcbDrc"),
+        "netlistParity": routed.get("netlistParity", False),
+        "netlistChecks": routed.get("checked", []),
+        "lockedSnapshot": _api_locked_snapshot(routed, eda_baseline or spec),
         "pcbComponentCount": len((routed.get("pcbState") or {}).get("components", [])),
         "exports": exports,
         "stageModes": {"open": open_start.get("routing", {}).get("mode"), "import": import_start.get("routing", {}).get("mode"), "place": placed.get("routing", {}).get("mode"), "route": routed.get("routing", {}).get("mode")},
@@ -145,7 +194,6 @@ def _create_project(session: EdaSession, design: SynthesizedDesign, team_root: P
 
 
 def _reconnect(session: EdaSession) -> None:
-    session.window_id = None
     last_error: Exception | None = None
     for _ in range(6):
         try:
@@ -178,7 +226,7 @@ def run(args: argparse.Namespace) -> int:
         ("case_2_add_water_sensor", Path("tests/cases/add_water_sensor.json")),
         ("case_3_door_and_panic_care", Path("tests/cases/door_and_panic_care.json")),
     ]
-    report: dict[str, Any] = {"schema": "wish2care.e2e-suite/v1", "stagingPrefix": STAGING_PREFIX, "cases": {}}
+    report: dict[str, Any] = {"schema": "wish2care.e2e-suite/v1", "mode": "real_eda" if args.run_eda else "offline", "stagingPrefix": STAGING_PREFIX, "cases": {}}
     designs: dict[str, SynthesizedDesign] = {}
     try:
         for name, source in cases:
@@ -207,6 +255,11 @@ def run(args: argparse.Namespace) -> int:
                 real_incremental = designs["case_2_add_water_sensor"].board_spec
                 report["cases"]["case_1_night_care"]["eda"] = _run_real_case(session, designs["case_1_night_care"], output / "case_1_night_care", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], eda_spec=real_base)
                 report["cases"]["case_2_add_water_sensor"]["eda"] = _run_real_case(session, designs["case_2_add_water_sensor"], output / "case_2_add_water_sensor", project_uuid=project_uuid, board=connection.get("boards", [{}])[0], baseline=designs["case_1_night_care"], eda_spec=real_incremental, eda_baseline=real_base)
+                before = report["cases"]["case_1_night_care"]["eda"]["lockedSnapshot"]
+                after = report["cases"]["case_2_add_water_sensor"]["eda"]["lockedSnapshot"]
+                report["cases"]["case_2_add_water_sensor"]["apiLockedDelta"] = 0 if before == after else 1
+                if before != after:
+                    raise BridgeError("incremental PCB locked snapshot changed")
                 # Keep the same hidden CLI session for the independent Case 3
                 # board.  A second disposable session made the Bridge window
                 # list grow during a single suite run and obscured which
@@ -221,6 +274,13 @@ def run(args: argparse.Namespace) -> int:
                 report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, case3_design, output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=case3_board, eda_spec=case3_spec)
             finally:
                 _close_owned_project(project_file, STAGING_PREFIX)
+            if any(item.get("eda", {}).get("status") != "pass" for key, item in report["cases"].items() if key != "case_4_high_risk_request"):
+                raise BridgeError("real cases failed; archive and cleanup prohibited")
+            if args.archive_project_dir:
+                report["archive"] = _archive_staging_project(project_file, Path(args.archive_project_dir))
+            if args.cleanup_temp_project:
+                cleanup = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(Path("tools/eda_boundary/cleanup-temp-projects.ps1").resolve()), "-Execute"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+                report["cleanup"] = {"exitCode": cleanup.returncode, "stdout": cleanup.stdout[-4000:], "stderr": cleanup.stderr[-1000:]}
         accepted_statuses = {"offline_validated", "pass"}
         normal_cases_ok = True
         for key, item in report["cases"].items():
@@ -248,6 +308,8 @@ def main() -> int:
     parser.add_argument("--run-eda", action="store_true", help="also run the disposable local EasyEDA build")
     parser.add_argument("--bridge-url", default="http://127.0.0.1:49620")
     parser.add_argument("--window-id", default=None)
+    parser.add_argument("--archive-project-dir", default=None, help="copy the closed staging project to a repository staging directory")
+    parser.add_argument("--cleanup-temp-project", action="store_true", help="run the guarded PowerShell cleanup after closing the staging session")
     return run(parser.parse_args())
 
 

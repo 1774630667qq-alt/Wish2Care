@@ -36,6 +36,20 @@ class FirmwareGenerationTests(unittest.TestCase):
                 self.assertIn(f"#define PIN_{name} {gpio}", text)
             self.assertIn("#define PIN_WATER_LEAK_IN", text)
 
+    def test_active_low_contract_and_safe_gpio_initialization_are_generated(self):
+        design = synthesize_wish(ROOT / "cases" / "add_water_sensor.json")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            generate_firmware(design, output)
+            header = (output / "include" / "board_pins.h").read_text(encoding="utf-8")
+            source = (output / "main" / "main.c").read_text(encoding="utf-8")
+            rules = (output / "main" / "care_rule_engine.c").read_text(encoding="utf-8")
+        self.assertIn("#define PIN_ACTIVE_LOW_SENSORS 1", header)
+        self.assertIn("gpio_get_level(PIN_WATER_LEAK_IN) == 0", source)
+        self.assertIn("gpio_config_t config", source)
+        self.assertIn("gpio_set_level(PIN_NIGHT_LIGHT_DRV, 0)", source)
+        self.assertIn("inputs->quiet_hours && inputs->presence", rules)
+
 
 if __name__ == "__main__":
     unittest.main()

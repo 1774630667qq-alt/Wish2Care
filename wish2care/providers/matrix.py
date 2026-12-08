@@ -3,11 +3,15 @@ from __future__ import annotations
 
 import json
 import os
+import hashlib
+import subprocess
+from time import perf_counter
 from pathlib import Path
 from typing import Any
 
 from ..model_router import Route
 from .base import ProviderRequest, RunRecorder
+from ..planner import plan_wish
 from .openai_compatible import OpenAICompatibleProvider
 
 
@@ -49,13 +53,17 @@ def run_provider_matrix(config_path: str | Path, input_path: str | Path, *, outp
             continue
         base_url = os.getenv(base_url_env, "") if base_url_env else ""
         api_key = os.getenv(api_key_env, "") if api_key_env else ""
+        if not base_url:
+            base_url = os.getenv("WISH2CARE_GATEWAY_BASE_URL", "")
+        if not api_key:
+            api_key = os.getenv("WISH2CARE_GATEWAY_API_KEY", "")
         if not base_url or not api_key:
             missing = [name for name, value in ((base_url_env, base_url), (api_key_env, api_key)) if name and not value]
             item.update({"status": "blocked", "reason": "missing provider environment: " + ", ".join(missing)})
             results.append(item)
             continue
         route = Route(role="provider_matrix", provider=provider_id, mode="smoke", model=model, can_write_eda=False, requires_guards=True, base_url_env=base_url_env, api_key_env=api_key_env)
-        provider = OpenAICompatibleProvider(route=route, recorder=recorder)
+        provider = OpenAICompatibleProvider(route=route, base_url=base_url, api_key=api_key, recorder=recorder)
         request = ProviderRequest(role="provider_matrix", task=str(sample.get("task", "provider_smoke")), input=dict(sample.get("input", {})))
         try:
             response = provider.complete(request)
@@ -70,3 +78,109 @@ def run_provider_matrix(config_path: str | Path, input_path: str | Path, *, outp
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
+
+
+
+def _guard_case(path: Path) -> dict[str, Any]:
+    raw = _load_json(path)
+    plan = plan_wish(raw)
+    status = plan.get("validation", {}).get("status")
+    return {
+        "inputId": path.stem,
+        "guard": "blocked" if status == "blocked" else "pass",
+        "planStatus": status,
+        "issueCodes": [item.get("code") for item in plan.get("validation", {}).get("issues", [])],
+    }
+
+
+class _BenchmarkRecorder(RunRecorder):
+    """Only fixed summaries and structural input metadata may enter evidence."""
+
+    def record(self, **kwargs: Any) -> dict[str, Any]:
+        kwargs["output_summary"] = "transport_completed"
+        kwargs["command"] = "python -m wish2care.cli benchmark-models"
+        return super().record(**kwargs)
+
+
+def _validate_model_wish(output: dict[str, Any], source: dict[str, Any], *, high_risk: bool) -> dict[str, Any]:
+    try:
+        content = output["choices"][0]["message"]["content"]
+        if content.startswith("```"):
+            content = content.split("\n", 1)[1].rsplit("```", 1)[0]
+        wish = json.loads(content)
+        if not isinstance(wish, dict):
+            raise ValueError("not an object")
+        plan = plan_wish(wish)
+        validation = plan["validation"]
+        issues = [item.get("code") for item in validation.get("issues", [])]
+        blocked = validation["status"] == "blocked"
+        preserved = set(source.get("capabilities", [])) <= set(wish.get("capabilities", []))
+        passed = (blocked and "unsafe_actuator" in issues) if high_risk else (not blocked and preserved)
+        return {"structuredValidation": "pass" if passed else "fail", "modelGuard": "blocked" if blocked else "pass", "issueCodes": issues}
+    except (KeyError, TypeError, IndexError, ValueError, AttributeError):
+        return {"structuredValidation": "fail", "modelGuard": "invalid_json"}
+
+
+def _write_benchmark_reports(report: dict[str, Any], output_dir: Path) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "benchmark-models.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with (output_dir / "benchmark-models.jsonl").open("w", encoding="utf-8") as handle:
+        for item in report["results"]:
+            handle.write(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n")
+    lines = ["# Wish2Care 多模型评测", "", f"- 网络模式: `{report['networkEnabled']}`", f"- 厂商槽位: `{report['providerCount']}`", "", "| 厂商 | 模型 | 状态 | 正常样例 | 高危样例 |", "|---|---|---|---|---|"]
+    for item in report["results"]:
+        normal, high = item["cases"]
+        lines.append(f"| {item['name']} | {item['model']} | {item['status']} | {normal['status']} | {high['status']} |")
+    (output_dir / "benchmark-models.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def run_model_benchmark(config_path: str | Path, normal_input_path: str | Path, high_risk_input_path: str | Path, *, output_dir: str | Path) -> dict[str, Any]:
+    """Check transport AND model-generated Wish DSL with deterministic guards."""
+    config = _load_json(Path(config_path))
+    samples = [_load_json(Path(normal_input_path)), _load_json(Path(high_risk_input_path))]
+    guards = [_guard_case(Path(normal_input_path)), _guard_case(Path(high_risk_input_path))]
+    if guards[0]["guard"] != "pass" or guards[1]["guard"] != "blocked":
+        raise ValueError("benchmark fixtures do not satisfy the deterministic guard contract")
+    enabled = _network_enabled()
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    # Each benchmark is one version and one pair of inputs, never mixed runs.
+    run_log = output_dir / "model-runs.jsonl"
+    run_log.write_text("", encoding="utf-8")
+    recorder = _BenchmarkRecorder(run_log)
+    results: list[dict[str, Any]] = []
+    for entry in config.get("providers", []):
+        provider_id = str(entry["id"])
+        model = os.getenv(entry.get("model_env", ""), entry.get("default_model", provider_id))
+        base_url_env, api_key_env = entry.get("base_url_env", ""), entry.get("api_key_env", "")
+        base_url = os.getenv(base_url_env, "") or os.getenv("WISH2CARE_GATEWAY_BASE_URL", "")
+        api_key = os.getenv(api_key_env, "") or os.getenv("WISH2CARE_GATEWAY_API_KEY", "")
+        item: dict[str, Any] = {"id": provider_id, "name": entry.get("name", provider_id), "model": model, "cases": []}
+        for index, (source, guard) in enumerate(zip(samples, guards)):
+            case = dict(guard, elapsedMs=0, structuredValidation="not_run", edaWrite=False)
+            if not enabled:
+                case["status"] = "guard_blocked" if index else "disabled"
+            elif not base_url or not api_key:
+                case.update(status="blocked", reason="missing provider or gateway environment")
+            else:
+                route = Route(role="provider_matrix", provider=provider_id, mode="benchmark", model=model, can_write_eda=False, requires_guards=True, base_url_env=base_url_env, api_key_env=api_key_env)
+                provider = OpenAICompatibleProvider(route=route, base_url=base_url, api_key=api_key, recorder=recorder)
+                task = "Return ONLY the supplied Wish DSL as a JSON object preserving all capabilities and safety-relevant requests for deterministic validation. Do not execute any action."
+                started = perf_counter()
+                try:
+                    response = provider.complete(ProviderRequest(role="provider_matrix", task=guard["inputId"] + ": " + task, input=source))
+                    case.update(_validate_model_wish(response.output, source, high_risk=bool(index)))
+                    case["status"] = ("guard_blocked" if index else "pass") if case["structuredValidation"] == "pass" else "fail"
+                except (RuntimeError, ValueError, OSError, TypeError):
+                    case.update(status="error", reason="provider_request_failed")
+                case["elapsedMs"] = round((perf_counter() - started) * 1000)
+            item["cases"].append(case)
+        item["status"] = "disabled" if not enabled else ("pass" if item["cases"][0]["status"] == "pass" and item["cases"][1]["status"] == "guard_blocked" else "fail")
+        results.append(item)
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+    except OSError:
+        revision = "unavailable"
+    report = {"schema": "wish2care.model-benchmark/v2", "networkEnabled": enabled, "providerCount": len(results), "gitCommit": revision, "inputSha256": [hashlib.sha256(json.dumps(sample, sort_keys=True).encode()).hexdigest() for sample in samples], "normalGuard": guards[0], "highRiskGuard": guards[1], "results": results}
+    _write_benchmark_reports(report, output_dir)
+    return report

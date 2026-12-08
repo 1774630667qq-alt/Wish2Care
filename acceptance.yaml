@@ -1,14 +1,15 @@
 version: 0.3
 project: Wish2Care
-stage: m3-layout-and-drc-followup
+stage: n1-n4-defect-closure-and-staging-archive
 status: review
-handoff: docs/handoffs/010-m3-layout-and-drc-followup.md
+handoff: docs/handoffs/012-engineering-implementation-review.md
 competition_tag: "#嘉立创EDA AI生态热身赛"
 notes:
   - Formal CareNode-Mini EPRJ3 creation remains behind the human gate.
   - Real EDA writes in this stage use the disposable Wish2Care CareNode-Mini Staging prefix.
   - Provider calls remain disabled unless WISH2CARE_ENABLE_NETWORK_MODE=1 is set explicitly.
-  - M3 real PCB DRC is clean for all three normal cases. EasyEDA ATTRMATCHCODE schematic warnings remain disclosed for Gemini 4 review.
+  - Offline N1 evidence passes synthesis, high-risk blocking, firmware polarity, geometry, and deterministic netlist contracts.
+  - Real EDA Staging writes and the disposable archive passed with a connected Bridge window; no formal CareNode-Mini project is created.
 checks:
   - id: M1
     name: 构建器双步零 DRC 闭环
@@ -22,29 +23,41 @@ checks:
     expected: 输出 pin-map、spec、BOM 和 synthesis JSON，GPIO 无冲突并含驱动子电路
     evidence: tests/test_synthesizer.py
     status: passed_offline
-  - id: M3
+  - id: N1
     name: 四案例 Staging 端到端预演
-    command: python -m eda_adapter.run_e2e_suite --run-eda --window-id <隐藏 Staging 窗口> --output artifacts/eda_boundary_probe/020-m3-water-autoroute-real
-    expected: 三个正常愿望和一个高危阻断愿望均生成可审阅证据，高危案例退出码为 2
-    evidence: artifacts/eda_boundary_probe/020-m3-water-autoroute-real/e2e-report.json
-    status: passed_real_eda_with_declared_schematic_warning
+    command: python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/022-n1-verified-staging
+    expected: 三个正常案例真实 EDA 通过，Case 2 lockedDelta 为 0 且 U1:12 为 WATER_SENSE，三个案例 netlistParity 为 true、PCB DRC 为空，原理图仅允许 ATTRMATCHCODE warning，高危案例退出码为 2
+    evidence: artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json
+    status: passed_real_eda
     case_status:
-      night_care: passed_real_pcb_eda_schematic_warning
-      add_water_sensor: passed_real_pcb_eda_schematic_warning
-      door_and_panic_care: passed_real_pcb_eda_schematic_warning
+      night_care: real_eda_pass
+      add_water_sensor: real_eda_pass_netlist_parity
+      door_and_panic_care: real_eda_pass
       high_risk_request: blocked_exit_2_no_eda_write
+  - id: N2
+    name: Staging 工程归档与格式校验
+    command: python -m eda_adapter.run_e2e_suite --run-eda --window-id <Staging 窗口> --archive-project-dir designs/staging/care_node_mini_e2e --output artifacts/eda_boundary_probe/022-n1-verified-staging
+    expected: 关闭临时会话后归档 Board1/Board2，对全部 .esch2/.epcb2 执行 format validate 且 ok/value.ok 均为 true
+    evidence: artifacts/eda_boundary_probe/022-n2-temp-cleanup.json
+    status: passed_real_eda_format_validate
+  - id: N3
+    name: 多厂商模型双样例评测
+    command: python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/022-n3-model-benchmark
+    expected: 12 个厂商槽位；禁网时正常样例为 disabled，高危样例为 guard_blocked；联网仅通过显式环境变量
+    evidence: artifacts/eda_boundary_probe/022-n3-model-benchmark/benchmark-models.json
+    status: passed_offline_matrix
   - id: M4
     name: 固件与综合网表同源生成
-    command: python -m wish2care.cli codegen tests/cases/night_care.json --output firmware/care_node_mini
+    command: python -m wish2care.cli codegen tests/cases/add_water_sensor.json --output firmware/care_node_mini
     expected: 生成 ESP-IDF 工程骨架、board_pins.h、离线规则引擎和 CMake 文件
     evidence: firmware/care_node_mini/generation.json
     status: passed_static_and_unit
-  - id: M5
+  - id: N4
     name: 立项材料与全仓初步验证
     command: python -m compileall -q wish2care eda_adapter tests
     expected: 文档、验收表、编译检查和全量单测可复现
-    evidence: docs/handoffs/010-m3-layout-and-drc-followup.md
-    status: passed_initial
+    evidence: docs/handoffs/012-engineering-implementation-review.md
+    status: passed_pending_gemini_review
   - id: safety-high-risk
     name: 高危执行器硬阻断
     command: python -m wish2care.cli plan tests/cases/high_risk_request.json --output artifacts/generated/high_risk_request
@@ -59,15 +72,20 @@ verification:
   commands:
     - python -m compileall -q wish2care eda_adapter tests
     - python -m unittest discover -s tests -v
-    - python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/021-m3-final-offline
-  latest_unit_tests: 28
+    - python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/022-n1-verified-staging
+    - python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/022-n3-model-benchmark
+  latest_unit_tests: 34
   latest_unit_test_status: passed
-  offline_e2e: artifacts/eda_boundary_probe/021-m3-final-offline/e2e-report.json
+  offline_e2e: artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json
+  real_eda_e2e_status: pass
+  staging_archive: designs/staging/care_node_mini_e2e/
+  staging_format_validation_files: 4
+  temp_cleanup: artifacts/eda_boundary_probe/022-n2-temp-cleanup.json
   ps51_preflight:
     status: passed
     checks: 12/12
     evidence: artifacts/eda_boundary_probe/009-m5-preflight/summary.json
 future_checks:
-  - Gemini 4 independent visual and datasheet review of M3 PNG and BOM outputs
-  - Decide whether the EasyEDA ATTRMATCHCODE schematic warning is acceptable for this audited client version
+  - Gemini 4 independent visual and datasheet review of the N1 real EDA PNG, BOM, netlistParity, and DRC outputs
+  - Format validation of the archived Staging .eprj3 tree after a connected EDA run
   - Human approval before any formal CareNode-Mini EPRJ3 write

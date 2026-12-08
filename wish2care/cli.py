@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .planner import plan_wish
-from .providers.matrix import run_provider_matrix
+from .providers.matrix import run_provider_matrix, run_model_benchmark
 from .synthesizer import synthesize_wish, write_synthesis_artifacts, SynthesisError
 from .firmware_gen import FirmwareGenerationError, generate_from_source
 
@@ -48,6 +48,11 @@ def main() -> int:
     matrix_parser.add_argument("--config", type=Path, default=Path("config/provider-matrix.json"))
     matrix_parser.add_argument("--input", type=Path, default=Path("tests/cases/provider_smoke.json"))
     matrix_parser.add_argument("--output", "-o", type=Path, required=True)
+    benchmark_parser = sub.add_parser("benchmark-models", help="Run the same safe and high-risk samples across all provider slots")
+    benchmark_parser.add_argument("--config", type=Path, default=Path("config/provider-matrix.json"))
+    benchmark_parser.add_argument("--normal-input", type=Path, default=Path("tests/cases/provider_benchmark_normal.json"))
+    benchmark_parser.add_argument("--high-risk-input", type=Path, default=Path("tests/cases/high_risk_request.json"))
+    benchmark_parser.add_argument("--output", "-o", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
@@ -74,6 +79,10 @@ def main() -> int:
         result = run_provider_matrix(args.config, args.input, output_path=args.output)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if all(item["status"] in {"disabled", "pass"} for item in result["results"]) else 2
+    if args.command == "benchmark-models":
+        result = run_model_benchmark(args.config, args.normal_input, args.high_risk_input, output_dir=args.output)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["networkEnabled"] is False or all(item["status"] == "pass" for item in result["results"]) else 2
     return 1
 
 

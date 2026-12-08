@@ -1,5 +1,7 @@
 import json
 import unittest
+from pathlib import Path
+from wish2care.synthesizer import synthesize_wish
 
 from eda_adapter.builder import (
     BodyBBox,
@@ -34,7 +36,7 @@ class BuilderTests(unittest.TestCase):
         with self.assertRaises(BuilderError):
             invalid.validate()
 
-    def test_incremental_schematic_connections_only_reference_new_primitives(self):
+    def test_incremental_builder_preserves_existing_endpoints(self):
         baseline = baseline_spec()
         incremental = incremental_spec(baseline)
         script = build_stage_script(incremental, incremental_from=baseline, phase='schematic_signals')
@@ -43,13 +45,41 @@ class BuilderTests(unittest.TestCase):
         payload = json.loads(script[payload_start:payload_end])
         new_refs = {'J2', 'R4', 'C5'}
         self.assertTrue(payload['connections'])
-        self.assertTrue(
-            all(ref in new_refs for group in payload['connections'] for ref, _pin in group['endpoints'])
+        self.assertIn('allConnections', payload)
+        self.assertTrue(all(ref in new_refs for group in payload['connections'] for ref, _pin in group['endpoints']))
+        self.assertIn(
+            {'net': 'WATER_SENSE', 'endpoints': [['J2', '2'], ['R4', '2']]},
+            payload['connections'],
         )
         self.assertIn(
             {'net': '3V3', 'endpoints': [['J2', '1'], ['R4', '1'], ['C5', '1']]},
             payload['connections'],
         )
+
+    def test_water_eco_connects_existing_mcu_pin(self):
+        cases = Path(__file__).parent / 'cases'
+        baseline = synthesize_wish(cases / 'night_care.json').board_spec
+        incremental = synthesize_wish(cases / 'add_water_sensor.json').board_spec
+        script = build_stage_script(incremental, incremental_from=baseline, phase='schematic_signals')
+        payload = json.loads(script.split('const spec=', 1)[1].split('; const normalizedProjectName', 1)[0])
+        water = next(group for group in payload['connections'] if group['net'] == 'WATER_SENSE')
+        self.assertIn(['U1', '12'], water['endpoints'])
+        self.assertNotIn('U1', payload['newRefs'])
+        self.assertIn('setState_NoConnected(false)', script)
+
+    def test_title_block_and_stub_envelopes_are_rejected(self):
+        def part(ref, x, y):
+            return SchematicComponentSpec(ref, 'res_1k_basic', x, y, BodyBBox(x-8, y-6, x+8, y+6))
+        violations = validate_schematic_geometry((part('R1', 540, 90),), ())
+        self.assertIn('a4_title_block', [v['rule'] for v in violations])
+        violations = validate_schematic_geometry((part('R1', 500, 400), part('R2', 630, 400)), ())
+        self.assertIn('symbol_envelope_overlap', [v['rule'] for v in violations])
+
+    def test_drc_warning_exception_is_narrow(self):
+        from eda_adapter.run_e2e_suite import _schematic_drc_clean
+        self.assertTrue(_schematic_drc_clean([{'type':'warn','rule':'ATTRMATCHCODE'}]))
+        for value in (None, [None], [{'type':'error','rule':'ATTRMATCHCODE'}], [{'type':'warn','rule':'WIRE'}]):
+            self.assertFalse(_schematic_drc_clean(value))
 
     def test_schematic_components_emit_matching_transfer_identity(self):
         baseline = baseline_spec()

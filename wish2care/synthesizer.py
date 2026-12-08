@@ -241,44 +241,39 @@ def _required_pins(features: set[str], allocator: PinAllocator) -> None:
 def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, float]], list[tuple[str, str, float, float]]]:
     """Return schematic and PCB part tuples in stable reference order."""
     parts = [
-        ("U1", "mcu_esp32_wroom_32", 560, 420),
-        ("J1", "usb_c_input", 180, 420),
-        ("R1", "cc_pulldown_5k1", 300, 320),
-        ("R2", "cc_pulldown_5k1", 300, 520),
-        ("U2", "reg_3v3", 390, 420),
-        ("C1", "cap_10uf_basic", 180, 190),
-        ("C2", "cap_100nf_basic", 300, 190),
-        ("C3", "cap_10uf_basic", 420, 190),
-        ("C4", "cap_100nf_basic", 540, 190),
-        ("R9", "res_10k_basic", 400, 620),
-        ("C8", "cap_1uf_basic", 400, 740),
-        ("R8", "res_1k_basic", 700, 470),
-        ("D1", "status_led", 820, 500),
+        ("U1", "mcu_esp32_wroom_32", 245, 500),
+        ("J1", "usb_c_input", 80, 550),
+        ("R1", "cc_pulldown_5k1", 80, 750),
+        ("R2", "cc_pulldown_5k1", 80, 350),
+        ("U2", "reg_3v3", 410, 550),
+        ("C1", "cap_10uf_basic", 575, 750),
+        ("C2", "cap_100nf_basic", 740, 750),
+        ("C3", "cap_10uf_basic", 575, 250),
+        ("C4", "cap_100nf_basic", 740, 250),
+        ("R9", "res_10k_basic", 245, 750),
+        ("C8", "cap_1uf_basic", 410, 250),
+        ("R8", "res_1k_basic", 575, 550),
+        ("D1", "status_led", 740, 550),
     ]
     if "detect_presence" in features:
-        parts.append(("J2", "mmwave_presence", 900, 240))
+        parts.append(("J2", "mmwave_presence", 1070, 550))
     if "detect_temperature" in features or "detect_humidity" in features:
-        parts.extend((("U3", "temp_humidity", 760, 270), ("R12", "res_4k7_basic", 540, 90),
-                      ("R13", "res_4k7_basic", 670, 90), ("C9", "cap_100nf_basic", 800, 90)))
+        parts.extend((("U3", "temp_humidity", 1070, 750), ("R12", "res_4k7_basic", 575, 650),
+                      ("R13", "res_4k7_basic", 740, 650), ("C9", "cap_100nf_basic", 905, 750)))
     if "detect_water_leak" in features:
-        parts.extend((("J3", "water_leak", 940, 360), ("R3", "res_4k7_basic", 820, 340), ("C5", "cap_100nf_basic", 820, 410)))
+        parts.extend((("J3", "water_leak", 1070, 350), ("R3", "res_4k7_basic", 905, 350), ("C5", "cap_100nf_basic", 740, 350)))
     if "detect_door" in features:
-        # Keep C6 away from the status LED at (820, 500).  Sharing that
-        # coordinate makes the generated GND and DOOR_SENSE stubs touch.
-        # Keep the door filter above the status LED.  At y=500 the capacitor
-        # pin stub shares the LED's horizontal pin corridor and merges
-        # DOOR_SENSE with LED_A in the real schematic canvas.
-        parts.extend((("J4", "door_contact", 940, 460), ("R4", "res_4k7_basic", 820, 450), ("C6", "cap_100nf_basic", 860, 380)))
+        parts.extend((("J4", "door_contact", 1070, 450), ("R4", "res_4k7_basic", 905, 450), ("C6", "cap_100nf_basic", 740, 450)))
     if "emergency_button" in features:
-        parts.extend((("J5", "panic_button", 940, 560), ("R5", "res_4k7_basic", 820, 530), ("C7", "cap_100nf_basic", 820, 630)))
+        parts.extend((("J5", "panic_button", 1070, 250), ("R5", "res_4k7_basic", 905, 250), ("C7", "cap_100nf_basic", 575, 350)))
     if "local_alarm" in features:
-        parts.extend((("BZ1", "buzzer", 780, 560), ("Q1", "nmos_2n7002", 640, 560), ("R6", "res_10k_basic", 570, 520), ("D2", "diode_1n4148w", 920, 560)))
+        parts.extend((("BZ1", "buzzer", 575, 450), ("Q1", "nmos_2n7002", 410, 350), ("R6", "res_10k_basic", 245, 250), ("D2", "diode_1n4148w", 410, 450)))
     if "night_light" in features:
-        parts.extend((("J6", "night_light", 940, 680), ("Q2", "nmos_2n7002", 640, 680), ("R7", "res_10k_basic", 570, 640), ("D3", "diode_1n4148w", 860, 680)))
+        parts.extend((("J6", "night_light", 1070, 650), ("Q2", "nmos_2n7002", 905, 650), ("R7", "res_10k_basic", 905, 550), ("D3", "diode_1n4148w", 410, 650)))
     if "local_alarm" in features:
-        parts.append(("R10", "res_1k_basic", 440, 560))
+        parts.append(("R10", "res_1k_basic", 80, 450))
     if "night_light" in features:
-        parts.append(("R11", "res_1k_basic", 440, 680))
+        parts.append(("R11", "res_1k_basic", 80, 650))
 
     pcb = [
         ("U1", "mcu_esp32_wroom_32", 17, 29),
@@ -312,7 +307,7 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "detect_door" in features:
         # XH-2P's lower mounting pad extends below the component centre.
         # y=8mm keeps both mounting pads outside the board-outline clearance.
-        pcb.extend((("J4", "door_contact", 36, 8), ("R4", "res_4k7_basic", 34, 13), ("C6", "cap_100nf_basic", 38, 12)))
+        pcb.extend((("J4", "door_contact", 36, 8), ("R4", "res_4k7_basic", 34, 18), ("C6", "cap_100nf_basic", 39, 17)))
     if "emergency_button" in features:
         pcb.extend((("J5", "panic_button", 54, 23), ("R5", "res_4k7_basic", 46, 20), ("C7", "cap_100nf_basic", 46, 24)))
     if "local_alarm" in features:

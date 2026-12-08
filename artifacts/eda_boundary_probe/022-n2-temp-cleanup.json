@@ -1,0 +1,13 @@
+{
+  "schema": "wish2care.temp-project-cleanup/v2",
+  "root": "C:\\Users\\17746\\Documents\\LCEDA-Pro\\projects",
+  "execute": true,
+  "beforeCount": 8,
+  "protected": {
+    "c:\\users\\17746\\documents\\lceda-pro\\projects\\wish2care carenode-mini staging - care_node_mini 1796700643849": "latest baseline",
+    "c:\\users\\17746\\documents\\lceda-pro\\projects": "active session"
+  },
+  "candidates": [],
+  "deleted": [],
+  "afterCount": 8
+}

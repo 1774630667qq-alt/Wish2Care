@@ -27,6 +27,7 @@ def _header(design: SynthesizedDesign) -> str:
         f"#define WISH2CARE_BOARD_WIDTH_MM {design.board_spec.board_width_mm:g}",
         f"#define WISH2CARE_BOARD_HEIGHT_MM {design.board_spec.board_height_mm:g}",
         "#define WISH2CARE_HAS_CAMERA 0",
+        "#define PIN_ACTIVE_LOW_SENSORS 1",
     ]
     for item in design.pins:
         lines.append(f"#define {_macro(item.name)} {item.gpio}")
@@ -122,7 +123,7 @@ void care_rule_engine_step(care_rule_engine_t *engine, const care_inputs_t *inpu
         outputs->alert = CARE_ALERT_WARNING;
     }
 
-    if (inputs->quiet_hours && !inputs->presence) {
+    if (inputs->quiet_hours && inputs->presence) {
         outputs->night_light = true;
         if (outputs->alert < CARE_ALERT_NOTICE) {
             outputs->alert = CARE_ALERT_NOTICE;
@@ -140,22 +141,39 @@ def _main_source(design: SynthesizedDesign) -> str:
     macros = design.pin_map
     output_lines = []
     if "BUZZER_DRV" in macros:
-        output_lines.append("    gpio_set_level(PIN_BUZZER_DRV, outputs.buzzer ? 1 : 0);")
+        output_lines.append("    gpio_set_level(PIN_BUZZER_DRV, outputs->buzzer ? 1 : 0);")
     if "NIGHT_LIGHT_DRV" in macros:
-        output_lines.append("    gpio_set_level(PIN_NIGHT_LIGHT_DRV, outputs.night_light ? 1 : 0);")
+        output_lines.append("    gpio_set_level(PIN_NIGHT_LIGHT_DRV, outputs->night_light ? 1 : 0);")
     if "STATUS_LED_DRV" in macros:
-        output_lines.append("    gpio_set_level(PIN_STATUS_LED_DRV, outputs.status_led ? 1 : 0);")
+        output_lines.append("    gpio_set_level(PIN_STATUS_LED_DRV, outputs->status_led ? 1 : 0);")
     input_lines = []
     if "WATER_LEAK_IN" in macros:
-        input_lines.append("        .water_leak = gpio_get_level(PIN_WATER_LEAK_IN) != 0,")
+        input_lines.append("        .water_leak = gpio_get_level(PIN_WATER_LEAK_IN) == 0,")
     if "DOOR_CONTACT_IN" in macros:
-        input_lines.append("        .door_open = gpio_get_level(PIN_DOOR_CONTACT_IN) != 0,")
+        input_lines.append("        .door_open = gpio_get_level(PIN_DOOR_CONTACT_IN) == 0,")
     if "PANIC_BUTTON_IN" in macros:
-        input_lines.append("        .panic_pressed = gpio_get_level(PIN_PANIC_BUTTON_IN) != 0,")
+        input_lines.append("        .panic_pressed = gpio_get_level(PIN_PANIC_BUTTON_IN) == 0,")
+    configure_lines = []
+    for item in design.pins:
+        macro = _macro(item.name)
+        # Peripheral drivers may reconfigure the bus pins when implemented.
+        driver = item.direction == "output"
+        mode = "GPIO_MODE_OUTPUT" if driver else "GPIO_MODE_INPUT"
+        if driver:
+            configure_lines.append(f"    ESP_ERROR_CHECK(gpio_set_level({macro}, 0));")
+        configure_lines.extend([
+            "    {",
+            f"        const gpio_config_t config = {{ .pin_bit_mask = (1ULL << {macro}),",
+            f"            .mode = {mode}, .pull_up_en = GPIO_PULLUP_DISABLE,",
+            "            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };",
+            "        ESP_ERROR_CHECK(gpio_config(&config));",
+            "    }",
+        ])
     return """#include <stdbool.h>
 #include <stdint.h>
 
 #include \"driver/gpio.h\"
+#include \"esp_err.h\"
 #include \"freertos/FreeRTOS.h\"
 #include \"freertos/task.h\"
 
@@ -163,7 +181,7 @@ def _main_source(design: SynthesizedDesign) -> str:
 #include \"care_rule_engine.h\"
 
 static void configure_pins(void) {
-    /* The generated pin macros are the single source of truth for this node. */
+%s
 }
 
 static void apply_outputs(const care_outputs_t *outputs) {
@@ -193,7 +211,7 @@ void app_main(void) {
     configure_pins();
     xTaskCreate(care_task, \"care_task\", 4096, NULL, 5, NULL);
 }
-""" % ("\n".join(output_lines) or "    (void)outputs;", "\n".join(input_lines))
+""" % ("\n".join(configure_lines), "\n".join(output_lines) or "    (void)outputs;", "\n".join(input_lines))
 
 
 def _top_cmake() -> str:

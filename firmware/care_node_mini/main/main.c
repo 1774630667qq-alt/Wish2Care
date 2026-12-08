@@ -2,6 +2,7 @@
 #include <stdint.h>
 
 #include "driver/gpio.h"
+#include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -9,13 +10,65 @@
 #include "care_rule_engine.h"
 
 static void configure_pins(void) {
-    /* The generated pin macros are the single source of truth for this node. */
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_I2C_SDA),
+            .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    ESP_ERROR_CHECK(gpio_set_level(PIN_I2C_SCL, 0));
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_I2C_SCL),
+            .mode = GPIO_MODE_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_MMWAVE_RX),
+            .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    ESP_ERROR_CHECK(gpio_set_level(PIN_MMWAVE_TX, 0));
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_MMWAVE_TX),
+            .mode = GPIO_MODE_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    ESP_ERROR_CHECK(gpio_set_level(PIN_BUZZER_DRV, 0));
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_BUZZER_DRV),
+            .mode = GPIO_MODE_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    ESP_ERROR_CHECK(gpio_set_level(PIN_NIGHT_LIGHT_DRV, 0));
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_NIGHT_LIGHT_DRV),
+            .mode = GPIO_MODE_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    ESP_ERROR_CHECK(gpio_set_level(PIN_STATUS_LED_DRV, 0));
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_STATUS_LED_DRV),
+            .mode = GPIO_MODE_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
+    {
+        const gpio_config_t config = { .pin_bit_mask = (1ULL << PIN_WATER_LEAK_IN),
+            .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
+            .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE };
+        ESP_ERROR_CHECK(gpio_config(&config));
+    }
 }
 
 static void apply_outputs(const care_outputs_t *outputs) {
-    gpio_set_level(PIN_BUZZER_DRV, outputs.buzzer ? 1 : 0);
-    gpio_set_level(PIN_NIGHT_LIGHT_DRV, outputs.night_light ? 1 : 0);
-    gpio_set_level(PIN_STATUS_LED_DRV, outputs.status_led ? 1 : 0);
+    gpio_set_level(PIN_BUZZER_DRV, outputs->buzzer ? 1 : 0);
+    gpio_set_level(PIN_NIGHT_LIGHT_DRV, outputs->night_light ? 1 : 0);
+    gpio_set_level(PIN_STATUS_LED_DRV, outputs->status_led ? 1 : 0);
 }
 
 static void care_task(void *context) {
@@ -24,7 +77,7 @@ static void care_task(void *context) {
     for (;;) {
         const uint32_t now_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
         care_inputs_t inputs = {
-        .water_leak = gpio_get_level(PIN_WATER_LEAK_IN) != 0,
+        .water_leak = gpio_get_level(PIN_WATER_LEAK_IN) == 0,
             .presence = false,
             .quiet_hours = false,
             .last_activity_ms = now_ms,

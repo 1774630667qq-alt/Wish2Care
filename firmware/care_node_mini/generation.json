@@ -6,10 +6,10 @@
     "I2C_SCL": 22,
     "MMWAVE_RX": 16,
     "MMWAVE_TX": 17,
-    "WATER_LEAK_IN": 27,
     "BUZZER_DRV": 32,
     "NIGHT_LIGHT_DRV": 33,
-    "STATUS_LED_DRV": 23
+    "STATUS_LED_DRV": 23,
+    "WATER_LEAK_IN": 27
   },
   "workflows": [
     {

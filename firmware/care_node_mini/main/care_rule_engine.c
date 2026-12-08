@@ -45,7 +45,7 @@ void care_rule_engine_step(care_rule_engine_t *engine, const care_inputs_t *inpu
         outputs->alert = CARE_ALERT_WARNING;
     }
 
-    if (inputs->quiet_hours && !inputs->presence) {
+    if (inputs->quiet_hours && inputs->presence) {
         outputs->night_light = true;
         if (outputs->alert < CARE_ALERT_NOTICE) {
             outputs->alert = CARE_ALERT_NOTICE;

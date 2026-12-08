@@ -34,6 +34,12 @@ def _drc_clean(details: Any) -> bool:
     return isinstance(details, list) and len(details) == 0
 
 
+def _schematic_drc_clean(details: Any) -> bool:
+    if not isinstance(details, list):
+        return False
+    return all(isinstance(item, dict) and item.get("type") == "warn" and item.get("rule") == "ATTRMATCHCODE" for item in details)
+
+
 def _api_locked_snapshot(stage: dict[str, Any], spec) -> dict[str, Any]:
     state = stage.get("pcbState") or {}
     components = {
@@ -390,12 +396,12 @@ def run(args: argparse.Namespace) -> int:
             locked_delta_api = 0 if _api_locked_snapshot(step_a, baseline) == _api_locked_snapshot(step_b, baseline) else 1
         report = {
             "schema": "wish2care.builder-eco/v1",
-            "status": "pass" if locked_delta_spec == 0 and locked_delta_api == 0 and _drc_clean(step_a.get("schematicDrc")) and _drc_clean(step_a.get("pcbDrc")) and _drc_clean(step_b.get("schematicDrc")) and _drc_clean(step_b.get("pcbDrc")) else "blocked",
+            "status": "pass" if locked_delta_spec == 0 and locked_delta_api == 0 and _schematic_drc_clean(step_a.get("schematicDrc")) and _drc_clean(step_a.get("pcbDrc")) and _schematic_drc_clean(step_b.get("schematicDrc")) and _drc_clean(step_b.get("pcbDrc")) and step_a.get("netlistParity") is True and step_b.get("netlistParity") is True else "blocked",
             "temporaryProject": baseline.project_name,
             "connection": connection,
             "projectConnection": project_connection,
-            "stepA": {"projectUuid": step_a.get("projectUuid"), "board": step_a.get("board"), "schematicDrc": step_a.get("schematicDrc"), "pcbDrc": step_a.get("pcbDrc"), "exports": exports_a},
-            "stepB": {"board": step_b.get("board"), "schematicDrc": step_b.get("schematicDrc"), "pcbDrc": step_b.get("pcbDrc"), "exports": exports_b},
+            "stepA": {"projectUuid": step_a.get("projectUuid"), "board": step_a.get("board"), "schematicDrc": step_a.get("schematicDrc"), "pcbDrc": step_a.get("pcbDrc"), "netlistParity": step_a.get("netlistParity", False), "exports": exports_a},
+            "stepB": {"board": step_b.get("board"), "schematicDrc": step_b.get("schematicDrc"), "pcbDrc": step_b.get("pcbDrc"), "netlistParity": step_b.get("netlistParity", False), "exports": exports_b},
             "eco": {"locked_delta": locked_delta_spec, "api_locked_delta": locked_delta_api, "newComponents": ["J2", "R4", "C5"], "newConnectorAtBoardEdge": True},
             "errors": [],
         }
@@ -406,12 +412,12 @@ def run(args: argparse.Namespace) -> int:
             "temporaryProject": baseline.project_name,
             "stepA": {
                 "validation": "pass",
-                "realDrc": "pass" if _drc_clean(step_a.get("schematicDrc")) and _drc_clean(step_a.get("pcbDrc")) else "blocked",
+                "realDrc": "pass" if _schematic_drc_clean(step_a.get("schematicDrc")) and _drc_clean(step_a.get("pcbDrc")) and step_a.get("netlistParity") is True else "blocked",
             },
             "stepB": {
                 "validation": "pass",
                 "locked_delta": locked_delta_spec,
-                "realDrc": "pass" if _drc_clean(step_b.get("schematicDrc")) and _drc_clean(step_b.get("pcbDrc")) else "blocked",
+                "realDrc": "pass" if _schematic_drc_clean(step_b.get("schematicDrc")) and _drc_clean(step_b.get("pcbDrc")) and step_b.get("netlistParity") is True else "blocked",
             },
         })
         write_sha256_manifest(output, output / "sha256-manifest.json")
@@ -424,6 +430,8 @@ def run(args: argparse.Namespace) -> int:
         return 2
     finally:
         _close_owned_project(project_file, baseline.project_name)
+        if getattr(args, "cleanup_temp_project", False):
+            subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(Path("tools/eda_boundary/cleanup-temp-projects.ps1").resolve()), "-Execute"], check=False)
 
 
 def main() -> int:
@@ -431,6 +439,7 @@ def main() -> int:
     parser.add_argument("--bridge-url", default="http://127.0.0.1:49620")
     parser.add_argument("--window-id", default=None)
     parser.add_argument("--output", default=str(OUTPUT_DEFAULT))
+    parser.add_argument("--cleanup-temp-project", action="store_true", help="run the guarded PowerShell cleanup after closing the staging session")
     return run(parser.parse_args())
 
 

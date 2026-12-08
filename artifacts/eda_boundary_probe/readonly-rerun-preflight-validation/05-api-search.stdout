@@ -1,3 +1,0 @@
-
-{"ok":true,"value":{"query":"createBoard","total":1,"matches":[{"name":"DMT_Board","comment":"文档树 / 板子管理类","visibility":"public","matchedMethods":["createBoard"]}]},"logs":[],"durationMs":665}
-

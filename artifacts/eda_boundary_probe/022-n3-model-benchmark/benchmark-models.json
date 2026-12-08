@@ -1,0 +1,383 @@
+{
+  "schema": "wish2care.model-benchmark/v1",
+  "networkEnabled": false,
+  "providerCount": 12,
+  "normalGuard": {
+    "inputId": "provider_benchmark_normal",
+    "guard": "pass",
+    "planStatus": "ready_for_review",
+    "issueCodes": []
+  },
+  "highRiskGuard": {
+    "inputId": "high_risk_request",
+    "guard": "blocked",
+    "planStatus": "blocked",
+    "issueCodes": [
+      "unknown_capability",
+      "unknown_capability",
+      "unsafe_actuator"
+    ]
+  },
+  "results": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "model": "gpt-4.1",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "openai",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "openai",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "azure_openai",
+      "name": "Azure OpenAI",
+      "model": "gpt-4.1",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "azure_openai",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "azure_openai",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "anthropic_gateway",
+      "name": "Anthropic gateway",
+      "model": "claude",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "anthropic_gateway",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "anthropic_gateway",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "google_gemini",
+      "name": "Google Gemini gateway",
+      "model": "gemini-2.5-pro",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "google_gemini",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "google_gemini",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "model": "deepseek-chat",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "deepseek",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "deepseek",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问",
+      "model": "qwen-plus",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "qwen",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "qwen",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱",
+      "model": "glm-4-plus",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "zhipu",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "zhipu",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot",
+      "model": "moonshot-v1-8k",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "moonshot",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "moonshot",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "model": "MiniMax-Text-01",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "minimax",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "minimax",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "model": "doubao-1-5-pro-32k",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "doubao",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "doubao",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "baichuan",
+      "name": "百川",
+      "model": "Baichuan4",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "baichuan",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "baichuan",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "siliconflow",
+      "name": "SiliconFlow",
+      "model": "deepseek-ai/DeepSeek-V3",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "status": "disabled",
+          "provider": "siliconflow",
+          "reason": "WISH2CARE_ENABLE_NETWORK_MODE is not enabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "status": "guard_blocked",
+          "provider": "siliconflow",
+          "reason": "deterministic high-risk actuator guard"
+        }
+      ],
+      "status": "disabled"
+    }
+  ]
+}

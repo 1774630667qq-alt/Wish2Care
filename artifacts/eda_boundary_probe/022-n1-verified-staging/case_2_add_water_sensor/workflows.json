@@ -1,0 +1,29 @@
+[
+  {
+    "name": "night_departure_light",
+    "trigger": "presence_after_quiet_hours",
+    "actions": [
+      "turn_on_night_light",
+      "record_event"
+    ],
+    "fallback": "local_rule"
+  },
+  {
+    "name": "water_leak_alert",
+    "trigger": "water_leak_detected",
+    "actions": [
+      "sound_local_alarm",
+      "notify_caregiver"
+    ],
+    "fallback": "local_alarm"
+  },
+  {
+    "name": "no_activity_check",
+    "trigger": "unexpected_long_inactivity",
+    "actions": [
+      "ask_voice_check",
+      "escalate_if_no_response"
+    ],
+    "fallback": "local_rule"
+  }
+]
