@@ -1,0 +1,7 @@
+{
+  "algorithm": "SHA-256",
+  "auditedBaselineCommit": "22d4789",
+  "files": {
+    "audit-evidence.json": "24ec72e178ce1736e7fb4a3d05879da762e24a3ede0b85d6f98677dc381b0172"
+  }
+}

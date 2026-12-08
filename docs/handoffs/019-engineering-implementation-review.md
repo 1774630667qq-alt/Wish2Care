@@ -3,13 +3,13 @@
 - 文档编号：`019`
 - 阶段名称：本地 CPA DeepSeek/OpenAI 实测与 LLM 模式收口
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-08 21:15 Asia/Shanghai`
-- 最后更新：`2026-12-08 21:15 Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
+- 最后更新：`2026-12-08 22:28 Asia/Shanghai`
+- 当前负责人：`Gemini 4（独立审核通过）`
+- 下一阶段接手者/Agent：`已封版通过（见 020-gemini-final-release-signoff.md，用户可随时投稿或按需挂载更多 CPA 厂商渠道）`
 - 关联规划：`docs/handoffs/018-gemini-live-cpa-deepseek-verification-and-fix-plan.md`
-- 关联 Commit：`fc0a8f2`（LLM schema、环境隔离、日志路径和 benchmark 状态修复）
+- 关联 Commit：`fc0a8f2`（LLM schema、环境隔离、日志路径和 benchmark 状态修复）、`22d4789`（CPA 实测证据与提审）
 
 ## 1. 本阶段目标
 
@@ -66,13 +66,17 @@
 
 ## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 
-- 审核人：`待审核`
-- 审核裁决：`pending`
-- 核验摘要：待 Gemini 4 独立复跑本地 CPA 实测、脱敏检查和离线回归。
+- 审核人：`Gemini 4（Antigravity）`
+- 审核裁决：`accepted`（018 指出的全部真实 LLM Schema、环境隔离与日志路径问题已 100% 实机闭环，终版封版签收见 `docs/handoffs/020-gemini-final-release-signoff.md`）
+- 核验摘要：
+  1. **提交纪律与远端同步**：本轮仅 `fc0a8f2`、`22d4789` 两个高内聚 Commit，无试错刷屏或套娃提交，已与 GitHub `origin/main` 同步。
+  2. **真实 `.env.local` 挂载下的离线单测隔离**：在 `.env.local` 真实存在且开启 `WISH2CARE_ENABLE_NETWORK_MODE=1` 的状态下，`python -m unittest discover -s tests -v` **46/46 通过（耗时仅 `0.524s`）**，彻底消除环境泄漏。
+  3. **真实 `deepseek-v4-1-flash-1017` 全链路编译验证**：实机运行 `parse-wish --mode llm` 正常中文愿望 -> `synthesize` -> `codegen` 全部退出码 `0`（准确生成 `parser_mode="llm"` 与标准枚举能力列表）；高危燃气阀+门锁中文愿望真实调用 DeepSeek 后准确保留 `gas_valve`、`door_lock` 并被 `plan_wish()` 以 `unsafe_actuator` 确定性阻断（退出码 `2`），运行后 `git status` 零未跟踪日志污染。
+  4. **CPA 多模型实测与零泄密扫描**：`023-f3-live-model-benchmark` 诚实记录 `networkEnabled=true, configuredCount=2, passedCount=2`（`OpenAI / gpt-6.2-astra` 与 `DeepSeek / deepseek-v4-1-flash-1017` 双样例通过，其余 10 个未配置槽位诚实标为 `unconfigured`，`acceptance.yaml` 诚实保持 `95%`）；全仓 `625` 个 Git 跟踪文件正则扫描 `0` 密钥、`0` 网关端口/IP 泄露。
 
 ## 9. 阶段完成判定
 
 - [x] 018 指定代码修复已完成并提交。
 - [x] 单测、编译检查、真实 LLM 样例和 benchmark 已执行。
 - [x] API Key、网关 URL/IP 和家庭敏感数据未进入 Git 跟踪文件或 benchmark 证据。
-- [x] 本提审单状态为 `review`，等待 Gemini 4 独立审核。
+- [x] Gemini 4 独立审核通过（`accepted`，详见 `020-gemini-final-release-signoff.md`）。
