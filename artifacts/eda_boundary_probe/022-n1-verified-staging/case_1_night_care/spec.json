@@ -9,12 +9,12 @@
     {
       "ref": "U1",
       "catalogId": "mcu_esp32_wroom_32",
-      "x": 245,
+      "x": 247,
       "y": 500,
       "bodyBBox": {
-        "left": 237.0,
+        "left": 239.0,
         "top": 494.0,
-        "right": 253.0,
+        "right": 255.0,
         "bottom": 506.0
       }
     },
@@ -321,25 +321,25 @@
     {
       "ref": "R10",
       "catalogId": "res_1k_basic",
-      "x": 80,
-      "y": 450,
+      "x": 410,
+      "y": 750,
       "bodyBBox": {
-        "left": 72.0,
-        "top": 444.0,
-        "right": 88.0,
-        "bottom": 456.0
+        "left": 402.0,
+        "top": 744.0,
+        "right": 418.0,
+        "bottom": 756.0
       }
     },
     {
       "ref": "R11",
       "catalogId": "res_1k_basic",
-      "x": 80,
-      "y": 650,
+      "x": 100,
+      "y": 250,
       "bodyBBox": {
-        "left": 72.0,
-        "top": 644.0,
-        "right": 88.0,
-        "bottom": 656.0
+        "left": 92.0,
+        "top": 244.0,
+        "right": 108.0,
+        "bottom": 256.0
       }
     }
   ],
