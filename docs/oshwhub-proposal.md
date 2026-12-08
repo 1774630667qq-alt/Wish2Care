@@ -74,4 +74,4 @@ python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/022-n1
 
 ## 交付边界
 
-当前交付面向工具链和低压 Staging 预演。它没有宣称医疗、消防或家用电气认证，也没有放行任何高风险执行器。真实 EDA 四案例、`netlistParity` 和 `.eprj3` 归档必须在本机 Bridge 会话中按命令运行后再由 Gemini 4 独立审核。
+当前交付面向工具链、低压原型评审和赛事展示。正式 `CareNode-Mini.eprj3` 已在人工门禁 A 批准后由已审核 Staging 归档晋升。它没有宣称医疗、消防或家用电气认证，也没有放行任何高风险执行器。真实 EDA 四案例、`netlistParity`、格式校验和晋升清单保留在 `artifacts/eda_boundary_probe/022-n1-verified-staging/` 与 `artifacts/eda_boundary_probe/023-f2-formal-promotion/`。

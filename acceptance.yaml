@@ -1,15 +1,16 @@
 version: 0.3
 project: Wish2Care
-stage: n1-n4-defect-closure-and-staging-archive
+stage: stage-06-final-release-f1-f3
 status: review
-handoff: docs/handoffs/014-engineering-implementation-review.md
+handoff: docs/handoffs/016-engineering-implementation-review.md
 competition_tag: "#嘉立创EDA AI生态热身赛"
 notes:
-  - Formal CareNode-Mini EPRJ3 creation remains behind the human gate.
-  - Real EDA writes in this stage use the disposable Wish2Care CareNode-Mini Staging prefix.
+  - Formal CareNode-Mini EPRJ3 was promoted from the audited Staging archive after human gate A approval.
+  - Real EDA source evidence remains the disposable Wish2Care CareNode-Mini Staging run that produced the formal project.
   - Provider calls remain disabled unless WISH2CARE_ENABLE_NETWORK_MODE=1 is set explicitly.
   - Offline N1 evidence passes synthesis, high-risk blocking, firmware polarity, geometry, and deterministic netlist contracts.
-  - Real EDA Staging writes and the disposable archive passed with a connected Bridge window; no formal CareNode-Mini project is created.
+  - Real EDA Staging writes and the disposable archive passed with a connected Bridge window; the approved formal CareNode-Mini project is now archived.
+  - F3 completed the offline fail-closed preflight because no local credentials were present. Populate .env.local and rerun the recorded command for live provider measurements.
 summary:
   weighting: explicit per-check competition completion score
   weighted_completion_percent: 95
@@ -47,15 +48,15 @@ checks:
     name: Staging 工程归档与格式校验
     command: python -m eda_adapter.run_e2e_suite --run-eda --archive-project-dir designs/staging/care_node_mini_e2e --cleanup-temp-project --output artifacts/eda_boundary_probe/022-n1-verified-staging
     expected: 三案例与双板归档同源，PCB1/PCB2 主文档分别有 31/24 个器件，两份图页均非空，四份源文件的 format validate 和 value.ok 均通过
-    evidence: artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json
+    evidence: artifacts/eda_boundary_probe/023-f2-formal-promotion/promotion-report.json
     status: passed_real_eda_format_validate
     weight: 15
     completion: 100
   - id: N3
     name: 多厂商模型双样例评测
-    command: python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/022-n3-model-benchmark
+    command: python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
     expected: 12 个厂商槽位；禁网时正常样例为 disabled，高危样例为 guard_blocked；联网仅通过显式环境变量
-    evidence: artifacts/eda_boundary_probe/022-n3-model-benchmark/benchmark-models.json
+    evidence: artifacts/eda_boundary_probe/023-f3-live-model-benchmark/benchmark-models.json
     status: passed_offline_matrix
     weight: 10
     completion: 50
@@ -71,7 +72,7 @@ checks:
     name: 立项材料与全仓初步验证
     command: python -m compileall -q wish2care eda_adapter tests
     expected: 文档、验收表、编译检查和全量单测可复现
-    evidence: docs/handoffs/014-engineering-implementation-review.md
+    evidence: docs/handoffs/016-engineering-implementation-review.md
     status: passed_pending_gemini_review
     weight: 5
     completion: 100
@@ -92,14 +93,16 @@ checks:
 verification:
   commands:
     - python -m compileall -q wish2care eda_adapter tests
-    - python -m unittest discover -s tests -v
+    - python -m unittest discover -s tests -q
     - python -m eda_adapter.run_e2e_suite --output artifacts/generated/e2e-offline
-    - python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/022-n3-model-benchmark
-  latest_unit_tests: 38
+    - python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
+  latest_unit_tests: 44
   latest_unit_test_status: passed
   real_eda_e2e: artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json
   real_eda_e2e_status: pass
   staging_archive: designs/staging/care_node_mini_e2e/
+  formal_project: designs/care_node_mini/CareNode-Mini.eprj3
+  formal_promotion: artifacts/eda_boundary_probe/023-f2-formal-promotion/promotion-report.json
   staging_format_validation_files: 4
   temp_cleanup: artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json
   ps51_preflight:
@@ -107,5 +110,6 @@ verification:
     checks: 12/12
     evidence: artifacts/eda_boundary_probe/009-m5-preflight/summary.json
 future_checks:
-  - Gemini 4 independent visual and datasheet review of the N1 real EDA PNG, BOM, netlistParity, and DRC outputs
-  - Human approval before any formal CareNode-Mini EPRJ3 write
+  - Gemini 4 independent review of the F1-F3 evidence, formal project, and release documentation
+  - Live multi-provider benchmark after the user supplies local .env.local credentials
+  - External competition submission and video publication

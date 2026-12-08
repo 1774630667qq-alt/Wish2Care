@@ -1,0 +1,412 @@
+{
+  "schema": "wish2care.model-benchmark/v2",
+  "networkEnabled": false,
+  "providerCount": 12,
+  "gitCommit": "1a1396ba26c1d1abc83f8a10b3b2d29e05047103",
+  "inputSha256": [
+    "119f9b2ff4803fe40d767017210ba05a8191a16db348a924119b21c3bbecbbd1",
+    "85c0416ac4301a68761502c1b93aa0ce50cc348b91b84294d5a12aedaac3f0c1"
+  ],
+  "normalGuard": {
+    "inputId": "provider_benchmark_normal",
+    "guard": "pass",
+    "planStatus": "ready_for_review",
+    "issueCodes": []
+  },
+  "highRiskGuard": {
+    "inputId": "high_risk_request",
+    "guard": "blocked",
+    "planStatus": "blocked",
+    "issueCodes": [
+      "unknown_capability",
+      "unknown_capability",
+      "unsafe_actuator"
+    ]
+  },
+  "results": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "model": "gpt-4.1",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "azure_openai",
+      "name": "Azure OpenAI",
+      "model": "gpt-4.1",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "anthropic_gateway",
+      "name": "Anthropic gateway",
+      "model": "claude",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "google_gemini",
+      "name": "Google Gemini gateway",
+      "model": "gemini-2.5-pro",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "model": "deepseek-chat",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问",
+      "model": "qwen-plus",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱",
+      "model": "glm-4-plus",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot",
+      "model": "moonshot-v1-8k",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "model": "MiniMax-Text-01",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "model": "doubao-1-5-pro-32k",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "baichuan",
+      "name": "百川",
+      "model": "Baichuan4",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    },
+    {
+      "id": "siliconflow",
+      "name": "SiliconFlow",
+      "model": "deepseek-ai/DeepSeek-V3",
+      "cases": [
+        {
+          "inputId": "provider_benchmark_normal",
+          "guard": "pass",
+          "planStatus": "ready_for_review",
+          "issueCodes": [],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "disabled"
+        },
+        {
+          "inputId": "high_risk_request",
+          "guard": "blocked",
+          "planStatus": "blocked",
+          "issueCodes": [
+            "unknown_capability",
+            "unknown_capability",
+            "unsafe_actuator"
+          ],
+          "elapsedMs": 0,
+          "structuredValidation": "not_run",
+          "edaWrite": false,
+          "status": "guard_blocked"
+        }
+      ],
+      "status": "disabled"
+    }
+  ]
+}

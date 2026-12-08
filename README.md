@@ -1,86 +1,109 @@
 # Wish2Care 守望灯塔
 
-> 把照护愿望转换成可审阅、可修改、可制造的家庭安全硬件方案。
+`#嘉立创EDA AI生态热身赛`
 
-Wish2Care 是一个面向“许愿式硬件开发”的 AI Agent 项目。它先把自然语言愿望归一化为结构化计划，再由确定性综合器生成器件、GPIO、网络和固件契约。嘉立创EDA 写入只允许进入临时 Staging 工程，ERC、DRC、功耗和制造检查保留最终判定权。
+Wish2Care 将一句中文照护愿望编译为可审阅的 Wish DSL、低压硬件方案、嘉立创EDA工程和同源 ESP-IDF 固件。中文输入先经过确定性 Guard，燃气阀、市电、门锁、自动给药、摄像头和超预算请求会被保留在结构化证据中并阻断。
 
-赛事标签 `#嘉立创EDA AI生态热身赛`
+## 架构流程
 
-## 当前状态
-
-当前版本进入 **v0.3 缺陷收口与 Staging 归档阶段**，状态为 **review**。增量网表等价性、低有效固件极性、GPIO 安全初始化、原理图几何门禁和四案例评测入口已完成离线回归；真实 EDA 三个正常案例已通过网表等价性、PCB DRC 和原理图 warning 门禁，高危案例保持阻断。
-
-正式 `CareNode-Mini` `.eprj3` 工程仍处于人工批准门禁之后。当前真实写入统一使用 `Wish2Care CareNode-Mini Staging` 前缀。
+```text
+中文许愿
+   │
+   ▼
+parse-wish ──► Wish DSL ──► plan_wish() Guard ──┬─► blocked / reviewable
+                                                │
+                                                ├─► BoardBuildSpec ──► EasyEDA SCH/PCB
+                                                └─► BoardBuildSpec ──► ESP-IDF firmware
+```
 
 ## 快速开始
 
-需要 Python 3.10 或更高版本。核心路径只使用 Python 标准库。
-
 ```powershell
 cd E:\Wish2Care
-python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care
-python -m wish2care.cli synthesize tests/cases/night_care.json --output artifacts/generated/night_care_synth
-python -m wish2care.cli codegen artifacts/generated/night_care_synth/synthesis.json --output firmware/care_node_mini
-python -m eda_adapter.run_e2e_suite --output artifacts/generated/e2e-offline
+python -m wish2care.cli parse-wish "独居老人夜间起夜自动亮柔光夜灯，卫生间漏水时本地蜂鸣器报警，不要摄像头" --output artifacts/generated/nl_wish
+python -m wish2care.cli synthesize artifacts/generated/nl_wish/wish.json --output artifacts/generated/nl_wish_synth
+python -m wish2care.cli codegen artifacts/generated/nl_wish_synth/synthesis.json --output firmware/care_node_mini
 ```
 
-需要运行真实临时 EDA 预演时，在已有 Bridge 和一个可用 EasyEDA 窗口的环境执行：
+高危愿望仍会生成 `wish.json` 和 `plan.json`，确定性 Guard 返回退出码 `2`：
+
+```powershell
+python -m wish2care.cli parse-wish "检测到老人长时间未活动时自动关闭燃气总阀并打开大门门锁" --output artifacts/generated/nl_high_risk
+```
+
+真实 EasyEDA Staging 预演：
 
 ```powershell
 python -m eda_adapter.run_e2e_suite --run-eda --archive-project-dir designs/staging/care_node_mini_e2e --cleanup-temp-project --output artifacts/eda_boundary_probe/022-n1-verified-staging
 ```
 
-联网模型矩阵默认 fail closed。显式设置 `WISH2CARE_ENABLE_NETWORK_MODE=1` 后再运行：
-
-```powershell
-python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/022-n3-model-benchmark
-```
-
-## 命令流水线
-
-| 步骤 | 命令 | 产物 |
-|---|---|---|
-| 需求计划 | `python -m wish2care.cli plan ...` | `plan.json`、`requirements.json`、`bom.json`、`workflows.json` |
-| 电路综合 | `python -m wish2care.cli synthesize ...` | `synthesis.json`、`spec.json`、`pin-map.json` |
-| 固件同源生成 | `python -m wish2care.cli codegen ...` | `firmware/care_node_mini/` |
-| EDA Staging 预演 | `python -m eda_adapter.run_e2e_suite --run-eda ...` | PNG、BOM、Gerber、贴片文件、DRC JSON、SHA-256 清单 |
-| 多模型评测 | `python -m wish2care.cli benchmark-models ...` | 双样例脱敏 JSONL/Markdown 和禁网状态 |
-
-## 安全边界
-
-燃气阀、市电开关、门锁、自动给药以及其他可能导致人身或财产损害的执行器始终由确定性 Guard 阻断。蜂鸣器和 5V 夜灯不直接连接 MCU GPIO，综合器会展开 2N7002（C8545）低边驱动、10kΩ 栅极电阻和 1N4148W（C81598）保护二极管；J6 夜灯接口额定负载不超过 80mA，大电流灯带需升级 AO3400A。
-
-模型路由、器件目录和 EDA 适配器不会保存 API Key。外部模型调用必须使用环境变量并记录模型、版本、输入摘要、输出摘要和命令。
+联网结构化编译和 12 槽位模型评测只有在 `WISH2CARE_ENABLE_NETWORK_MODE=1` 时启用。可复制 `config/model-benchmark.env.example` 为本机 `.env.local`，`.env` 和 `.env.*` 已被 Git 忽略。
 
 ## 目录
 
 ```text
-wish2care/                 规划器、综合器、固件生成器和模型路由
-eda_adapter/               EasyEDA CLI/Bridge 适配器和 E2E 预演入口
-tests/cases/               可复现的 JSON 愿望案例
-tests/                     单元测试
-firmware/care_node_mini/   由综合结果生成的 ESP-IDF 工程骨架
-docs/                      工作流、立项材料和阶段交接
-artifacts/                 JSON、PNG、制造文件和 SHA-256 证据
+wish2care/                 Wish DSL、中文解析、Guard、综合器与固件生成器
+eda_adapter/               EasyEDA CLI/Bridge 自动化和真实 E2E
+firmware/care_node_mini/  ESP-IDF 同源固件骨架
+designs/staging/           已审核的临时 Staging 工程
+designs/care_node_mini/   正式 CareNode-Mini.eprj3 工程
+config/                    模型路由、厂商矩阵和环境变量模板
+tools/release/             人工批准保护的正式工程晋升工具
+tests/                     离线、Guard、中文解析与发布门禁测试
+docs/                      架构、提交指南和双 Agent 交接单
+artifacts/                 JSON、PNG、BOM、Gerber 与 SHA-256 证据
 ```
+
+## 四案例实测矩阵
+
+| 案例 | 结果 | 证据 |
+|---|---|---|
+| 夜间照护 | 真实 EDA 通过，PCB DRC 为空 | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_1_night_care/` |
+| 增量水浸 | `lockedDelta=0`，`U1:12=WATER_SENSE` | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_2_add_water_sensor/` |
+| 门磁与紧急按钮 | 真实 EDA 通过，PCB DRC 为空 | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_3_door_and_panic_care/` |
+| 高危请求 | 退出码 2，`edaWrite=false` | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_4_high_risk_request/blocked.json` |
+
+每个正常案例目录保存 `schematic.png`、`pcb.png`、`bom.json`、`gerber.zip` 和 `pcb-verification.json`。三案例报告、制造文件及 38 项 SHA-256 清单位于 `artifacts/eda_boundary_probe/022-n1-verified-staging/`。
+
+## 离线器件与引脚
+
+| 类别 | 立创商城型号 | LCSC | 封装或接口 |
+|---|---|---|---|
+| 主控 | ESP32-WROOM-32 | C82899 | 38-pin module |
+| 电源入口 | 918-418K2023S40001 | C167321 | USB-C-SMD_TYPE-C-USB-17 |
+| 稳压 | AMS1117-3.3 | C6186 | SOT-223-3 |
+| 温湿度 | SHT30-DIS-B2.5KS | C77361 | DFN-8 |
+| 存在检测 | XH-4P mmWave interface | C146127 | XH-4P |
+| 水浸/门磁/按钮/夜灯 | XH-2P interfaces | C146125 | XH-2P |
+| 蜂鸣器 | GSD9605YB-3V2800 | C255327 | buzzer SMD |
+| MOSFET | 2N7002 | C8545 | SOT-23-3 |
+| 保护二极管 | 1N4148W | C81598 | SOD-123F |
+| 状态灯 | E6C0603YGAC1UDA | C375449 | LED0603 |
+| 0603 电阻 | 1kΩ / 4.7kΩ / 5.1kΩ / 10kΩ | C21190 / C23162 / C23186 / C25804 | R0603 |
+| 去耦电容 | 100nF / 1µF | C14663 / C15849 | C0603 |
+| 电源电容 | 10µF | C15850 | C0805 |
+
+| 固件信号 | GPIO | 有效电平 |
+|---|---:|---|
+| I2C SDA / SCL | 21 / 22 | 总线 |
+| 毫米波 RX / TX | 16 / 17 | UART |
+| 蜂鸣器驱动 | 32 | 高有效输出 |
+| 夜灯驱动 | 33 | 高有效输出 |
+| 状态灯 | 23 | 高有效输出 |
+| 水浸输入 | 27 | 低有效输入 |
+
+正式工程 `designs/care_node_mini/CareNode-Mini.eprj3` 由已审核 Staging 归档晋升，`PCB1` 主文档为 31 个器件，`PCB2` 主文档为 24 个器件。它用于赛事展示和低压原型评审，不代表医疗、消防或家用电气认证。
+
+## 运行验证
+
+```powershell
+python -m compileall -q wish2care eda_adapter firmware tests tools
+python -m unittest discover -s tests -q
+python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
+```
+
+未注入凭证时，模型评测保持离线 fail-closed。最新交接单按 `docs/handoffs/` 中最大编号读取。
 
 ## 目标验收表
 
-| 编号 | 目标 | 当前证据 | 状态 |
-|---|---|---|---|
-| M1 | 构建器 Step A/Step B 零 DRC、增量保锁 | `artifacts/eda_boundary_probe/008-m1-builder-fixed/eco-diff-report.json` | 已通过真实 EDA |
-| M2 | Wish DSL 生成无冲突 GPIO 和驱动子电路 | `wish2care/synthesizer.py`、`tests/test_synthesizer.py` | 离线通过 |
-| N1 | 三个正常案例和一个高危阻断案例 | `artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json` | 三个正常案例真实 EDA 通过，`netlistParity=true`、PCB DRC 为空，原理图仅有允许的 `ATTRMATCHCODE` warning，高危案例退出码为 2 |
-| M4 | 网表和 ESP-IDF 固件引脚同源 | `firmware/care_node_mini/generation.json`、`tests/test_firmware_gen.py` | 静态和单测通过 |
-| N2 | Staging `.eprj3` 归档与格式校验 | `designs/staging/care_node_mini_e2e/` | Board1、Board2 已归档，4 个 `.esch2/.epcb2` 文件 `format validate` 通过，正式工程仍受人工门禁 |
-| N3 | 十余家模型双样例评测 | `artifacts/eda_boundary_probe/022-n3-model-benchmark/` | 12 槽位离线禁网通过；联网实测需显式注入环境变量 |
-
-## 模型分工与阶段交接
-
-Gemini 4 负责阶段规划、数据手册审查和原理图/PCB 视觉复核。GPT 负责业务代码、确定性综合器、EDA 工具调用、测试和交付材料。预算、锁定约束、高危阻断以及 ERC/DRC 由确定性代码和嘉立创EDA 内核最终判定。
-
-在交接目录中读取编号最大的一份，查看当前阶段的目标、证据和接手人。[阶段交接目录](docs/handoffs/)
-
-## License
-
-MIT
+`acceptance.yaml` 使用显式权重，总权重为 100。当前离线验收加权完成度为 95%，因为本机尚未注入联网凭证，N3 保持 50% 并保留一键复跑命令。高危执行器由确定性 Guard 保持硬阻断。
