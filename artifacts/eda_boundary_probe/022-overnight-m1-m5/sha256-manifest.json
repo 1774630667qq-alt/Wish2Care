@@ -1,42 +1,12 @@
 ﻿{
     "schema":  "wish2care.sha256-manifest/v1",
-    "generatedAt":  "2026-12-09T01:17:13.0576322+08:00",
+    "generatedAt":  "2026-12-09T01:26:05.5934550+08:00",
     "repository":  "E:\\Wish2Care",
-    "gitCommit":  "fa8536159c489e5c4181a13fc6426858f8b57f68",
+    "gitCommit":  "9cd2afbca1bb702a941135e6d4078604dfcc3b75",
     "gitDirty":  true,
     "gitStatus":  [
-                      " M .github/workflows/ci.yml",
-                      " M .gitignore",
-                      " M pyproject.toml",
-                      " M tests/test_acceptance.py",
-                      " M wish2care/catalog.py",
-                      " M wish2care/cli.py",
-                      " M wish2care/firmware_gen.py",
-                      " M wish2care/nl_parser.py",
-                      "?? artifacts/eda_boundary_probe/022-overnight-m1-m5/",
-                      "?? docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md",
-                      "?? eda_adapter/freerouting_runner.py",
-                      "?? eda_adapter/pcb_placer.py",
-                      "?? eda_adapter/sch_layout.py",
-                      "?? tests/fixtures/",
-                      "?? tools/bootstrap_external_tools.py",
-                      "?? tools/compile_c99_host.py",
-                      "?? tools/eda_boundary/verify_elib_catalog.py",
-                      "?? tools/toolchain_manifest.json",
-                      "?? wish2care/audit/",
-                      "?? wish2care/families/",
-                      "?? wish2care/firmware_templates/",
-                      "?? wish2care/harness_verifier.py",
-                      "?? wish2care/ir.py",
-                      "?? wish2care/pareto.py",
-                      "?? wish2care/runners/",
-                      "?? wish2care/sim/",
-                      "?? wish2care/smt_optimizer.py",
-                      "?? wish2care/spice_verifier.py",
-                      "?? wish2care/subcircuits/",
-                      "?? wish2care/toolchain.py",
-                      "?? wish2care/workbench.py",
-                      "?? wish2care/z3_architect.py"
+                      " M artifacts/eda_boundary_probe/022-overnight-m1-m5/github-ci-green.json",
+                      " M docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md"
                   ],
     "cli":  {
                 "path":  "E:\\lceda-pro\\lceda-pro.exe",
@@ -65,8 +35,8 @@
                   },
                   {
                       "path":  "github-ci-green.json",
-                      "bytes":  255,
-                      "sha256":  "1808412566202688c11bfb683c3bb35c9c98cf537b2c8a81be71e36eace226a5"
+                      "bytes":  259,
+                      "sha256":  "22611a68e45ada8d84dc9761a5a725375f71131e0437b3bec48b11b11a23bb73"
                   },
                   {
                       "path":  "historical-v03-audit.json",

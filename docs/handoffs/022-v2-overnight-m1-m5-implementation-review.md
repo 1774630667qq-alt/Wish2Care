@@ -30,7 +30,7 @@ python -m wish2care.cli audit-project --pcb designs/care_node_mini/pcb/PCB1.epcb
 python tools/compile_c99_host.py --output .../care_core_host.exe    PASS (GCC 15.2)
 ```
 
-当前主机没有 `pytest`、ngspice、FreeRouting JAR 或 PlatformIO，因此没有伪造这些工具的成功结果；对应证据明确标记为 `blocked_external_tool` 或 `pending_push`。
+当前主机没有 `pytest`、ngspice、FreeRouting JAR 或 PlatformIO，因此没有伪造这些工具的成功结果；对应证据明确标记为 `blocked_external_tool`。推送后的 GitHub Actions 已真实完成并成功：Run `48117982512`。
 
 ## 4. 独立审核结论
 

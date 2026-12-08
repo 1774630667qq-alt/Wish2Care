@@ -1,8 +1,8 @@
 {
   "schema": "wish2care.github-ci/v1",
-  "status": "pending_push",
-  "run_id": null,
-  "url": null,
-  "conclusion": null,
-  "reason": "The CI workflow is upgraded locally; remote evidence is populated only after the authorized push and run completes."
+  "status": "completed",
+  "run_id": 48117982512,
+  "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/48117982512",
+  "conclusion": "success",
+  "head_sha": "9cd2afbca1bb702a941135e6d4078604dfcc3b75"
 }
