@@ -30,7 +30,7 @@ D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/eda_boundary/verify_elib_c
 D:\Wish2Care_Toolchains\venv\Scripts\python.exe -c "from wish2care.audit.engine import audit_project; ..." PASS (历史 v0.3 精准检出 SBH-001)
 ```
 
-既有远端 CI 绿灯证据保留在 `github-ci-green.json`（Run `48117982512`，对应前一业务提交 `9cd2afb`）。本轮新增代码和证据需由 Gemini 复核后再决定是否推进下一轮 CI/外部工具安装。
+远端 CI 已在本轮提交 `ddb9166` 上绿灯完成：Run `48142698397`（`github-ci-green.json`）。本轮新增代码和证据仍需由 Gemini 复核后再决定是否推进下一轮 CI/外部工具安装。
 
 ## 4. 待独立审核事项
 

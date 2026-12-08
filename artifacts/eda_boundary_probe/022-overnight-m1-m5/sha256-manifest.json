@@ -1,39 +1,12 @@
 {
   "schema": "wish2care.sha256-manifest/v2",
-  "generatedAt": "2026-12-09T03:27:27.244993+08:00",
+  "generatedAt": "2026-12-09T03:35:07.539153+08:00",
   "repository": "E:\\Wish2Care",
-  "gitCommit": "88b035147a8f640a28d05d28d06cfa993402e4dc",
+  "gitCommit": "ddb9166d357d9d9222b087e988d47ea8b269913e",
   "gitDirty": true,
   "gitStatus": [
-    " M .github/workflows/ci.yml",
-    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/historical-v03-audit.json",
-    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/ngspice-verification.json",
-    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/pareto-and-smt-economics.json",
-    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/pio-esp32-binaries-report.json",
-    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/silent-bug-hunter-benchmark.json",
-    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/toolchain-doctor.json",
-    " M docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md",
-    " M eda_adapter/pcb_placer.py",
-    " M eda_adapter/sch_layout.py",
-    " M tests/test_acceptance.py",
-    " M tools/bootstrap_external_tools.py",
-    " M tools/eda_boundary/verify_elib_catalog.py",
-    " M wish2care/audit/engine.py",
-    " M wish2care/audit/epcb_parser.py",
-    " M wish2care/audit/firmware_ast.py",
-    " M wish2care/audit/rules_electrical.py",
-    " M wish2care/catalog.py",
-    " M wish2care/families/care_mesh_pro.py",
-    " M wish2care/firmware_gen.py",
-    " M wish2care/firmware_templates/care_env_drivers.c",
-    " M wish2care/ir.py",
-    " M wish2care/runners/pio_runner.py",
-    " M wish2care/smt_optimizer.py",
-    " M wish2care/spice_verifier.py",
-    " M wish2care/toolchain.py",
-    " M wish2care/z3_architect.py",
-    "?? artifacts/eda_boundary_probe/022-overnight-m1-m5/elib_verified_snapshot.json",
-    "?? firmware/care_mesh_pro/"
+    " M artifacts/eda_boundary_probe/022-overnight-m1-m5/github-ci-green.json",
+    " M docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md"
   ],
   "evidenceRoot": "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\022-overnight-m1-m5",
   "files": [
@@ -59,8 +32,8 @@
     },
     {
       "path": "github-ci-green.json",
-      "bytes": 259,
-      "sha256": "22611a68e45ada8d84dc9761a5a725375f71131e0437b3bec48b11b11a23bb73"
+      "bytes": 267,
+      "sha256": "5a4e17792628e03105941845ca24346949f588c6c1eff4e0f3939f8a2bd88e61"
     },
     {
       "path": "historical-v03-audit.json",
