@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 import time
 from typing import Any
 
@@ -19,15 +20,134 @@ from wish2care.synthesizer import SynthesisError, SynthesizedDesign, synthesize_
 
 from .bridge import BridgeClient, BridgeError, EdaSession
 from .builder import build_stage_script, compare_locked_layout, export_stage, write_sha256_manifest
-from .build_demo import _find_project_file, _open_and_select_project, _close_owned_project, _api_locked_snapshot
+from .build_demo import CLI_PATH, _find_project_file, _open_and_select_project, _close_owned_project, _api_locked_snapshot, _cli_sessions
 
 
 OUTPUT_DEFAULT = Path("artifacts/eda_boundary_probe/008-m3-e2e-cases")
 STAGING_PREFIX = "Wish2Care CareNode-Mini Staging"
+PCB_COUNTS = {"Board1": 31, "Board2": 24}
 
 
+def _clear_output_artifacts(output: Path) -> None:
+    """Remove only this suite's previous case outputs before a new run."""
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "case_1_night_care",
+        "case_2_add_water_sensor",
+        "case_3_door_and_panic_care",
+        "case_4_high_risk_request",
+        "e2e-report.json",
+        "sha256-manifest.json",
+    ):
+        target = output / name
+        if target.resolve().parent != output or target.resolve().name != name:
+            raise ValueError(f"case output resolves outside its requested path: {target}")
+        if target.is_dir():
+            shutil.rmtree(target)
+        elif target.exists():
+            target.unlink()
 
-def _archive_staging_project(project_file: Path, destination: Path) -> dict[str, Any]:
+
+def _persist_staging_documents(session: EdaSession, project_uuid: str, project_file: Path) -> dict[str, Any]:
+    """Save both staging boards and wait for their schematic/PCB sources."""
+    project_json = json.dumps(project_uuid)
+    boards_json = json.dumps(list(PCB_COUNTS))
+    code = f"""
+const wanted=new Set({boards_json});
+const project=await eda.dmt_Project.getCurrentProjectInfo();
+if(project?.uuid!=={project_json}) throw new Error('staging project changed before save');
+const boards=(project?.data||[]).filter(item=>item.itemType==='Board'&&wanted.has(item.name));
+if(boards.length!==wanted.size) throw new Error('staging boards missing before persistence: '+JSON.stringify({{wanted:[...wanted],found:boards.map(item=>item.name)}}));
+const saved=[];
+for(const board of boards){{
+  const page=(board.schematic?.page||[])[0];
+  const pcb=board.pcb;
+  if(!page||!pcb) throw new Error('staging board documents missing: '+board.name);
+  const schTab=await eda.dmt_EditorControl.openDocument(page.uuid);
+  if(!await eda.dmt_EditorControl.waitForDocumentReady(schTab,60000)) throw new Error('schematic not ready before persistence: '+board.name);
+  if(!await eda.sch_Document.save()) throw new Error('schematic save failed: '+board.name);
+  const schConsistency=await eda.sch_Document.waitForAllDocsConsistent({{timeoutMs:60000}});
+  if(!schConsistency?.ok) throw new Error('schematic consistency failed before persistence: '+board.name);
+  const schPersist=await eda.sch_SourceDocument.waitForPersistReady({{projectId:{project_json},timeoutMs:60000}});
+  if(!schPersist?.ok) throw new Error('schematic persist failed: '+JSON.stringify(schPersist));
+  const pcbTab=await eda.dmt_EditorControl.openDocument(pcb.uuid);
+  if(!await eda.dmt_EditorControl.waitForDocumentReady(pcbTab,60000)) throw new Error('PCB not ready before persistence: '+board.name);
+  const pcbSaved=await eda.pcb_Document.save();
+  if(!pcbSaved) throw new Error('PCB save failed: '+board.name);
+  const pcbPersistApi=eda.pcb_SourceDocument?.waitForPersistReady;
+  const pcbPersist=typeof pcbPersistApi==='function'
+    ? await pcbPersistApi.call(eda.pcb_SourceDocument,{{projectId:{project_json},timeoutMs:60000}})
+    : {{method:'disk-record-check'}};
+  if(typeof pcbPersistApi==='function' && pcbPersist!==true && !pcbPersist?.ok) throw new Error('PCB persist failed: '+board.name);
+  saved.push({{board:board.name,schematicUuid:page.uuid,pcbUuid:pcb.uuid,schematicPersist:schPersist,pcbSaved,pcbPersist}});
+}}
+return {{projectUuid:project.uuid,projectName:project.friendlyName,boards:saved}};
+""".replace("\n", " ")
+    result = session.execute(code).get("result") or {}
+    if (result.get("projectUuid") != project_uuid or result.get("projectName") != project_file.stem
+            or {board["board"] for board in result["boards"]} != set(PCB_COUNTS)):
+        raise BridgeError(f"staging persistence did not cover both boards: {result}")
+    deadline = time.monotonic() + 60
+    while True:
+        try:
+            result["recordCounts"] = _document_counts(project_file.parent, result)
+            return result
+        except (ValueError, OSError):
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.5)
+
+
+def _document_counts(root: Path, persistence: dict[str, Any]) -> dict[str, int]:
+    """Match the active document UUID and count only records in its section."""
+    counts = {}
+    for board in persistence["boards"]:
+        name = board["board"]
+        number = name.removeprefix("Board")
+        for relative, doc_type, uuid in (
+            (f"pcb/PCB{number}.epcb2", "PCB", board["pcbUuid"]),
+            (f"sch/Schematic{number}/P1.esch2", "SCH_PAGE", board["schematicUuid"]),
+        ):
+            active = found = False
+            components = 0
+            with (root / relative).open(encoding="utf-8") as stream:
+                for line in stream:
+                    header, payload = line.rstrip("\r\n").split("||", 1)
+                    kind = json.loads(header)["type"]
+                    if kind == "DOCHEAD":
+                        doc = json.loads(payload.removesuffix("|"))
+                        active = doc["docType"] == doc_type
+                        if active:
+                            if found or doc["uuid"] != uuid:
+                                raise ValueError(f"mismatched main document in {relative}")
+                            found = True
+                    elif active and kind == "COMPONENT":
+                        components += 1
+            if not components or (doc_type == "PCB" and components != PCB_COUNTS[name]):
+                raise ValueError(f"{relative} contains {components} main-document components")
+            counts[relative] = components
+    return counts
+
+
+def _wait_for_cli_project_closed(project_file: Path, timeout_seconds: float = 30.0) -> None:
+    """Wait until the owned CLI session releases the archived project file."""
+    expected = str(project_file.resolve()).replace("/", "\\").lower()
+    deadline = time.time() + timeout_seconds
+    while time.time() < deadline:
+        alive = [
+            item for item in _cli_sessions()
+            if item.get("status") == "alive"
+            and item.get("origin") == "cli"
+            and str(item.get("path") or "").replace("/", "\\").lower() == expected
+        ]
+        if not alive:
+            return
+        time.sleep(0.5)
+    raise BridgeError(f"owned CLI project session did not close: {project_file}")
+
+
+def _archive_staging_project(project_file: Path, destination: Path, persistence: dict[str, Any]) -> dict[str, Any]:
     """Copy a closed disposable project and validate every source file offline."""
     project_file = project_file.resolve()
     if not project_file.is_file() or project_file.suffix.lower() != ".eprj3":
@@ -39,25 +159,43 @@ def _archive_staging_project(project_file: Path, destination: Path) -> dict[str,
         raise ValueError(f"archive path must be the staging archive {expected}")
     if source_dir == destination:
         raise ValueError("source and archive paths must be different")
-    if destination.exists():
-        shutil.rmtree(destination)
-    shutil.copytree(source_dir, destination)
-    files = sorted(path for path in destination.rglob("*") if path.suffix.lower() in {".esch2", ".epcb2"})
-    if not files:
-        raise ValueError("archived project contains no .esch2 or .epcb2 source files")
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
+        candidate = Path(temporary) / "candidate"
+        previous = Path(temporary) / "previous"
+        shutil.copytree(source_dir, candidate)
+        project_name = json.loads((candidate / project_file.name).read_text(encoding="utf-8"))["name"]
+        if project_name != persistence["projectName"]:
+            raise ValueError("archived project name differs from the saved project")
+        record_counts = _document_counts(candidate, persistence)
+        checks = _validate_source_formats(candidate)
+        if (destination / "README.md").is_file():
+            shutil.copy2(destination / "README.md", candidate / "README.md")
+        if destination.exists():
+            destination.rename(previous)
+        try:
+            candidate.rename(destination)
+        except OSError:
+            if previous.exists():
+                previous.rename(destination)
+            raise
+    return {"source": str(source_dir), "destination": str(destination), "projectUuid": persistence["projectUuid"],
+            "fileCount": len(checks), "recordCounts": record_counts, "formatValidation": checks}
+
+
+def _validate_source_formats(root: Path) -> list[dict[str, Any]]:
     checks = []
-    cli = Path(r"E:\lceda-pro\lceda-pro.exe")
+    files = sorted(path for path in root.rglob("*") if path.suffix.lower() in {".esch2", ".epcb2"})
     for source in files:
-        completed = subprocess.run([str(cli), "format", "validate", "--file", str(source), "--lenient", "true"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=False)
+        completed = subprocess.run([str(CLI_PATH), "format", "validate", "--file", str(source), "--lenient", "true"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=False)
         try:
             envelope = json.loads(completed.stdout)
         except json.JSONDecodeError:
             envelope = {"ok": False, "parseError": "stdout is not JSON", "stdout": completed.stdout[-500:]}
         value = envelope.get("value") if isinstance(envelope, dict) else None
-        checks.append({"file": str(source.relative_to(destination)).replace("\\", "/"), "exitCode": completed.returncode, "ok": envelope.get("ok") is True, "valueOk": isinstance(value, dict) and value.get("ok") is True, "error": envelope.get("error"), "response": envelope})
+        checks.append({"file": source.relative_to(root).as_posix(), "exitCode": completed.returncode, "ok": envelope.get("ok") is True, "valueOk": isinstance(value, dict) and value.get("ok") is True, "error": envelope.get("error"), "response": envelope})
     if not all(item["ok"] and item["valueOk"] and item["exitCode"] == 0 for item in checks):
         raise ValueError("archived project format validation failed")
-    return {"source": str(source_dir), "destination": str(destination), "fileCount": len(files), "formatValidation": checks}
+    return checks
 
 def _write(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -131,7 +269,8 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
     if not job_id:
         raise BridgeError(f"auto-routing did not return a job id: {route_start}")
     routed: dict[str, Any] = {}
-    for _ in range(180):
+    route_deadline = time.monotonic() + 15 * 60
+    while time.monotonic() < route_deadline:
         routed = _wait(session, spec, "pcb_route_poll", project_uuid, incremental_from=eda_baseline if eda_baseline else None, job_id=job_id)
         if routed.get("routing", {}).get("success"):
             break
@@ -140,7 +279,7 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
             raise BridgeError(f"auto-routing failed: {routed}")
         time.sleep(2)
     if not routed.get("routing", {}).get("success"):
-        raise BridgeError(f"auto-routing did not complete: {routed}")
+        raise BridgeError(f"auto-routing timed out: {routed.get('jobStatus')}")
     if eda_baseline is not None:
         # The auto-router can leave only the incremental WATER_SENSE net a
         # fraction of a mil short of a pad. Patch that net after the normal
@@ -153,7 +292,7 @@ def _run_real_case(session: EdaSession, design: SynthesizedDesign, output: Path,
     exports = export_stage(session, output, "Wish2Care_CareNodeMini_Staging", routed["board"])
     return {
         "status": "pass" if _schematic_drc_clean(staged["schematic_drc"].get("schematicDrc")) and _clean_drc(routed.get("pcbDrc")) and routed.get("netlistParity") is True else "blocked",
-        "projectUuid": project_uuid,
+        "projectUuid": routed["board"]["parentProjectUuid"],
         "board": {
             "name": routed["board"].get("name"),
             "schematicUuid": (routed["board"].get("schematic") or {}).get("uuid"),
@@ -184,7 +323,7 @@ def _create_project(session: EdaSession, design: SynthesizedDesign, team_root: P
         # The project file is known even when the bridge handoff races.  Close
         # the owned CLI session before surfacing the error so a retry cannot
         # accumulate another hidden EasyEDA window.
-        _close_owned_project(project_file, STAGING_PREFIX)
+        _close_owned_project(project_file)
         raise
     # Opening the persisted project in a separate CLI session can materialize
     # a new project UUID.  The selected window is the source of truth for all
@@ -220,7 +359,7 @@ def _offline_case(design: SynthesizedDesign, output: Path) -> dict[str, Any]:
 
 def run(args: argparse.Namespace) -> int:
     output = Path(args.output)
-    output.mkdir(parents=True, exist_ok=True)
+    _clear_output_artifacts(output)
     cases = [
         ("case_1_night_care", Path("tests/cases/night_care.json")),
         ("case_2_add_water_sensor", Path("tests/cases/add_water_sensor.json")),
@@ -272,15 +411,30 @@ def run(args: argparse.Namespace) -> int:
                     raise BridgeError(f"case 3 staging board creation returned no board: {case3_create}")
                 case3_design = replace(designs["case_3_door_and_panic_care"], board_spec=case3_spec)
                 report["cases"]["case_3_door_and_panic_care"]["eda"] = _run_real_case(session, case3_design, output / "case_3_door_and_panic_care", project_uuid=project_uuid, board=case3_board, eda_spec=case3_spec)
+                report["persistence"] = _persist_staging_documents(session, project_uuid, project_file)
             finally:
-                _close_owned_project(project_file, STAGING_PREFIX)
+                _close_owned_project(project_file)
+                _wait_for_cli_project_closed(project_file)
+            saved_boards = {b["board"]: b for b in report["persistence"]["boards"]}
+            for name, _ in cases:
+                case = report["cases"][name]["eda"]
+                saved = saved_boards["Board2" if name == "case_3_door_and_panic_care" else "Board1"]
+                verification = json.loads((output / name / "pcb-verification.json").read_text(encoding="utf-8"))
+                if (case["projectUuid"] != project_uuid or verification["projectUuid"] != project_uuid
+                        or case["board"]["pcbUuid"] != saved["pcbUuid"]
+                        or verification["board"]["pcb"]["uuid"] != saved["pcbUuid"]
+                        or verification["board"]["schematic"]["page"][0]["uuid"] != saved["schematicUuid"]):
+                    raise BridgeError(f"{name} documents do not belong to this staging run")
+            report["projectUuid"] = project_uuid
             if any(item.get("eda", {}).get("status") != "pass" for key, item in report["cases"].items() if key != "case_4_high_risk_request"):
                 raise BridgeError("real cases failed; archive and cleanup prohibited")
             if args.archive_project_dir:
-                report["archive"] = _archive_staging_project(project_file, Path(args.archive_project_dir))
+                report["archive"] = _archive_staging_project(project_file, Path(args.archive_project_dir), report["persistence"])
             if args.cleanup_temp_project:
                 cleanup = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(Path("tools/eda_boundary/cleanup-temp-projects.ps1").resolve()), "-Execute"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
                 report["cleanup"] = {"exitCode": cleanup.returncode, "stdout": cleanup.stdout[-4000:], "stderr": cleanup.stderr[-1000:]}
+                if cleanup.returncode:
+                    raise BridgeError("temporary project cleanup failed")
         accepted_statuses = {"offline_validated", "pass"}
         normal_cases_ok = True
         for key, item in report["cases"].items():

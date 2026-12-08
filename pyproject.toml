@@ -13,7 +13,7 @@ authors = [{ name = "Wish2Care contributors" }]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "PyYAML>=6"]
 
 [project.scripts]
 wish2care = "wish2care.cli:main"

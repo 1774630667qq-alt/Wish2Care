@@ -241,7 +241,7 @@ def _required_pins(features: set[str], allocator: PinAllocator) -> None:
 def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, float]], list[tuple[str, str, float, float]]]:
     """Return schematic and PCB part tuples in stable reference order."""
     parts = [
-        ("U1", "mcu_esp32_wroom_32", 245, 500),
+        ("U1", "mcu_esp32_wroom_32", 247, 500),
         ("J1", "usb_c_input", 80, 550),
         ("R1", "cc_pulldown_5k1", 80, 750),
         ("R2", "cc_pulldown_5k1", 80, 350),
@@ -271,9 +271,9 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "night_light" in features:
         parts.extend((("J6", "night_light", 1070, 650), ("Q2", "nmos_2n7002", 905, 650), ("R7", "res_10k_basic", 905, 550), ("D3", "diode_1n4148w", 410, 650)))
     if "local_alarm" in features:
-        parts.append(("R10", "res_1k_basic", 80, 450))
+        parts.append(("R10", "res_1k_basic", 410, 750))
     if "night_light" in features:
-        parts.append(("R11", "res_1k_basic", 80, 650))
+        parts.append(("R11", "res_1k_basic", 100, 250))
 
     pcb = [
         ("U1", "mcu_esp32_wroom_32", 17, 29),
@@ -307,7 +307,7 @@ def _feature_parts(features: set[str]) -> tuple[list[tuple[str, str, float, floa
     if "detect_door" in features:
         # XH-2P's lower mounting pad extends below the component centre.
         # y=8mm keeps both mounting pads outside the board-outline clearance.
-        pcb.extend((("J4", "door_contact", 36, 8), ("R4", "res_4k7_basic", 34, 18), ("C6", "cap_100nf_basic", 39, 17)))
+        pcb.extend((("J4", "door_contact", 36, 8), ("R4", "res_4k7_basic", 34, 16), ("C6", "cap_100nf_basic", 39, 17)))
     if "emergency_button" in features:
         pcb.extend((("J5", "panic_button", 54, 23), ("R5", "res_4k7_basic", 46, 20), ("C7", "cap_100nf_basic", 46, 24)))
     if "local_alarm" in features:

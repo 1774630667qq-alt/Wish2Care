@@ -1,0 +1,5 @@
+# Preserve the exact bytes covered by the staging evidence hashes on checkout.
+artifacts/eda_boundary_probe/022-n1-verified-staging/** -text whitespace=cr-at-eol
+designs/staging/care_node_mini_e2e/*.eprj3 -text
+designs/staging/care_node_mini_e2e/**/*.epcb2 -text
+designs/staging/care_node_mini_e2e/**/*.esch2 -text

@@ -226,7 +226,9 @@ def schematic_envelope(component: SchematicComponentSpec) -> BodyBBox:
     width, height = max(body_width + 60, 140), max(body_height + 60, 80)
     if component.catalog_id == "mcu_esp32_wroom_32":
         width, height = max(width, 180), max(height, 270)
-    elif component.catalog_id in {"usb_c_input", "temp_humidity", "mmwave_presence"}:
+    elif component.catalog_id == "usb_c_input":
+        width, height = max(width, 150), max(height, 230)
+    elif component.catalog_id in {"temp_humidity", "mmwave_presence"}:
         width, height = max(width, 120), max(height, 100)
     if component.rotation % 180:
         width, height = height, width
@@ -491,7 +493,28 @@ if(!['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].inc
 const sysLib=await eda.lib_LibrariesList.getSystemLibraryUuid(); const devices={{}};
 for(const id of spec.deviceIds){{ const found=await eda.lib_Device.getByLcscIds(id); if(!found) throw new Error('LCSC device not found: '+id); devices[id]={{...found,libraryUuid:found.libraryUuid||sysLib}}; }}
 const existingComponents=await eda.sch_PrimitiveComponent.getAll();
-  for(const c of spec.components){{ const old=existingComponents.find(item=>item.getState_Designator()===c.ref); let comp=old; if(!comp){{ try{{ comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],c.x,c.y,'',c.rotation,false,true,true); }}catch(error){{ throw new Error('component '+c.ref+' create failed: '+error.message); }} }} if(!comp) throw new Error('failed to place '+c.ref); try{{ const updated=await eda.sch_PrimitiveComponent.modify(comp.getState_PrimitiveId(),{{x:c.x,y:c.y,rotation:c.rotation,designator:c.ref,uniqueId:c.uniqueId,addIntoBom:true,addIntoPcb:true}}); if(updated) comp=updated; }}catch(error){{ throw new Error('component '+c.ref+' properties failed: '+error.message); }} placed.push({{ref:c.ref,id:comp.getState_PrimitiveId(),uniqueId:c.uniqueId,channelId:c.channelId}}); }} const persistedComponents=await eda.sch_PrimitiveComponent.getAll(); for(const c of spec.components){{ const refreshed=persistedComponents.find(item=>item.getState_Designator()===c.ref); if(!refreshed||refreshed.getState_UniqueId()!==c.uniqueId) throw new Error('component '+c.ref+' unique ID did not persist'); }}
+for(const c of spec.components){{
+  let comp=existingComponents.find(item=>item.getState_Designator()===c.ref);
+  const gridX=Math.round(c.x/5)*5;
+  const gridY=Math.round(c.y/5)*5;
+  if(!comp) comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],gridX,gridY,'',c.rotation,false,true,true);
+  if(!comp) throw new Error('failed to place '+c.ref);
+  const edit=comp.toAsync();
+  edit.setState_X(gridX);
+  edit.setState_Y(gridY);
+  edit.setState_Rotation(c.rotation);
+  edit.setState_Designator(c.ref);
+  edit.setState_UniqueId(c.uniqueId);
+  edit.setState_AddIntoBom(true);
+  edit.setState_AddIntoPcb(true);
+  await edit.done();
+  placed.push({{ref:c.ref,id:comp.getState_PrimitiveId(),uniqueId:c.uniqueId,channelId:c.channelId}});
+}}
+const persistedComponents=await eda.sch_PrimitiveComponent.getAll();
+for(const c of spec.components){{
+  const refreshed=persistedComponents.find(item=>item.getState_Designator()===c.ref);
+  if(!refreshed||refreshed.getState_UniqueId()!==c.uniqueId) throw new Error('component '+c.ref+' unique ID did not persist');
+}}
   await eda.sch_Document.save(); const schematicConsistency=await eda.sch_Document.waitForAllDocsConsistent({{timeoutMs:60000}}); if(!schematicConsistency?.ok) throw new Error('schematic consistency barrier did not converge: '+JSON.stringify(schematicConsistency)); const persistResult=await eda.sch_SourceDocument.waitForPersistReady({{projectId:projectUuid,timeoutMs:60000}}); if(persistResult===false) throw new Error('schematic source did not become persistent: '+JSON.stringify(persistResult)); await new Promise(r=>setTimeout(r,300));
 if(spec.phase==='schematic_place') return {{projectUuid,board,placed,schematicDrc}};
 }}

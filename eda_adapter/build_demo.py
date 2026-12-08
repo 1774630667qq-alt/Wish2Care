@@ -78,12 +78,12 @@ def _cli_sessions() -> list[dict[str, Any]]:
             check=False,
         )
         payload = json.loads(completed.stdout)
-    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
-        return []
-    if not payload.get("ok"):
-        return []
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+        raise BridgeError("failed to read the EDA session registry") from exc
     value = payload.get("value")
-    return value if isinstance(value, list) else []
+    if completed.returncode or not payload.get("ok") or not isinstance(value, list):
+        raise BridgeError("invalid EDA session registry response")
+    return value
 
 
 def _close_owned_project(project_file: Path | None, project_prefix: str | None = None) -> None:

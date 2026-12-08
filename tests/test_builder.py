@@ -75,6 +75,12 @@ class BuilderTests(unittest.TestCase):
         violations = validate_schematic_geometry((part('R1', 500, 400), part('R2', 630, 400)), ())
         self.assertIn('symbol_envelope_overlap', [v['rule'] for v in violations])
 
+    def test_usb_c_vertical_envelope_catches_shield_neighbor(self):
+        usb = SchematicComponentSpec('J1', 'usb_c_input', 80, 550, BodyBBox(66, 537, 94, 563))
+        neighbor = SchematicComponentSpec('R10', 'res_1k_basic', 80, 450, BodyBBox(72, 444, 88, 456))
+        violations = validate_schematic_geometry((usb, neighbor), ())
+        self.assertIn('symbol_envelope_overlap', [v['rule'] for v in violations])
+
     def test_drc_warning_exception_is_narrow(self):
         from eda_adapter.run_e2e_suite import _schematic_drc_clean
         self.assertTrue(_schematic_drc_clean([{'type':'warn','rule':'ATTRMATCHCODE'}]))

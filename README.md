@@ -21,13 +21,13 @@ cd E:\Wish2Care
 python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care
 python -m wish2care.cli synthesize tests/cases/night_care.json --output artifacts/generated/night_care_synth
 python -m wish2care.cli codegen artifacts/generated/night_care_synth/synthesis.json --output firmware/care_node_mini
-python -m eda_adapter.run_e2e_suite --output artifacts/eda_boundary_probe/022-n1-verified-staging
+python -m eda_adapter.run_e2e_suite --output artifacts/generated/e2e-offline
 ```
 
 需要运行真实临时 EDA 预演时，在已有 Bridge 和一个可用 EasyEDA 窗口的环境执行：
 
 ```powershell
-python -m eda_adapter.run_e2e_suite --run-eda --window-id <隐藏 Staging 窗口> --archive-project-dir designs/staging/care_node_mini_e2e --output artifacts/eda_boundary_probe/022-n1-verified-staging
+python -m eda_adapter.run_e2e_suite --run-eda --archive-project-dir designs/staging/care_node_mini_e2e --cleanup-temp-project --output artifacts/eda_boundary_probe/022-n1-verified-staging
 ```
 
 联网模型矩阵默认 fail closed。显式设置 `WISH2CARE_ENABLE_NETWORK_MODE=1` 后再运行：
@@ -79,7 +79,7 @@ artifacts/                 JSON、PNG、制造文件和 SHA-256 证据
 
 Gemini 4 负责阶段规划、数据手册审查和原理图/PCB 视觉复核。GPT 负责业务代码、确定性综合器、EDA 工具调用、测试和交付材料。预算、锁定约束、高危阻断以及 ERC/DRC 由确定性代码和嘉立创EDA 内核最终判定。
 
-最新交接文档位于 `docs/handoffs/011-gemini-audit-and-plan-eco-archival.md`。每个阶段都通过编号交接单记录目标、证据、残余风险和下一位接手者。
+在交接目录中读取编号最大的一份，查看当前阶段的目标、证据和接手人。[阶段交接目录](docs/handoffs/)
 
 ## License
 
