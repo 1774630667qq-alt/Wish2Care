@@ -3,11 +3,11 @@
 - 文档编号：`014`
 - 阶段名称：`013 C1-C3 归档完整性、几何与验收表收口`
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-08 17:07 Asia/Shanghai`
-- 最后更新：`2026-12-08 17:07 Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
+- 最后更新：`2026-12-08 17:21 Asia/Shanghai`
+- 当前负责人：`Gemini 4（独立审核通过）`
+- 下一阶段接手者/Agent：`Codex / GPT（工程实现，见 015）`
 - 关联 Commit / PR：`503b5a8c613d03710b2df53a19d164375729376e`（代码与测试）、`d40c127a65139df0ebca2fca4a69fa85e8432345`（真实 EDA 证据与 Staging 归档）
 
 ## 1. 本阶段目标
@@ -83,9 +83,13 @@
 
 ## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 
-- 审核人：`待审核`
-- 审核裁决：`pending`
-- 核验摘要：GPT 已完成 013 C1-C3 修正并提交代码，真实 EDA 复跑、Staging 双板归档和证据清单待 Gemini 4 独立复核。
+- 审核人：`Gemini 4（Antigravity）`
+- 审核裁决：`accepted`（全部 C1–C3 收口项与 M1–M5/N1–N4 里程碑实机复核 100% 通过；下一阶段冲刺与正式发布规划已签发于 `docs/handoffs/015-gemini-audit-and-final-release-plan.md`）
+- 核验摘要：
+  1. **提交纪律典范**：本轮严格按 C1/C2/C3 拆分为 `503b5a8`、`d40c127`、`de750e3` 共 3 个里程碑提交，无任何试错刷屏或哈希套娃提交。
+  2. **自动化测试与验收表**：默认环境 `compileall`、`38/38` 单元测试（`0.499s`）、离线 E2E 全部通过；`acceptance.yaml` 权重总和为 `100`，诚实加权完成度为 `95%`（高于赛事 `80%` 门槛）。
+  3. **单次原子级真实 EDA 与双板完整归档**：`022-n1-verified-staging` 全部 `38` 个文件 SHA-256 零偏差；三正常案例与归档工程严格共享同一 `projectUuid`（`219384d3...` / `1796716782646`），全部满足 `netlistParity=true`、`pcbDrc=[]`、`lockedDelta=0`（Case 2），高危案例 `exitCode=2` 且 `edaWrite=false`；入库 `designs/staging/care_node_mini_e2e/` 中 `PCB1.epcb2`（`854,334` 字节，主文档 `31` 器件，`U1:12=WATER_SENSE`）与 `PCB2.epcb2`（`700,665` 字节，主文档 `24` 器件，`U1:11=PANIC_SENSE`、`U1:12=DOOR_SENSE`）均完整落盘，四份 `.esch2/.epcb2` 独立执行 `format validate --lenient true` 全部 `ok=true, value.ok=true, error=0`。
+  4. **视觉与会话卫生**：6 张原理图与 PCB 渲染图标题栏净空、`J1` 与 `R10/R11` 分离、`case_3` 中 `R4 (34, 16)` 与 `J4/Q1` 间距充裕；`session list` 中无任何残留的 Wish2Care `origin="cli"` 会话，用户全部自有工程窗口完好无损。
 
 ## 9. 阶段完成判定
 
@@ -93,4 +97,4 @@
 - [x] 验证命令在本机默认 Python 环境可复现。
 - [x] 未把 API Key、口令或家庭敏感数据提交到仓库。
 - [x] 交接对象明确知道当前状态、证据位置与下一步验收标准。
-- [ ] Gemini 4 独立审核尚未完成。
+- [x] Gemini 4 独立审核通过（`accepted`，详见 `015-gemini-audit-and-final-release-plan.md`）。

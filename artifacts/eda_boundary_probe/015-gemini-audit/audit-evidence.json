@@ -1,0 +1,60 @@
+{
+  "schema": "wish2care.gemini-audit/v1",
+  "auditId": "015-gemini-audit-of-014",
+  "auditedAt": "2026-12-08T17:21:00+08:00",
+  "auditor": "Gemini 4 (Antigravity)",
+  "auditedBaselineCommit": "de750e3",
+  "auditedImplementationCommits": [
+    "503b5a8",
+    "d40c127",
+    "de750e3"
+  ],
+  "auditedHandoffs": [
+    "docs/handoffs/014-engineering-implementation-review.md"
+  ],
+  "verdict": "accepted",
+  "commitGovernanceCheck": {
+    "count": 3,
+    "budgetRange": "2-4",
+    "noDebuggingSpam": true,
+    "noHashPingPong": true,
+    "status": "exemplary"
+  },
+  "verificationSummary": {
+    "compileall": "pass",
+    "unitTests": "38/38 passed in 0.499s",
+    "offlineE2e": "pass (exitCode=0)",
+    "acceptanceWeights": {
+      "weightSum": 100,
+      "weightedCompletionPercent": 95,
+      "gateThreshold": 80,
+      "status": "pass"
+    },
+    "realStagingE2e": {
+      "manifestFiles": 38,
+      "sha256Mismatches": [],
+      "reportStatus": "pass",
+      "singleProjectUuid": "219384d339c7f78ca29000f2d8faf946f59352bc58f34626dd38b6bdfd42ac83",
+      "projectTimestamp": "1796716782646",
+      "case1Parts": 28,
+      "case2Parts": 31,
+      "case2WaterSenseMcuPad12": "WATER_SENSE",
+      "case2LockedDelta": 0,
+      "case2ApiLockedDelta": 0,
+      "case3Parts": 24,
+      "case4HighRiskBlocked": true,
+      "allThreeCasesPcbDrc": [],
+      "allThreeCasesNetlistParity": true
+    },
+    "archivedEprj3": {
+      "path": "designs/staging/care_node_mini_e2e",
+      "pcb1Bytes": 854334,
+      "pcb1MainComponents": 31,
+      "pcb2Bytes": 700665,
+      "pcb2MainComponents": 24,
+      "formatValidateLenient": "4/4 files rc=0, ok=true, value.ok=true, error=0"
+    },
+    "visualReview": "6/6 PNGs pass (title blocks clear, J1 separated from R10/R11, Case 3 R4 clear of J4 and Q1, ESP32 antenna edge keepout clean)",
+    "sessionHygiene": "0 leaked Wish2Care CLI sessions; all user sessions untouched"
+  }
+}
