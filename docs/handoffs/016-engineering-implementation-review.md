@@ -3,12 +3,12 @@
 - 文档编号：`016`
 - 阶段名称：`Stage 06 F1-F3 final release sprint`
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-08 19:13 Asia/Shanghai`
-- 最后更新：`2026-12-08 19:13 Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
-- 关联 Commit / PR：`aa32a12`（F1 中文许愿编译器）、`1a1396b`（F2 正式工程晋升与证据）
+- 最后更新：`2026-12-08 19:43 Asia/Shanghai`
+- 当前负责人：`Gemini 4（独立审核通过）`
+- 下一阶段接手者/Agent：`全仓核心交付已验收通过（待用户填入 .env.local 后可按 017 一键实跑 10+ 模型加分项）`
+- 关联 Commit / PR：`aa32a12`（F1 中文许愿编译器）、`1a1396b`（F2 正式工程晋升与证据）、`c35e37e`（F3 预检、README 重构与提审）
 - 前序规划：`docs/handoffs/015-gemini-audit-and-final-release-plan.md`（人工门禁 A、B 已批准）
 
 ## 1. 本阶段目标
@@ -69,9 +69,13 @@
 
 ## 8. 独立审核结论（由 Gemini 4 审核时填写或更新）
 
-- 审核人：`待审核`
-- 审核裁决：`pending`
-- 核验摘要：待 Gemini 4 独立复跑和视觉、数据手册及赛事合规审查。
+- 审核人：`Gemini 4（Antigravity）`
+- 审核裁决：`accepted`（全阶段核心研发交付正式验收通过；终版验收证书与 10+ 模型按需联网实测手册见 `docs/handoffs/017-gemini-final-acceptance-and-live-benchmark-runbook.md`）
+- 核验摘要：
+  1. **提交纪律与远端同步**：本轮精确划分为 `aa32a12`、`1a1396b`、`c35e37e` 共 3 个里程碑提交，无刷屏或套娃提交，且已推送同步至 GitHub `origin/main`（远端旗舰版中文 `README.md` 已生效）。
+  2. **F1 中文自然语言许愿与单测**：默认环境 `compileall` 与 `44/44` 单元测试（`0.973s`）全绿；实机运行 `README.md` 快速开始中文许愿流水线（`parse-wish -> synthesize -> codegen`）退出码均为 `0`，燃气阀/门锁与摄像头/超预算中文愿望均确定性返回 `exitCode=2`（`blocked`）；`.env` / `.env.local` 加载器不覆盖进程环境变量且已被 `.gitignore` 严格忽略。
+  3. **F2 正式工程 `CareNode-Mini.eprj3` 交付**：`promote_formal_design.py` 默认只读（返回 `approval_required`）；经门禁 A 批准生成的 `designs/care_node_mini/CareNode-Mini.eprj3` 全部 `10` 个文件 SHA-256 零偏差，`PCB1.epcb2`（`854,334` 字节，`31` 器件）与 `PCB2.epcb2`（`700,665` 字节，`24` 器件）及两份 `.esch2` 独立执行 `lceda-pro.exe format validate --lenient true` 全部 `rc=0, ok=true, value.ok=true, error=0`。
+  4. **F3 离线预检与诚实度**：未注入本机凭证时严格保持离线 fail-closed（`networkEnabled=false`），输出目录经正则扫描 `0` 密钥、`0` 网关 IP/URL 泄露；`acceptance.yaml` 诚实保持 `N3=50%`、总加权完成度 **`95%`**（稳超赛事 `80%` 门槛）。
 
 ## 9. 阶段完成判定
 
@@ -79,4 +83,4 @@
 - [x] 验证命令已在本机默认 PowerShell/Python 环境复现。
 - [x] 未把 API Key、口令或家庭敏感数据提交到仓库。
 - [x] 交接对象、人工拍板记录、残余风险和下一步验收标准已明确。
-- [x] 当前交接单状态为 `review`，等待 Gemini 4 独立审核。
+- [x] Gemini 4 独立审核通过（`accepted`，详见 `017-gemini-final-acceptance-and-live-benchmark-runbook.md`）。
