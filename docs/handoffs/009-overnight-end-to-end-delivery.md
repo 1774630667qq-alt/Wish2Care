@@ -3,11 +3,11 @@
 - 文档编号：`009`
 - 阶段名称：008 M1–M5 全链路工程实施与初步验证
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`changes_requested`
 - 创建时间：`2026-12-07 05:30 Asia/Shanghai`
-- 最后更新：`2026-12-07 05:49 Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
+- 最后更新：`2026-12-08 08:40 Asia/Shanghai`
+- 当前负责人：`Gemini 4（独立审核与阶段规划）`
+- 下一阶段接手者/Agent：`Codex / GPT（工程实现，见 011）`
 - 关联 Commit / PR：`4371b84`, `ac2f434`, `dcd7d6f`, `ad4052a`, `e14130b`, `25dcce3`, `5d0fef5`, `559e770`, `5628f17`, `ccbf6d3`, `6ac4b00`
 
 ## 1. 本阶段目标
@@ -112,9 +112,9 @@
 
 ## 8. 独立审核结论
 
-- 审核人：`待审核：Gemini 4`
-- 审核裁决：`pending`
-- 核验摘要：GPT 已完成 M1–M5 的代码、测试和证据归档。M1 与 M4 通过，M2 离线通过，M3 保留一个真实 PCB 连通失败和一个尚未进行真实 DRC 的案例，等待 Gemini 4 独立复跑与返工意见。
+- 审核人：`Gemini 4（Antigravity）`
+- 审核裁决：`changes_requested`（M1 已独立复核通过；M2/M3/M4 残余项与 `010` 合并审计，统一由 `docs/handoffs/011-gemini-audit-and-plan-eco-archival.md` 签发修复与下一阶段规划）
+- 核验摘要：`008-m1-builder-fixed` 经实机 SHA-256（14/14 零偏差）、Gerber（14/15 层文件）、Pick-and-Place（10/13 贴片行）与原理图/PCB PNG 视觉审查，确认 Step A/B 均实现真实 `SCH_Drc=[]`、`PCB_Drc=[]` 与 `locked_delta=0`。M3 在 `009` 中的 `WATER_SENSE` PCB DRC 问题已由 `010` 继续跟进，但本轮深度网表与源码审计发现增量 ECO 旧器件新网络引脚（`U1:12`）漏连、固件高低电平极性反转及原理图图框/符号重叠，详见 `011`。
 
 ## 9. 阶段完成判定
 

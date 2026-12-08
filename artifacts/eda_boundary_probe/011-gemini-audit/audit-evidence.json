@@ -1,0 +1,114 @@
+{
+  "schema": "wish2care.gemini-audit/v1",
+  "auditId": "011-gemini-audit-of-009-010",
+  "auditedAt": "2026-12-08T08:40:00+08:00",
+  "auditor": "Gemini 4 (Antigravity)",
+  "auditedBaselineCommit": "d2aa0de",
+  "auditedHandoffs": [
+    "docs/handoffs/009-overnight-end-to-end-delivery.md",
+    "docs/handoffs/010-m3-layout-and-drc-followup.md"
+  ],
+  "verdict": "changes_requested",
+  "commitGovernanceCheck": {
+    "postRuleBaseline": "c508835",
+    "commitsSinceRule": [
+      "b0f73f7",
+      "5c3ff41",
+      "b48bc3f",
+      "d2aa0de"
+    ],
+    "count": 4,
+    "budgetMax": 12,
+    "rerunDirectoriesCleaned": true,
+    "status": "pass"
+  },
+  "environmentVerification": {
+    "shell": "Windows PowerShell 5.1",
+    "python": "3.12.10",
+    "compileall": "pass",
+    "unitTests": {
+      "passed": 28,
+      "total": 28,
+      "status": "pass"
+    },
+    "cliSmoke": {
+      "planNormalExitCode": 0,
+      "planHighRiskExitCode": 2,
+      "synthesizeNormalExitCode": 0,
+      "synthesizeHighRiskExitCode": 2,
+      "codegenExitCode": 0,
+      "offlineE2eSuiteExitCode": 0
+    },
+    "preflightPs51": {
+      "overallOk": true,
+      "cliVersion": "4.1.126",
+      "bridgeOriginGuardStatus": 403,
+      "leftoverCliWindows": 0
+    },
+    "eprj3FormatValidateLenient": {
+      "target": "Wish2Care CareNode-Mini Staging - care_node_mini 1796662503917",
+      "pcb1ValOk": true,
+      "errors": 0,
+      "portableRelativeFolderFormat": true
+    }
+  },
+  "artifactIntegrity": {
+    "008-m1-builder-fixed": {
+      "manifestFiles": 14,
+      "sha256Mismatches": [],
+      "stepAParts": 10,
+      "stepBParts": 13,
+      "stepASchDrc": [],
+      "stepAPcbDrc": [],
+      "stepBSchDrc": [],
+      "stepBPcbDrc": [],
+      "verdict": "accepted"
+    },
+    "020-m3-water-autoroute-real": {
+      "manifestFiles": 35,
+      "sha256Mismatches": [],
+      "case1Parts": 28,
+      "case2Parts": 31,
+      "case3Parts": 24,
+      "pcbDrcAllThreeCases": [],
+      "case4HighRiskEdaWrite": false,
+      "schDrcRule": "ATTRMATCHCODE (warn only)"
+    },
+    "021-m3-final-offline": {
+      "manifestFiles": 20,
+      "sha256Mismatches": []
+    }
+  },
+  "attrMatchCodeRuling": {
+    "rule": "ATTRMATCHCODE",
+    "severity": "warn",
+    "rootCause": "Upstream EasyEDA 4.1.126 offline system-library legacy LCSC template mismatch on older device records (e.g. C82899, C167321/C2765186, C6186, C21190, C23162, C255327/C96488, C8545).",
+    "policy": "Permitted as non-blocking warning if and only if SCH_Drc has 0 errors and 0 non-ATTRMATCHCODE warnings, PCB_Drc == [], and automated PCB Netlist Parity check passes."
+  },
+  "findings": [
+    {
+      "id": "P0-1",
+      "category": "incremental_eco_netlist",
+      "location": "eda_adapter/builder.py:439",
+      "summary": "Incremental schematic connection builder filters endpoints by `ref in new_refs`, dropping existing component pins on newly introduced nets. In `PCB1.epcb2` (case_2_add_water_sensor), `J3:2`, `R3:2`, and `C5:1` carry `padNet='WATER_SENSE'`, while `U1` (`ESP32-WROOM-32`) pin `12` (`IO27`, `WATER_LEAK_IN`) has `padNet=''` and remains marked NoConnect."
+    },
+    {
+      "id": "P0-2",
+      "category": "hardware_firmware_contract",
+      "location": "wish2care/firmware_gen.py:125,140-156",
+      "summary": "Pull-up dry-contact inputs (`J3/J4/J5` with 4.7k pull-ups to 3V3 and pin 1 to GND) are active-LOW when triggered, but `read_inputs()` uses `gpio_get_level(...) != 0` (active-HIGH); `configure_pins()` is a no-op; and `care_rule_engine.c` triggers `night_light` on `quiet_hours && !presence` instead of `quiet_hours && presence`."
+    },
+    {
+      "id": "P1-1",
+      "category": "schematic_and_pcb_geometry",
+      "location": "wish2care/synthesizer.py & eda_adapter/builder.py:199-216",
+      "summary": "EasyEDA schematic canvas uses `yAxisDirection='up'` with A4 Title Block BBOX `[459.5..1160.5, 7..190.5]`. In case_1/case_2, `R12/R13/C9` (`y=90`) overlap the Title Block and stubs touch colinearly; `R6` overlaps `U1` top pins; `U3` stubs overlap `J2` stubs. In case_3 schematic, `D2` and `J5` overlap directly at `y=290`, and on case_3 PCB `R4 (33.5, 14.5)` and `C6 (37.0, 14.0)` intrude into `J4` (`XH-2P` at `35.0, 11.0`) connector courtyard."
+    },
+    {
+      "id": "P2-1",
+      "category": "workspace_project_hygiene",
+      "location": "C:/Users/17746/Documents/LCEDA-Pro/projects",
+      "summary": "113 disposable trial project folders (`67` Builder ECO Probe + `44` CareNode-Mini Staging + `2` misc probes) accumulated outside Git while verified `.eprj3` folder projects (portable, zero absolute paths) are not yet synced under `E:/Wish2Care/designs/staging/`."
+    }
+  ]
+}

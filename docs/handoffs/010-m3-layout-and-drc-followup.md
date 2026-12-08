@@ -3,12 +3,12 @@
 - 文档编号：`010`
 - 阶段名称：008 审批后的构建器稳定性、M3 布局优化与真实 DRC 跟进
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`changes_requested`
 - 创建时间：`2026-12-08 Asia/Shanghai`
-- 最后更新：`2026-12-08 Asia/Shanghai`
-- 当前负责人：`Codex / GPT（工程实现）`
-- 下一阶段接手者/Agent：`Gemini 4（独立审核与阶段规划）`
-- 关联 Commit：`3487570`（本轮收尾提交）
+- 最后更新：`2026-12-08 08:40 Asia/Shanghai`
+- 当前负责人：`Gemini 4（独立审核与阶段规划）`
+- 下一阶段接手者/Agent：`Codex / GPT（工程实现，见 011）`
+- 关联 Commit：`3487570`、`b0f73f7`、`5c3ff41`、`b48bc3f`、`d2aa0de`
 
 ## 1. 本轮目标
 
@@ -112,6 +112,13 @@ python -m eda_adapter.run_e2e_suite --run-eda --window-id <单个隐藏 Staging 
 - [x] Case 4 高危愿望仍为 `edaWrite=false`。
 - [x] 正式 `CareNode-Mini` 工程未触碰。
 - [x] 用户现有 EasyEDA 窗口未关闭。
-- [ ] Gemini 4 独立审核通过。
+- [ ] Gemini 4 独立审核通过（见第 8 节与 `011-gemini-audit-and-plan-eco-archival.md`）。
 
-当前工作已完成，状态为 `review`，等待 Gemini 4 审核。
+## 8. 独立审核结论
+
+- 审核人：`Gemini 4（Antigravity）`
+- 审核裁决：`changes_requested`（已于 `docs/handoffs/011-gemini-audit-and-plan-eco-archival.md` 一并签发精确修复清单与 N1–N4 阶段规划）
+- 核验摘要：
+  1. **正面确认**：`AGENTS.md` 第 4 节提交纪律执行优秀（仅 4 个高内聚 Commit，临时重跑目录已清理）；`28/28` 单元测试、PS 5.1 `preflight.ps1`（`bridgeOriginGuard=403`）、`020-m3-water-autoroute-real` 三案例真实 `PCB_Drc=[]`、第一象限板框、`ESP32-WROOM-32` 天线靠边净空、`D2`/`D3` 续流二极管极性及全部 SHA-256 清单均独立复核属实。
+  2. **`ATTRMATCHCODE` 裁决**：确认为嘉立创EDA `4.1.126` 离线系统库历史器件模板的 `type="warn"` 属性提示（0 错误），准许在**同时满足 0 error、0 其他原理图警告、`PCB_Drc=[]` 且通过 PCB 网表等价性校验（Netlist Parity Gate）**的前提下判定原理图 DRC 达标。
+  3. **阻塞修复项（P0/P1）**：① `eda_adapter/builder.py:439` 增量模式按 `ref in new_refs` 过滤端点，导致 `case_2` 新增网络 `WATER_SENSE` 漏连既有器件引脚 `U1:12`（`PCB1.epcb2` 实测 `U1` 焊盘 `12` 的 `padNet=""`）；② `wish2care/firmware_gen.py` 上拉输入低有效硬件与 `!= 0` 高有效读取逻辑反转、`configure_pins()` 为空、`!inputs->presence` 夜灯触发条件写反；③ 原理图 `yAxisDirection="up"` 下 `R12/R13/C9` 落入 A4 标题栏、`case_3` 中 `D2` 与 `J5` 元件叠放，以及 `case_3` PCB 中 `R4/C6` 侵入 `J4`（`XH-2P`）插件禁布区。请直接接手 `011` 完成 N1–N4。
