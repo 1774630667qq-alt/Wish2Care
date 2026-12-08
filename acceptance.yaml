@@ -2,7 +2,7 @@ version: 0.3
 project: Wish2Care
 stage: stage-06-final-release-f1-f3
 status: review
-handoff: docs/handoffs/016-engineering-implementation-review.md
+handoff: docs/handoffs/019-engineering-implementation-review.md
 competition_tag: "#嘉立创EDA AI生态热身赛"
 notes:
   - Formal CareNode-Mini EPRJ3 was promoted from the audited Staging archive after human gate A approval.
@@ -10,7 +10,7 @@ notes:
   - Provider calls remain disabled unless WISH2CARE_ENABLE_NETWORK_MODE=1 is set explicitly.
   - Offline N1 evidence passes synthesis, high-risk blocking, firmware polarity, geometry, and deterministic netlist contracts.
   - Real EDA Staging writes and the disposable archive passed with a connected Bridge window; the approved formal CareNode-Mini project is now archived.
-  - F3 completed the offline fail-closed preflight because no local credentials were present. Populate .env.local and rerun the recorded command for live provider measurements.
+  - F3 live CPA benchmark passed the two configured OpenAI and DeepSeek slots. Ten other slots remain explicitly unconfigured and are excluded from the pass count.
 summary:
   weighting: explicit per-check competition completion score
   weighted_completion_percent: 95
@@ -57,9 +57,11 @@ checks:
     command: python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
     expected: 12 个厂商槽位；禁网时正常样例为 disabled，高危样例为 guard_blocked；联网仅通过显式环境变量
     evidence: artifacts/eda_boundary_probe/023-f3-live-model-benchmark/benchmark-models.json
-    status: passed_offline_matrix
+    status: passed_live_partial_matrix
     weight: 10
     completion: 50
+    configured_count: 2
+    passed_count: 2
   - id: M4
     name: 固件与综合网表同源生成
     command: python -m wish2care.cli codegen tests/cases/add_water_sensor.json --output firmware/care_node_mini
@@ -96,7 +98,7 @@ verification:
     - python -m unittest discover -s tests -q
     - python -m eda_adapter.run_e2e_suite --output artifacts/generated/e2e-offline
     - python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
-  latest_unit_tests: 44
+  latest_unit_tests: 46
   latest_unit_test_status: passed
   real_eda_e2e: artifacts/eda_boundary_probe/022-n1-verified-staging/e2e-report.json
   real_eda_e2e_status: pass
@@ -110,6 +112,6 @@ verification:
     checks: 12/12
     evidence: artifacts/eda_boundary_probe/009-m5-preflight/summary.json
 future_checks:
-  - Gemini 4 independent review of the F1-F3 evidence, formal project, and release documentation
-  - Live multi-provider benchmark after the user supplies local .env.local credentials
+  - Gemini 4 independent review of the 018 fixes, live CPA evidence, formal project, and release documentation
+  - Configure the remaining ten provider slots before claiming a full multi-provider matrix
   - External competition submission and video publication

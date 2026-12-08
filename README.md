@@ -102,8 +102,8 @@ python -m unittest discover -s tests -q
 python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
 ```
 
-未注入凭证时，模型评测保持离线 fail-closed。最新交接单按 `docs/handoffs/` 中最大编号读取。
+本轮本地 CPA 实测已配置的 OpenAI `gpt-6.2-astra` 与 DeepSeek `deepseek-v4-1-flash-1017` 均通过正常和高危样例，另外 10 个槽位诚实标记为 `unconfigured`。补充对应本地凭证后可复用同一命令扩展评测，最新交接单按 `docs/handoffs/` 中最大编号读取。
 
 ## 目标验收表
 
-`acceptance.yaml` 使用显式权重，总权重为 100。当前离线验收加权完成度为 95%，因为本机尚未注入联网凭证，N3 保持 50% 并保留一键复跑命令。高危执行器由确定性 Guard 保持硬阻断。
+`acceptance.yaml` 使用显式权重，总权重为 100。当前加权完成度为 95%，N3 记录 2 个已配置槽位通过、10 个槽位待配置，未把未配置厂商计入通过。高危执行器由确定性 Guard 保持硬阻断。
