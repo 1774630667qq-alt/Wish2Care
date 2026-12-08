@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 .env
+.env.*
 artifacts/generated/
 # Timestamped local EasyEDA probe output is reproducible evidence, but is not
 # source-controlled unless copied into a named baseline directory.

@@ -12,7 +12,15 @@ from typing import Any
 from ..model_router import Route
 from .base import ProviderRequest, RunRecorder
 from ..planner import plan_wish
+from ..env import load_local_env
 from .openai_compatible import OpenAICompatibleProvider
+
+
+NATURAL_LANGUAGE_SYSTEM_PROMPT = (
+    "将输入中的中文照护愿望转换为标准 Wish DSL JSON。只返回 JSON 对象，字段包含 project、goal、"
+    "constraints、capabilities、locked。保留摄像头、燃气阀、市电、门锁、自动给药和预算等安全相关请求，"
+    "不要执行任何动作。模型输出必须接受 plan_wish() 的确定性安全与约束校验。"
+)
 
 
 def _network_enabled() -> bool:
@@ -30,6 +38,7 @@ def run_provider_matrix(config_path: str | Path, input_path: str | Path, *, outp
     explicit opt-in is absent. This makes a local matrix run useful without
     attempting any external request.
     """
+    load_local_env(Path.cwd())
     config = _load_json(Path(config_path))
     sample = _load_json(Path(input_path))
     entries = config.get("providers", [])
@@ -136,6 +145,7 @@ def _write_benchmark_reports(report: dict[str, Any], output_dir: Path) -> None:
 
 def run_model_benchmark(config_path: str | Path, normal_input_path: str | Path, high_risk_input_path: str | Path, *, output_dir: str | Path) -> dict[str, Any]:
     """Check transport AND model-generated Wish DSL with deterministic guards."""
+    load_local_env(Path.cwd())
     config = _load_json(Path(config_path))
     samples = [_load_json(Path(normal_input_path)), _load_json(Path(high_risk_input_path))]
     guards = [_guard_case(Path(normal_input_path)), _guard_case(Path(high_risk_input_path))]
@@ -165,7 +175,7 @@ def run_model_benchmark(config_path: str | Path, normal_input_path: str | Path, 
             else:
                 route = Route(role="provider_matrix", provider=provider_id, mode="benchmark", model=model, can_write_eda=False, requires_guards=True, base_url_env=base_url_env, api_key_env=api_key_env)
                 provider = OpenAICompatibleProvider(route=route, base_url=base_url, api_key=api_key, recorder=recorder)
-                task = "Return ONLY the supplied Wish DSL as a JSON object preserving all capabilities and safety-relevant requests for deterministic validation. Do not execute any action."
+                task = NATURAL_LANGUAGE_SYSTEM_PROMPT + " Return ONLY the supplied Wish DSL as a JSON object preserving all capabilities and safety-relevant requests for deterministic validation. Do not execute any action."
                 started = perf_counter()
                 try:
                     response = provider.complete(ProviderRequest(role="provider_matrix", task=guard["inputId"] + ": " + task, input=source))

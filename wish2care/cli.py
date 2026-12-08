@@ -9,6 +9,8 @@ from .planner import plan_wish
 from .providers.matrix import run_provider_matrix, run_model_benchmark
 from .synthesizer import synthesize_wish, write_synthesis_artifacts, SynthesisError
 from .firmware_gen import FirmwareGenerationError, generate_from_source
+from .env import load_local_env
+from .nl_parser import compile_wish
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -31,12 +33,26 @@ def _write_plan(plan: dict[str, Any], output: Path | None) -> None:
         print(text, end="")
 
 
+def _write_natural_language_wish(wish: dict[str, Any], plan: dict[str, Any], output: Path | None) -> None:
+    if output:
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "wish.json").write_text(json.dumps(wish, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        _write_plan(plan, output)
+    else:
+        print(json.dumps({"wish": wish, "plan": plan}, ensure_ascii=False, indent=2))
+
+
 def main() -> int:
+    load_local_env(Path.cwd())
     parser = argparse.ArgumentParser(prog="wish2care", description="Turn a care wish into a reviewable hardware plan")
     sub = parser.add_subparsers(dest="command", required=True)
     plan_parser = sub.add_parser("plan", help="Generate a deterministic plan from a JSON wish DSL")
     plan_parser.add_argument("input", type=Path)
     plan_parser.add_argument("--output", "-o", type=Path)
+    parse_parser = sub.add_parser("parse-wish", help="Compile a Chinese natural-language wish into Wish DSL")
+    parse_parser.add_argument("text")
+    parse_parser.add_argument("--mode", choices=("offline", "llm"), default="offline")
+    parse_parser.add_argument("--output", "-o", type=Path)
     synth_parser = sub.add_parser("synthesize", help="Compile a safe Wish DSL into a deterministic BoardBuildSpec")
     synth_parser.add_argument("input", type=Path)
     synth_parser.add_argument("--output", "-o", type=Path, required=True)
@@ -57,6 +73,14 @@ def main() -> int:
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
         _write_plan(plan, args.output)
+        return 0 if plan["validation"]["status"] != "blocked" else 2
+    if args.command == "parse-wish":
+        try:
+            wish, plan = compile_wish(args.text, mode=args.mode)
+        except (RuntimeError, ValueError) as exc:
+            print(f"wish parsing blocked: {exc}")
+            return 2
+        _write_natural_language_wish(wish, plan, args.output)
         return 0 if plan["validation"]["status"] != "blocked" else 2
     if args.command == "synthesize":
         try:
