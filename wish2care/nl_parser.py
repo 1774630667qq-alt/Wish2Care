@@ -60,6 +60,11 @@ def _budget(text: str) -> int:
     return int(float(match.group(1))) if match else 800
 
 
+def _number(text: str, pattern: str, default: float | None = None) -> float | None:
+    match = re.search(pattern, text, re.IGNORECASE)
+    return float(match.group(1)) if match else default
+
+
 def compile_offline(text: str) -> dict[str, Any]:
     """Map supported Chinese intent and constraint words into Wish DSL."""
     if not isinstance(text, str) or not text.strip():
@@ -69,6 +74,18 @@ def compile_offline(text: str) -> dict[str, Any]:
     if "起夜" in source or "夜间" in source:
         capabilities.extend(["detect_presence", "night_light"])
     capabilities = list(dict.fromkeys(capabilities))
+    rooms = []
+    for room in ("卧室", "卫浴", "卫生间", "厨房", "客厅", "走廊", "过道"):
+        if room in source:
+            rooms.append("卫浴" if room == "卫生间" else ("走廊" if room == "过道" else room))
+    autonomy_days = _number(source, r"(?:续航|工作)【?\s*(\d+(?:\.\d+)?)\s*(?:天|日)")
+    powers = {}
+    for appliance, aliases in {"electric_blanket_w": ("电热毯",), "herbal_pot_w": ("中药壶", "中药煲"), "heater_w": ("取暖器", "电热器")}.items():
+        for alias in aliases:
+            value = _number(source, rf"{re.escape(alias)}[^\d]{{0,8}}(\d+(?:\.\d+)?)\s*[Ww瓦]")
+            if value is not None:
+                powers[appliance] = value
+                break
     camera = any(term in source for term in _CAMERA_TERMS) and not any(marker in source for marker in ("不要", "无需", "不需要", "禁用", "拒绝"))
     wish = {
         "project": "care_node_mini",
@@ -79,6 +96,11 @@ def compile_offline(text: str) -> dict[str, Any]:
             "power": "usb_c_5v",
             "logic_voltage": "3.3V",
             "budget_rmb": _budget(source),
+            "rooms": rooms,
+            "autonomy_days": autonomy_days,
+            "appliance_power_w": powers,
+            "blackout_escape_lighting": any(term in source for term in ("停电", "逃生照明", "应急灯")),
+            "eolr_supervision": any(term in source for term in ("防断线", "终端电阻", "EOLR")),
         },
         "capabilities": capabilities,
         "locked": {"board_outline": "60x40mm", "logic_voltage": "3.3V"},

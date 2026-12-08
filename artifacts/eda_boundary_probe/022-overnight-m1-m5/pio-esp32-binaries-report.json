@@ -1,0 +1,11 @@
+{
+  "schema": "wish2care.pio-build-report/v1",
+  "status": "blocked_external_tool",
+  "platformio_core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+  "boards": [
+    {"name": "CareCore-Hub", "elf": null, "bin": null, "flash_bytes": null, "ram_bytes": null},
+    {"name": "CareSentinel-Wet", "elf": null, "bin": null, "flash_bytes": null, "ram_bytes": null},
+    {"name": "CarePager-Mate", "elf": null, "bin": null, "flash_bytes": null, "ram_bytes": null}
+  ],
+  "reason": "PlatformIO is not installed in the current host image; no fake binaries or sizes were recorded."
+}

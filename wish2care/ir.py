@@ -1,0 +1,196 @@
+"""Serializable multi-board CircuitGraph intermediate representation."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from typing import Any, ClassVar, Iterable, TypeVar
+import json
+
+
+@dataclass
+class NetClass:
+    name: str = "DEFAULT"
+    width_mm: float = 0.2
+    clearance_mm: float = 0.2
+    max_current_ma: float = 500.0
+
+
+@dataclass
+class AnalogWindowSpec:
+    minimum_mv: float = 0.0
+    maximum_mv: float = 2450.0
+    adc: str = "ADC1"
+
+
+@dataclass
+class ComponentInstanceIR:
+    ref: str
+    catalog_id: str
+    x_mm: float = 0.0
+    y_mm: float = 0.0
+    rotation_deg: float = 0.0
+    side: str = "top"
+    value: str | None = None
+    locked: bool = False
+    courtyard: list[tuple[float, float]] = field(default_factory=list)
+
+
+@dataclass
+class NetIR:
+    name: str
+    pins: list[str] = field(default_factory=list)
+    net_class: NetClass = field(default_factory=NetClass)
+    analog_window: AnalogWindowSpec | None = None
+
+
+@dataclass
+class FunctionalZoneIR:
+    name: str
+    x_mm: float = 0.0
+    y_mm: float = 0.0
+    width_mm: float = 10.0
+    height_mm: float = 10.0
+    voltage: str = "3V3"
+
+
+@dataclass
+class TestPointSpec:
+    name: str
+    net: str
+    x_mm: float
+    y_mm: float
+    expected_voltage: str = "3.3V"
+    tolerance: str = "±5%"
+
+
+@dataclass
+class MechanicalHoleSpec:
+    name: str
+    x_mm: float
+    y_mm: float
+    diameter_mm: float = 3.2
+    plated: bool = False
+
+
+@dataclass
+class KeepoutSpec:
+    name: str
+    polygon: list[tuple[float, float]] = field(default_factory=list)
+    layers: list[str] = field(default_factory=lambda: ["top", "bottom"])
+    reason: str = ""
+
+
+@dataclass
+class HarnessLinkSpec:
+    name: str
+    source_board: str
+    target_board: str
+    pins: list[str] = field(default_factory=list)
+    keyed: bool = True
+
+
+@dataclass
+class BoardIR:
+    name: str
+    width_mm: float = 60.0
+    height_mm: float = 40.0
+    components: list[ComponentInstanceIR] = field(default_factory=list)
+    nets: list[NetIR] = field(default_factory=list)
+    zones: list[FunctionalZoneIR] = field(default_factory=list)
+    test_points: list[TestPointSpec] = field(default_factory=list)
+    holes: list[MechanicalHoleSpec] = field(default_factory=list)
+    keepouts: list[KeepoutSpec] = field(default_factory=list)
+
+
+@dataclass
+class PanelIR:
+    name: str
+    width_mm: float = 60.0
+    height_mm: float = 45.0
+    controls: list[str] = field(default_factory=list)
+
+
+@dataclass
+class FamilyDesignIR:
+    name: str
+    boards: list[BoardIR] = field(default_factory=list)
+    panel: PanelIR | None = None
+    harness_links: list[HarnessLinkSpec] = field(default_factory=list)
+    schema: str = "wish2care.family-ir/v1"
+
+    def to_dict(self) -> dict[str, Any]:
+        return _encode(self)
+
+    def to_json(self, *, indent: int = 2) -> str:
+        return json.dumps(self.to_dict(), ensure_ascii=False, indent=indent)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "FamilyDesignIR":
+        return _decode_family(data)
+
+    @classmethod
+    def from_json(cls, text: str) -> "FamilyDesignIR":
+        return cls.from_dict(json.loads(text))
+
+
+def _encode(value: Any) -> Any:
+    if hasattr(value, "__dataclass_fields__"):
+        return {key: _encode(item) for key, item in asdict(value).items()}
+    if isinstance(value, tuple):
+        return list(value)
+    if isinstance(value, list):
+        return [_encode(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _encode(item) for key, item in value.items()}
+    return value
+
+
+def _component(data: dict[str, Any]) -> ComponentInstanceIR:
+    return ComponentInstanceIR(**{k: v for k, v in data.items() if k in {"ref", "catalog_id", "x_mm", "y_mm", "rotation_deg", "side", "value", "locked", "courtyard"}})
+
+
+def _net(data: dict[str, Any]) -> NetIR:
+    cls = NetClass(**data.get("net_class", {}))
+    analog = data.get("analog_window")
+    return NetIR(name=data["name"], pins=list(data.get("pins", [])), net_class=cls, analog_window=AnalogWindowSpec(**analog) if analog else None)
+
+
+def _decode_family(data: dict[str, Any]) -> FamilyDesignIR:
+    boards = []
+    for raw in data.get("boards", []):
+        boards.append(BoardIR(name=raw["name"], width_mm=raw.get("width_mm", 60), height_mm=raw.get("height_mm", 40),
+            components=[_component(item) for item in raw.get("components", [])], nets=[_net(item) for item in raw.get("nets", [])],
+            zones=[FunctionalZoneIR(**item) for item in raw.get("zones", [])], test_points=[TestPointSpec(**item) for item in raw.get("test_points", [])],
+            holes=[MechanicalHoleSpec(**item) for item in raw.get("holes", [])], keepouts=[KeepoutSpec(**item) for item in raw.get("keepouts", [])]))
+    panel_data = data.get("panel")
+    panel = PanelIR(**panel_data) if panel_data else None
+    links = [HarnessLinkSpec(**item) for item in data.get("harness_links", [])]
+    return FamilyDesignIR(name=data.get("name", "CareMesh Pro"), boards=boards, panel=panel, harness_links=links, schema=data.get("schema", "wish2care.family-ir/v1"))
+
+
+def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
+    """Return deterministic topology errors; an empty list means valid."""
+    if isinstance(family, dict):
+        family = FamilyDesignIR.from_dict(family)
+    errors: list[str] = []
+    board_names = {board.name for board in family.boards}
+    if len(board_names) != len(family.boards):
+        errors.append("duplicate board name")
+    for board in family.boards:
+        refs = [item.ref for item in board.components]
+        if len(refs) != len(set(refs)):
+            errors.append(f"{board.name}: duplicate component reference")
+        if board.width_mm <= 0 or board.height_mm <= 0:
+            errors.append(f"{board.name}: invalid outline")
+        for item in board.components:
+            if not (0 <= item.x_mm <= board.width_mm and 0 <= item.y_mm <= board.height_mm):
+                errors.append(f"{board.name}:{item.ref}: component outside board")
+        refset = set(refs)
+        for net in board.nets:
+            for pin in net.pins:
+                if "." not in pin or pin.split(".", 1)[0] not in refset:
+                    errors.append(f"{board.name}:{net.name}: unknown pin {pin}")
+    for link in family.harness_links:
+        if link.source_board not in board_names or link.target_board not in board_names:
+            errors.append(f"{link.name}: unknown board endpoint")
+    return errors
+

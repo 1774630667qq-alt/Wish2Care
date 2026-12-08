@@ -156,3 +156,64 @@ CAPABILITY_COMPONENTS = {
 }
 
 BASE_COMPONENTS = ["mcu_esp32_wroom_32", "usb_c_input", "reg_3v3"]
+
+# Wish2Care 2.0 physical library.  These records intentionally retain the
+# legacy names above while exposing the fields needed by the solver, SPICE
+# verifier, and cross-domain audit.  The IDs and pin roles are the immutable
+# anchors used by the offline EasyEDA library verifier.
+_V2_PARTS = {
+    "mcu_esp32_wroom_32u": ("ESP32-WROOM-32U-N4", "C328062", "Extended Part", "Module-38P", {"iq_ua": 80000, "pin_roles": {"1": "GND", "2": "3V3", "3": "EN"}}),
+    "usb_c_16p": ("918-418K2023S40001", "C167321", "Extended Part", "TYPE-C-16P", {"pin_roles": {"A4": "VBUS", "A5": "CC1", "B5": "CC2", "A1": "GND"}}),
+    "pptc_500ma_0805": ("0805L050WR", "C207022", "Extended Part", "0805", {"pin_roles": {"1": "VBUS", "2": "VBUS_PROT"}}),
+    "tvs_5v_smaj": ("SMAJ5.0A", "C113952", "Extended Part", "SMA", {"pin_roles": {"1": "GND", "2": "VBUS_PROT"}}),
+    "esd_srv05_4": ("SRV05-4-P-T7", "C85364", "Basic Part", "SOT-23-6", {"pin_roles": {"2": "GND", "5": "3V3", "1": "IO1", "3": "IO2", "4": "IO3", "6": "IO4"}}),
+    "charger_tp4056": ("TP4056-42-ESOP8", "C16581", "Basic Part", "ESOP-8", {"pin_roles": {"1": "TEMP", "2": "PROG", "3": "GND", "4": "VCC", "5": "BAT", "6": "STDBY_N", "7": "CHRG_N", "8": "CE", "9": "EP_GND"}}),
+    "diode_ss14": ("SS14", "C2480", "Basic Part", "SMA", {"pin_roles": {"1": "K", "2": "A"}}),
+    "pmos_ao3401a": ("AO3401A", "C15127", "Basic Part", "SOT-23-3L", {"pin_roles": {"1": "G", "2": "S", "3": "D"}}),
+    "nmos_ao3400a": ("AO3400A", "C20917", "Basic Part", "SOT-23-3L", {"pin_roles": {"1": "G", "2": "S", "3": "D"}}),
+    "ldo_me6211_3v3": ("ME6211C33M5G-N", "C82942", "Extended Part", "SOT-23-5", {"v_dropout_mv": 260, "iq_ua": 40, "pin_roles": {"1": "VIN", "2": "GND", "3": "CE", "4": "NC", "5": "VOUT"}}),
+    "ldo_tlv75733_1a": ("TLV75733PDBVR", "C485517", "Extended Part", "SOT-23-5", {"v_dropout_mv": 130, "iq_ua": 50, "pin_roles": {"1": "IN", "2": "GND", "3": "EN", "4": "NC", "5": "OUT"}}),
+    "ldo_xc6206_3v3": ("XC6206P332MR", "C5446", "Basic Part", "SOT-23-3L", {"v_dropout_mv": 250, "iq_ua": 1, "pin_roles": {"1": "GND", "2": "VOUT", "3": "VIN"}}),
+    "opamp_mcp6002": ("MCP6002T-I/SN", "C7377", "Basic Part", "SOIC-8", {"iq_ua": 1000, "pin_roles": {"1": "OUTA", "2": "-INA", "3": "+INA", "4": "GND", "5": "+INB", "6": "-INB", "7": "OUTB", "8": "VDD"}}),
+    "rs485_sp3485": ("SP3485EN-L/TR", "C8963", "Basic Part", "SOIC-8", {"pin_roles": {"1": "RO", "2": "RE_N", "3": "DE", "4": "DI", "5": "GND", "6": "A", "7": "B", "8": "VCC"}}),
+    "temp_hum_hdc1080": ("HDC1080DMBR", "C82227", "Extended Part", "PWSON-6", {"i2c_addr": "0x40", "pin_roles": {"1": "SDA", "2": "GND", "5": "VDD", "6": "SCL", "7": "EP_GND"}}),
+    "env_bme280": ("BME280", "C92489", "Extended Part", "LGA-8", {"i2c_addr": "0x76", "pin_roles": {"1": "GND", "2": "CSB", "3": "SDA", "4": "SCL", "5": "SDO", "6": "VDDIO", "7": "GND", "8": "VDD"}}),
+    "als_pt19": ("ALS-PT19-315C", "C146233", "Extended Part", "0603-SMD", {"pin_roles": {"1": "COLLECTOR", "2": "EMITTER"}}),
+    "buzzer_2k7_smd": ("GSD9605YB-3V2800", "C255327", "Extended Part", "SMD-9.6x5", {"requires_ac_pwm": True, "pin_roles": {"1": "+", "2": "-"}}),
+    "sw_tactile_smd": ("TS-1187A-B-A-B", "C318884", "Basic Part", "SMD-4P", {"pin_roles": {"1": "KEY_A", "2": "KEY_A", "3": "KEY_B", "4": "KEY_B"}}),
+    "jack_ct_3p5mm": ("PJ-327F-5A", "C128989", "Extended Part", "SMD-5P", {"pin_roles": {"1": "SLEEVE", "4": "TIP"}}),
+    "conn_xh_2p": ("XH-2P", "C146125", "Extended Part", "SMD-2.54", {"pin_roles": {"1": "P1", "2": "P2"}}),
+    "conn_xh_3p": ("XH-3P", "C146126", "Extended Part", "SMD-2.54", {"pin_roles": {"1": "A", "2": "B", "3": "GND"}}),
+    "conn_xh_4p": ("XH-4P", "C146127", "Extended Part", "SMD-2.54", {"pin_roles": {"1": "VCC", "2": "GND", "3": "TX", "4": "RX"}}),
+    "led_red_0603": ("KT-0603R", "C2286", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "K"}}),
+    "led_green_0603": ("19-217/GHC", "C72043", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "C"}}),
+    "led_amber_0603": ("19-213/Y2C", "C72038", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "C"}}),
+    "led_white_0603": ("KT-0603W", "C2290", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "K"}}),
+    "res_100_basic": ("100R 0603", "C22775", "Basic Part", "R0603", {"value_ohm": 100}),
+    "res_120_basic": ("120R 0603", "C22787", "Basic Part", "R0603", {"value_ohm": 120}),
+    "res_330_basic": ("330R 0603", "C23138", "Basic Part", "R0603", {"value_ohm": 330}),
+    "res_2k2_basic": ("2.2kR 0603", "C4190", "Basic Part", "R0603", {"value_ohm": 2200}),
+    "res_3k3_basic": ("3.3kR 0603", "C22978", "Basic Part", "R0603", {"value_ohm": 3300}),
+    "res_15k_basic": ("15kR 0603", "C22809", "Basic Part", "R0603", {"value_ohm": 15000}),
+    "res_22k_basic": ("22kR 0603", "C31850", "Basic Part", "R0603", {"value_ohm": 22000}),
+    "res_47k_basic": ("47kR 0603", "C25819", "Basic Part", "R0603", {"value_ohm": 47000}),
+    "res_100k_basic": ("100kR 0603", "C25803", "Basic Part", "R0603", {"value_ohm": 100000}),
+    "cap_1nf_basic": ("1nF 0603", "C1588", "Basic Part", "C0603", {"value_nf": 1}),
+    "cap_22uf_basic": ("22uF 0805", "C45783", "Basic Part", "C0805", {"value_uf": 22}),
+}
+
+for _key, (_name, _lcsc, _class, _package, _extra) in _V2_PARTS.items():
+    CATALOG.setdefault(_key, {
+        "name": _name, "kind": "component", "cost_rmb": 0.2 if _class == "Basic Part" else 2,
+        "voltage": "3.3V", "power_ma": 0, "lcsc_id": _lcsc, "package": _package,
+        "library_class": _class, "jlcpcb_class": _class, "rated_voltage": "datasheet bound",
+        "rated_current_ma": None, "datasheet": None, "selection_status": "exact-offline-library-match",
+        "iq_ua": _extra.get("iq_ua", 0), "v_dropout_mv": _extra.get("v_dropout_mv", 0),
+        "r_theta_ja": _extra.get("r_theta_ja", None), "pin_roles": _extra.get("pin_roles", {}),
+        "requires_ac_pwm": _extra.get("requires_ac_pwm", False), "i2c_addr": _extra.get("i2c_addr"),
+        "spice_model_kind": "passive" if "res_" in _key or "cap_" in _key else "behavioral",
+        **{k: v for k, v in _extra.items() if k not in {"iq_ua", "v_dropout_mv", "r_theta_ja", "pin_roles", "requires_ac_pwm", "i2c_addr"}},
+    })
+
+# Backward-compatible aliases used by early v0.3 fixtures.
+CATALOG["reg_3v3"].update({"jlcpcb_class": CATALOG["reg_3v3"].get("library_class", "Basic Part"), "pin_roles": {"1": "GND", "2": "VOUT", "3": "VIN", "4": "VOUT"}, "v_dropout_mv": 1100, "iq_ua": 5000, "spice_model_kind": "ldo"})

@@ -1,0 +1,28 @@
+{
+  "schema": "wish2care.silent-bug-hunter/v1",
+  "pcb": "designs\\care_node_mini\\pcb\\PCB1.epcb2",
+  "firmware": "firmware\\care_node_mini",
+  "rules": [
+    "SBH-001",
+    "SBH-002",
+    "SBH-003",
+    "SBH-004",
+    "SBH-005",
+    "SBH-006",
+    "SBH-007",
+    "SBH-008",
+    "SBH-009",
+    "SBH-010"
+  ],
+  "violations": [
+    {
+      "code": "SBH-001",
+      "message": "Passive buzzer is driven by DC GPIO without PWM"
+    }
+  ],
+  "status": "fail",
+  "parser": {
+    "pads": 93,
+    "components": 31
+  }
+}

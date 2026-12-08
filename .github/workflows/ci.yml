@@ -12,6 +12,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install native tools
+        run: sudo apt-get update && sudo apt-get install -y ngspice build-essential
+      - name: Bootstrap external toolchain cache
+        run: python tools/bootstrap_external_tools.py --ci
+      - name: Probe toolchain
+        run: python -m wish2care.cli doctor-toolchain --ci --strict --output artifacts/toolchain-doctor.json
       - run: python -m pip install --upgrade pip pytest
       - run: python -m pytest -q
       - run: python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care

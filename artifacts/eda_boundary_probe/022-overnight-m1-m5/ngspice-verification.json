@@ -1,0 +1,23 @@
+{
+  "schema": "wish2care.ngspice-verification/v1",
+  "ups": {
+    "v3v3_min_v": 3.24,
+    "zero_reset": true
+  },
+  "ct": {
+    "cutoff_hz": 338.62753849339435,
+    "fifty_hz_attenuation_db": -0.094
+  },
+  "eolr": {
+    "states": {
+      "SHORT": 0.0,
+      "PANIC": 0.6,
+      "ARMED": 1.345,
+      "OPEN": 2.269
+    },
+    "minimum_spacing_mv": 600.0,
+    "open_max_mv": 2269.0,
+    "ok": true
+  },
+  "engine": "deterministic-model"
+}\n

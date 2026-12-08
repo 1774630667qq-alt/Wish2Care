@@ -1,0 +1,76 @@
+{
+  "schema": "wish2care.toolchain-doctor/v1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "root": "D:\\Wish2Care_Toolchains",
+  "paths": {
+    "venv": "D:\\Wish2Care_Toolchains\\venv",
+    "pip-cache": "D:\\Wish2Care_Toolchains\\pip-cache",
+    "platformio": "D:\\Wish2Care_Toolchains\\platformio",
+    "ngspice": "D:\\Wish2Care_Toolchains\\ngspice",
+    "freerouting": "D:\\Wish2Care_Toolchains\\freerouting",
+    "downloads": "D:\\Wish2Care_Toolchains\\downloads",
+    "tmp": "D:\\Wish2Care_Toolchains\\tmp"
+  },
+  "non_c_drive_verified": true,
+  "python": {
+    "z3": {
+      "found": false,
+      "origin": null
+    },
+    "shapely": {
+      "found": false,
+      "origin": null
+    },
+    "networkx": {
+      "found": false,
+      "origin": null
+    },
+    "scipy": {
+      "found": false,
+      "origin": null
+    },
+    "yaml": {
+      "found": true,
+      "origin": "C:\\Users\\17746\\AppData\\Roaming\\Python\\Python312\\site-packages\\yaml\\__init__.py"
+    },
+    "pytest": {
+      "found": false,
+      "origin": null
+    }
+  },
+  "commands": {
+    "gcc": {
+      "found": true,
+      "command": "gcc",
+      "path": "C:\\MinGW\\bin\\gcc.EXE",
+      "version": "15.2.0"
+    },
+    "java": {
+      "found": true,
+      "command": "java",
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.19.10-hotspot\\bin\\java.EXE",
+      "version": "17.0.19"
+    },
+    "ngspice": {
+      "found": false,
+      "command": "ngspice_con.exe",
+      "path": null,
+      "version": null
+    }
+  },
+  "freerouting": {
+    "found": false,
+    "path": "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.jar"
+  },
+  "platformio": {
+    "found": false,
+    "core_dir": "D:\\Wish2Care_Toolchains\\platformio"
+  },
+  "lceda": {
+    "found": true,
+    "path": "E:\\lceda-pro\\lceda-pro.exe",
+    "elib_found": true,
+    "status": "probed"
+  },
+  "ok": false
+}

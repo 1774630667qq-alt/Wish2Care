@@ -8,9 +8,12 @@ from typing import Any
 from .planner import plan_wish
 from .providers.matrix import run_provider_matrix, run_model_benchmark
 from .synthesizer import synthesize_wish, write_synthesis_artifacts, SynthesisError
-from .firmware_gen import FirmwareGenerationError, generate_from_source
+from .firmware_gen import FirmwareGenerationError, generate_from_source, generate_family
 from .env import load_local_env
 from .nl_parser import compile_wish
+from .toolchain import doctor as doctor_toolchain
+from .audit.engine import audit_project
+from .workbench import build_workbench
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -60,6 +63,8 @@ def main() -> int:
     codegen_parser = sub.add_parser("codegen", help="Generate the offline-first ESP-IDF firmware skeleton")
     codegen_parser.add_argument("input", type=Path)
     codegen_parser.add_argument("--output", "-o", type=Path, default=Path("firmware/care_node_mini"))
+    family_parser = sub.add_parser("codegen-family", help="Generate the CareMesh Pro three-board family")
+    family_parser.add_argument("--output", "-o", type=Path, default=Path("firmware/care_mesh_pro"))
     matrix_parser = sub.add_parser("provider-matrix", help="Run one safe smoke input across configured OpenAI-compatible provider slots")
     matrix_parser.add_argument("--config", type=Path, default=Path("config/provider-matrix.json"))
     matrix_parser.add_argument("--input", type=Path, default=Path("tests/cases/provider_smoke.json"))
@@ -69,6 +74,17 @@ def main() -> int:
     benchmark_parser.add_argument("--normal-input", type=Path, default=Path("tests/cases/provider_benchmark_normal.json"))
     benchmark_parser.add_argument("--high-risk-input", type=Path, default=Path("tests/cases/high_risk_request.json"))
     benchmark_parser.add_argument("--output", "-o", type=Path, required=True)
+    doctor_parser = sub.add_parser("doctor-toolchain", help="Probe external tools without installing anything")
+    doctor_parser.add_argument("--ci", action="store_true")
+    doctor_parser.add_argument("--strict", action="store_true")
+    doctor_parser.add_argument("--output", "-o", type=Path)
+    audit_parser = sub.add_parser("audit-project", help="Run offline cross-domain silent bug audit")
+    audit_parser.add_argument("--pcb", "--eprj3", dest="pcb", type=Path, required=True)
+    audit_parser.add_argument("--firmware", type=Path, required=True)
+    audit_parser.add_argument("--output", "-o", type=Path, required=True)
+    workbench_parser = sub.add_parser("build-workbench", help="Build the offline engineering workbench HTML")
+    workbench_parser.add_argument("--output", "-o", type=Path, required=True)
+    workbench_parser.add_argument("--pcb", type=Path)
     args = parser.parse_args()
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
@@ -99,6 +115,9 @@ def main() -> int:
             return 2
         print(json.dumps(manifest, ensure_ascii=False, indent=2))
         return 0
+    if args.command == "codegen-family":
+        print(json.dumps(generate_family(output=args.output), ensure_ascii=False, indent=2))
+        return 0
     if args.command == "provider-matrix":
         result = run_provider_matrix(args.config, args.input, output_path=args.output)
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -112,6 +131,23 @@ def main() -> int:
         if result["networkEnabled"] is False:
             return 0
         return 0 if result["configuredCount"] > 0 and result["configuredCount"] == result["passedCount"] else 2
+    if args.command == "doctor-toolchain":
+        result = doctor_toolchain(ci=args.ci, strict=args.strict)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result.get("ok") or not args.strict else 2
+    if args.command == "audit-project":
+        report = audit_project(args.pcb, args.firmware)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if not report.get("violations") else 2
+    if args.command == "build-workbench":
+        result = build_workbench(args.output, pcb=args.pcb)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
     return 1
 
 

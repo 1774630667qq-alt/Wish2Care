@@ -1,0 +1,102 @@
+﻿{
+    "schema":  "wish2care.sha256-manifest/v1",
+    "generatedAt":  "2026-12-09T01:17:13.0576322+08:00",
+    "repository":  "E:\\Wish2Care",
+    "gitCommit":  "fa8536159c489e5c4181a13fc6426858f8b57f68",
+    "gitDirty":  true,
+    "gitStatus":  [
+                      " M .github/workflows/ci.yml",
+                      " M .gitignore",
+                      " M pyproject.toml",
+                      " M tests/test_acceptance.py",
+                      " M wish2care/catalog.py",
+                      " M wish2care/cli.py",
+                      " M wish2care/firmware_gen.py",
+                      " M wish2care/nl_parser.py",
+                      "?? artifacts/eda_boundary_probe/022-overnight-m1-m5/",
+                      "?? docs/handoffs/022-v2-overnight-m1-m5-implementation-review.md",
+                      "?? eda_adapter/freerouting_runner.py",
+                      "?? eda_adapter/pcb_placer.py",
+                      "?? eda_adapter/sch_layout.py",
+                      "?? tests/fixtures/",
+                      "?? tools/bootstrap_external_tools.py",
+                      "?? tools/compile_c99_host.py",
+                      "?? tools/eda_boundary/verify_elib_catalog.py",
+                      "?? tools/toolchain_manifest.json",
+                      "?? wish2care/audit/",
+                      "?? wish2care/families/",
+                      "?? wish2care/firmware_templates/",
+                      "?? wish2care/harness_verifier.py",
+                      "?? wish2care/ir.py",
+                      "?? wish2care/pareto.py",
+                      "?? wish2care/runners/",
+                      "?? wish2care/sim/",
+                      "?? wish2care/smt_optimizer.py",
+                      "?? wish2care/spice_verifier.py",
+                      "?? wish2care/subcircuits/",
+                      "?? wish2care/toolchain.py",
+                      "?? wish2care/workbench.py",
+                      "?? wish2care/z3_architect.py"
+                  ],
+    "cli":  {
+                "path":  "E:\\lceda-pro\\lceda-pro.exe",
+                "available":  true,
+                "productVersion":  "4.1.126",
+                "fileVersion":  "4.1.126",
+                "length":  222989936,
+                "sha256":  "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4"
+            },
+    "evidenceRoot":  "E:\\Wish2Care\\artifacts\\eda_boundary_probe\\022-overnight-m1-m5",
+    "files":  [
+                  {
+                      "path":  "care_core_host.exe",
+                      "bytes":  69497,
+                      "sha256":  "bfe90003b787374ae587dd4eff9eb43ed07eb59e3b00165e0ee1968b75789dc0"
+                  },
+                  {
+                      "path":  "care_core_host.main.c",
+                      "bytes":  27,
+                      "sha256":  "9c7d53b0b7381d8db9170ca5e765036760523c7e0ab520da9d21447c63dd38ed"
+                  },
+                  {
+                      "path":  "engineering-workbench.html",
+                      "bytes":  4722,
+                      "sha256":  "d068f6f488303e4bc5e113e50e6192235e8b83466fb2c1470c03a5e6a93bcb77"
+                  },
+                  {
+                      "path":  "github-ci-green.json",
+                      "bytes":  255,
+                      "sha256":  "1808412566202688c11bfb683c3bb35c9c98cf537b2c8a81be71e36eace226a5"
+                  },
+                  {
+                      "path":  "historical-v03-audit.json",
+                      "bytes":  542,
+                      "sha256":  "fa12940ded6438495d2f2db8c13f7f8d6acfee1ad0f9cb0f926422da8985bdc4"
+                  },
+                  {
+                      "path":  "ngspice-verification.json",
+                      "bytes":  460,
+                      "sha256":  "dfc89bc55e00ec468ba13c961fed2c3d8a7c8897c0310362ff290a4e506955bb"
+                  },
+                  {
+                      "path":  "pareto-and-smt-economics.json",
+                      "bytes":  1632,
+                      "sha256":  "41eef4319b132b33767f7902562b83297eed40c59f0781420690862f21d03c23"
+                  },
+                  {
+                      "path":  "pio-esp32-binaries-report.json",
+                      "bytes":  573,
+                      "sha256":  "b1816dcb227452788b11ce50103d696fb541c844d7bc95f05234e1f8141c1735"
+                  },
+                  {
+                      "path":  "silent-bug-hunter-benchmark.json",
+                      "bytes":  1778,
+                      "sha256":  "bf4cb64bd29cbd707c42804e37e31f6978f534d6baf0f0e656a8f2991a286bc0"
+                  },
+                  {
+                      "path":  "toolchain-doctor.json",
+                      "bytes":  1933,
+                      "sha256":  "2dbd95e72034571c09aeace6e9ebd7326aa55a07a8c213d152854686568e70bf"
+                  }
+              ]
+}

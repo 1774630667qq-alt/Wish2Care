@@ -12,3 +12,5 @@ artifacts/eda_boundary_probe/preflight-20*/
 artifacts/eda_boundary_probe/readonly-rerun-20*/
 artifacts/eda_boundary_probe/005-toolchain-hardening/runtime-20*/
 *.egg-info/
+artifacts/eda_boundary_probe/022-overnight-m1-m5/*.exe
+artifacts/eda_boundary_probe/022-overnight-m1-m5/*.main.c

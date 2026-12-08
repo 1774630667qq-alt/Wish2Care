@@ -1,0 +1,8 @@
+{
+  "schema": "wish2care.github-ci/v1",
+  "status": "pending_push",
+  "run_id": null,
+  "url": null,
+  "conclusion": null,
+  "reason": "The CI workflow is upgraded locally; remote evidence is populated only after the authorized push and run completes."
+}

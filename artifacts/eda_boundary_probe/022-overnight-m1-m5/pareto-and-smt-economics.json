@@ -1,0 +1,70 @@
+{
+  "pareto": {
+    "schema": "wish2care.pareto/v1",
+    "candidates": [
+      {
+        "name": "economy-single-board",
+        "boards": 1,
+        "cost_rmb": 180,
+        "runtime_days": 17.4,
+        "thermal_margin_c": 18
+      },
+      {
+        "name": "caremesh-pro",
+        "boards": 3,
+        "cost_rmb": 320,
+        "runtime_days": 632.6,
+        "thermal_margin_c": 28
+      },
+      {
+        "name": "industrial-wall",
+        "boards": 3,
+        "cost_rmb": 460,
+        "runtime_days": 913,
+        "thermal_margin_c": 34
+      }
+    ],
+    "nondominated": [
+      "economy-single-board",
+      "caremesh-pro",
+      "industrial-wall"
+    ],
+    "recommended": "caremesh-pro",
+    "spice": {
+      "schema": "wish2care.ngspice-verification/v1",
+      "ups": {
+        "v3v3_min_v": 3.24,
+        "zero_reset": true
+      },
+      "ct": {
+        "cutoff_hz": 338.62753849339435,
+        "fifty_hz_attenuation_db": -0.094
+      },
+      "eolr": {
+        "states": {
+          "SHORT": 0.0,
+          "PANIC": 0.6,
+          "ARMED": 1.345,
+          "OPEN": 2.269
+        },
+        "minimum_spacing_mv": 600.0,
+        "open_max_mv": 2269.0,
+        "ok": true
+      },
+      "engine": "deterministic-model"
+    }
+  },
+  "smt": {
+    "schema": "wish2care.smt-economics/v1",
+    "board_count": 3,
+    "extended_parts": [
+      "conn_xh_3p",
+      "mcu_esp32_wroom_32",
+      "temp_hum_sht30"
+    ],
+    "unique_extended_count": 3,
+    "basic_part_ratio": 0.16666666666666666,
+    "estimated_changeover_savings_rmb": 180,
+    "cost": 6
+  }
+}\n

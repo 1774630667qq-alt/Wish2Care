@@ -7,6 +7,8 @@ import re
 from typing import Any
 
 from .synthesizer import SynthesisError, SynthesizedDesign, synthesize_wish
+from .families.care_mesh_pro import build_care_mesh_pro
+from .ir import FamilyDesignIR
 
 
 class FirmwareGenerationError(ValueError):
@@ -276,4 +278,28 @@ def _design_from_source(source: Any) -> SynthesizedDesign:
 
 def generate_from_source(source: Any, output: Path) -> dict[str, Any]:
     return generate_firmware(_design_from_source(source), output)
+
+
+def generate_family(family: FamilyDesignIR | None = None, output: Path = Path("firmware/care_mesh_pro")) -> dict[str, Any]:
+    """Generate three host-buildable family manifests without hand-coded pins."""
+    family = family or build_care_mesh_pro()
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    boards = []
+    for board in family.boards:
+        name = board.name.lower().replace("-", "_")
+        board_dir = output / name
+        board_dir.mkdir(parents=True, exist_ok=True)
+        manifest = {"board": board.name, "width_mm": board.width_mm, "height_mm": board.height_mm, "components": [item.__dict__ for item in board.components], "test_points": [item.__dict__ for item in board.test_points]}
+        (board_dir / "board.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (board_dir / "main.c").write_text("int main(void){return 0;}\n", encoding="utf-8")
+        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "flash_bytes": 0, "ram_bytes": 0})
+    envs = []
+    for board in family.boards:
+        env_name = board.name.lower().replace("-", "_")
+        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_src_filter = +<${{sysenv.PIOENV}}>")
+    (output / "platformio.ini").write_text("[platformio]\ndefault_envs = " + ",".join(board.name.lower().replace("-", "_") for board in family.boards) + "\n\n" + "\n\n".join(envs) + "\n", encoding="utf-8")
+    root_manifest = {"schema": "wish2care.family-firmware/v2", "family": family.name, "boards": boards, "ir": family.to_dict()}
+    (output / "generation.json").write_text(json.dumps(root_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return root_manifest
 
