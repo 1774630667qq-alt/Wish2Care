@@ -5,6 +5,7 @@ __pycache__/
 .env
 .env.*
 artifacts/generated/
+artifacts/model_runs.jsonl
 # Timestamped local EasyEDA probe output is reproducible evidence, but is not
 # source-controlled unless copied into a named baseline directory.
 artifacts/eda_boundary_probe/preflight-20*/

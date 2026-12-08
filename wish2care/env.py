@@ -20,8 +20,9 @@ def _parse_line(line: str) -> tuple[str, str] | None:
 
 
 def load_local_env(root: str | Path | None = None) -> list[str]:
-    """Load ignored local files without overriding process environment values."""
+    """Load ignored local files while preserving values supplied by the process."""
     base = Path(root or Path.cwd()).resolve()
+    process_keys = set(os.environ)
     loaded: list[str] = []
     for name in (".env", ".env.local"):
         path = base / name
@@ -34,7 +35,7 @@ def load_local_env(root: str | Path | None = None) -> list[str]:
             if item is None:
                 continue
             key, value = item
-            if key not in os.environ:
+            if key not in process_keys:
                 os.environ[key] = value
         loaded.append(str(path))
     return loaded

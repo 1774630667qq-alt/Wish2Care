@@ -33,6 +33,27 @@ _CAPABILITY_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 _CAMERA_TERMS = ("摄像头", "摄像机", "监控", "录像", "视频")
 
+_LLM_SCHEMA_PROMPT = """
+将原始中文照护愿望转换为一个标准 Wish DSL JSON 对象。只返回 JSON，不要 Markdown，不要解释，不要执行动作。
+严格遵守以下结构和类型：
+{
+  "project": "care_node_mini",
+  "goal": "原始中文愿望字符串",
+  "constraints": {
+    "camera": false,
+    "offline_mode": true,
+    "power": "usb_c_5v",
+    "logic_voltage": "3.3V",
+    "budget_rmb": 800
+  },
+  "capabilities": [],
+  "locked": {"board_outline": "60x40mm", "logic_voltage": "3.3V"}
+}
+constraints 和 locked 必须是 JSON 对象，capabilities 必须是字符串数组。capabilities 只能使用这些英文枚举 ID：
+合法能力：detect_presence、detect_temperature、detect_humidity、detect_water_leak、detect_door、emergency_button、local_alarm、night_light。
+高危能力：gas_valve、mains_switch、door_lock、medical_dosing。必须保留高危能力，让确定性 Guard 阻断它们。摄像头请求必须写入 constraints.camera=true。预算写入 constraints.budget_rmb。
+""".strip()
+
 
 def _budget(text: str) -> int:
     match = re.search(r"(?:预算|不超过|不高于|最多)\s*(\d+(?:\.\d+)?)\s*(?:元|人民币|rmb)?", text, re.IGNORECASE)
@@ -96,8 +117,7 @@ def compile_wish(text: str, *, mode: str = "offline", provider: Any | None = Non
         provider = provider or OpenAICompatibleProvider(role="requirement_agent")
         response = provider.complete(ProviderRequest(
             role="requirement_agent",
-            task=("将中文照护愿望转换为标准 Wish DSL JSON。只返回 JSON 对象，保留所有安全相关请求，" 
-                  "不要执行动作，不要绕过确定性 Guard。字段必须包含 project、goal、constraints、capabilities、locked。"),
+            task=_LLM_SCHEMA_PROMPT,
             input={"text": text},
         ))
         wish = _response_json(response.output)

@@ -49,7 +49,7 @@ class RunRecorder:
     """Append JSONL run metadata to a caller-selected local evidence path."""
 
     def __init__(self, path: str | Path | None = None):
-        self.path = Path(path or os.getenv("WISH2CARE_RUN_LOG", "artifacts/model_runs.jsonl"))
+        self.path = Path(path or os.getenv("WISH2CARE_RUN_LOG", "artifacts/generated/model_runs.jsonl"))
 
     def append(self, record: dict[str, Any]) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)

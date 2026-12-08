@@ -102,11 +102,16 @@ def main() -> int:
     if args.command == "provider-matrix":
         result = run_provider_matrix(args.config, args.input, output_path=args.output)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0 if all(item["status"] in {"disabled", "pass"} for item in result["results"]) else 2
+        if not result["network_enabled"]:
+            return 0
+        configured = [item for item in result["results"] if item["status"] != "unconfigured"]
+        return 0 if configured and all(item["status"] == "pass" for item in configured) else 2
     if args.command == "benchmark-models":
         result = run_model_benchmark(args.config, args.normal_input, args.high_risk_input, output_dir=args.output)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0 if result["networkEnabled"] is False or all(item["status"] == "pass" for item in result["results"]) else 2
+        if result["networkEnabled"] is False:
+            return 0
+        return 0 if result["configuredCount"] > 0 and result["configuredCount"] == result["passedCount"] else 2
     return 1
 
 

@@ -44,12 +44,16 @@ def _outline(value: Any) -> tuple[float, float] | None:
 
 def normalize_wish(raw: dict[str, Any]) -> dict[str, Any]:
     """Normalize user/LLM output without silently inventing requirements."""
+    if not isinstance(raw, dict):
+        raise ValueError("Wish DSL must be a JSON object")
     wish = dict(raw)
     wish.setdefault("project", "care_node_mini")
     wish.setdefault("goal", "privacy-first home care node")
     wish.setdefault("constraints", {})
     wish.setdefault("capabilities", [])
     wish.setdefault("locked", {})
+    if not isinstance(wish["constraints"], dict) or not isinstance(wish["locked"], dict):
+        raise ValueError("constraints and locked must be JSON objects")
     if not isinstance(wish["capabilities"], list):
         raise ValueError("capabilities must be a list")
     return wish

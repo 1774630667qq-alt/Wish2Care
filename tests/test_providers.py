@@ -32,17 +32,13 @@ class ProviderTests(unittest.TestCase):
             self.assertIn("<redacted>", text)
 
     def test_provider_matrix_is_disabled_without_network(self):
-        old = os.environ.pop("WISH2CARE_ENABLE_NETWORK_MODE", None)
-        try:
+        with patch.dict(os.environ, {"WISH2CARE_ENABLE_NETWORK_MODE": "0"}, clear=False):
             result = run_provider_matrix(ROOT / "config/provider-matrix.json", ROOT / "tests/cases/provider_smoke.json")
-        finally:
-            if old is not None:
-                os.environ["WISH2CARE_ENABLE_NETWORK_MODE"] = old
         self.assertGreaterEqual(result["provider_count"], 10)
         self.assertTrue(all(item["status"] == "disabled" for item in result["results"]))
 
     def test_benchmark_runs_both_guard_cases_offline(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"WISH2CARE_ENABLE_NETWORK_MODE": "0"}, clear=False):
             result = run_model_benchmark(
                 ROOT / "config/provider-matrix.json",
                 ROOT / "tests/cases/provider_benchmark_normal.json",
@@ -54,6 +50,20 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(item["status"], "disabled")
             self.assertEqual(item["cases"][0]["status"], "disabled")
             self.assertEqual(item["cases"][1]["status"], "guard_blocked")
+
+    def test_benchmark_marks_unconfigured_slots_without_faking_success(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {
+            "WISH2CARE_ENABLE_NETWORK_MODE": "1",
+        }, clear=True):
+            result = run_model_benchmark(
+                ROOT / "config/provider-matrix.json",
+                ROOT / "tests/cases/provider_benchmark_normal.json",
+                ROOT / "tests/cases/high_risk_request.json",
+                output_dir=Path(directory),
+            )
+        self.assertEqual(result["configuredCount"], 0)
+        self.assertEqual(result["passedCount"], 0)
+        self.assertTrue(all(item["status"] == "unconfigured" for item in result["results"]))
 
     def test_benchmark_uses_gateway_fallback_without_leaking_endpoint(self):
         class FakeResponse:

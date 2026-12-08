@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from wish2care.nl_parser import compile_offline, compile_wish
+from wish2care.planner import normalize_wish
 from wish2care.providers.base import ProviderResponse
 
 
@@ -54,6 +55,10 @@ class NaturalLanguageParserTests(unittest.TestCase):
         wish = compile_offline("关闭燃气阀，不要摄像头")
         self.assertIn("gas_valve", wish["capabilities"])
         self.assertFalse(wish["constraints"]["camera"])
+
+    def test_normalize_wish_rejects_non_object_schema_fields(self):
+        with self.assertRaisesRegex(ValueError, "constraints and locked must be JSON objects"):
+            normalize_wish({"constraints": ["不要摄像头"], "locked": {}})
 
 
 if __name__ == "__main__":
