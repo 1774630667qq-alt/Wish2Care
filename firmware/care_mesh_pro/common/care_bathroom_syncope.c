@@ -16,8 +16,10 @@ void care_bathroom_step(care_bathroom_input_t input, care_bathroom_output_t *out
     previous_dewpoint = dewpoint;
     output->mmwave_power_gate = input.occupied || input.door_open;
     output->shower_suppressed = input.water && input.occupied && (input.humidity_pct > 75.0f || rise > 0.4f);
-    if (input.occupied) still_since = 0U;
-    if (!input.occupied && still_since == 0U) still_since = input.now_ms;
-    const bool dry_floor_fall = !input.water && !input.door_open && still_since != 0U && input.now_ms - still_since > 30000U;
-    output->syncope_alarm = dry_floor_fall && !output->shower_suppressed;
+    if (input.door_open) still_since = 0U;
+    if (!input.door_open && still_since == 0U) still_since = input.now_ms;
+    const unsigned still_ms = still_since == 0U ? 0U : input.now_ms - still_since;
+    const bool static_timeout = !input.door_open && still_since != 0U && still_ms > 30000U;
+    const bool long_shower_timeout = output->shower_suppressed && still_ms > 1500000U;
+    output->syncope_alarm = static_timeout && (!output->shower_suppressed || long_shower_timeout);
 }

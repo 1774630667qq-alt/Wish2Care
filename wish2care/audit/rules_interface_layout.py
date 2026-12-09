@@ -17,7 +17,13 @@ def check_interface_layout(board: dict[str, Any], firmware: dict[str, Any]) -> l
         if len(points) < 3:
             continue
         keepout = Polygon(points)
-        if any(keepout.intersects(Polygon(poly.get("points", []))) for poly in board.get("polygons", []) if len(poly.get("points", [])) >= 3):
+        polygons = [poly.get("points", []) for poly in board.get("polygons", []) if len(poly.get("points", [])) >= 3]
+        for component in board.get("components", []):
+            if str(component.get("catalog_id", "")).startswith("mcu_esp32_wroom"):
+                continue
+            if len(component.get("courtyard", [])) >= 3:
+                polygons.append(component["courtyard"])
+        if any(keepout.intersects(Polygon(points)) for points in polygons if len(points) >= 3):
             violations.append({"code": "SBH-010", "message": "Antenna keepout intersects parsed board geometry"})
             break
     return violations

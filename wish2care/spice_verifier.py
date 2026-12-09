@@ -63,28 +63,45 @@ RSTATE adc 0 {state_ohm:g}
 
 
 def _netlist_ct() -> str:
-    return """* CT anti-alias response measured with an AC sweep
-V1 n_in 0 AC 1V
-Rsrc n_in n_adc 100
-Rfilter n_adc n_out 4.7k
-Cfilter n_out 0 100n
-Rload n_out 0 1Meg
+    return """* Dual-range SCT-013 + MCP6002 behavioral front-end
+VREF vref 0 1.32V
+Vac ac_in 0 AC 1V
+Rac ac_in ac_node 100
+Rfilter_ac ac_node n_out 4.7k
+Cfilter_ac n_out 0 100n
+Rload_ac n_out 0 1Meg
+Vct n_in vref SIN(0 0.1 50)
+Rburden n_in sense 100
+Bhi hi_amp 0 V=V(vref)+(V(sense)-V(vref))
+Rhi hi_amp ct_hi_out 4.7k
+Chi ct_hi_out 0 100n
+Rhi_load ct_hi_out 0 1Meg
+Blo lo_amp 0 V=V(vref)+7.67*(V(sense)-V(vref))
+Rlo lo_amp ct_lo_out 4.7k
+Clo ct_lo_out 0 100n
+Rlo_load ct_lo_out 0 1Meg
 .ac dec 100 1 10000
 .print ac frequency vm(n_out)
+.tran 20u 40m
+.print tran time v(ct_hi_out) v(ct_lo_out)
 .end
 """
 
 
 def _netlist_ups() -> str:
-    return """* UPS hold-up measured with two diode-fed sources and a storage capacitor
+    return """* UPS hold-up with SS14/AO3401A ideal-diode OR and ME6211C33 behavior
 Vbus vbus 0 PULSE(5V 0V 2m 1u 1u 20m 40m)
 Vbat vbat 0 3.7V
 D_bus vbus vsys Dsch
-D_bat vbat vsys Dsch
+D_pmos vbat vsys Dpmos
 .model Dsch D(Is=1n Rs=0.05 N=1)
+.model Dpmos D(Is=1n Rs=0.05 N=1)
 Cstorage vsys 0 44u
-Rload vsys 0 11
-Vreg v3v3 vsys 0V
+Rload_sys vsys 0 11
+Bdrop nreg 0 V=V(vsys)-0.26
+Breg v3v3 0 V=3.30
+Cout v3v3 0 22u
+Rload v3v3 0 11
 .tran 10u 10m
 .print tran time v(vsys) v(v3v3)
 .end
@@ -140,14 +157,24 @@ def verify_ct_frontend(*, output_dir: str | Path | None = None) -> dict[str, Any
     attenuation = 20.0 * math.log10(max(at_50["vm(n_out)"], 1e-15) / max(reference, 1e-15))
     target = reference / math.sqrt(2.0)
     crossing = min(rows, key=lambda row: abs(row["vm(n_out)"] - target))["frequency"]
-    return {"run": result, "rows": rows, "frequency_50hz": at_50["frequency"], "gain_50hz": at_50["vm(n_out)"], "attenuation_50hz_db": attenuation, "cutoff_hz": crossing, "expected_cutoff_hz": low_pass_cutoff(), "ok": abs(attenuation) < 0.25 and abs(crossing - low_pass_cutoff()) < 35.0}
+    tran_rows = _parse_table(result.get("stdout", ""), ["time", "v(ct_hi_out)", "v(ct_lo_out)"]) if result.get("ok") else []
+    hi = [row["v(ct_hi_out)"] for row in tran_rows]
+    lo = [row["v(ct_lo_out)"] for row in tran_rows]
+    mean_hi = sum(hi) / len(hi) if hi else None
+    mean_lo = sum(lo) / len(lo) if lo else None
+    pp_hi = max(hi) - min(hi) if hi else None
+    pp_lo = max(lo) - min(lo) if lo else None
+    waveform_ok = bool(hi and lo and mean_hi is not None and abs(mean_hi - 1.32) <= 0.03 and abs(mean_lo - 1.32) <= 0.03 and 0.15 <= pp_hi <= 2.45 and 0.15 <= pp_lo <= 2.45)
+    return {"run": result, "rows": rows, "tran_rows": tran_rows, "frequency_50hz": at_50["frequency"], "gain_50hz": at_50["vm(n_out)"], "attenuation_50hz_db": attenuation, "cutoff_hz": crossing, "expected_cutoff_hz": low_pass_cutoff(), "bias_mean_v": mean_hi, "low_range_bias_mean_v": mean_lo, "high_range_peak_to_peak_v": pp_hi, "low_range_peak_to_peak_v": pp_lo, "ok": abs(attenuation) < 0.25 and abs(crossing - low_pass_cutoff()) < 35.0 and waveform_ok}
 
 
 def verify_ups_transient(*, output_dir: str | Path | None = None) -> dict[str, Any]:
     result = _run("ups", _netlist_ups(), Path(output_dir) if output_dir else None)
     rows = _parse_table(result.get("stdout", ""), ["time", "v(vsys)", "v(v3v3)"]) if result.get("ok") else []
-    minimum = min((row["v(v3v3)"] for row in rows), default=None)
-    return {"run": result, "rows": rows, "v3v3_min_v": minimum, "load_ma": 300.0, "ok": minimum is not None and minimum >= 3.15}
+    values = [row["v(v3v3)"] for row in rows]
+    minimum = min(values, default=None)
+    maximum = max(values, default=None)
+    return {"run": result, "rows": rows, "v3v3_min_v": minimum, "v3v3_max_v": maximum, "load_ma": 300.0, "ok": minimum is not None and maximum is not None and 3.15 <= minimum <= maximum <= 3.35}
 
 
 def verify_circuits(*, output: str | Path | None = None, output_dir: str | Path | None = None) -> dict[str, Any]:

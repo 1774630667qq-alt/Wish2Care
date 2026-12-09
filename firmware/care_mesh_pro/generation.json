@@ -8,24 +8,26 @@
       "source": "carecore_hub_main.cpp",
       "hal": "hal_esp32.c",
       "pin_map": {
-        "CT_HI_ADC": 39,
-        "CT_LO_ADC": 36,
-        "EOLR_ADC": 35,
-        "WATER_ADC": 34,
-        "ALS_ADC": 33,
-        "VBUS_SENSE": 32,
-        "DOOR_CONTACT": 25,
-        "MMWAVE_RX": 18,
-        "I2C_SDA": 17,
-        "I2C_SCL": 16,
-        "BUZZER_PWM": 14,
-        "NIGHT_LIGHT_PWM": 13,
-        "RS485_RX": 3,
-        "RS485_TX": 1
+        "CT_HI_ADC": 32,
+        "CT_LO_ADC": 33,
+        "EOLR1_ADC": 34,
+        "EOLR2_ADC": 35,
+        "VBUS_SENSE_ADC": 36,
+        "BAT_ADC": 39,
+        "BAT_ADC_EN": 4,
+        "I2C_SDA": 13,
+        "I2C_SCL": 14,
+        "BUZZER_PWM": 16,
+        "NIGHT_LIGHT_PWM": 17,
+        "RS485_TX": 18,
+        "RS485_RX": 19,
+        "RS485_DE": 21,
+        "STATUS_LED_G": 22,
+        "STATUS_LED_R": 23,
+        "LOCAL_ACK_BTN": 25
       },
-      "flash_bytes": 261360,
-      "ram_bytes": 0,
-      "elf_bytes": 5768136
+      "flash_bytes": 0,
+      "ram_bytes": 0
     },
     {
       "name": "CareSentinel-Wet",
@@ -33,13 +35,19 @@
       "source": "caresentinel_wet_main.cpp",
       "hal": "hal_esp32.c",
       "pin_map": {
-        "WATER_ADC": 35,
-        "DOOR_CONTACT": 13,
-        "MMWAVE_PWR_GATE": 29
+        "WATER_ADC": 32,
+        "BAT_ADC": 33,
+        "DOOR_CONTACT": 4,
+        "MMWAVE_PWR_GATE": 13,
+        "MMWAVE_OUT": 14,
+        "I2C_SDA": 16,
+        "I2C_SCL": 17,
+        "BAT_ADC_EN": 18,
+        "STATUS_LED_G": 19,
+        "TEST_BTN": 21
       },
-      "flash_bytes": 261392,
-      "ram_bytes": 0,
-      "elf_bytes": 5768664
+      "flash_bytes": 0,
+      "ram_bytes": 0
     },
     {
       "name": "CarePager-Mate",
@@ -47,14 +55,22 @@
       "source": "carepager_mate_main.cpp",
       "hal": "hal_esp32.c",
       "pin_map": {
-        "BUZZER_PWM": 20,
-        "VIB_DRIVE": 37,
-        "RS485_TX": 3,
-        "RS485_DE": 22
+        "VBUS_SENSE_ADC": 32,
+        "BAT_ADC": 33,
+        "BUZZER_PWM": 4,
+        "VIB_DRIVE": 13,
+        "RS485_TX": 14,
+        "RS485_RX": 16,
+        "RS485_DE": 17,
+        "ACK_BTN": 18,
+        "LED_R": 19,
+        "LED_G": 21,
+        "LED_A": 22,
+        "LED_W": 23,
+        "BAT_ADC_EN": 25
       },
-      "flash_bytes": 263360,
-      "ram_bytes": 0,
-      "elf_bytes": 5785192
+      "flash_bytes": 0,
+      "ram_bytes": 0
     }
   ],
   "ir": {
@@ -66,261 +82,9 @@
         "height_mm": 60.0,
         "components": [
           {
-            "ref": "H1",
+            "ref": "J1",
             "catalog_id": "usb_c_16p",
-            "x_mm": 10.0,
-            "y_mm": 14.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H2",
-            "catalog_id": "pptc_500ma_0805",
-            "x_mm": 17.0,
-            "y_mm": 25.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H3",
-            "catalog_id": "esd_srv05_4",
-            "x_mm": 24.0,
-            "y_mm": 36.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H4",
-            "catalog_id": "charger_tp4056",
-            "x_mm": 31.0,
-            "y_mm": 47.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H5",
-            "catalog_id": "conn_xh_2p",
-            "x_mm": 38.0,
-            "y_mm": 4.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H6",
-            "catalog_id": "diode_ss14",
-            "x_mm": 45.0,
-            "y_mm": 15.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H7",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 52.0,
-            "y_mm": 26.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H8",
-            "catalog_id": "ldo_me6211_3v3",
-            "x_mm": 59.0,
-            "y_mm": 37.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H9",
-            "catalog_id": "mcu_esp32_wroom_32u",
-            "x_mm": 66.0,
-            "y_mm": 48.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H10",
-            "catalog_id": "jack_ct_3p5mm",
-            "x_mm": 73.0,
+            "x_mm": 5.0,
             "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -328,475 +92,559 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -4.6,
+                -3.8
               ],
               [
-                1,
-                -1
+                4.6,
+                -3.8
               ],
               [
-                1,
-                1
+                4.6,
+                3.8
               ],
               [
-                -1,
-                1
+                -4.6,
+                3.8
               ]
             ]
           },
           {
-            "ref": "H11",
-            "catalog_id": "opamp_mcp6002",
-            "x_mm": 80.0,
-            "y_mm": 16.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H12",
-            "catalog_id": "rs485_sp3485",
-            "x_mm": 8.0,
-            "y_mm": 27.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H13",
-            "catalog_id": "conn_xh_3p",
-            "x_mm": 15.0,
-            "y_mm": 38.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H14",
-            "catalog_id": "conn_xh_4p",
-            "x_mm": 22.0,
-            "y_mm": 49.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H15",
-            "catalog_id": "buzzer_2k7_smd",
-            "x_mm": 29.0,
-            "y_mm": 6.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H16",
-            "catalog_id": "sw_tactile_smd",
-            "x_mm": 36.0,
-            "y_mm": 17.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H17",
-            "catalog_id": "mmwave_presence",
-            "x_mm": 43.0,
-            "y_mm": 28.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H18",
-            "catalog_id": "water_leak",
-            "x_mm": 50.0,
-            "y_mm": 39.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H19",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 57.0,
-            "y_mm": 50.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H20",
-            "catalog_id": "res_4k7_basic",
-            "x_mm": 64.0,
-            "y_mm": 7.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H21",
-            "catalog_id": "res_1k_basic",
-            "x_mm": 71.0,
-            "y_mm": 18.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H22",
-            "catalog_id": "res_2k2_basic",
-            "x_mm": 78.0,
-            "y_mm": 29.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H23",
-            "catalog_id": "res_3k3_basic",
-            "x_mm": 6.0,
-            "y_mm": 40.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H24",
-            "catalog_id": "res_22k_basic",
-            "x_mm": 13.0,
-            "y_mm": 51.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H25",
-            "catalog_id": "res_100_basic",
+            "ref": "F1",
+            "catalog_id": "pptc_500ma_0805",
             "x_mm": 20.0,
-            "y_mm": 8.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "H26",
-            "catalog_id": "res_120_basic",
-            "x_mm": 27.0,
-            "y_mm": 19.0,
+            "ref": "D1",
+            "catalog_id": "tvs_5v_smaj",
+            "x_mm": 35.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -2.7,
+                -1.45
               ],
               [
-                1,
-                -1
+                2.7,
+                -1.45
               ],
               [
-                1,
-                1
+                2.7,
+                1.45
               ],
               [
-                -1,
-                1
+                -2.7,
+                1.45
               ]
             ]
           },
           {
-            "ref": "H27",
-            "catalog_id": "res_330_basic",
-            "x_mm": 34.0,
+            "ref": "U1",
+            "catalog_id": "charger_tp4056",
+            "x_mm": 50.0,
+            "y_mm": 5.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                3.1
+              ],
+              [
+                -2.6,
+                3.1
+              ]
+            ]
+          },
+          {
+            "ref": "Q1",
+            "catalog_id": "pmos_ao3401a",
+            "x_mm": 65.0,
+            "y_mm": 5.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "D2",
+            "catalog_id": "diode_ss14",
+            "x_mm": 5.0,
+            "y_mm": 11.25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.7,
+                -1.45
+              ],
+              [
+                2.7,
+                -1.45
+              ],
+              [
+                2.7,
+                1.45
+              ],
+              [
+                -2.7,
+                1.45
+              ]
+            ]
+          },
+          {
+            "ref": "U2",
+            "catalog_id": "ldo_me6211_3v3",
+            "x_mm": 20.0,
+            "y_mm": 11.25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "U3",
+            "catalog_id": "mcu_esp32_wroom_32u",
+            "x_mm": 35.0,
+            "y_mm": 11.25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -9.0,
+                -12.75
+              ],
+              [
+                9.0,
+                -12.75
+              ],
+              [
+                9.0,
+                12.75
+              ],
+              [
+                -9.0,
+                12.75
+              ]
+            ]
+          },
+          {
+            "ref": "J2",
+            "catalog_id": "jack_ct_3p5mm",
+            "x_mm": 50.0,
+            "y_mm": 11.25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -6.0,
+                -3.25
+              ],
+              [
+                6.0,
+                -3.25
+              ],
+              [
+                6.0,
+                3.25
+              ],
+              [
+                -6.0,
+                3.25
+              ]
+            ]
+          },
+          {
+            "ref": "U4",
+            "catalog_id": "opamp_mcp6002",
+            "x_mm": 65.0,
+            "y_mm": 11.25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                3.1
+              ],
+              [
+                -2.6,
+                3.1
+              ]
+            ]
+          },
+          {
+            "ref": "U5",
+            "catalog_id": "rs485_sp3485",
+            "x_mm": 5.0,
+            "y_mm": 17.5,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                3.1
+              ],
+              [
+                -2.6,
+                3.1
+              ]
+            ]
+          },
+          {
+            "ref": "J3",
+            "catalog_id": "conn_xh_3p",
+            "x_mm": 20.0,
+            "y_mm": 17.5,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                2.9
+              ],
+              [
+                -6.25,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "J4",
+            "catalog_id": "conn_xh_4p",
+            "x_mm": 35.0,
+            "y_mm": 17.5,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                2.9
+              ],
+              [
+                -6.25,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "BZ1",
+            "catalog_id": "buzzer_2k7_smd",
+            "x_mm": 50.0,
+            "y_mm": 17.5,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                4.8
+              ],
+              [
+                -4.8,
+                4.8
+              ]
+            ]
+          },
+          {
+            "ref": "SW1",
+            "catalog_id": "sw_tactile_smd",
+            "x_mm": 65.0,
+            "y_mm": 17.5,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -3.0,
+                -3.0
+              ],
+              [
+                3.0,
+                -3.0
+              ],
+              [
+                3.0,
+                3.0
+              ],
+              [
+                -3.0,
+                3.0
+              ]
+            ]
+          },
+          {
+            "ref": "Q2",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 5.0,
+            "y_mm": 23.75,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "LED1",
+            "catalog_id": "led_green_0603",
+            "x_mm": 20.0,
+            "y_mm": 23.75,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "LED2",
+            "catalog_id": "led_red_0603",
+            "x_mm": 35.0,
+            "y_mm": 23.75,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R1",
+            "catalog_id": "res_15k_basic",
+            "x_mm": 50.0,
+            "y_mm": 23.75,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R2",
+            "catalog_id": "res_10k_basic",
+            "x_mm": 65.0,
+            "y_mm": 23.75,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R3",
+            "catalog_id": "res_22k_basic",
+            "x_mm": 5.0,
             "y_mm": 30.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -804,546 +652,421 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "H28",
+            "ref": "R4",
+            "catalog_id": "res_4k7_basic",
+            "x_mm": 20.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R5",
+            "catalog_id": "res_100_basic",
+            "x_mm": 35.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R6",
+            "catalog_id": "res_120_basic",
+            "x_mm": 50.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R7",
+            "catalog_id": "res_330_basic",
+            "x_mm": 65.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "C1",
             "catalog_id": "cap_100nf_basic",
-            "x_mm": 41.0,
-            "y_mm": 41.0,
+            "x_mm": 5.0,
+            "y_mm": 36.25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "H29",
+            "ref": "C2",
             "catalog_id": "cap_22uf_basic",
-            "x_mm": 48.0,
-            "y_mm": 52.0,
+            "x_mm": 20.0,
+            "y_mm": 36.25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.2,
+                -0.8
               ],
               [
-                1,
-                -1
+                1.2,
+                -0.8
               ],
               [
-                1,
-                1
+                1.2,
+                0.8
               ],
               [
-                -1,
-                1
+                -1.2,
+                0.8
               ]
             ]
           },
           {
-            "ref": "H30",
-            "catalog_id": "led_red_0603",
-            "x_mm": 55.0,
-            "y_mm": 9.0,
+            "ref": "R8",
+            "catalog_id": "res_2k2_basic",
+            "x_mm": 35.0,
+            "y_mm": 36.25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "H31",
-            "catalog_id": "led_green_0603",
-            "x_mm": 62.0,
-            "y_mm": 20.0,
+            "ref": "R9",
+            "catalog_id": "res_3k3_basic",
+            "x_mm": 50.0,
+            "y_mm": 36.25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "H32",
-            "catalog_id": "led_amber_0603",
-            "x_mm": 69.0,
-            "y_mm": 31.0,
+            "ref": "R10",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 65.0,
+            "y_mm": 36.25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H33",
-            "catalog_id": "led_white_0603",
-            "x_mm": 76.0,
-            "y_mm": 42.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H34",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 4.0,
-            "y_mm": 53.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H35",
-            "catalog_id": "diode_1n4148w",
-            "x_mm": 11.0,
-            "y_mm": 10.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H36",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 18.0,
-            "y_mm": 21.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H37",
-            "catalog_id": "opamp_mcp6002",
-            "x_mm": 25.0,
-            "y_mm": 32.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H38",
-            "catalog_id": "rs485_sp3485",
-            "x_mm": 32.0,
-            "y_mm": 43.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H39",
-            "catalog_id": "charger_tp4056",
-            "x_mm": 39.0,
-            "y_mm": 54.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H40",
-            "catalog_id": "diode_ss14",
-            "x_mm": 46.0,
-            "y_mm": 11.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "H41",
-            "catalog_id": "ldo_xc6206_3v3",
-            "x_mm": 53.0,
-            "y_mm": 22.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           }
         ],
         "nets": [
           {
-            "name": "3V3",
-            "pins": [
-              "H1.A4",
-              "H3.5",
-              "H4.4",
-              "H5.2",
-              "H6.2",
-              "H7.2",
-              "H8.1",
-              "H9.2",
-              "H10.4",
-              "H11.8",
-              "H12.8",
-              "H13.1",
-              "H14.1",
-              "H15.2",
-              "H16.2",
-              "H17.2",
-              "H18.2",
-              "H19.2",
-              "H20.2",
-              "H21.2",
-              "H22.2",
-              "H23.2",
-              "H24.2",
-              "H25.2",
-              "H26.2",
-              "H27.2",
-              "H28.2",
-              "H29.2",
-              "H30.2",
-              "H31.2",
-              "H32.2",
-              "H33.2",
-              "H34.2",
-              "H35.2",
-              "H36.2",
-              "H37.8",
-              "H38.8",
-              "H39.4",
-              "H40.2",
-              "H41.3"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "AUX_SIG",
-            "pins": [
-              "H4.1",
-              "H8.3",
-              "H12.1",
-              "H16.3",
-              "H36.3"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "EOLR_ADC",
-            "pins": [
-              "H3.1",
-              "H7.3",
-              "H11.1",
-              "H39.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
             "name": "GND",
             "pins": [
-              "H1.A1",
-              "H2.1",
-              "H3.2",
-              "H4.3",
-              "H5.1",
-              "H6.1",
-              "H7.1",
-              "H8.2",
-              "H9.1",
-              "H10.1",
-              "H11.4",
-              "H12.5",
-              "H13.3",
-              "H14.2",
-              "H15.1",
-              "H16.1",
-              "H17.1",
-              "H18.1",
-              "H19.1",
-              "H20.1",
-              "H21.1",
-              "H22.1",
-              "H23.1",
-              "H24.1",
-              "H25.1",
-              "H26.1",
-              "H27.1",
-              "H28.1",
-              "H29.1",
-              "H30.1",
-              "H31.1",
-              "H32.1",
-              "H33.1",
-              "H34.1",
-              "H35.1",
-              "H36.1",
-              "H37.4",
-              "H38.5",
-              "H39.3",
-              "H40.1",
-              "H41.1"
+              "U3.1",
+              "J1.A1",
+              "D1.1",
+              "U1.3",
+              "U2.2",
+              "U4.4",
+              "U5.5",
+              "C2.2",
+              "C1.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "3V3",
+            "pins": [
+              "U3.2",
+              "U2.5",
+              "U4.8",
+              "U5.8"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "EN",
+            "pins": [
+              "U3.3",
+              "R5.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "CT_HI_ADC",
+            "pins": [
+              "U3.8",
+              "J2.4",
+              "U4.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "CT_LO_ADC",
+            "pins": [
+              "U3.9",
+              "U4.1",
+              "R4.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "EOLR1_ADC",
+            "pins": [
+              "U3.6",
+              "R2.2",
+              "R3.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "EOLR2_ADC",
+            "pins": [
+              "U3.7",
+              "R9.2",
+              "R10.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VBUS_SENSE_ADC",
+            "pins": [
+              "U3.4",
+              "R1.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BAT_ADC",
+            "pins": [
+              "U3.5",
+              "R5.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BAT_ADC_EN",
+            "pins": [
+              "U3.26",
+              "Q1.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -1356,11 +1079,210 @@
           {
             "name": "I2C_SDA",
             "pins": [
-              "H1.A5",
-              "H9.3",
-              "H13.2",
-              "H37.1",
-              "H41.2"
+              "U3.16",
+              "J4.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "I2C_SCL",
+            "pins": [
+              "U3.13",
+              "J4.4"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BUZZER_PWM",
+            "pins": [
+              "U3.27",
+              "Q2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "NIGHT_LIGHT_PWM",
+            "pins": [
+              "U3.28",
+              "SW1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_TX",
+            "pins": [
+              "U3.30",
+              "U5.4"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_RX",
+            "pins": [
+              "U3.31",
+              "U5.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_DE",
+            "pins": [
+              "U3.33",
+              "U5.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "STATUS_LED_G",
+            "pins": [
+              "U3.36",
+              "LED1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "STATUS_LED_R",
+            "pins": [
+              "U3.37",
+              "LED2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "LOCAL_ACK_BTN",
+            "pins": [
+              "U3.10",
+              "SW1.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VBUS",
+            "pins": [
+              "J1.A4",
+              "F1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VBUS_PROT",
+            "pins": [
+              "F1.2",
+              "D1.2",
+              "U1.4",
+              "D2.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VBAT",
+            "pins": [
+              "U1.5",
+              "Q1.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VSYS",
+            "pins": [
+              "D2.1",
+              "Q1.3",
+              "U2.1",
+              "C2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VREF_DIV",
+            "pins": [
+              "R1.1",
+              "R2.1",
+              "C1.1",
+              "U4.5"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -1373,10 +1295,24 @@
           {
             "name": "RS485_A",
             "pins": [
-              "H2.2",
-              "H14.3",
-              "H34.3",
-              "H38.1"
+              "U5.6",
+              "J3.1",
+              "R6.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_B",
+            "pins": [
+              "U5.7",
+              "J3.2",
+              "R6.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -1392,101 +1328,69 @@
             "name": "POWER",
             "x_mm": 2,
             "y_mm": 2,
-            "width_mm": 23.8,
-            "height_mm": 21.0,
+            "width_mm": 22,
+            "height_mm": 30,
             "voltage": "VBUS"
           },
           {
-            "name": "SENSE",
-            "x_mm": 28.900000000000002,
+            "name": "ANALOG",
+            "x_mm": 30,
             "y_mm": 2,
-            "width_mm": 25.5,
-            "height_mm": 33.0,
+            "width_mm": 24,
+            "height_mm": 30,
             "voltage": "3V3"
           },
           {
             "name": "RF",
-            "x_mm": 61.199999999999996,
-            "y_mm": 40.800000000000004,
-            "width_mm": 18.7,
-            "height_mm": 12.0,
+            "x_mm": 60,
+            "y_mm": 40,
+            "width_mm": 22,
+            "height_mm": 18,
             "voltage": "3V3"
           }
         ],
         "test_points": [
           {
-            "name": "TP_H1",
+            "name": "TP_CORE_3V3",
             "net": "3V3",
-            "x_mm": 9,
+            "x_mm": 10,
             "y_mm": 5,
             "expected_voltage": "3.3V",
             "tolerance": "±5%"
           },
           {
-            "name": "TP_H2",
-            "net": "GND",
-            "x_mm": 14,
-            "y_mm": 5,
-            "expected_voltage": "0V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_H3",
-            "net": "VREF_1V32",
-            "x_mm": 19,
+            "name": "TP_CORE_VREF",
+            "net": "VREF_DIV",
+            "x_mm": 20,
             "y_mm": 5,
             "expected_voltage": "1.32V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_H4",
-            "net": "EOLR_ADC",
-            "x_mm": 24,
-            "y_mm": 5,
-            "expected_voltage": "1.345V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_H5",
-            "net": "RS485_A",
-            "x_mm": 29,
-            "y_mm": 5,
-            "expected_voltage": "1.65V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_H6",
-            "net": "VBUS",
-            "x_mm": 34,
-            "y_mm": 5,
-            "expected_voltage": "5V",
             "tolerance": "±5%"
           }
         ],
         "holes": [
           {
-            "name": "H1",
+            "name": "MH1",
             "x_mm": 3,
             "y_mm": 3,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H2",
+            "name": "MH2",
             "x_mm": 82.0,
             "y_mm": 3,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H3",
+            "name": "MH3",
             "x_mm": 82.0,
             "y_mm": 57.0,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H4",
+            "name": "MH4",
             "x_mm": 3,
             "y_mm": 57.0,
             "diameter_mm": 3.2,
@@ -1518,7 +1422,7 @@
               "top",
               "bottom"
             ],
-            "reason": "ESP32 2.4GHz antenna"
+            "reason": "ESP32 antenna"
           }
         ]
       },
@@ -1528,261 +1432,9 @@
         "height_mm": 42.0,
         "components": [
           {
-            "ref": "W1",
+            "ref": "J1",
             "catalog_id": "conn_xh_2p",
-            "x_mm": 10.0,
-            "y_mm": 14.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W2",
-            "catalog_id": "ldo_me6211_3v3",
-            "x_mm": 17.0,
-            "y_mm": 25.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W3",
-            "catalog_id": "temp_hum_sht30",
-            "x_mm": 24.0,
-            "y_mm": 36.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W4",
-            "catalog_id": "mcu_esp32_wroom_32u",
-            "x_mm": 31.0,
-            "y_mm": 11.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W5",
-            "catalog_id": "mmwave_presence",
-            "x_mm": 38.0,
-            "y_mm": 22.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W6",
-            "catalog_id": "door_contact",
-            "x_mm": 45.0,
-            "y_mm": 33.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W7",
-            "catalog_id": "water_leak",
-            "x_mm": 3.0,
-            "y_mm": 8.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W8",
-            "catalog_id": "conn_xh_4p",
-            "x_mm": 10.0,
-            "y_mm": 19.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W9",
-            "catalog_id": "sw_tactile_smd",
-            "x_mm": 17.0,
-            "y_mm": 30.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W10",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 24.0,
+            "x_mm": 5.0,
             "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1790,195 +1442,139 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -6.25,
+                -2.9
               ],
               [
-                1,
-                -1
+                6.25,
+                -2.9
               ],
               [
-                1,
-                1
+                6.25,
+                2.9
               ],
               [
-                -1,
-                1
+                -6.25,
+                2.9
               ]
             ]
           },
           {
-            "ref": "W11",
-            "catalog_id": "res_4k7_basic",
-            "x_mm": 31.0,
-            "y_mm": 16.0,
+            "ref": "U1",
+            "catalog_id": "ldo_me6211_3v3",
+            "x_mm": 14.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.6,
+                -1.5
               ],
               [
-                1,
-                -1
+                1.6,
+                -1.5
               ],
               [
-                1,
-                1
+                1.6,
+                1.5
               ],
               [
-                -1,
-                1
+                -1.6,
+                1.5
               ]
             ]
           },
           {
-            "ref": "W12",
-            "catalog_id": "res_1k_basic",
-            "x_mm": 38.0,
-            "y_mm": 27.0,
+            "ref": "U2",
+            "catalog_id": "mcu_esp32_wroom_32u",
+            "x_mm": 23.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -9.0,
+                -12.75
               ],
               [
-                1,
-                -1
+                9.0,
+                -12.75
               ],
               [
-                1,
-                1
+                9.0,
+                12.75
               ],
               [
-                -1,
-                1
+                -9.0,
+                12.75
               ]
             ]
           },
           {
-            "ref": "W13",
-            "catalog_id": "res_2k2_basic",
-            "x_mm": 45.0,
-            "y_mm": 38.0,
+            "ref": "U3",
+            "catalog_id": "temp_hum_sht30",
+            "x_mm": 32.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.25,
+                -1.25
               ],
               [
-                1,
-                -1
+                1.25,
+                -1.25
               ],
               [
-                1,
-                1
+                1.25,
+                1.25
               ],
               [
-                -1,
-                1
+                -1.25,
+                1.25
               ]
             ]
           },
           {
-            "ref": "W14",
-            "catalog_id": "res_3k3_basic",
-            "x_mm": 3.0,
-            "y_mm": 13.0,
+            "ref": "R1",
+            "catalog_id": "mmwave_presence",
+            "x_mm": 41.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "W15",
-            "catalog_id": "res_22k_basic",
-            "x_mm": 10.0,
-            "y_mm": 24.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W16",
-            "catalog_id": "res_100_basic",
-            "x_mm": 17.0,
-            "y_mm": 35.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W17",
-            "catalog_id": "res_120_basic",
-            "x_mm": 24.0,
+            "ref": "R2",
+            "catalog_id": "door_contact",
+            "x_mm": 5.0,
             "y_mm": 10.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1986,195 +1582,139 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "W18",
-            "catalog_id": "res_330_basic",
-            "x_mm": 31.0,
-            "y_mm": 21.0,
+            "ref": "R3",
+            "catalog_id": "water_leak",
+            "x_mm": 14.0,
+            "y_mm": 10.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "W19",
-            "catalog_id": "cap_100nf_basic",
-            "x_mm": 38.0,
-            "y_mm": 32.0,
+            "ref": "J2",
+            "catalog_id": "conn_xh_4p",
+            "x_mm": 23.0,
+            "y_mm": 10.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -6.25,
+                -2.9
               ],
               [
-                1,
-                -1
+                6.25,
+                -2.9
               ],
               [
-                1,
-                1
+                6.25,
+                2.9
               ],
               [
-                -1,
-                1
+                -6.25,
+                2.9
               ]
             ]
           },
           {
-            "ref": "W20",
-            "catalog_id": "cap_22uf_basic",
-            "x_mm": 45.0,
-            "y_mm": 7.0,
+            "ref": "SW1",
+            "catalog_id": "sw_tactile_smd",
+            "x_mm": 32.0,
+            "y_mm": 10.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -3.0,
+                -3.0
               ],
               [
-                1,
-                -1
+                3.0,
+                -3.0
               ],
               [
-                1,
-                1
+                3.0,
+                3.0
               ],
               [
-                -1,
-                1
+                -3.0,
+                3.0
               ]
             ]
           },
           {
-            "ref": "W21",
-            "catalog_id": "led_red_0603",
-            "x_mm": 3.0,
-            "y_mm": 18.0,
+            "ref": "Q1",
+            "catalog_id": "pmos_ao3401a",
+            "x_mm": 41.0,
+            "y_mm": 10.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.6,
+                -1.5
               ],
               [
-                1,
-                -1
+                1.6,
+                -1.5
               ],
               [
-                1,
-                1
+                1.6,
+                1.5
               ],
               [
-                -1,
-                1
+                -1.6,
+                1.5
               ]
             ]
           },
           {
-            "ref": "W22",
-            "catalog_id": "led_green_0603",
-            "x_mm": 10.0,
-            "y_mm": 29.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W23",
-            "catalog_id": "led_amber_0603",
-            "x_mm": 17.0,
-            "y_mm": 4.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "W24",
-            "catalog_id": "led_white_0603",
-            "x_mm": 24.0,
+            "ref": "R4",
+            "catalog_id": "res_4k7_basic",
+            "x_mm": 5.0,
             "y_mm": 15.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -2182,192 +1722,555 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "W25",
+            "ref": "R5",
+            "catalog_id": "res_4k7_basic",
+            "x_mm": 14.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R6",
+            "catalog_id": "res_10k_basic",
+            "x_mm": 23.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R7",
+            "catalog_id": "res_22k_basic",
+            "x_mm": 32.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "C1",
+            "catalog_id": "cap_100nf_basic",
+            "x_mm": 41.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "C2",
+            "catalog_id": "cap_22uf_basic",
+            "x_mm": 5.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.2,
+                -0.8
+              ],
+              [
+                1.2,
+                -0.8
+              ],
+              [
+                1.2,
+                0.8
+              ],
+              [
+                -1.2,
+                0.8
+              ]
+            ]
+          },
+          {
+            "ref": "LED1",
+            "catalog_id": "led_green_0603",
+            "x_mm": 14.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R8",
+            "catalog_id": "res_330_basic",
+            "x_mm": 23.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "Q2",
             "catalog_id": "nmos_ao3400a",
-            "x_mm": 31.0,
-            "y_mm": 26.0,
+            "x_mm": 32.0,
+            "y_mm": 20.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.6,
+                -1.5
               ],
               [
-                1,
-                -1
+                1.6,
+                -1.5
               ],
               [
-                1,
-                1
+                1.6,
+                1.5
               ],
               [
-                -1,
-                1
+                -1.6,
+                1.5
               ]
             ]
           },
           {
-            "ref": "W26",
+            "ref": "D1",
             "catalog_id": "diode_1n4148w",
-            "x_mm": 38.0,
-            "y_mm": 37.0,
+            "x_mm": 41.0,
+            "y_mm": 20.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.85,
+                -0.9
               ],
               [
-                1,
-                -1
+                1.85,
+                -0.9
               ],
               [
-                1,
-                1
+                1.85,
+                0.9
               ],
               [
-                -1,
-                1
+                -1.85,
+                0.9
               ]
             ]
           },
           {
-            "ref": "W27",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 45.0,
-            "y_mm": 12.0,
+            "ref": "R9",
+            "catalog_id": "res_1k_basic",
+            "x_mm": 5.0,
+            "y_mm": 25.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R10",
+            "catalog_id": "res_2k2_basic",
+            "x_mm": 14.0,
+            "y_mm": 25.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R11",
+            "catalog_id": "res_3k3_basic",
+            "x_mm": 23.0,
+            "y_mm": 25.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R12",
+            "catalog_id": "res_47k_basic",
+            "x_mm": 32.0,
+            "y_mm": 25.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R13",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 41.0,
+            "y_mm": 25.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "C3",
+            "catalog_id": "cap_1nf_basic",
+            "x_mm": 5.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
               ]
             ]
           }
         ],
         "nets": [
           {
-            "name": "3V3",
-            "pins": [
-              "W1.2",
-              "W2.1",
-              "W3.2",
-              "W4.2",
-              "W5.2",
-              "W6.2",
-              "W7.2",
-              "W8.1",
-              "W9.2",
-              "W10.2",
-              "W11.2",
-              "W12.2",
-              "W13.2",
-              "W14.2",
-              "W15.2",
-              "W16.2",
-              "W17.2",
-              "W18.2",
-              "W19.2",
-              "W20.2",
-              "W21.2",
-              "W22.2",
-              "W23.2",
-              "W24.2",
-              "W25.2",
-              "W26.2",
-              "W27.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "AUX_SIG",
-            "pins": [
-              "W4.3",
-              "W8.3"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
             "name": "GND",
             "pins": [
-              "W1.1",
-              "W2.2",
-              "W3.1",
-              "W4.1",
-              "W5.1",
-              "W6.1",
-              "W7.1",
-              "W8.2",
-              "W9.1",
-              "W10.1",
-              "W11.1",
-              "W12.1",
-              "W13.1",
-              "W14.1",
-              "W15.1",
-              "W16.1",
-              "W17.1",
-              "W18.1",
-              "W19.1",
-              "W20.1",
-              "W21.1",
-              "W22.1",
-              "W23.1",
-              "W24.1",
-              "W25.1",
-              "W26.1",
-              "W27.1"
+              "U2.1",
+              "U1.2",
+              "U3.4",
+              "R2.2",
+              "R3.2",
+              "J2.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "3V3",
+            "pins": [
+              "U2.2",
+              "U1.5",
+              "U3.3",
+              "R4.2",
+              "R5.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "EN",
+            "pins": [
+              "U2.3",
+              "C1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "WATER_ADC",
+            "pins": [
+              "U2.8",
+              "R3.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BAT_ADC",
+            "pins": [
+              "U2.9",
+              "R13.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "DOOR_CONTACT",
+            "pins": [
+              "U2.26",
+              "R2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "MMWAVE_PWR_GATE",
+            "pins": [
+              "U2.16",
+              "Q1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "MMWAVE_OUT",
+            "pins": [
+              "U2.13",
+              "R1.3"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2380,8 +2283,10 @@
           {
             "name": "I2C_SDA",
             "pins": [
-              "W9.3",
-              "W25.3"
+              "U2.27",
+              "U3.1",
+              "J2.3",
+              "R4.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2392,10 +2297,69 @@
             "analog_window": null
           },
           {
-            "name": "RS485_A",
+            "name": "I2C_SCL",
             "pins": [
-              "W2.3",
-              "W10.3"
+              "U2.28",
+              "U3.2",
+              "J2.4",
+              "R5.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BAT_ADC_EN",
+            "pins": [
+              "U2.30",
+              "Q1.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "STATUS_LED_G",
+            "pins": [
+              "U2.31",
+              "LED1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "TEST_BTN",
+            "pins": [
+              "U2.33",
+              "SW1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VSYS",
+            "pins": [
+              "U1.1",
+              "Q1.2",
+              "C2.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2408,104 +2372,56 @@
         ],
         "zones": [
           {
-            "name": "POWER",
+            "name": "SENSE",
             "x_mm": 2,
             "y_mm": 2,
-            "width_mm": 15.400000000000002,
-            "height_mm": 14.7,
-            "voltage": "VBUS"
-          },
-          {
-            "name": "SENSE",
-            "x_mm": 18.700000000000003,
-            "y_mm": 2,
-            "width_mm": 16.5,
-            "height_mm": 23.1,
+            "width_mm": 30,
+            "height_mm": 28,
             "voltage": "3V3"
           },
           {
             "name": "RF",
-            "x_mm": 39.6,
-            "y_mm": 28.560000000000002,
-            "width_mm": 12.1,
-            "height_mm": 8.4,
+            "x_mm": 37,
+            "y_mm": 26,
+            "width_mm": 16,
+            "height_mm": 14,
             "voltage": "3V3"
           }
         ],
         "test_points": [
           {
-            "name": "TP_W1",
+            "name": "TP_WET_3V3",
             "net": "3V3",
-            "x_mm": 9,
+            "x_mm": 8,
             "y_mm": 5,
             "expected_voltage": "3.3V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_W2",
-            "net": "GND",
-            "x_mm": 14,
-            "y_mm": 5,
-            "expected_voltage": "0V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_W3",
-            "net": "VREF_1V32",
-            "x_mm": 19,
-            "y_mm": 5,
-            "expected_voltage": "1.32V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_W4",
-            "net": "EOLR_ADC",
-            "x_mm": 24,
-            "y_mm": 5,
-            "expected_voltage": "1.345V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_W5",
-            "net": "RS485_A",
-            "x_mm": 29,
-            "y_mm": 5,
-            "expected_voltage": "1.65V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_W6",
-            "net": "VBUS",
-            "x_mm": 34,
-            "y_mm": 5,
-            "expected_voltage": "5V",
             "tolerance": "±5%"
           }
         ],
         "holes": [
           {
-            "name": "H1",
+            "name": "MH1",
             "x_mm": 3,
             "y_mm": 3,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H2",
+            "name": "MH2",
             "x_mm": 52.0,
             "y_mm": 3,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H3",
+            "name": "MH3",
             "x_mm": 52.0,
             "y_mm": 39.0,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H4",
+            "name": "MH4",
             "x_mm": 3,
             "y_mm": 39.0,
             "diameter_mm": 3.2,
@@ -2537,7 +2453,7 @@
               "top",
               "bottom"
             ],
-            "reason": "ESP32 2.4GHz antenna"
+            "reason": "ESP32 antenna"
           }
         ]
       },
@@ -2547,37 +2463,569 @@
         "height_mm": 45.0,
         "components": [
           {
-            "ref": "P1",
+            "ref": "J1",
             "catalog_id": "conn_xh_2p",
-            "x_mm": 10.0,
-            "y_mm": 14.0,
+            "x_mm": 5.0,
+            "y_mm": 5.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -6.25,
+                -2.9
               ],
               [
-                1,
-                -1
+                6.25,
+                -2.9
               ],
               [
-                1,
-                1
+                6.25,
+                2.9
               ],
               [
-                -1,
-                1
+                -6.25,
+                2.9
               ]
             ]
           },
           {
-            "ref": "P2",
+            "ref": "D1",
             "catalog_id": "diode_ss14",
-            "x_mm": 17.0,
+            "x_mm": 15.0,
+            "y_mm": 5.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.7,
+                -1.45
+              ],
+              [
+                2.7,
+                -1.45
+              ],
+              [
+                2.7,
+                1.45
+              ],
+              [
+                -2.7,
+                1.45
+              ]
+            ]
+          },
+          {
+            "ref": "Q1",
+            "catalog_id": "pmos_ao3401a",
+            "x_mm": 25.0,
+            "y_mm": 5.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "U1",
+            "catalog_id": "mcu_esp32_wroom_32u",
+            "x_mm": 35.0,
+            "y_mm": 5.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -9.0,
+                -12.75
+              ],
+              [
+                9.0,
+                -12.75
+              ],
+              [
+                9.0,
+                12.75
+              ],
+              [
+                -9.0,
+                12.75
+              ]
+            ]
+          },
+          {
+            "ref": "BZ1",
+            "catalog_id": "buzzer_2k7_smd",
+            "x_mm": 45.0,
+            "y_mm": 5.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                4.8
+              ],
+              [
+                -4.8,
+                4.8
+              ]
+            ]
+          },
+          {
+            "ref": "U2",
+            "catalog_id": "rs485_sp3485",
+            "x_mm": 5.0,
+            "y_mm": 10.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                3.1
+              ],
+              [
+                -2.6,
+                3.1
+              ]
+            ]
+          },
+          {
+            "ref": "J2",
+            "catalog_id": "conn_xh_3p",
+            "x_mm": 15.0,
+            "y_mm": 10.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                2.9
+              ],
+              [
+                -6.25,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "J3",
+            "catalog_id": "conn_xh_4p",
+            "x_mm": 25.0,
+            "y_mm": 10.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                2.9
+              ],
+              [
+                -6.25,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "SW1",
+            "catalog_id": "sw_tactile_smd",
+            "x_mm": 35.0,
+            "y_mm": 10.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -3.0,
+                -3.0
+              ],
+              [
+                3.0,
+                -3.0
+              ],
+              [
+                3.0,
+                3.0
+              ],
+              [
+                -3.0,
+                3.0
+              ]
+            ]
+          },
+          {
+            "ref": "Q2",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 45.0,
+            "y_mm": 10.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "LED1",
+            "catalog_id": "led_red_0603",
+            "x_mm": 5.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "LED2",
+            "catalog_id": "led_green_0603",
+            "x_mm": 15.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "LED3",
+            "catalog_id": "led_amber_0603",
+            "x_mm": 25.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "LED4",
+            "catalog_id": "led_white_0603",
+            "x_mm": 35.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R1",
+            "catalog_id": "res_330_basic",
+            "x_mm": 45.0,
+            "y_mm": 15.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R2",
+            "catalog_id": "res_330_basic",
+            "x_mm": 5.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R3",
+            "catalog_id": "res_330_basic",
+            "x_mm": 15.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R4",
+            "catalog_id": "res_330_basic",
+            "x_mm": 25.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R5",
+            "catalog_id": "res_10k_basic",
+            "x_mm": 35.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R6",
+            "catalog_id": "res_22k_basic",
+            "x_mm": 45.0,
+            "y_mm": 20.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "C1",
+            "catalog_id": "cap_22uf_basic",
+            "x_mm": 5.0,
             "y_mm": 25.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -2585,110 +3033,250 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.2,
+                -0.8
               ],
               [
-                1,
-                -1
+                1.2,
+                -0.8
               ],
               [
-                1,
-                1
+                1.2,
+                0.8
               ],
               [
-                -1,
-                1
+                -1.2,
+                0.8
               ]
             ]
           },
           {
-            "ref": "P3",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 24.0,
-            "y_mm": 36.0,
+            "ref": "C2",
+            "catalog_id": "cap_100nf_basic",
+            "x_mm": 15.0,
+            "y_mm": 25.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "P4",
-            "catalog_id": "mcu_esp32_wroom_32u",
-            "x_mm": 31.0,
-            "y_mm": 8.0,
+            "ref": "D2",
+            "catalog_id": "diode_1n4148w",
+            "x_mm": 25.0,
+            "y_mm": 25.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -1.85,
+                -0.9
               ],
               [
-                1,
-                -1
+                1.85,
+                -0.9
               ],
               [
-                1,
-                1
+                1.85,
+                0.9
               ],
               [
-                -1,
-                1
+                -1.85,
+                0.9
               ]
             ]
           },
           {
-            "ref": "P5",
-            "catalog_id": "buzzer_2k7_smd",
-            "x_mm": 38.0,
-            "y_mm": 19.0,
+            "ref": "R7",
+            "catalog_id": "res_120_basic",
+            "x_mm": 35.0,
+            "y_mm": 25.0,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "P6",
-            "catalog_id": "conn_xh_3p",
+            "ref": "R8",
+            "catalog_id": "res_4k7_basic",
+            "x_mm": 45.0,
+            "y_mm": 25.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R9",
+            "catalog_id": "res_1k_basic",
+            "x_mm": 5.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R10",
+            "catalog_id": "res_2k2_basic",
+            "x_mm": 15.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R11",
+            "catalog_id": "res_3k3_basic",
+            "x_mm": 25.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R12",
+            "catalog_id": "res_47k_basic",
+            "x_mm": 35.0,
+            "y_mm": 30.0,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R13",
+            "catalog_id": "res_100k_basic",
             "x_mm": 45.0,
             "y_mm": 30.0,
             "rotation_deg": 0.0,
@@ -2697,111 +3285,27 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "P7",
-            "catalog_id": "conn_xh_4p",
-            "x_mm": 52.0,
-            "y_mm": 41.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P8",
-            "catalog_id": "sw_tactile_smd",
+            "ref": "C3",
+            "catalog_id": "cap_1nf_basic",
             "x_mm": 5.0,
-            "y_mm": 13.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P9",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 12.0,
-            "y_mm": 24.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P10",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 19.0,
             "y_mm": 35.0,
             "rotation_deg": 0.0,
             "side": "top",
@@ -2809,720 +3313,32 @@
             "locked": false,
             "courtyard": [
               [
-                -1,
-                -1
+                -0.9,
+                -0.55
               ],
               [
-                1,
-                -1
+                0.9,
+                -0.55
               ],
               [
-                1,
-                1
+                0.9,
+                0.55
               ],
               [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P11",
-            "catalog_id": "res_4k7_basic",
-            "x_mm": 26.0,
-            "y_mm": 7.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P12",
-            "catalog_id": "res_1k_basic",
-            "x_mm": 33.0,
-            "y_mm": 18.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P13",
-            "catalog_id": "res_2k2_basic",
-            "x_mm": 40.0,
-            "y_mm": 29.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P14",
-            "catalog_id": "res_3k3_basic",
-            "x_mm": 47.0,
-            "y_mm": 40.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P15",
-            "catalog_id": "res_22k_basic",
-            "x_mm": 54.0,
-            "y_mm": 12.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P16",
-            "catalog_id": "res_100_basic",
-            "x_mm": 7.0,
-            "y_mm": 23.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P17",
-            "catalog_id": "res_120_basic",
-            "x_mm": 14.0,
-            "y_mm": 34.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P18",
-            "catalog_id": "res_330_basic",
-            "x_mm": 21.0,
-            "y_mm": 6.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P19",
-            "catalog_id": "cap_100nf_basic",
-            "x_mm": 28.0,
-            "y_mm": 17.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P20",
-            "catalog_id": "cap_22uf_basic",
-            "x_mm": 35.0,
-            "y_mm": 28.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P21",
-            "catalog_id": "led_red_0603",
-            "x_mm": 42.0,
-            "y_mm": 39.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P22",
-            "catalog_id": "led_green_0603",
-            "x_mm": 49.0,
-            "y_mm": 11.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P23",
-            "catalog_id": "led_amber_0603",
-            "x_mm": 56.0,
-            "y_mm": 22.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P24",
-            "catalog_id": "led_white_0603",
-            "x_mm": 9.0,
-            "y_mm": 33.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P25",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 16.0,
-            "y_mm": 5.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P26",
-            "catalog_id": "diode_1n4148w",
-            "x_mm": 23.0,
-            "y_mm": 16.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P27",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 30.0,
-            "y_mm": 27.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P28",
-            "catalog_id": "opamp_mcp6002",
-            "x_mm": 37.0,
-            "y_mm": 38.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P29",
-            "catalog_id": "rs485_sp3485",
-            "x_mm": 44.0,
-            "y_mm": 10.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P30",
-            "catalog_id": "charger_tp4056",
-            "x_mm": 51.0,
-            "y_mm": 21.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
-              ]
-            ]
-          },
-          {
-            "ref": "P31",
-            "catalog_id": "diode_ss14",
-            "x_mm": 4.0,
-            "y_mm": 32.0,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1,
-                -1
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                -1,
-                1
+                -0.9,
+                0.55
               ]
             ]
           }
         ],
         "nets": [
           {
-            "name": "3V3",
-            "pins": [
-              "P1.2",
-              "P2.2",
-              "P3.2",
-              "P4.2",
-              "P5.2",
-              "P6.1",
-              "P7.1",
-              "P8.2",
-              "P9.2",
-              "P10.2",
-              "P11.2",
-              "P12.2",
-              "P13.2",
-              "P14.2",
-              "P15.2",
-              "P16.2",
-              "P17.2",
-              "P18.2",
-              "P19.2",
-              "P20.2",
-              "P21.2",
-              "P22.2",
-              "P23.2",
-              "P24.2",
-              "P25.2",
-              "P26.2",
-              "P27.2",
-              "P28.8",
-              "P29.8",
-              "P30.4",
-              "P31.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "AUX_SIG",
-            "pins": [
-              "P4.3",
-              "P8.3",
-              "P28.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "EOLR_ADC",
-            "pins": [
-              "P3.3",
-              "P7.3",
-              "P27.3"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
             "name": "GND",
             "pins": [
-              "P1.1",
-              "P2.1",
-              "P3.1",
-              "P4.1",
-              "P5.1",
-              "P6.3",
-              "P7.2",
-              "P8.1",
-              "P9.1",
-              "P10.1",
-              "P11.1",
-              "P12.1",
-              "P13.1",
-              "P14.1",
-              "P15.1",
-              "P16.1",
-              "P17.1",
-              "P18.1",
-              "P19.1",
-              "P20.1",
-              "P21.1",
-              "P22.1",
-              "P23.1",
-              "P24.1",
-              "P25.1",
-              "P26.1",
-              "P27.1",
-              "P28.4",
-              "P29.5",
-              "P30.3",
-              "P31.1"
+              "U1.1",
+              "U2.5",
+              "J3.2",
+              "J1.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -3533,11 +3349,236 @@
             "analog_window": null
           },
           {
-            "name": "I2C_SDA",
+            "name": "3V3",
             "pins": [
-              "P9.3",
-              "P25.3",
-              "P29.1"
+              "U1.2",
+              "U2.8",
+              "J3.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "EN",
+            "pins": [
+              "U1.3",
+              "C1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VBUS_SENSE_ADC",
+            "pins": [
+              "U1.8",
+              "R11.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BAT_ADC",
+            "pins": [
+              "U1.9",
+              "R12.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BUZZER_PWM",
+            "pins": [
+              "U1.26",
+              "Q2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VIB_DRIVE",
+            "pins": [
+              "U1.16",
+              "SW1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_TX",
+            "pins": [
+              "U1.13",
+              "U2.4"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_RX",
+            "pins": [
+              "U1.27",
+              "U2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_DE",
+            "pins": [
+              "U1.28",
+              "U2.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "ACK_BTN",
+            "pins": [
+              "U1.30",
+              "SW1.3"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "LED_R",
+            "pins": [
+              "U1.31",
+              "LED1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "LED_G",
+            "pins": [
+              "U1.33",
+              "LED2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "LED_A",
+            "pins": [
+              "U1.36",
+              "LED3.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "LED_W",
+            "pins": [
+              "U1.37",
+              "LED4.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "BAT_ADC_EN",
+            "pins": [
+              "U1.10",
+              "Q1.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VBUS",
+            "pins": [
+              "J1.1",
+              "D1.2"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "VSYS",
+            "pins": [
+              "D1.1",
+              "Q1.2",
+              "BZ1.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -3550,8 +3591,22 @@
           {
             "name": "RS485_A",
             "pins": [
-              "P6.2",
-              "P30.1"
+              "U2.6",
+              "D2.1"
+            ],
+            "net_class": {
+              "name": "DEFAULT",
+              "width_mm": 0.2,
+              "clearance_mm": 0.2,
+              "max_current_ma": 500.0
+            },
+            "analog_window": null
+          },
+          {
+            "name": "RS485_B",
+            "pins": [
+              "U2.7",
+              "D2.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -3564,104 +3619,56 @@
         ],
         "zones": [
           {
-            "name": "POWER",
+            "name": "ALARM",
             "x_mm": 2,
             "y_mm": 2,
-            "width_mm": 16.8,
-            "height_mm": 15.749999999999998,
-            "voltage": "VBUS"
-          },
-          {
-            "name": "SENSE",
-            "x_mm": 20.400000000000002,
-            "y_mm": 2,
-            "width_mm": 18.0,
-            "height_mm": 24.750000000000004,
-            "voltage": "3V3"
+            "width_mm": 28,
+            "height_mm": 32,
+            "voltage": "VSYS"
           },
           {
             "name": "RF",
-            "x_mm": 43.199999999999996,
-            "y_mm": 30.6,
-            "width_mm": 13.2,
-            "height_mm": 9.0,
+            "x_mm": 42,
+            "y_mm": 29,
+            "width_mm": 16,
+            "height_mm": 14,
             "voltage": "3V3"
           }
         ],
         "test_points": [
           {
-            "name": "TP_P1",
+            "name": "TP_PAGER_3V3",
             "net": "3V3",
-            "x_mm": 9,
+            "x_mm": 8,
             "y_mm": 5,
             "expected_voltage": "3.3V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_P2",
-            "net": "GND",
-            "x_mm": 14,
-            "y_mm": 5,
-            "expected_voltage": "0V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_P3",
-            "net": "VREF_1V32",
-            "x_mm": 19,
-            "y_mm": 5,
-            "expected_voltage": "1.32V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_P4",
-            "net": "EOLR_ADC",
-            "x_mm": 24,
-            "y_mm": 5,
-            "expected_voltage": "1.345V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_P5",
-            "net": "RS485_A",
-            "x_mm": 29,
-            "y_mm": 5,
-            "expected_voltage": "1.65V",
-            "tolerance": "±5%"
-          },
-          {
-            "name": "TP_P6",
-            "net": "VBUS",
-            "x_mm": 34,
-            "y_mm": 5,
-            "expected_voltage": "5V",
             "tolerance": "±5%"
           }
         ],
         "holes": [
           {
-            "name": "H1",
+            "name": "MH1",
             "x_mm": 3,
             "y_mm": 3,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H2",
+            "name": "MH2",
             "x_mm": 57.0,
             "y_mm": 3,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H3",
+            "name": "MH3",
             "x_mm": 57.0,
             "y_mm": 42.0,
             "diameter_mm": 3.2,
             "plated": false
           },
           {
-            "name": "H4",
+            "name": "MH4",
             "x_mm": 3,
             "y_mm": 42.0,
             "diameter_mm": 3.2,
@@ -3693,7 +3700,7 @@
               "top",
               "bottom"
             ],
-            "reason": "ESP32 2.4GHz antenna"
+            "reason": "ESP32 antenna"
           }
         ]
       }
@@ -3749,17 +3756,6 @@
         "target_board": "CarePager-Mate",
         "pins": [
           "EOLR2",
-          "GND"
-        ],
-        "keyed": true
-      },
-      {
-        "name": "SCT013_CT",
-        "source_board": "CareCore-Hub",
-        "target_board": "CareSentinel-Wet",
-        "pins": [
-          "CT_HI",
-          "CT_LO",
           "GND"
         ],
         "keyed": true

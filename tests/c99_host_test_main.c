@@ -40,6 +40,11 @@ int main(void) {
     CHECK(bathroom.shower_suppressed);
     CHECK(bathroom.mmwave_power_gate);
     CHECK(!bathroom.syncope_alarm);
+    care_bathroom_step((care_bathroom_input_t){true, false, true, 25.0f, 70.0f, 1000U}, &bathroom);
+    care_bathroom_step((care_bathroom_input_t){true, false, true, 25.0f, 70.0f, 32001U}, &bathroom);
+    CHECK(bathroom.syncope_alarm);
+    care_bathroom_step((care_bathroom_input_t){true, false, true, 25.0f, 90.0f, 33000U}, &bathroom);
+    CHECK(!bathroom.syncope_alarm);
     CHECK(care_i2c_recover(9U));
     CHECK(!care_i2c_recover(10U));
     CHECK(care_i2c_recover_report(true).clocks == 9U);

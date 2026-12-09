@@ -1,0 +1,402 @@
+{
+  "schema": "wish2care.z3-placer/v3",
+  "pin_maps": {
+    "CareCore-Hub": {
+      "status": "sat",
+      "assignments": {
+        "CT_HI_ADC": 35,
+        "CT_LO_ADC": 33,
+        "EOLR1_ADC": 32,
+        "EOLR2_ADC": 34,
+        "VBUS_SENSE_ADC": 36,
+        "BAT_ADC": 39,
+        "BAT_ADC_EN": 23,
+        "I2C_SDA": 17,
+        "I2C_SCL": 18,
+        "BUZZER_PWM": 19,
+        "NIGHT_LIGHT_PWM": 13,
+        "RS485_TX": 25,
+        "RS485_RX": 27,
+        "RS485_DE": 4,
+        "STATUS_LED_G": 26,
+        "STATUS_LED_R": 14,
+        "LOCAL_ACK_BTN": 21
+      },
+      "gpio_to_symbol_pin": {
+        "CT_HI_ADC": "7",
+        "CT_LO_ADC": "9",
+        "EOLR1_ADC": "8",
+        "EOLR2_ADC": "6",
+        "VBUS_SENSE_ADC": "4",
+        "BAT_ADC": "5",
+        "BAT_ADC_EN": "37",
+        "I2C_SDA": "28",
+        "I2C_SCL": "30",
+        "BUZZER_PWM": "31",
+        "NIGHT_LIGHT_PWM": "16",
+        "RS485_TX": "10",
+        "RS485_RX": "12",
+        "RS485_DE": "26",
+        "STATUS_LED_G": "11",
+        "STATUS_LED_R": "13",
+        "LOCAL_ACK_BTN": "33"
+      },
+      "analog_adc": "ADC1",
+      "solver": "z3.Solver",
+      "forbidden": {
+        "nonexistent": [
+          20,
+          24,
+          28,
+          29,
+          30,
+          31,
+          37,
+          38
+        ],
+        "input_only": [
+          34,
+          35,
+          36,
+          39
+        ],
+        "ADC2": [
+          0,
+          2,
+          4,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ],
+        "flash": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "uart0": [
+          1,
+          3
+        ],
+        "strapping": [
+          0,
+          2,
+          5,
+          12,
+          15
+        ]
+      },
+      "objective": 146
+    },
+    "CareSentinel-Wet": {
+      "status": "sat",
+      "assignments": {
+        "WATER_ADC": 35,
+        "BAT_ADC": 39,
+        "DOOR_CONTACT": 26,
+        "MMWAVE_PWR_GATE": 27,
+        "MMWAVE_OUT": 32,
+        "I2C_SDA": 13,
+        "I2C_SCL": 25,
+        "BAT_ADC_EN": 16,
+        "STATUS_LED_G": 17,
+        "TEST_BTN": 4
+      },
+      "gpio_to_symbol_pin": {
+        "WATER_ADC": "7",
+        "BAT_ADC": "5",
+        "DOOR_CONTACT": "11",
+        "MMWAVE_PWR_GATE": "12",
+        "MMWAVE_OUT": "8",
+        "I2C_SDA": "16",
+        "I2C_SCL": "10",
+        "BAT_ADC_EN": "27",
+        "STATUS_LED_G": "28",
+        "TEST_BTN": "26"
+      },
+      "analog_adc": "ADC1",
+      "solver": "z3.Solver",
+      "forbidden": {
+        "nonexistent": [
+          20,
+          24,
+          28,
+          29,
+          30,
+          31,
+          37,
+          38
+        ],
+        "input_only": [
+          34,
+          35,
+          36,
+          39
+        ],
+        "ADC2": [
+          0,
+          2,
+          4,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ],
+        "flash": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "uart0": [
+          1,
+          3
+        ],
+        "strapping": [
+          0,
+          2,
+          5,
+          12,
+          15
+        ]
+      },
+      "objective": 94
+    },
+    "CarePager-Mate": {
+      "status": "sat",
+      "assignments": {
+        "VBUS_SENSE_ADC": 34,
+        "BAT_ADC": 33,
+        "BUZZER_PWM": 18,
+        "VIB_DRIVE": 21,
+        "RS485_TX": 32,
+        "RS485_RX": 39,
+        "RS485_DE": 19,
+        "ACK_BTN": 36,
+        "LED_R": 17,
+        "LED_G": 4,
+        "LED_A": 25,
+        "LED_W": 13,
+        "BAT_ADC_EN": 22
+      },
+      "gpio_to_symbol_pin": {
+        "VBUS_SENSE_ADC": "6",
+        "BAT_ADC": "9",
+        "BUZZER_PWM": "30",
+        "VIB_DRIVE": "33",
+        "RS485_TX": "8",
+        "RS485_RX": "5",
+        "RS485_DE": "31",
+        "ACK_BTN": "4",
+        "LED_R": "28",
+        "LED_G": "26",
+        "LED_A": "10",
+        "LED_W": "16",
+        "BAT_ADC_EN": "36"
+      },
+      "analog_adc": "ADC1",
+      "solver": "z3.Solver",
+      "forbidden": {
+        "nonexistent": [
+          20,
+          24,
+          28,
+          29,
+          30,
+          31,
+          37,
+          38
+        ],
+        "input_only": [
+          34,
+          35,
+          36,
+          39
+        ],
+        "ADC2": [
+          0,
+          2,
+          4,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ],
+        "flash": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "uart0": [
+          1,
+          3
+        ],
+        "strapping": [
+          0,
+          2,
+          5,
+          12,
+          15
+        ]
+      },
+      "objective": 111
+    }
+  },
+  "overload": {
+    "status": "unsat",
+    "unsat_core": [
+      "physical_domain_BUZZER_PWM"
+    ],
+    "assignments": {},
+    "gpio_to_symbol_pin": {},
+    "solver": "z3.Solver",
+    "forbidden": {
+      "nonexistent": [
+        20,
+        24,
+        28,
+        29,
+        30,
+        31,
+        37,
+        38
+      ],
+      "input_only": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "ADC2": [
+        0,
+        2,
+        4,
+        12,
+        13,
+        14,
+        15,
+        25,
+        26,
+        27
+      ],
+      "flash": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "uart0": [
+        1,
+        3
+      ],
+      "strapping": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ]
+    }
+  },
+  "boards": {
+    "CareCore-Hub": {
+      "hpwl_before": 1216.4,
+      "hpwl_after": 866.1,
+      "raw_hpwl_initial": 1216.4,
+      "raw_hpwl_before": 1216.4,
+      "raw_hpwl_after": 866.1,
+      "constraint_penalty": 0.0,
+      "hpwl_curve": [
+        1216.4,
+        866.1,
+        866.1
+      ],
+      "courtyard_intersections": [],
+      "out_of_bounds": [],
+      "seed": 7,
+      "edge_violations": [],
+      "keepout_intrusions": [],
+      "decoupling_pairs": [
+        {
+          "from": "U2",
+          "to": "C2",
+          "distance_mm": 3.3999999999999986
+        }
+      ],
+      "decoupling_max_distance_mm": 3.3999999999999986,
+      "rf_analog_distance_mm": 59.4942224085667
+    },
+    "CareSentinel-Wet": {
+      "hpwl_before": 549.9,
+      "hpwl_after": 281.3,
+      "raw_hpwl_initial": 549.9,
+      "raw_hpwl_before": 549.9,
+      "raw_hpwl_after": 281.3,
+      "constraint_penalty": 0.0,
+      "hpwl_curve": [
+        549.9,
+        281.3,
+        281.3
+      ],
+      "courtyard_intersections": [],
+      "out_of_bounds": [],
+      "seed": 7,
+      "edge_violations": [],
+      "keepout_intrusions": [],
+      "decoupling_pairs": [
+        {
+          "from": "U1",
+          "to": "C2",
+          "distance_mm": 3.3105890714493693
+        },
+        {
+          "from": "U3",
+          "to": "C1",
+          "distance_mm": 3.3999999999999986
+        }
+      ],
+      "decoupling_max_distance_mm": 3.3999999999999986,
+      "rf_analog_distance_mm": null
+    },
+    "CarePager-Mate": {
+      "hpwl_before": 644.5,
+      "hpwl_after": 472.34999999999997,
+      "raw_hpwl_initial": 644.5,
+      "raw_hpwl_before": 644.5,
+      "raw_hpwl_after": 472.34999999999997,
+      "constraint_penalty": 0.0,
+      "hpwl_curve": [
+        644.5,
+        472.34999999999997,
+        472.34999999999997
+      ],
+      "courtyard_intersections": [],
+      "out_of_bounds": [],
+      "seed": 7,
+      "edge_violations": [],
+      "keepout_intrusions": [],
+      "decoupling_pairs": [],
+      "decoupling_max_distance_mm": 0.0,
+      "rf_analog_distance_mm": null
+    }
+  }
+}

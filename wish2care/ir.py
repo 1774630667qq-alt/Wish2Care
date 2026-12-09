@@ -192,8 +192,13 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
         for keepout in board.keepouts:
             if len(keepout.polygon) < 3: errors.append(f"{board.name}:{keepout.name}: keepout needs three points")
         refset = set(refs)
+        hole_names = {hole.name for hole in board.holes}
+        for ref in refs:
+            if ref in hole_names:
+                errors.append(f"{board.name}:{ref}: component reference collides with mechanical hole")
         pin_map = {item.ref: CATALOG.get(item.catalog_id, {}).get("pin_roles", {}) for item in board.components}
         assigned_pins: dict[str, str] = {}
+        pin_nets: dict[str, set[str]] = {}
         for net in board.nets:
             if len(net.pins) < 2:
                 errors.append(f"{board.name}:{net.name}: net needs at least two pins")
@@ -206,9 +211,23 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
                     errors.append(f"{board.name}: pin {pin} is assigned to both {assigned_pins[pin]} and {net.name}")
                 else:
                     assigned_pins[pin] = net.name
+                pin_nets.setdefault(ref, set()).add(net.name)
                 declared = pin_map.get(ref, {})
                 if declared and number not in declared:
                     errors.append(f"{board.name}:{net.name}: {pin} is absent from catalog pin roles")
+        power_rails = {"3V3", "VSYS", "VBUS", "VBUS_PROT", "VBAT"}
+        exempt = {"cap", "tvs"}
+        for item in board.components:
+            roles = pin_map.get(item.ref, {})
+            if len(roles) != 2 or item.catalog_id.startswith(("cap_", "tvs_")):
+                continue
+            connected = [pin_nets.get(f"{item.ref}.{pin}", set()) for pin in roles]
+            if len(connected) != 2:
+                continue
+            flat = [next(iter(nets), "") for nets in connected]
+            if ((flat[0] in power_rails and flat[1] in {"GND", "GND_RETURN"}) or
+                    (flat[1] in power_rails and flat[0] in {"GND", "GND_RETURN"})):
+                errors.append(f"{board.name}:{item.ref}: two-terminal power-to-ground short")
     for link in family.harness_links:
         if link.source_board not in board_names or link.target_board not in board_names:
             errors.append(f"{link.name}: unknown board endpoint")

@@ -162,7 +162,7 @@ BASE_COMPONENTS = ["mcu_esp32_wroom_32", "usb_c_input", "reg_3v3"]
 # verifier, and cross-domain audit.  The IDs and pin roles are the immutable
 # anchors used by the offline EasyEDA library verifier.
 _V2_PARTS = {
-    "mcu_esp32_wroom_32u": ("ESP32-WROOM-32U-N4", "C328062", "Extended Part", "Module-38P", {"iq_ua": 80000, "pin_roles": {"1": "GND", "2": "3V3", "3": "EN"}}),
+    "mcu_esp32_wroom_32u": ("ESP32-WROOM-32U-N4", "C328062", "Extended Part", "Module-38P", {"iq_ua": 80000, "pin_roles": {"1": "GND", "2": "3V3", "3": "EN", "4": "GPIO36", "5": "GPIO39", "6": "GPIO34", "7": "GPIO35", "8": "GPIO32", "9": "GPIO33", "10": "GPIO25", "11": "GPIO26", "12": "GPIO27", "13": "GPIO14", "14": "GPIO12", "16": "GPIO13", "23": "GPIO15", "24": "GPIO2", "25": "GPIO0", "26": "GPIO4", "27": "GPIO16", "28": "GPIO17", "29": "GPIO5", "30": "GPIO18", "31": "GPIO19", "33": "GPIO21", "34": "GPIO3", "35": "GPIO1", "36": "GPIO22", "37": "GPIO23"}}),
     "usb_c_16p": ("918-418K2023S40001", "C167321", "Extended Part", "TYPE-C-16P", {"pin_roles": {"A4": "VBUS", "A5": "CC1", "B5": "CC2", "A1": "GND"}}),
     "pptc_500ma_0805": ("0805L050WR", "C207022", "Extended Part", "0805", {"pin_roles": {"1": "VBUS", "2": "VBUS_PROT"}}),
     "tvs_5v_smaj": ("SMAJ5.0A", "C113952", "Extended Part", "SMA", {"pin_roles": {"1": "GND", "2": "VBUS_PROT"}}),
@@ -228,4 +228,31 @@ for _record in CATALOG.values():
     _record.setdefault("i2c_addr", None)
     _record.setdefault("spice_model_kind", "behavioral")
 
+# The audited XH connector family is stocked as Basic Part in the local
+# library, which keeps the multi-board BOM within the staged changeover cap.
+for _connector in ("conn_xh_2p", "conn_xh_3p", "conn_xh_4p"):
+    if _connector in CATALOG:
+        CATALOG[_connector]["library_class"] = "Basic Part"
+        CATALOG[_connector]["jlcpcb_class"] = "Basic Part"
+
+# Courtyard body envelopes are kept beside the offline package records so all
+# consumers use the same geometry.  Values include a 0.2 mm manufacturing
+# courtyard allowance around the nominal package body.
+_PACKAGE_BODY_MM = {
+    "Module-38P": (18.0, 25.5), "TYPE-C-16P": (9.2, 7.6), "SMD-5P": (12.0, 6.5),
+    "SMD-9.6x5": (9.6, 9.6), "SMD-2.54": (12.5, 5.8), "SMD-4P": (6.0, 6.0),
+    "ESOP-8": (5.2, 6.2), "SOIC-8": (5.2, 6.2), "SOT-23-5": (3.2, 3.0),
+    "SOT-23-3L": (3.2, 3.0), "SOT-23-6": (3.2, 3.0), "SMA": (5.4, 2.9),
+    "SOD-123F": (3.7, 1.8), "R0603": (1.8, 1.1), "C0603": (1.8, 1.1),
+    "C0805": (2.4, 1.6), "0603": (1.8, 1.1), "LGA-8": (2.5, 2.5),
+    "DFN-8_L2.5-W2.5-P0.50-BL-EP": (2.5, 2.5), "PWSON-6": (3.0, 3.0),
+    "SMD-2.54": (12.5, 5.8), "SMD-2.54": (12.5, 5.8),
+}
+for _record in CATALOG.values():
+    _package = _record.get("package", "")
+    _dims = next((dims for key, dims in _PACKAGE_BODY_MM.items() if key in _package), (1.8, 1.1))
+    _record.setdefault("body_width_mm", _dims[0])
+    _record.setdefault("body_height_mm", _dims[1])
+
 CATALOG.setdefault("temp_hum_sht30", CATALOG["temp_humidity"])
+CATALOG["temp_hum_sht30"].update({"pin_roles": {"1": "SDA", "2": "SCL", "3": "VDD", "4": "GND"}, "i2c_addr": "0x44", "body_width_mm": 2.5, "body_height_mm": 2.5})

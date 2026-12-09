@@ -41,7 +41,7 @@ def _cases() -> tuple[list[tuple[str, dict[str, Any], str]], list[tuple[str, dic
         ("SBH-004", _board(nets=["I2C_SDA", "I2C_SCL"]), "const int I2C_SDA=17; const int I2C_SCL=16; void x(void){int a=0x44; int b=0x44; (void)a; (void)b;}"),
         ("SBH-005", _board(components=[_component("U1", "reg_3v3", value="AMS1117-3.3")], nets=["VBAT", "3V3"]), "void setup(void){}"),
         ("SBH-006", _board(nets=["GND"]), "void setup(void){gpio_set_direction(GPIO34, GPIO_MODE_INPUT); gpio_set_pull_mode(GPIO34, GPIO_PULLUP_DISABLE);}"),
-        ("SBH-007", _board(components=[_component("Q1", "pmos_ao3401a", pin_nets={"1": "GATE", "2": "VBAT", "3": "LOAD"})], nets=["GATE", "VBAT", "LOAD"]), "#define PIN_GATE 4\nvoid loop(void){gpio_set_level(PIN_GATE, 1);}"),
+        ("SBH-007", _board(components=[_component("Q1", "pmos_ao3401a", pin_nets={"1": "GATE", "2": "VBAT", "3": "VSYS"})], nets=["GATE", "VBAT", "VSYS"]), "#define PIN_GATE 4\nvoid loop(void){gpio_set_level(PIN_GATE, 1);}"),
         ("SBH-008", _board(components=[_component("M1", "motor_interface", value="VIBRATION_MOTOR")], nets=["MOTOR_DRAIN", "VBAT"]), "void setup(void){}"),
         ("SBH-009", _board(components=[_component("D1", "diode_ss14", value="SS14", pin_nets={"1": "VBUS", "2": "VBAT"})], nets=["VBUS", "VBAT"]), "void setup(void){}"),
         ("SBH-010", _board(keepouts=[{"polygon": [(0, 0), (8, 0), (8, 4), (0, 4)]}], polygons=[{"points": [(4, 1), (7, 1), (7, 3), (4, 3)]}]), "void setup(void){}"),
@@ -53,7 +53,7 @@ def _cases() -> tuple[list[tuple[str, dict[str, Any], str]], list[tuple[str, dic
         ("clean-04", _board(components=[_component("R1", "res_4k7_basic", value="4.7k")], nets=["I2C_SDA", "I2C_SCL"]), "const int I2C_SDA=17; const int I2C_SCL=16; void x(void){int a=0x44; int b=0x40; (void)a; (void)b;}"),
         ("clean-05", _board(components=[_component("U1", "ldo_me6211_3v3")], nets=["VBAT", "3V3"]), "void setup(void){}"),
         ("clean-06", _board(components=[_component("R1", "res_10k_basic", value="10k")], nets=["GPIO34", "GND"]), "void setup(void){gpio_set_direction(GPIO34, GPIO_MODE_INPUT); gpio_set_pull_mode(GPIO34, GPIO_PULLUP_DISABLE);}"),
-        ("clean-07", _board(components=[_component("Q1", "pmos_ao3401a", pin_nets={"1": "GATE", "2": "VBAT", "3": "LOAD"})], nets=["GATE", "VBAT", "LOAD"]), "#define PIN_GATE 4\nvoid loop(void){gpio_set_level(PIN_GATE, 0);}"),
+        ("clean-07", _board(components=[_component("Q1", "pmos_ao3401a", pin_nets={"1": "GATE", "2": "VBAT", "3": "VSYS"})], nets=["GATE", "VBAT", "VSYS"]), "#define PIN_GATE 4\nvoid loop(void){gpio_set_level(PIN_GATE, 0);}"),
         ("clean-08", _board(components=[_component("M1", "motor_interface", value="VIBRATION_MOTOR"), _component("D1", "diode_1n4148w", value="1N4148W")], nets=["MOTOR_DRAIN", "VBAT"]), "void setup(void){}"),
         ("clean-09", _board(components=[_component("D1", "diode_ss14", value="SS14", pin_nets={"1": "VBAT", "2": "VBUS"})], nets=["VBUS", "VBAT"]), "void setup(void){}"),
         ("clean-10", _board(keepouts=[{"polygon": [(0, 0), (8, 0), (8, 4), (0, 4)]}], polygons=[{"points": [(12, 1), (15, 1), (15, 3), (12, 3)]}]), "void setup(void){}"),
@@ -107,5 +107,6 @@ def family_board_dict(board: Any) -> dict[str, Any]:
                 if pin.startswith(component.ref + "."):
                     pin_nets[pin.split(".", 1)[1]] = net.name
                     pads.append({"ref": component.ref, "pin": pin.split(".", 1)[1], "netName": net.name})
-        components.append({"ref": component.ref, "catalog_id": component.catalog_id, "value": component.catalog_id, "pin_nets": pin_nets})
+        courtyard = [(component.x_mm + x, component.y_mm + y) for x, y in component.courtyard]
+        components.append({"ref": component.ref, "catalog_id": component.catalog_id, "value": component.catalog_id, "pin_nets": pin_nets, "courtyard": courtyard})
     return {"components": components, "pads": pads, "nets": [{"name": net.name} for net in board.nets], "keepouts": [{"polygon": item.polygon} for item in board.keepouts], "polygons": []}

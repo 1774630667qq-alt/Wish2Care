@@ -64,10 +64,20 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
     if inductive and not _has_part(board, "1N4148", "SS14", "FLYBACK"):
         violations.append({"code": "SBH-008", "message": "Inductive load has no flyback diode"})
     for component in board.get("components", []):
-        if component.get("catalog_id") != "diode_ss14":
-            continue
+        catalog_id = component.get("catalog_id")
         pin_nets = {str(pin): str(net) for pin, net in (component.get("pin_nets") or {}).items()}
-        if pin_nets.get("1") == "VBUS" and pin_nets.get("2") == "VBAT":
-            violations.append({"code": "SBH-009", "message": "SS14 polarity or PMOS OR-ing path is reversed"})
-            break
+        if catalog_id == "diode_ss14":
+            anode, cathode = pin_nets.get("2"), pin_nets.get("1")
+            valid = anode in {"VBUS", "VBUS_PROT"} and cathode in {"VSYS", "VBAT"}
+            short = {anode, cathode} & {"GND", "3V3"} and ({anode, cathode} & {"VBUS", "VBUS_PROT", "VBAT", "VSYS"})
+            if (anode and cathode) and (not valid or short):
+                violations.append({"code": "SBH-009", "message": "SS14 pin 2=A, pin 1=K polarity or rail short is invalid"})
+                break
+        if catalog_id == "pmos_ao3401a":
+            gate, source, drain = pin_nets.get("1"), pin_nets.get("2"), pin_nets.get("3")
+            valid = source == "VBAT" and drain == "VSYS" and gate not in {None, "VBAT", "VSYS", "VBUS", "VBUS_PROT", "3V3"}
+            short = source in {"GND", "3V3"} or drain in {"GND", "3V3"} or (source in {"VBAT", "VSYS"} and drain in {"VBAT", "VSYS"} and source == drain)
+            if source and drain and (not valid or short):
+                violations.append({"code": "SBH-009", "message": "AO3401A pin 1=G, pin 2=S, pin 3=D OR-ing topology is invalid"})
+                break
     return violations
