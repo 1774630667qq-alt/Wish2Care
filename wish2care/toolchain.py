@@ -77,10 +77,12 @@ def doctor(*, ci: bool = False, strict: bool = False, root: str | Path | None = 
         "ngspice": _command_version("ngspice_con.exe" if os.name == "nt" else "ngspice"),
     }
     if os.name == "nt":
-        candidate = Path(paths["ngspice"]) / "ngspice_con.exe"
-        if candidate.is_file():
+        candidates = [Path(paths["ngspice"]) / "ngspice_con.exe", *Path(paths["ngspice"]).rglob("ngspice_con.exe")]
+        candidate = next((item for item in candidates if item.is_file()), None)
+        if candidate:
             commands["ngspice"] = _command_version(str(candidate))
-    freerouting = Path(paths["freerouting"]) / "freerouting-cli.jar"
+    freerouting = Path(paths["freerouting"]) / "freerouting-cli.exe"
+    freerouting_jar = Path(paths["freerouting"]) / "freerouting-cli.jar"
     pio_root = Path(paths["platformio"])
     lceda = Path("E:/lceda-pro/lceda-pro.exe")
     elib = Path("E:/lceda-pro/resources/app/assets/db/lceda-std.elib")
@@ -99,8 +101,9 @@ def doctor(*, ci: bool = False, strict: bool = False, root: str | Path | None = 
         "non_c_drive_verified": ci or os.name != "nt" or Path(paths["tmp"]).drive.upper() != "C:",
         "python": modules,
         "commands": commands,
-        "freerouting": {"found": freerouting.is_file(), "path": str(freerouting)},
+        "freerouting": {"found": freerouting.is_file() or freerouting_jar.is_file(), "path": str(freerouting if freerouting.is_file() else freerouting_jar), "native": freerouting.is_file(), "jar": freerouting_jar.is_file()},
         "platformio": {"found": platformio_import, "core_dir": str(pio_root), "core_dir_on_c_drive": pio_root.drive.upper() == "C:"},
+        "c_drive_platformio_exists": pio_root.drive.upper() == "C:",
         "lceda": {"found": lceda.is_file(), "path": str(lceda), "elib_found": elib.is_file(), "status": "skipped_on_ci" if ci else "probed"},
     }
     # CI intentionally skips GUI-only lceda and FreeRouting.  Native ngspice

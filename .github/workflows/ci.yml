@@ -17,7 +17,7 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Install native tools
-        run: sudo apt-get update && sudo apt-get install -y ngspice build-essential
+        run: sudo apt-get update && sudo apt-get install -y ngspice gcc openjdk-17-jdk build-essential
       - name: Bootstrap external toolchain cache
         run: python tools/bootstrap_external_tools.py --ci
       - run: python -m pip install --upgrade pip

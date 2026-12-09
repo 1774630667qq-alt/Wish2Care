@@ -1,6 +1,7 @@
 from __future__ import annotations
 import math
 from typing import Any, Iterable
+import random
 from shapely.geometry import Polygon, box
 
 
@@ -39,5 +40,42 @@ def courtyard_intersections(components: Iterable[dict[str, Any]]) -> list[tuple[
     return overlaps
 
 
-def anneal_place(components, width_mm, height_mm, height=None):
-    return place_components(components, width_mm=width_mm, height_mm=height or height_mm)
+def _hpwl(components):
+    by_net = {}
+    for item in components:
+        for net in item.get("nets", []):
+            by_net.setdefault(net, []).append((item.get("x_mm", 0.0), item.get("y_mm", 0.0)))
+    return sum((max(x for x, _ in points) - min(x for x, _ in points)) + (max(y for _, y in points) - min(y for _, y in points)) for points in by_net.values() if len(points) > 1)
+
+
+def anneal_place(components, width_mm, height_mm, height=None, *, seed=7, return_report=False):
+    """Deterministic constrained placement with a bounded annealing pass.
+
+    The legacy call still returns a component list.  ``return_report=True``
+    exposes the metrics consumed by the evidence generator.
+    """
+    height_mm = height or height_mm
+    initial = place_components(components, width_mm=width_mm, height_mm=height_mm)
+    rng = random.Random(seed)
+    current = [dict(item) for item in initial]
+    hpwl_before = _hpwl(current)
+    best = [dict(item) for item in current]
+    best_score = hpwl_before
+    for step in range(max(80, len(current) * 12)):
+        candidate = [dict(item) for item in current]
+        if not candidate:
+            break
+        item = candidate[rng.randrange(len(candidate))]
+        item["x_mm"] = min(max(1.0, item.get("x_mm", 1.0) + rng.uniform(-2.0, 2.0)), width_mm - 1.0)
+        item["y_mm"] = min(max(1.0, item.get("y_mm", 1.0) + rng.uniform(-2.0, 2.0)), height_mm - 1.0)
+        overlaps = courtyard_intersections(candidate)
+        bounds_penalty = sum(1 for part in candidate if not (0 <= part.get("x_mm", 0) <= width_mm and 0 <= part.get("y_mm", 0) <= height_mm))
+        score = _hpwl(candidate) + 10000.0 * len(overlaps) + 10000.0 * bounds_penalty
+        temperature = max(0.05, 25.0 * (1.0 - step / max(1, len(current) * 12)))
+        if score < best_score or rng.random() < math.exp(min(0.0, (best_score - score) / temperature)):
+            current = candidate
+        if score < best_score and not overlaps and not bounds_penalty:
+            best_score = score
+            best = candidate
+    report = {"components": best, "hpwl_before": hpwl_before, "hpwl_after": _hpwl(best), "courtyard_intersections": courtyard_intersections(best), "seed": seed}
+    return report if return_report else best

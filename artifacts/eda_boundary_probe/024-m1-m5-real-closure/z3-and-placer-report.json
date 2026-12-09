@@ -1,0 +1,221 @@
+{
+  "schema": "wish2care.z3-placer/v2",
+  "pin_maps": {
+    "CareCore-Hub": {
+      "status": "sat",
+      "assignments": {
+        "CT_HI_ADC": 36,
+        "CT_LO_ADC": 35,
+        "EOLR_ADC": 34,
+        "WATER_ADC": 33,
+        "ALS_ADC": 32,
+        "DOOR_CONTACT": 25,
+        "MMWAVE_RX": 18,
+        "I2C_SDA": 17,
+        "I2C_SCL": 16,
+        "BUZZER_PWM": 14,
+        "NIGHT_LIGHT_PWM": 13,
+        "RS485_RX": 3,
+        "RS485_TX": 1
+      },
+      "analog_adc": "ADC1",
+      "solver": "z3.Solver",
+      "forbidden": {
+        "input_only": [
+          34,
+          35,
+          36,
+          39
+        ],
+        "ADC2": [
+          0,
+          2,
+          4,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ],
+        "flash": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "strapping": [
+          0,
+          2,
+          4,
+          5,
+          12,
+          15
+        ]
+      },
+      "objective": 133
+    },
+    "CareSentinel-Wet": {
+      "status": "sat",
+      "assignments": {
+        "WATER_ADC": 33,
+        "DOOR_CONTACT": 32,
+        "MMWAVE_PWR_GATE": 26
+      },
+      "analog_adc": "ADC1",
+      "solver": "z3.Solver",
+      "forbidden": {
+        "input_only": [
+          34,
+          35,
+          36,
+          39
+        ],
+        "ADC2": [
+          0,
+          2,
+          4,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ],
+        "flash": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "strapping": [
+          0,
+          2,
+          4,
+          5,
+          12,
+          15
+        ]
+      },
+      "objective": 31
+    },
+    "CarePager-Mate": {
+      "status": "sat",
+      "assignments": {
+        "BUZZER_PWM": 27,
+        "VIB_DRIVE": 21,
+        "RS485_TX": 1,
+        "RS485_DE": 3
+      },
+      "analog_adc": "ADC1",
+      "solver": "z3.Solver",
+      "forbidden": {
+        "input_only": [
+          34,
+          35,
+          36,
+          39
+        ],
+        "ADC2": [
+          0,
+          2,
+          4,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ],
+        "flash": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "strapping": [
+          0,
+          2,
+          4,
+          5,
+          12,
+          15
+        ]
+      },
+      "objective": 44
+    }
+  },
+  "overload": {
+    "status": "unsat",
+    "unsat_core": [
+      "digital_domain_BUZZER_PWM"
+    ],
+    "assignments": {},
+    "solver": "z3.Solver",
+    "forbidden": {
+      "input_only": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "ADC2": [
+        0,
+        2,
+        4,
+        12,
+        13,
+        14,
+        15,
+        25,
+        26,
+        27
+      ],
+      "flash": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "strapping": [
+        0,
+        2,
+        4,
+        5,
+        12,
+        15
+      ]
+    }
+  },
+  "boards": {
+    "CareCore-Hub": {
+      "hpwl_before": 468.0,
+      "hpwl_after": 468.0,
+      "courtyard_intersections": [],
+      "seed": 7
+    },
+    "CareSentinel-Wet": {
+      "hpwl_before": 300.0,
+      "hpwl_after": 300.0,
+      "courtyard_intersections": [],
+      "seed": 7
+    },
+    "CarePager-Mate": {
+      "hpwl_before": 315.0,
+      "hpwl_after": 315.0,
+      "courtyard_intersections": [],
+      "seed": 7
+    }
+  }
+}

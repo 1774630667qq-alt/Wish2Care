@@ -1,16 +1,23 @@
 from __future__ import annotations
+
 from typing import Any
+from shapely.geometry import Polygon
 
 
 def check_interface_layout(board: dict[str, Any], firmware: dict[str, Any]) -> list[dict[str, Any]]:
-    violations = []
-    net_names = {item.get("netName") for item in board.get("pads", [])}
-    if "SS14_A" in net_names and "SS14_K" in net_names:
-        violations.append({"code": "SBH-008", "message": "SS14 polarity must be checked against pin 2=A, 1=K"})
+    violations: list[dict[str, Any]] = []
+    nets = {str(item.get("netName", "")) for item in board.get("pads", [])}
+    if "SS14_A" in nets and "SS14_K" in nets and any("SS14" in str(item) for item in board.get("components", [])):
+        violations.append({"code": "SBH-009", "message": "SS14 polarity must be checked against pin 2=A, 1=K"})
     addresses = firmware.get("i2c_addresses", [])
-    pullup = firmware.get("i2c_pullup_ohm", 10000)
-    if len(addresses) != len(set(addresses)) or pullup is None or pullup < 1100:
-        violations.append({"code": "SBH-009", "message": "I2C address collision"})
-    if firmware.get("antenna_keepout_intrusion") or firmware.get("harness_short"):
-        violations.append({"code": "SBH-010", "message": "Antenna keepout or cross-board harness clearance violated"})
+    if len(addresses) != len(set(addresses)):
+        violations.append({"code": "SBH-004", "message": "I2C address collision on parsed bus"})
+    for item in board.get("keepouts", []):
+        points = item.get("polygon", [])
+        if len(points) < 3:
+            continue
+        keepout = Polygon(points)
+        if any(keepout.intersects(Polygon(poly.get("points", []))) for poly in board.get("polygons", []) if len(poly.get("points", [])) >= 3):
+            violations.append({"code": "SBH-010", "message": "Antenna keepout intersects parsed board geometry"})
+            break
     return violations

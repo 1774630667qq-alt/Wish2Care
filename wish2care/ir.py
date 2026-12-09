@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, ClassVar, Iterable, TypeVar
 import json
+from .catalog import CATALOG
 
 
 @dataclass
@@ -191,10 +192,18 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
         for keepout in board.keepouts:
             if len(keepout.polygon) < 3: errors.append(f"{board.name}:{keepout.name}: keepout needs three points")
         refset = set(refs)
+        pin_map = {item.ref: CATALOG.get(item.catalog_id, {}).get("pin_roles", {}) for item in board.components}
         for net in board.nets:
+            if len(net.pins) < 2:
+                errors.append(f"{board.name}:{net.name}: net needs at least two pins")
             for pin in net.pins:
                 if "." not in pin or pin.split(".", 1)[0] not in refset:
                     errors.append(f"{board.name}:{net.name}: unknown pin {pin}")
+                    continue
+                ref, number = pin.split(".", 1)
+                declared = pin_map.get(ref, {})
+                if declared and number not in declared:
+                    errors.append(f"{board.name}:{net.name}: {pin} is absent from catalog pin roles")
     for link in family.harness_links:
         if link.source_board not in board_names or link.target_board not in board_names:
             errors.append(f"{link.name}: unknown board endpoint")

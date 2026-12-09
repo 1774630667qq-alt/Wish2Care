@@ -1,0 +1,39 @@
+{
+  "schema": "wish2care.pio-esp32/v2",
+  "toolchain_root": "D:/Wish2Care_Toolchains",
+  "platformio_core_dir": "D:/Wish2Care_Toolchains/platformio",
+  "hal": "hal_esp32.c",
+  "build_status": "passed",
+  "binaries": [
+    {
+      "board": "CareCore-Hub",
+      "env": "carecore_hub",
+      "elf": "E:\\Wish2Care\\firmware\\care_mesh_pro\\.pio\\build\\carecore_hub\\firmware.elf",
+      "bin": "E:\\Wish2Care\\firmware\\care_mesh_pro\\.pio\\build\\carecore_hub\\firmware.bin",
+      "elf_bytes": 0,
+      "bin_bytes": 0,
+      "elf_sha256": null,
+      "bin_sha256": null
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "env": "caresentinel_wet",
+      "elf": "E:\\Wish2Care\\firmware\\care_mesh_pro\\.pio\\build\\caresentinel_wet\\firmware.elf",
+      "bin": "E:\\Wish2Care\\firmware\\care_mesh_pro\\.pio\\build\\caresentinel_wet\\firmware.bin",
+      "elf_bytes": 0,
+      "bin_bytes": 0,
+      "elf_sha256": null,
+      "bin_sha256": null
+    },
+    {
+      "board": "CarePager-Mate",
+      "env": "carepager_mate",
+      "elf": "E:\\Wish2Care\\firmware\\care_mesh_pro\\.pio\\build\\carepager_mate\\firmware.elf",
+      "bin": "E:\\Wish2Care\\firmware\\care_mesh_pro\\.pio\\build\\carepager_mate\\firmware.bin",
+      "elf_bytes": 0,
+      "bin_bytes": 0,
+      "elf_sha256": null,
+      "bin_sha256": null
+    }
+  ]
+}

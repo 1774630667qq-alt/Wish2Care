@@ -12,15 +12,21 @@ def run_ngspice_batch(netlist: str | Path, *, output_dir: str | Path | None = No
     root = toolchain_root(ci=os.environ.get("CI") == "true")
     temp_root = Path(output_dir) if output_dir else root / "tmp"
     temp_root.mkdir(parents=True, exist_ok=True)
-    source = Path(netlist)
-    if source.is_file():
+    source = Path(netlist) if isinstance(netlist, (str, Path)) and "\n" not in str(netlist) and len(str(netlist)) < 240 else None
+    if source is not None and source.is_file():
         path = source
     else:
         fd, name = tempfile.mkstemp(prefix="wish2care-", suffix=".cir", dir=temp_root)
         os.close(fd)
         path = Path(name)
         path.write_text(str(netlist), encoding="utf-8")
-    exe = executable or ("ngspice_con.exe" if os.name == "nt" else "ngspice")
+    if executable:
+        exe = executable
+    elif os.name == "nt":
+        candidates = [root / "ngspice" / "ngspice_con.exe", *Path(root / "ngspice").rglob("ngspice_con.exe")]
+        exe = str(next((item for item in candidates if item.is_file()), Path("ngspice_con.exe")))
+    else:
+        exe = "ngspice"
     try:
         proc = subprocess.run([exe, "-b", str(path)], capture_output=True, text=True, timeout=timeout, cwd=temp_root)
     except (OSError, subprocess.TimeoutExpired) as exc:

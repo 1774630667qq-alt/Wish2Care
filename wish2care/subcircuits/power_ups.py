@@ -1,20 +1,26 @@
 from __future__ import annotations
+from dataclasses import dataclass, field
 from typing import Any
+from ..ir import ComponentInstanceIR, FunctionalZoneIR, NetIR
 
 
-def power_ups(*, board: str = "Board1", ldo: str = "ldo_tlv75733_1a") -> dict[str, Any]:
-    return {
-        "name": "usb-lipo-zero-reset-ups", "board": board, "components": [
-            {"ref": "J_USB", "catalog_id": "usb_c_16p", "net": "VBUS"},
-            {"ref": "F1", "catalog_id": "pptc_500ma_0805", "net": "VBUS_PROT"},
-            {"ref": "D_TVS", "catalog_id": "tvs_5v_smaj", "net": "VBUS_PROT"},
-            {"ref": "U_CHG", "catalog_id": "charger_tp4056", "net": "VBAT"},
-            {"ref": "Q_BAT", "catalog_id": "pmos_ao3401a", "net": "VSYS"},
-            {"ref": "D_OR", "catalog_id": "diode_ss14", "net": "VSYS", "pin_map": {"2": "VBUS_PROT", "1": "VSYS"}},
-            {"ref": "U_LDO", "catalog_id": ldo, "net": "3V3"},
-            {"ref": "C_VSYS1", "catalog_id": "cap_22uf_basic", "net": "VSYS"},
-            {"ref": "C_VSYS2", "catalog_id": "cap_22uf_basic", "net": "VSYS"},
-        ],
-        "constraints": {"r_prog_ohm": 2200, "charge_current_ma": 500, "zero_reset_us": 1, "vbus_sense_max_v": 1.76, "bat_adc_leakage_ua": 0.0},
-        "nets": {"VBUS_PROT": ["J_USB", "F1", "D_TVS", "U_CHG", "D_OR"], "VSYS": ["D_OR", "Q_BAT", "C_VSYS1", "C_VSYS2", "U_LDO"]},
-    }
+@dataclass
+class SubcircuitIR:
+    name: str
+    components: list[ComponentInstanceIR] = field(default_factory=list)
+    nets: list[NetIR] = field(default_factory=list)
+    zones: list[FunctionalZoneIR] = field(default_factory=list)
+    constraints: dict[str, Any] = field(default_factory=dict)
+
+    def __getitem__(self, key: str):
+        return getattr(self, key)
+
+    def to_dict(self):
+        return {"name": self.name, "components": [item.__dict__ for item in self.components], "nets": [item.__dict__ for item in self.nets], "zones": [item.__dict__ for item in self.zones], "constraints": self.constraints}
+
+
+def power_ups(*, board: str = "Board1", ldo: str = "ldo_tlv75733_1a") -> SubcircuitIR:
+    ids = [("J_USB", "usb_c_16p"), ("F1", "pptc_500ma_0805"), ("D_TVS", "tvs_5v_smaj"), ("U_CHG", "charger_tp4056"), ("Q_BAT", "pmos_ao3401a"), ("D_OR", "diode_ss14"), ("U_LDO", ldo), ("C_VSYS1", "cap_22uf_basic"), ("C_VSYS2", "cap_22uf_basic")]
+    components = [ComponentInstanceIR(ref, catalog_id, float(index * 2), 0.0, courtyard=[(-0.8, -0.8), (0.8, -0.8), (0.8, 0.8), (-0.8, 0.8)]) for index, (ref, catalog_id) in enumerate(ids, 1)]
+    nets = [NetIR("VBUS_PROT", ["J_USB.A4", "F1.1", "D_TVS.2", "U_CHG.4", "D_OR.2"]), NetIR("VBAT", ["U_CHG.5", "Q_BAT.2"]), NetIR("VSYS", ["D_OR.1", "Q_BAT.3", "C_VSYS1.1", "C_VSYS2.1", "U_LDO.1"]), NetIR("GND", ["U_CHG.3", "U_LDO.2", "C_VSYS1.2", "C_VSYS2.2"])]
+    return SubcircuitIR("usb-lipo-zero-reset-ups", components, nets, [FunctionalZoneIR("POWER", 0, 0, 20, 8, "VBUS")], {"board": board, "r_prog_ohm": 2200, "charge_current_ma": 500, "zero_reset_us": 1, "vbus_sense_max_v": 1.76, "bat_adc_leakage_ua": 0.0})

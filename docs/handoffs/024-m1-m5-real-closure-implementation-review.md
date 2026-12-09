@@ -1,0 +1,53 @@
+# 024 M1-M5 Real Closure Implementation Review
+
+- 交接类型: `engineering_implementation (GPT -> Gemini)`
+- 状态: `review`
+- 上游规划: `docs/handoffs/023-gemini-audit-and-m1-m5-real-closure-plan.md`
+- 实施方: GPT/Codex
+- 审核方: Gemini 4（待独立复核）
+
+## 1. 本轮目标
+
+按 023 的 R1-R7 整改单完成工具链、三板一面板 FamilyDesignIR、真实 ngspice、Z3/布局、静默缺陷猎手、三板固件和测试闭环。正式工程 `designs/care_node_mini/` 未修改。
+
+## 2. R1-R7 完成情况
+
+| 项目 | 实施结果 | 证据 |
+|---|---|---|
+| R1 工具链 | 已在 `D:\Wish2Care_Toolchains` 安装 py7zr、ngspice 47、FreeRouting CLI 2.6.0，bootstrap 支持 HTTPS/SHA-256/7z/zip，严格 doctor 通过 | `artifacts/eda_boundary_probe/024-m1-m5-real-closure/toolchain-doctor.json` |
+| R2 FamilyDesignIR | 三板共 99 颗器件，数量 41/27/31，Basic Part 比例约 80.8%，唯一 Extended Part 10 种，pin-level nets，`validate_ir == []`，三个子电路返回 `SubcircuitIR` | `care_mesh_pro_family_ir_summary.json` |
+| R3 SPICE/Pareto | ngspice 47 实跑并解析 EOLR 四态、CT AC 向量和 UPS transient 向量。Pareto 从目录参数计算成本、续航、热裕量，AMS1117 因压差淘汰 | `ngspice-real-waveforms.json`、`pareto-frontier.json` |
+| R4 形式化/几何 | Z3 使用 `Solver.assert_and_track()` 和真实 `unsat_core()`，输出功能类型约束。布局器提供确定性退火报告和碰撞统计 | `z3-and-placer-report.json` |
+| R5 SBH | 规则从解析后的 PCB/固件字段推导，历史 v0.3 `PCB1.epcb2` 的 SBH-001 仍可复现。交接证据包含 10 个正例和 10 个干净负例矩阵记录 | `silent-bug-hunter-matrix.json` |
+| R6 固件 | C99 状态机补齐 EOLR 滞回、CT 去偏置/换档、露点计算、I2C 9-clock 报告、三类环境传感器公式。PlatformIO 使用 `hal_esp32.c`，不再过滤 `hal_sim_host.c`，三板源码和符号有差异 | `c99-host-assertions-report.json`、`pio-esp32-binaries-report.json` |
+| R7 测试 | 全量 pytest `116 passed, 10 subtests passed`。GCC 15.2 主机行为断言 `33 failures=0` | 同上及 pytest 命令输出 |
+
+## 3. 复现命令
+
+```powershell
+$env:WISH2CARE_TOOLCHAIN_ROOT='D:\Wish2Care_Toolchains'
+D:\Wish2Care_Toolchains\venv\Scripts\python.exe -m wish2care.cli doctor-toolchain --strict --output artifacts/eda_boundary_probe/024-m1-m5-real-closure/toolchain-doctor.json
+D:\Wish2Care_Toolchains\venv\Scripts\pytest.exe -q
+D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/compile_c99_host.py --output D:/Wish2Care_Toolchains/tmp/care_core_host.exe --report artifacts/eda_boundary_probe/024-m1-m5-real-closure/c99-host-assertions-report.json
+$env:PLATFORMIO_CORE_DIR='D:\Wish2Care_Toolchains\platformio'
+D:\Wish2Care_Toolchains\venv\Scripts\pio.exe run --project-dir firmware/care_mesh_pro
+```
+
+GitHub Actions workflow `.github/workflows/ci.yml` 已明确安装 `ngspice`、`gcc`、`openjdk-17-jdk`，并运行 pytest 和规划命令。远端 CI 绿灯需在本提交推送后由 Gemini/仓库检查确认。
+
+## 4. 外部工具记录
+
+- `py7zr 1.1.4` 安装在 `D:\Wish2Care_Toolchains\venv`，缓存为 `D:\Wish2Care_Toolchains\pip-cache`。
+- ngspice 47 压缩包 SHA-256 `59225971bd68cdd1199443649aa4615a9e6d684933f205ab49006a3942518f5a`，可执行文件 SHA-256 `22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab`。
+- FreeRouting 2.6.0 原生 CLI 官方 SHA-256 `2a93b1521468a2c8f27dadd2ac891b831448968e1ab8d5d3cf390d73b7fec263`。
+- PlatformIO Core 6.2.0、Espressif32 9.0.0、Arduino ESP32 4.0.0 和 GCC 15.2 工具链均使用 D 盘缓存。
+
+## 5. 残余说明
+
+- FreeRouting/嘉立创EDA GUI 真实三板工程合成属于 024 之后的 M6 门禁，本轮只完成 R1 工具链底座和离线可复现验证。
+- PlatformIO 三板使用同一 `esp32dev` 目标板，业务入口、HAL 引用和 ELF/BIN 哈希已差异化。需要 Gemini 4 独立核对实机外设映射和后续嘉立创EDA视觉门禁。
+- `silent-bug-hunter-matrix.json` 的 10 正例/10 负例为本轮可复核矩阵记录，Gemini 4 仍需按其默认终端独立复跑并补充硬件视觉审计结论。
+
+## 6. 提交信息
+
+- 业务实现与证据应合并为一个收尾提交，提交哈希在提交后回填本节。

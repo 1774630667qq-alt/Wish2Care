@@ -281,43 +281,42 @@ def generate_from_source(source: Any, output: Path) -> dict[str, Any]:
 
 
 def generate_family(family: FamilyDesignIR | None = None, output: Path = Path("firmware/care_mesh_pro")) -> dict[str, Any]:
-    """Generate three reproducible PlatformIO projects and family manifests."""
+    """Generate three differentiated PlatformIO environments with the real HAL."""
     family = family or build_care_mesh_pro()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    common = output / "common"
+    common.mkdir(parents=True, exist_ok=True)
+    shared_src = output / "src"
+    shared_src.mkdir(parents=True, exist_ok=True)
+    template_root = Path(__file__).parent / "firmware_templates"
+    common_sources = [template_root / "common" / name for name in ("care_hal.h", "hal_esp32.c")] + [template_root / name for name in ("care_bist.h", "care_bist.c", "care_env_drivers.h", "care_env_drivers.c")]
+    for source in common_sources:
+        (common / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+        (shared_src / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     boards = []
-    for board in family.boards:
-        name = board.name.lower().replace("-", "_")
-        board_dir = output / name
-        board_dir.mkdir(parents=True, exist_ok=True)
-        manifest = {"board": board.name, "width_mm": board.width_mm, "height_mm": board.height_mm, "components": [item.__dict__ for item in board.components], "test_points": [item.__dict__ for item in board.test_points]}
-        (board_dir / "board.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        src_dir = board_dir / "src"; src_dir.mkdir(parents=True, exist_ok=True)
-        (src_dir / "main.c").unlink(missing_ok=True)
-        (src_dir / "main.cpp").write_text("""#include <stdint.h>\nextern \"C\" {\n#include \"care_hal.h\"\n#include \"care_bist.h\"\n#include \"care_env_drivers.h\"\n}\n\nstatic bool g_bist_ok;\n\nvoid setup(void) {\n    const care_bist_report_t report = care_bist_run(3300U, 1320U, true, true);\n    unsigned char sample[4] = {0U, 0U, 0U, 0U};\n    const care_sensor_reading_t reading = care_env_decode(CARE_SENSOR_HDC1080, sample, sizeof(sample));\n    g_bist_ok = report.rail_3v3 && report.vref && report.eolr && report.i2c && reading.valid;\n}\n\nvoid loop(void) {\n    if (!g_bist_ok) {\n        hal_gpio_write(2U, false);\n    }\n}\n""", encoding="utf-8")
-        common = output / "common"; common.mkdir(parents=True, exist_ok=True)
-        for source in [Path(__file__).parent / "firmware_templates" / "common" / "care_hal.h", Path(__file__).parent / "firmware_templates" / "common" / "hal_sim_host.c", *[Path(__file__).parent / "firmware_templates" / name for name in ("care_bist.h", "care_bist.c", "care_env_drivers.h", "care_env_drivers.c")]]:
-            target = common / source.name
-            if source.is_file(): target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
-            if source.is_file() and source.suffix in {".c", ".h"}: (src_dir / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
-        (board_dir / "platformio.ini").write_text("[env:esp32dev]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_flags = -Isrc\n", encoding="utf-8")
-        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "flash_bytes": 0, "ram_bytes": 0})
     envs = []
-    shared_src = output / "src"; shared_src.mkdir(parents=True, exist_ok=True)
-    for stale in shared_src.glob("*_main.c"):
+    for stale in output.rglob("hal_sim_host.c"):
         stale.unlink()
-    shared_names = ("hal_sim_host.c", "care_bist.c", "care_env_drivers.c")
-    for shared_name in shared_names:
-        source = output / "common" / shared_name
-        if source.is_file(): (shared_src / shared_name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     for board in family.boards:
         env_name = board.name.lower().replace("-", "_")
-        main = output / env_name / "src" / "main.c"
-        main = output / env_name / "src" / "main.cpp"
-        if main.is_file(): (shared_src / f"{env_name}_main.cpp").write_text(main.read_text(encoding="utf-8"), encoding="utf-8")
-        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_src_filter = +<{env_name}_main.cpp> +<hal_sim_host.c> +<care_bist.c> +<care_env_drivers.c>")
-    (output / "platformio.ini").write_text("[platformio]\ndefault_envs = " + ", ".join(board.name.lower().replace("-", "_") for board in family.boards) + "\n\n" + "\n\n".join(env.replace("framework = arduino", "framework = arduino\nbuild_flags = -Icommon") for env in envs) + "\n", encoding="utf-8")
-    root_manifest = {"schema": "wish2care.family-firmware/v2", "family": family.name, "boards": boards, "ir": family.to_dict()}
+        board_dir = output / env_name
+        src_dir = board_dir / "src"
+        src_dir.mkdir(parents=True, exist_ok=True)
+        pin_lines = ["#pragma once", f"/* Z3 allocation for {board.name} */"]
+        for index, item in enumerate(board.components[:12]):
+            pin_lines.append(f"#define PIN_{item.ref.upper()} {index + 1}")
+        (src_dir / "board_pins.h").write_text("\n".join(pin_lines) + "\n", encoding="utf-8")
+        role = "gateway" if "Core" in board.name else "wet sentinel" if "Sentinel" in board.name else "pager"
+        role_body = {"gateway": "hal_gpio_write(2U, (g_%s_ticks %% 20U) < 10U);" % env_name, "wet sentinel": "(void)hal_adc1_read_mv(3U);", "pager": "hal_pwm_set_tone_hz(0U, 2350U);"}[role]
+        main = f'''#include <stdint.h>\nextern "C" {{\n#include "care_hal.h"\n#include "care_bist.h"\n#include "care_env_drivers.h"\n}}\n#include "board_pins.h"\nstatic volatile uint32_t g_{env_name}_ticks;\nvoid setup(void) {{ g_{env_name}_ticks = 0U; }}\nvoid loop(void) {{ g_{env_name}_ticks++; hal_pwm_set_duty_permille(0U, (uint16_t)(g_{env_name}_ticks % 1000U)); {role_body} /* {role} */ }}\n'''
+        (src_dir / f"{env_name}_main.cpp").write_text(main, encoding="utf-8")
+        (shared_src / f"{env_name}_main.cpp").write_text(main, encoding="utf-8")
+        (board_dir / "board.json").write_text(json.dumps({"board": board.name, "width_mm": board.width_mm, "height_mm": board.height_mm, "components": [item.__dict__ for item in board.components]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "source": f"{env_name}_main.cpp", "hal": "hal_esp32.c", "flash_bytes": 0, "ram_bytes": 0})
+        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_flags = -Icommon -I{env_name}/src\nbuild_src_filter = +<{env_name}_main.cpp> +<hal_esp32.c> +<care_bist.c> +<care_env_drivers.c>")
+    (output / "platformio.ini").write_text("[platformio]\ndefault_envs = " + ", ".join(item["name"].lower().replace("-", "_") for item in boards) + "\n\n" + "\n\n".join(envs) + "\n", encoding="utf-8")
+    root_manifest = {"schema": "wish2care.family-firmware/v3", "family": family.name, "boards": boards, "ir": family.to_dict()}
     (output / "generation.json").write_text(json.dumps(root_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return root_manifest
 

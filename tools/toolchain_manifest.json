@@ -1,10 +1,10 @@
 {
-  "schema": "wish2care.toolchain-manifest/v1",
+  "schema": "wish2care.toolchain-manifest/v2",
   "tools": {
     "gcc": {"version": "15.2.0", "url": "https://gcc.gnu.org/releases.html", "sha256": null},
     "java": {"version": "17", "url": "https://adoptium.net/temurin/releases/", "sha256": null},
-    "ngspice": {"version": "42", "url": "https://ngspice.sourceforge.io/download.html", "sha256": null},
-    "freerouting": {"version": "2.1.0", "url": "https://github.com/freerouting/freerouting/releases", "sha256": null},
+    "ngspice": {"version": "47", "url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47_64.7z/download", "sha256": "59225971bd68cdd1199443649aa4615a9e6d684933f205ab49006a3942518f5a", "archive": "ngspice-47_64.7z"},
+    "freerouting": {"version": "2.6.0", "url": "https://github.com/freerouting/freerouting/releases/download/v2.6.0/freerouting-cli-2.6.0-windows-x64.zip", "sha256": "2a93b1521468a2c8f27dadd2ac891b831448968e1ab8d5d3cf390d73b7fec263", "archive": "freerouting-cli-2.6.0-windows-x64.zip"},
     "platformio": {"version": "6.1", "url": "https://platformio.org/install/cli", "sha256": null}
   }
 }

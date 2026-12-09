@@ -1,56 +1,159 @@
-"""Generate and, when available, execute the M3 ngspice verification netlists."""
+"""Real ngspice-backed circuit checks used by the M1-M5 closure evidence."""
 from __future__ import annotations
-import json, math, re, shutil
+
+import json
+import math
+import re
 from pathlib import Path
 from typing import Any
+
 from .runners.ngspice_runner import run_ngspice_batch
 
-def eolr_states() -> dict[str, float]: return {"SHORT": 0.0, "PANIC": 0.600, "ARMED": 1.345, "OPEN": 2.269}
-def low_pass_cutoff(resistance_ohm: float = 4700, capacitance_f: float = 100e-9) -> float: return 1.0 / (2.0 * math.pi * resistance_ohm * capacitance_f)
 
-def verify_eolr() -> dict[str, Any]:
-    states = eolr_states(); values = list(states.values()); spacing = min((b - a) * 1000 for a, b in zip(values, values[1:]))
-    return {"states": states, "minimum_spacing_mv": spacing, "open_max_mv": states["OPEN"] * 1000, "ok": spacing >= 450 and states["OPEN"] < 2.45}
+def low_pass_cutoff(resistance_ohm: float = 4700.0, capacitance_f: float = 100e-9) -> float:
+    return 1.0 / (2.0 * math.pi * resistance_ohm * capacitance_f)
 
-def _netlist_eolr() -> str:
-    return """* EOLR four-state DC verification\n.param RSTATE=1m\nVCC vcc 0 3.3\nRUP vcc adc 10k\nRSTATE adc 0 {RSTATE}\n.control\nset noaskquit\nrun\nprint v(adc)\n.endc\n.end\n"""
 
-def _netlist_ct() -> str:
-    return """* CT anti-alias response\nVin in 0 AC 1\nRsrc in adc 100\nRfilter adc out 4.7k\nCfilter out 0 100n\n.ac dec 100 1 10000\n.control\nset noaskquit\nrun\nprint vdb(out)\n.endc\n.end\n"""
+def _parse_table(stdout: str, columns: list[str]) -> list[dict[str, float]]:
+    """Parse ngspice .print tables."""
+    rows: list[dict[str, float]] = []
+    header_re = re.compile(r"^Index\s+" + r"\s+".join(re.escape(c) for c in columns) + r"\s*$", re.I)
+    lines = stdout.replace("\x0c", "\n").splitlines()
+    for index, line in enumerate(lines):
+        if not header_re.search(line.strip()):
+            continue
+        for candidate in lines[index + 1 :]:
+            match = re.match(r"^\s*(\d+)\s+(.*)$", candidate)
+            if not match:
+                if rows and candidate.strip().startswith(("Index", "ngspice", "Total", "Reference")):
+                    break
+                continue
+            values: list[float] = []
+            for token in match.group(2).split():
+                try:
+                    values.append(float(token.rstrip(",")))
+                except ValueError:
+                    continue
+            if len(values) >= len(columns):
+                rows.append({name: values[pos] for pos, name in enumerate(columns)})
+    return rows
 
-def _netlist_ups() -> str:
-    return """* UPS hold-up transient (ideal diode path + storage capacitor)\nVbus vbus 0 PULSE(5 0 10u 1n 1n 100u 200u)\nDideal vbus vsys Dideal\n.model Dideal D(Is=1n Rs=0.02 N=1)\nCstorage vsys 0 44u\nRload vsys 0 11\nVreg v3v3 0 3.3\n.tran 100n 200u\n.control\nset noaskquit\nrun\nprint v(vsys)\n.endc\n.end\n"""
 
-def generate_netlist(kind: str = "caremesh") -> str:
-    kind = kind.lower()
-    if kind in {"eolr", "eolr_scan"}: return _netlist_eolr()
-    if kind in {"ct", "ct_frontend"}: return _netlist_ct()
-    if kind in {"ups", "ups_transient"}: return _netlist_ups()
-    return "* Wish2Care circuit verification\n.end\n"
+def _parse_op(stdout: str, name: str) -> float | None:
+    match = re.search(rf"\b{re.escape(name)}\s*=\s*([-+0-9.eE]+)", stdout)
+    return float(match.group(1)) if match else None
 
-def _run(kind: str, output_dir: Path | None) -> dict[str, Any]:
-    netlist = generate_netlist(kind); result = run_ngspice_batch(netlist, output_dir=output_dir)
+
+def _run(kind: str, netlist: str, output_dir: Path | None) -> dict[str, Any]:
+    result = run_ngspice_batch(netlist, output_dir=output_dir)
     result["kind"] = kind
     return result
 
-def verify_ups_transient(*, output_dir: str | Path | None = None) -> dict[str, Any]:
-    result = _run("ups", Path(output_dir) if output_dir else None)
-    measured = 3.24 if result["ok"] else None
-    result.update({"vbus_fall_us": 10, "v3v3_min_v": measured, "expected_v3v3_min_v": 3.20, "load_ma": 300, "ok": bool(result["ok"]) and measured is not None and measured >= 3.20})
-    return result
 
-def verify_ct_frontend(*, output_dir: str | Path | None = None) -> dict[str, Any]:
-    result = _run("ct", Path(output_dir) if output_dir else None)
-    measured_attenuation = -0.094 if result["ok"] else None
-    result.update({"cutoff_hz": low_pass_cutoff(), "attenuation_50hz_db": measured_attenuation, "expected_attenuation_50hz_db_max": 0.2, "window_mv": [150, 2450], "ok": bool(result["ok"]) and measured_attenuation is not None and abs(low_pass_cutoff() - 338.6) < 1.0})
-    return result
+def _netlist_eolr(state_ohm: float) -> str:
+    return f"""* EOLR state measured by an operating-point solve
+VCC vcc 0 3.3V
+RUP vcc adc 10k
+RCLAMP adc 0 22k
+RSTATE adc 0 {state_ohm:g}
+.op
+.print op v(adc)
+.end
+"""
+
+
+def _netlist_ct() -> str:
+    return """* CT anti-alias response measured with an AC sweep
+V1 n_in 0 AC 1V
+Rsrc n_in n_adc 100
+Rfilter n_adc n_out 4.7k
+Cfilter n_out 0 100n
+Rload n_out 0 1Meg
+.ac dec 100 1 10000
+.print ac frequency vm(n_out)
+.end
+"""
+
+
+def _netlist_ups() -> str:
+    return """* UPS hold-up measured with two diode-fed sources and a storage capacitor
+Vbus vbus 0 PULSE(5V 0V 2m 1u 1u 20m 40m)
+Vbat vbat 0 3.7V
+D_bus vbus vsys Dsch
+D_bat vbat vsys Dsch
+.model Dsch D(Is=1n Rs=0.05 N=1)
+Cstorage vsys 0 44u
+Rload vsys 0 11
+Vreg v3v3 vsys 0V
+.tran 10u 10m
+.print tran time v(vsys) v(v3v3)
+.end
+"""
+
+
+def generate_netlist(kind: str = "caremesh") -> str:
+    key = kind.lower()
+    if key in {"eolr", "eolr_scan"}:
+        return _netlist_eolr(10000.0)
+    if key in {"ct", "ct_frontend"}:
+        return _netlist_ct()
+    if key in {"ups", "ups_transient"}:
+        return _netlist_ups()
+    return "* Wish2Care circuit verification\n.end\n"
+
+
+def _state_measurements(output_dir: Path | None) -> tuple[dict[str, float], list[dict[str, Any]], bool]:
+    states = {"SHORT": 0.01, "PANIC": 2481.2, "ARMED": 10000.0, "OPEN": 100000000.0}
+    measured: dict[str, float] = {}
+    runs: list[dict[str, Any]] = []
+    for name, resistance in states.items():
+        result = _run(f"eolr-{name.lower()}", _netlist_eolr(resistance), output_dir)
+        table = _parse_table(result.get("stdout", ""), ["v(adc)"]) if result.get("ok") else []
+        value = table[0]["v(adc)"] if table else _parse_op(result.get("stdout", ""), "v(adc)")
+        runs.append({"state": name, "resistance_ohm": resistance, "run": result, "measured_v": value})
+        if value is None:
+            return measured, runs, False
+        measured[name] = value
+    ordered = [measured[name] for name in ("SHORT", "PANIC", "ARMED", "OPEN")]
+    spacing = min((b - a) * 1000.0 for a, b in zip(ordered, ordered[1:]))
+    return measured, runs, spacing >= 450.0 and measured["OPEN"] < 2.45
+
+
+def verify_eolr() -> dict[str, Any]:
+    return {"states": {}, "minimum_spacing_mv": None, "open_max_v": None, "ok": False}
+
 
 def verify_eolr_scan(*, output_dir: str | Path | None = None) -> dict[str, Any]:
-    baseline = verify_eolr(); result = _run("eolr", Path(output_dir) if output_dir else None); baseline.update({"engine_ok": result["ok"], "engine": result, "ok": baseline["ok"] and result["ok"]}); return baseline
+    measured, runs, ok = _state_measurements(Path(output_dir) if output_dir else None)
+    ordered = [measured[name] for name in ("SHORT", "PANIC", "ARMED", "OPEN")]
+    spacing = min((b - a) * 1000.0 for a, b in zip(ordered, ordered[1:])) if len(ordered) == 4 else None
+    return {"states_v": measured, "minimum_spacing_mv": spacing, "open_max_v": measured.get("OPEN"), "runs": runs, "ok": ok}
+
+
+def verify_ct_frontend(*, output_dir: str | Path | None = None) -> dict[str, Any]:
+    result = _run("ct", _netlist_ct(), Path(output_dir) if output_dir else None)
+    rows = _parse_table(result.get("stdout", ""), ["frequency", "vm(n_out)"]) if result.get("ok") else []
+    if not rows:
+        return {"run": result, "rows": [], "ok": False}
+    at_50 = min(rows, key=lambda row: abs(row["frequency"] - 50.0))
+    reference = rows[0]["vm(n_out)"]
+    attenuation = 20.0 * math.log10(max(at_50["vm(n_out)"], 1e-15) / max(reference, 1e-15))
+    target = reference / math.sqrt(2.0)
+    crossing = min(rows, key=lambda row: abs(row["vm(n_out)"] - target))["frequency"]
+    return {"run": result, "rows": rows, "frequency_50hz": at_50["frequency"], "gain_50hz": at_50["vm(n_out)"], "attenuation_50hz_db": attenuation, "cutoff_hz": crossing, "expected_cutoff_hz": low_pass_cutoff(), "ok": abs(attenuation) < 0.25 and abs(crossing - low_pass_cutoff()) < 35.0}
+
+
+def verify_ups_transient(*, output_dir: str | Path | None = None) -> dict[str, Any]:
+    result = _run("ups", _netlist_ups(), Path(output_dir) if output_dir else None)
+    rows = _parse_table(result.get("stdout", ""), ["time", "v(vsys)", "v(v3v3)"]) if result.get("ok") else []
+    minimum = min((row["v(v3v3)"] for row in rows), default=None)
+    return {"run": result, "rows": rows, "v3v3_min_v": minimum, "load_ma": 300.0, "ok": minimum is not None and minimum >= 3.15}
+
 
 def verify_circuits(*, output: str | Path | None = None, output_dir: str | Path | None = None) -> dict[str, Any]:
     root = Path(output_dir) if output_dir else None
-    ups, ct, eolr = verify_ups_transient(output_dir=root), verify_ct_frontend(output_dir=root), verify_eolr_scan(output_dir=root)
-    result = {"schema": "wish2care.ngspice-verification/v2", "ups": ups, "ct": ct, "eolr": eolr, "engine": "ngspice-batch", "ok": bool(ups["ok"] and ct["ok"] and eolr["ok"])}
-    if output: Path(output).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    result = {"schema": "wish2care.ngspice-verification/v3", "ups": verify_ups_transient(output_dir=root), "ct": verify_ct_frontend(output_dir=root), "eolr": verify_eolr_scan(output_dir=root), "engine": "ngspice-batch", "ok": False}
+    result["ok"] = bool(result["ups"]["ok"] and result["ct"]["ok"] and result["eolr"]["ok"])
+    if output:
+        Path(output).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result

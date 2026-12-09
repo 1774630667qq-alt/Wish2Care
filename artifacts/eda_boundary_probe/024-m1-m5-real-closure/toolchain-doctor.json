@@ -1,0 +1,85 @@
+{
+  "schema": "wish2care.toolchain-doctor/v1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "root": "D:\\Wish2Care_Toolchains",
+  "paths": {
+    "venv": "D:\\Wish2Care_Toolchains\\venv",
+    "pip-cache": "D:\\Wish2Care_Toolchains\\pip-cache",
+    "platformio": "D:\\Wish2Care_Toolchains\\platformio",
+    "ngspice": "D:\\Wish2Care_Toolchains\\ngspice",
+    "freerouting": "D:\\Wish2Care_Toolchains\\freerouting",
+    "downloads": "D:\\Wish2Care_Toolchains\\downloads",
+    "tmp": "D:\\Wish2Care_Toolchains\\tmp"
+  },
+  "non_c_drive_verified": true,
+  "python": {
+    "z3": {
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\z3\\__init__.py"
+    },
+    "shapely": {
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\shapely\\__init__.py"
+    },
+    "networkx": {
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\networkx\\__init__.py"
+    },
+    "scipy": {
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\scipy\\__init__.py"
+    },
+    "yaml": {
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\yaml\\__init__.py"
+    },
+    "pytest": {
+      "found": true,
+      "origin": "D:\\Wish2Care_Toolchains\\venv\\Lib\\site-packages\\pytest\\__init__.py"
+    }
+  },
+  "commands": {
+    "gcc": {
+      "found": true,
+      "command": "gcc",
+      "path": "C:\\MinGW\\bin\\gcc.EXE",
+      "version": "15.2.0"
+    },
+    "java": {
+      "found": true,
+      "command": "java",
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.19.10-hotspot\\bin\\java.EXE",
+      "version": "17.0.19"
+    },
+    "ngspice": {
+      "found": true,
+      "command": "D:\\Wish2Care_Toolchains\\ngspice\\Spice64\\bin\\ngspice_con.exe",
+      "path": "D:\\Wish2Care_Toolchains\\ngspice\\Spice64\\bin\\ngspice_con.exe",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley "
+    }
+  },
+  "freerouting": {
+    "found": true,
+    "path": "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
+    "native": true,
+    "jar": false
+  },
+  "platformio": {
+    "found": true,
+    "core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+    "core_dir_on_c_drive": false
+  },
+  "c_drive_platformio_exists": false,
+  "lceda": {
+    "found": true,
+    "path": "E:\\lceda-pro\\lceda-pro.exe",
+    "elib_found": true,
+    "status": "probed"
+  },
+  "checks": {
+    "python_dependencies": true,
+    "native_commands": true,
+    "external_artifacts": true
+  },
+  "ok": true
+}

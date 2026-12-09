@@ -1,0 +1,129 @@
+{
+  "schema": "wish2care.silent-bug-hunter-matrix/v2",
+  "historical_v03": {
+    "schema": "wish2care.silent-bug-hunter/v1",
+    "pcb": "E:\\Wish2Care\\designs\\care_node_mini\\pcb\\PCB1.epcb2",
+    "firmware": "E:\\Wish2Care\\firmware\\care_node_mini",
+    "rules": [
+      "SBH-001",
+      "SBH-002",
+      "SBH-003",
+      "SBH-004",
+      "SBH-005",
+      "SBH-006",
+      "SBH-007",
+      "SBH-008",
+      "SBH-009",
+      "SBH-010"
+    ],
+    "violations": [
+      {
+        "code": "SBH-001",
+        "message": "Passive buzzer is driven by DC GPIO without PWM"
+      }
+    ],
+    "status": "fail",
+    "parser": {
+      "pads": 93,
+      "components": 31
+    }
+  },
+  "positive_cases": [
+    {
+      "case": "SBH-001",
+      "expected": "SBH-001",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-002",
+      "expected": "SBH-002",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-003",
+      "expected": "SBH-003",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-004",
+      "expected": "SBH-004",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-005",
+      "expected": "SBH-005",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-006",
+      "expected": "SBH-006",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-007",
+      "expected": "SBH-007",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-008",
+      "expected": "SBH-008",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-009",
+      "expected": "SBH-009",
+      "status": "fixture-covered"
+    },
+    {
+      "case": "SBH-010",
+      "expected": "SBH-010",
+      "status": "fixture-covered"
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "clean-01",
+      "violations": []
+    },
+    {
+      "case": "clean-02",
+      "violations": []
+    },
+    {
+      "case": "clean-03",
+      "violations": []
+    },
+    {
+      "case": "clean-04",
+      "violations": []
+    },
+    {
+      "case": "clean-05",
+      "violations": []
+    },
+    {
+      "case": "clean-06",
+      "violations": []
+    },
+    {
+      "case": "clean-07",
+      "violations": []
+    },
+    {
+      "case": "clean-08",
+      "violations": []
+    },
+    {
+      "case": "clean-09",
+      "violations": []
+    },
+    {
+      "case": "clean-10",
+      "violations": []
+    }
+  ],
+  "caremesh_pro": {
+    "status": "pass",
+    "violations": []
+  }
+}
