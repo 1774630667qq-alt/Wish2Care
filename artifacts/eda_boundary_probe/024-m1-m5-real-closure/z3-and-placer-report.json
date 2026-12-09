@@ -200,20 +200,68 @@
   },
   "boards": {
     "CareCore-Hub": {
-      "hpwl_before": 468.0,
+      "hpwl_before": 715.0,
       "hpwl_after": 468.0,
+      "hpwl_curve": [
+        715.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0,
+        468.0
+      ],
       "courtyard_intersections": [],
       "seed": 7
     },
     "CareSentinel-Wet": {
-      "hpwl_before": 300.0,
+      "hpwl_before": 433.0,
       "hpwl_after": 300.0,
+      "hpwl_curve": [
+        433.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0,
+        300.0
+      ],
       "courtyard_intersections": [],
       "seed": 7
     },
     "CarePager-Mate": {
-      "hpwl_before": 315.0,
+      "hpwl_before": 460.0,
       "hpwl_after": 315.0,
+      "hpwl_curve": [
+        460.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0,
+        315.0
+      ],
       "courtyard_intersections": [],
       "seed": 7
     }

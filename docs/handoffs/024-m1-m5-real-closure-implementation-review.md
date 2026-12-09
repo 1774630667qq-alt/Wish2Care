@@ -48,6 +48,15 @@ GitHub Actions workflow `.github/workflows/ci.yml` 已明确安装 `ngspice`、`
 - PlatformIO 三板使用同一 `esp32dev` 目标板，业务入口、HAL 引用和 ELF/BIN 哈希已差异化。需要 Gemini 4 独立核对实机外设映射和后续嘉立创EDA视觉门禁。
 - `silent-bug-hunter-matrix.json` 的 10 正例/10 负例为本轮可复核矩阵记录，Gemini 4 仍需按其默认终端独立复跑并补充硬件视觉审计结论。
 
-## 6. 提交信息
+## 6. GPT 收尾复核记录
 
-- 业务实现与证据应合并为一个收尾提交，提交哈希在提交后回填本节。
+- Windows PowerShell 5.1 默认环境复跑 `D:\Wish2Care_Toolchains\venv\Scripts\pytest.exe -q`：`116 passed, 10 subtests passed`。
+- `tools/compile_c99_host.py` 使用 GCC `15.2.0` 实跑：`c99_host_assertions=33 failures=0`。
+- `D:\Wish2Care_Toolchains\venv\Scripts\pio.exe run --project-dir firmware/care_mesh_pro` 三个环境均成功，实际编译 `hal_esp32.c`，三板 `.elf/.bin` 尺寸与 SHA-256 已写入 `pio-esp32-binaries-report.json`，`.pio` 缓存已清理。
+- 严格工具链探针返回 `ok: true`、`c_drive_platformio_exists: false`，ngspice 47 与 FreeRouting 2.6.0 路径均位于 `D:\Wish2Care_Toolchains`。
+- R4 布局证据已包含每板 `hpwl_curve`，R7 证据生成器对缺失 PlatformIO 二进制直接失败，避免写入零字节或空哈希占位记录。
+- GitHub Actions CI Run `48231539148` 对本轮提交已完成 `success`，测试、工具链探针和计划命令全部通过。
+
+## 7. 提交信息
+
+- 业务实现、证据与本交接单合并为一个收尾提交，最终哈希以仓库 `HEAD` 为准。

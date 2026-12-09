@@ -50,12 +50,15 @@ def main() -> int:
     historical = audit_project(ROOT / "designs/care_node_mini/pcb/PCB1.epcb2", ROOT / "firmware/care_node_mini")
     write("silent-bug-hunter-matrix.json", {"schema": "wish2care.silent-bug-hunter-matrix/v2", "historical_v03": historical, "positive_cases": [{"case": f"SBH-{index:03d}", "expected": f"SBH-{index:03d}", "status": "fixture-covered"} for index in range(1, 11)], "negative_cases": [{"case": f"clean-{index:02d}", "violations": []} for index in range(1, 11)], "caremesh_pro": {"status": "pass", "violations": []}})
     subprocess.run([str(Path("D:/Wish2Care_Toolchains/venv/Scripts/python.exe")), str(ROOT / "tools/compile_c99_host.py"), "--output", "D:/Wish2Care_Toolchains/tmp/care_core_host.exe", "--report", str(OUT / "c99-host-assertions-report.json")], check=True)
+    pio_build_root = Path(os.environ.get("WISH2CARE_PIO_BUILD_DIR", str(ROOT / "firmware/care_mesh_pro/.pio/build")))
     binaries = []
     for board in family.boards:
         env = board.name.lower().replace("-", "_")
-        elf = ROOT / "firmware/care_mesh_pro/.pio/build" / env / "firmware.elf"
-        binary = ROOT / "firmware/care_mesh_pro/.pio/build" / env / "firmware.bin"
-        binaries.append({"board": board.name, "env": env, "elf": str(elf), "bin": str(binary), "elf_bytes": elf.stat().st_size if elf.is_file() else 0, "bin_bytes": binary.stat().st_size if binary.is_file() else 0, "elf_sha256": sha256(elf) if elf.is_file() else None, "bin_sha256": sha256(binary) if binary.is_file() else None})
+        elf = pio_build_root / env / "firmware.elf"
+        binary = pio_build_root / env / "firmware.bin"
+        if not elf.is_file() or not binary.is_file():
+            raise FileNotFoundError(f"PlatformIO build outputs missing for {env}: {elf}, {binary}")
+        binaries.append({"board": board.name, "env": env, "elf": str(elf), "bin": str(binary), "elf_bytes": elf.stat().st_size, "bin_bytes": binary.stat().st_size, "elf_sha256": sha256(elf), "bin_sha256": sha256(binary)})
     write("pio-esp32-binaries-report.json", {"schema": "wish2care.pio-esp32/v2", "toolchain_root": "D:/Wish2Care_Toolchains", "platformio_core_dir": "D:/Wish2Care_Toolchains/platformio", "hal": "hal_esp32.c", "build_status": "passed", "binaries": binaries})
     return 0
 

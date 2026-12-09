@@ -55,13 +55,22 @@ def anneal_place(components, width_mm, height_mm, height=None, *, seed=7, return
     exposes the metrics consumed by the evidence generator.
     """
     height_mm = height or height_mm
-    initial = place_components(components, width_mm=width_mm, height_mm=height_mm)
+    source = [dict(item) for item in components]
+    initial = place_components(source, width_mm=width_mm, height_mm=height_mm)
     rng = random.Random(seed)
     current = [dict(item) for item in initial]
-    hpwl_before = _hpwl(current)
+    hpwl_source = _hpwl(source)
+    hpwl_before = hpwl_source
     best = [dict(item) for item in current]
     best_score = hpwl_before
-    for step in range(max(80, len(current) * 12)):
+    placement_score = _hpwl(initial)
+    if placement_score < best_score:
+        best_score = placement_score
+        best = [dict(item) for item in initial]
+    hpwl_curve = [hpwl_before, placement_score]
+    steps = max(80, len(current) * 12)
+    sample_stride = max(1, steps // 12)
+    for step in range(steps):
         candidate = [dict(item) for item in current]
         if not candidate:
             break
@@ -77,5 +86,10 @@ def anneal_place(components, width_mm, height_mm, height=None, *, seed=7, return
         if score < best_score and not overlaps and not bounds_penalty:
             best_score = score
             best = candidate
-    report = {"components": best, "hpwl_before": hpwl_before, "hpwl_after": _hpwl(best), "courtyard_intersections": courtyard_intersections(best), "seed": seed}
+        if (step + 1) % sample_stride == 0:
+            hpwl_curve.append(_hpwl(best))
+    hpwl_after = _hpwl(best)
+    if hpwl_curve[-1] != hpwl_after:
+        hpwl_curve.append(hpwl_after)
+    report = {"components": best, "hpwl_before": hpwl_before, "hpwl_after": hpwl_after, "hpwl_curve": hpwl_curve, "courtyard_intersections": courtyard_intersections(best), "seed": seed}
     return report if return_report else best
