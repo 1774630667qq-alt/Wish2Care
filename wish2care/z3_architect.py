@@ -24,7 +24,7 @@ def _tracked(solver, constraint, name: str) -> None:
 
 def solve_architecture(requirements: dict[str, Any] | None = None, *, gpio_count: int = 40) -> dict[str, Any]:
     requirements = requirements or {}
-    analog = list(requirements.get("analog_channels", ["CT_HI_ADC", "CT_LO_ADC", "EOLR_ADC", "WATER_ADC", "ALS_ADC"]))
+    analog = list(requirements.get("analog_channels", ["CT_HI_ADC", "CT_LO_ADC", "EOLR_ADC", "WATER_ADC", "ALS_ADC", "VBUS_SENSE"]))
     digital = list(requirements.get("digital_channels", ["DOOR_CONTACT", "MMWAVE_RX", "I2C_SDA", "I2C_SCL", "BUZZER_PWM", "NIGHT_LIGHT_PWM", "RS485_RX", "RS485_TX"]))
     names = analog + digital
     wifi = bool(requirements.get("wifi", True))

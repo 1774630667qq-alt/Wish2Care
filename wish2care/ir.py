@@ -193,6 +193,7 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
             if len(keepout.polygon) < 3: errors.append(f"{board.name}:{keepout.name}: keepout needs three points")
         refset = set(refs)
         pin_map = {item.ref: CATALOG.get(item.catalog_id, {}).get("pin_roles", {}) for item in board.components}
+        assigned_pins: dict[str, str] = {}
         for net in board.nets:
             if len(net.pins) < 2:
                 errors.append(f"{board.name}:{net.name}: net needs at least two pins")
@@ -201,6 +202,10 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
                     errors.append(f"{board.name}:{net.name}: unknown pin {pin}")
                     continue
                 ref, number = pin.split(".", 1)
+                if pin in assigned_pins:
+                    errors.append(f"{board.name}: pin {pin} is assigned to both {assigned_pins[pin]} and {net.name}")
+                else:
+                    assigned_pins[pin] = net.name
                 declared = pin_map.get(ref, {})
                 if declared and number not in declared:
                     errors.append(f"{board.name}:{net.name}: {pin} is absent from catalog pin roles")

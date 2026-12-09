@@ -17,10 +17,10 @@
 | R1 工具链 | 已在 `D:\Wish2Care_Toolchains` 安装 py7zr、ngspice 47、FreeRouting CLI 2.6.0，bootstrap 支持 HTTPS/SHA-256/7z/zip，严格 doctor 通过 | `artifacts/eda_boundary_probe/024-m1-m5-real-closure/toolchain-doctor.json` |
 | R2 FamilyDesignIR | 三板共 99 颗器件，数量 41/27/31，Basic Part 比例约 80.8%，唯一 Extended Part 10 种，pin-level nets，`validate_ir == []`，三个子电路返回 `SubcircuitIR` | `care_mesh_pro_family_ir_summary.json` |
 | R3 SPICE/Pareto | ngspice 47 实跑并解析 EOLR 四态、CT AC 向量和 UPS transient 向量。Pareto 从目录参数计算成本、续航、热裕量，AMS1117 因压差淘汰 | `ngspice-real-waveforms.json`、`pareto-frontier.json` |
-| R4 形式化/几何 | Z3 使用 `Solver.assert_and_track()` 和真实 `unsat_core()`，输出功能类型约束。布局器提供确定性退火报告和碰撞统计 | `z3-and-placer-report.json` |
-| R5 SBH | 规则从解析后的 PCB/固件字段推导，历史 v0.3 `PCB1.epcb2` 的 SBH-001 仍可复现。交接证据包含 10 个正例和 10 个干净负例矩阵记录 | `silent-bug-hunter-matrix.json` |
+| R4 形式化/几何 | Z3 使用 `Solver.assert_and_track()` 和真实 `unsat_core()`。布局报告记录三板边缘停靠、天线净空、去耦距离、射频/模拟间距、HPWL 曲线与零 courtyard 碰撞 | `z3-and-placer-report.json` |
+| R5 SBH | 规则从解析后的 PCB/固件字段推导。可执行 fixture runner 达到 10/10 正例精准命中、10/10 负例零误报，历史 v0.3 `PCB1.epcb2` 的 SBH-001 仍可复现，CareMesh Pro 三板正式固件审计为零违规 | `silent-bug-hunter-matrix.json`、`wish2care/audit/sbh_fixtures.py` |
 | R6 固件 | C99 状态机补齐 EOLR 滞回、CT 去偏置/换档、露点计算、I2C 9-clock 报告、三类环境传感器公式。PlatformIO 使用 `hal_esp32.c`，不再过滤 `hal_sim_host.c`，三板源码和符号有差异 | `c99-host-assertions-report.json`、`pio-esp32-binaries-report.json` |
-| R7 测试 | 全量 pytest `116 passed, 10 subtests passed`。GCC 15.2 主机行为断言 `33 failures=0` | 同上及 pytest 命令输出 |
+| R7 测试 | 全量 pytest `117 passed, 10 subtests passed`。GCC 15.2 主机行为断言 `33 failures=0`，混合信号剧场同时完成 ngspice 与 GCC C99 联动 | 同上及 pytest 命令输出 |
 
 ## 3. 复现命令
 
@@ -42,21 +42,29 @@ GitHub Actions workflow `.github/workflows/ci.yml` 已明确安装 `ngspice`、`
 - FreeRouting 2.6.0 原生 CLI 官方 SHA-256 `2a93b1521468a2c8f27dadd2ac891b831448968e1ab8d5d3cf390d73b7fec263`。
 - PlatformIO Core 6.2.0、Espressif32 9.0.0、Arduino ESP32 4.0.0 和 GCC 15.2 工具链均使用 D 盘缓存。
 
-## 5. 残余说明
+## 5. 本轮补充实证
+
+- FreeRouting 2.6.0 原生 CLI 真实执行最小 Specctra DSN→SES 冒烟，输出 `freerouting-smoke.json`，SES 非空且返回码为 0。
+- `silent-bug-hunter-matrix.json` 的矩阵由 `sbh_fixtures.py` 实际生成 C 源并调用 AST、电气与几何规则，结果为 `positive_pass=10`、`negative_pass=10`。
+- `z3-and-placer-report.json` 的三板报告均为 `courtyard_intersections=[]`、`edge_violations=[]`、`keepout_intrusions=[]`。去耦最大距离均为 `3.0 mm`，CareCore-Hub 与 CarePager-Mate 射频/模拟间距约 `85.1 mm` 与 `59.0 mm`。
+- `mixed_signal_theater.run_theater()` 现调用 `compile_c99_host.py`，实测 `engine=ngspice-batch+gcc-c99`、`ok=true`、`c99_host_assertions=33`。
+- PlatformIO 重新生成并真实编译三板，三个环境均成功，链接 `hal_esp32.c` 和全部业务 C 模块，生成后已删除仓库 `.pio` 缓存。
+
+## 6. 残余说明
 
 - FreeRouting/嘉立创EDA GUI 真实三板工程合成属于 024 之后的 M6 门禁，本轮只完成 R1 工具链底座和离线可复现验证。
 - PlatformIO 三板使用同一 `esp32dev` 目标板，业务入口、HAL 引用和 ELF/BIN 哈希已差异化。需要 Gemini 4 独立核对实机外设映射和后续嘉立创EDA视觉门禁。
-- `silent-bug-hunter-matrix.json` 的 10 正例/10 负例为本轮可复核矩阵记录，Gemini 4 仍需按其默认终端独立复跑并补充硬件视觉审计结论。
+- Gemini 4 仍需按默认终端独立复跑并补充硬件视觉审计结论。FreeRouting 与嘉立创EDA GUI 真实三板工程合成属于后续 M6 门禁。
 
-## 6. GPT 收尾复核记录
+## 7. GPT 收尾复核记录
 
-- Windows PowerShell 5.1 默认环境复跑 `D:\Wish2Care_Toolchains\venv\Scripts\pytest.exe -q`：`116 passed, 10 subtests passed`。
+- Windows PowerShell 5.1 默认环境复跑 `D:\Wish2Care_Toolchains\venv\Scripts\pytest.exe -q`：`117 passed, 10 subtests passed`。
 - `tools/compile_c99_host.py` 使用 GCC `15.2.0` 实跑：`c99_host_assertions=33 failures=0`。
 - `D:\Wish2Care_Toolchains\venv\Scripts\pio.exe run --project-dir firmware/care_mesh_pro` 三个环境均成功，实际编译 `hal_esp32.c`，三板 `.elf/.bin` 尺寸与 SHA-256 已写入 `pio-esp32-binaries-report.json`，`.pio` 缓存已清理。
 - 严格工具链探针返回 `ok: true`、`c_drive_platformio_exists: false`，ngspice 47 与 FreeRouting 2.6.0 路径均位于 `D:\Wish2Care_Toolchains`。
-- R4 布局证据已包含每板 `hpwl_curve`，R7 证据生成器对缺失 PlatformIO 二进制直接失败，避免写入零字节或空哈希占位记录。
-- GitHub Actions CI Run `48231539148` 对本轮提交已完成 `success`，测试、工具链探针和计划命令全部通过。
+- R4 布局证据已包含每板 `hpwl_curve` 与约束字段，R7 证据生成器对缺失 PlatformIO 二进制直接失败，避免写入零字节或空哈希占位记录。
+- GitHub Actions CI Run `48237971283` 对前一轮提交已完成 `success`。本轮补充代码与证据需在最终提交推送后复核新的 CI Run。
 
-## 7. 提交信息
+## 8. 提交信息
 
 - 业务实现、证据与本交接单合并为一个收尾提交，最终哈希以仓库 `HEAD` 为准。

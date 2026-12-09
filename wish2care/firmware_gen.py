@@ -9,6 +9,7 @@ from typing import Any
 from .synthesizer import SynthesisError, SynthesizedDesign, synthesize_wish
 from .families.care_mesh_pro import build_care_mesh_pro
 from .ir import FamilyDesignIR
+from .z3_architect import solve_family_architecture
 
 
 class FirmwareGenerationError(ValueError):
@@ -290,7 +291,9 @@ def generate_family(family: FamilyDesignIR | None = None, output: Path = Path("f
     shared_src = output / "src"
     shared_src.mkdir(parents=True, exist_ok=True)
     template_root = Path(__file__).parent / "firmware_templates"
-    common_sources = [template_root / "common" / name for name in ("care_hal.h", "hal_esp32.c")] + [template_root / name for name in ("care_bist.h", "care_bist.c", "care_env_drivers.h", "care_env_drivers.c")]
+    common_sources = [template_root / "common" / name for name in ("care_hal.h", "hal_esp32.c")]
+    common_sources += sorted(path for path in template_root.glob("care_*.c"))
+    common_sources += sorted(path for path in template_root.glob("care_*.h"))
     for source in common_sources:
         (common / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
         (shared_src / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
@@ -298,23 +301,42 @@ def generate_family(family: FamilyDesignIR | None = None, output: Path = Path("f
     envs = []
     for stale in output.rglob("hal_sim_host.c"):
         stale.unlink()
+    pin_maps = solve_family_architecture()
+    runtime_sources = [path.name for path in sorted(template_root.glob("care_*.c"))]
+    runtime_sources += ["hal_esp32.c"]
     for board in family.boards:
         env_name = board.name.lower().replace("-", "_")
         board_dir = output / env_name
         src_dir = board_dir / "src"
         src_dir.mkdir(parents=True, exist_ok=True)
-        pin_lines = ["#pragma once", f"/* Z3 allocation for {board.name} */"]
-        for index, item in enumerate(board.components[:12]):
-            pin_lines.append(f"#define PIN_{item.ref.upper()} {index + 1}")
+        assignments = pin_maps[board.name].get("assignments", {})
+        pin_lines = ["#pragma once", f"/* Z3 allocation for {board.name}; generated from solve_family_architecture(). */"]
+        for role, gpio in assignments.items():
+            pin_lines.append(f"#define PIN_{role.upper()} {gpio}")
         (src_dir / "board_pins.h").write_text("\n".join(pin_lines) + "\n", encoding="utf-8")
         role = "gateway" if "Core" in board.name else "wet sentinel" if "Sentinel" in board.name else "pager"
-        role_body = {"gateway": "hal_gpio_write(2U, (g_%s_ticks %% 20U) < 10U);" % env_name, "wet sentinel": "(void)hal_adc1_read_mv(3U);", "pager": "hal_pwm_set_tone_hz(0U, 2350U);"}[role]
-        main = f'''#include <stdint.h>\nextern "C" {{\n#include "care_hal.h"\n#include "care_bist.h"\n#include "care_env_drivers.h"\n}}\n#include "board_pins.h"\nstatic volatile uint32_t g_{env_name}_ticks;\nvoid setup(void) {{ g_{env_name}_ticks = 0U; }}\nvoid loop(void) {{ g_{env_name}_ticks++; hal_pwm_set_duty_permille(0U, (uint16_t)(g_{env_name}_ticks % 1000U)); {role_body} /* {role} */ }}\n'''
+        if role == "gateway":
+            includes = "#include \"care_ct_appliance.h\"\n#include \"care_eolr_safety.h\"\n#include \"care_mesh_link.h\"\n#include \"care_ups_blackout.h\""
+            state = "static care_ct_tracker_t g_ct;\nstatic care_eolr_engine_t g_eolr;\nstatic const float g_samples[8] = {0.9f, -0.9f, 0.9f, -0.9f, 0.9f, -0.9f, 0.9f, -0.9f};"
+            setup = "care_ct_tracker_init(&g_ct); care_eolr_engine_init(&g_eolr);"
+            body = "(void)care_ct_tracker_step(&g_ct, g_samples, 8U, false, true); (void)care_eolr_engine_step(&g_eolr, (float)hal_adc1_read_mv(PIN_EOLR_ADC) / 1000.0f); (void)care_ups_blackout(hal_gpio_read(PIN_VBUS_SENSE), (float)hal_adc1_read_mv(PIN_VBUS_SENSE) / 1000.0f);"
+        elif role == "wet sentinel":
+            includes = "#include \"care_bathroom_syncope.h\"\n#include \"care_env_drivers.h\"\n#include \"care_i2c_heal.h\""
+            state = "static bool g_i2c_recovered;"
+            setup = "g_i2c_recovered = false;"
+            body = "care_bathroom_output_t bathroom; care_bathroom_step((care_bathroom_input_t){hal_gpio_read(PIN_DOOR_CONTACT), false, hal_adc1_read_mv(PIN_WATER_ADC) > 1000U, 25.0f, 70.0f, g_caresentinel_wet_ticks}, &bathroom); if (!g_i2c_recovered) g_i2c_recovered = care_i2c_recover_report(true).reinitialized;"
+        else:
+            includes = "#include \"care_elder_ux.h\"\n#include \"care_mesh_link.h\""
+            state = "static care_mesh_frame_t g_frame;"
+            setup = "g_frame.magic = 0xC7U; g_frame.board_id = 3U;"
+            body = "hal_pwm_set_tone_hz(0U, care_elder_tone_hz(g_carepager_mate_ticks)); hal_pwm_set_duty_permille(0U, care_elder_breath_duty(g_carepager_mate_ticks)); (void)care_mesh_encode(&g_frame);"
+        main = f'''#include <stdint.h>\nextern "C" {{\n#include "care_hal.h"\n#include "care_bist.h"\n#include "care_env_drivers.h"\n{includes}\n}}\n#include "board_pins.h"\n{state}\nstatic volatile uint32_t g_{env_name}_ticks;\nvoid setup(void) {{ g_{env_name}_ticks = 0U; {setup} }}\nvoid loop(void) {{ g_{env_name}_ticks++; hal_pwm_set_duty_permille(0U, (uint16_t)(g_{env_name}_ticks % 1000U)); {body} /* {role} */ }}\n'''
         (src_dir / f"{env_name}_main.cpp").write_text(main, encoding="utf-8")
         (shared_src / f"{env_name}_main.cpp").write_text(main, encoding="utf-8")
         (board_dir / "board.json").write_text(json.dumps({"board": board.name, "width_mm": board.width_mm, "height_mm": board.height_mm, "components": [item.__dict__ for item in board.components]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "source": f"{env_name}_main.cpp", "hal": "hal_esp32.c", "flash_bytes": 0, "ram_bytes": 0})
-        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_flags = -Icommon -I{env_name}/src\nbuild_src_filter = +<{env_name}_main.cpp> +<hal_esp32.c> +<care_bist.c> +<care_env_drivers.c>")
+        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "source": f"{env_name}_main.cpp", "hal": "hal_esp32.c", "pin_map": assignments, "flash_bytes": 0, "ram_bytes": 0})
+        filters = " ".join(f"+<{name}>" for name in runtime_sources)
+        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_flags = -Icommon -I{env_name}/src\nbuild_src_filter = +<{env_name}_main.cpp> {filters}")
     (output / "platformio.ini").write_text("[platformio]\ndefault_envs = " + ", ".join(item["name"].lower().replace("-", "_") for item in boards) + "\n\n" + "\n\n".join(envs) + "\n", encoding="utf-8")
     root_manifest = {"schema": "wish2care.family-firmware/v3", "family": family.name, "boards": boards, "ir": family.to_dict()}
     (output / "generation.json").write_text(json.dumps(root_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

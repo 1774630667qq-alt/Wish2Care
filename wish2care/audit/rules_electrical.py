@@ -12,8 +12,8 @@ def _text(board: dict[str, Any]) -> str:
 
 
 def _has_part(board: dict[str, Any], *needles: str) -> bool:
-    haystack = _text(board).lower()
-    return any(needle.lower() in haystack for needle in needles)
+    haystack = re.sub(r"[^a-z0-9]", "", _text(board).lower())
+    return any(re.sub(r"[^a-z0-9]", "", needle.lower()) in haystack for needle in needles)
 
 
 def _net_names(board: dict[str, Any]) -> set[str]:
@@ -27,7 +27,7 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
     text = firmware.get("text", "")
     nets = _net_names(board)
     buzzer = _has_part(board, "C255327", "GSD9605", "BUZZER")
-    has_pwm = bool(re.search(r"(?:ledcWriteTone|ledcWrite|tone\s*\(|pwm_set)", text))
+    has_pwm = bool(re.search(r"(?:ledcWriteTone|ledcWrite|tone\s*\(|pwm_set|hal_pwm_set_tone_hz)", text))
     if buzzer and not has_pwm and ("BUZZER" in " ".join(nets) or re.search(r"gpio_(?:set_level|digitalWrite)", text)):
         violations.append({"code": "SBH-001", "message": "Passive buzzer is driven by DC GPIO without PWM"})
     if firmware.get("wifi") and (firmware.get("adc2_channels") or re.search(r"ADC2_CHANNEL_|GPIO(?:0|2|4|12|13|14|15|25|26|27).*ADC", text)):
@@ -47,17 +47,27 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
         if isinstance(pin, int) and pin in {34, 35, 36, 39} and "PULLUP_DISABLE" in str(config.get("pull", "")):
             if not any(str(name).upper() in {f"GPIO{pin}", str(pin)} for name in nets):
                 violations.append({"code": "SBH-006", "message": f"GPIO{pin} input has no external pull resistor"})
-    writes = firmware.get("gpio_writes", [])
-    if any(item.get("active_level") == item.get("hardware_active_level") for item in firmware.get("polarity_checks", [])) and _has_part(board, "AO3400A", "AO3401A"):
-        violations.append({"code": "SBH-007", "message": "Firmware active polarity disagrees with transistor topology"})
+    for component in board.get("components", []):
+        catalog_id = str(component.get("catalog_id", ""))
+        if catalog_id not in {"nmos_ao3400a", "pmos_ao3401a", "nmos_2n7002"}:
+            continue
+        pin_nets = {str(pin): str(net) for pin, net in (component.get("pin_nets") or {}).items()}
+        gate_net = pin_nets.get("1")
+        if not gate_net:
+            continue
+        expected_level = 0 if catalog_id == "pmos_ao3401a" else 1
+        gate_tokens = {gate_net.upper(), f"PIN_{gate_net.upper()}"}
+        if any(str(item.get("pin", "")).upper() in gate_tokens and item.get("level") != expected_level for item in firmware.get("gpio_levels", [])):
+            violations.append({"code": "SBH-007", "message": "Firmware active polarity disagrees with transistor topology"})
+            break
     inductive = _has_part(board, "MOTOR", "RELAY", "SOLENOID", "BUZZER")
     if inductive and not _has_part(board, "1N4148", "SS14", "FLYBACK"):
         violations.append({"code": "SBH-008", "message": "Inductive load has no flyback diode"})
-    if _has_part(board, "SS14") and ("SS14_A" in nets or "SS14_K" in nets) and any(str(item.get("pin_map", {})).find("2") >= 0 for item in board.get("components", [])):
-        # Pin 2 is A and pin 1 is K.  A reversed net naming is a deterministic
-        # board-side finding, independent of firmware metadata.
-        if "SS14_K" in nets and "VBUS" in nets and "VBAT" in nets:
+    for component in board.get("components", []):
+        if component.get("catalog_id") != "diode_ss14":
+            continue
+        pin_nets = {str(pin): str(net) for pin, net in (component.get("pin_nets") or {}).items()}
+        if pin_nets.get("1") == "VBUS" and pin_nets.get("2") == "VBAT":
             violations.append({"code": "SBH-009", "message": "SS14 polarity or PMOS OR-ing path is reversed"})
-    if firmware.get("antenna_keepout") and firmware.get("antenna_keepout_intersections"):
-        violations.append({"code": "SBH-010", "message": "Antenna keepout intersects another board geometry"})
+            break
     return violations

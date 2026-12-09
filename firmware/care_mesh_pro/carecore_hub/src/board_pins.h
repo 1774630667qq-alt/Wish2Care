@@ -1,14 +1,16 @@
 #pragma once
-/* Z3 allocation for CareCore-Hub */
-#define PIN_H1 1
-#define PIN_H2 2
-#define PIN_H3 3
-#define PIN_H4 4
-#define PIN_H5 5
-#define PIN_H6 6
-#define PIN_H7 7
-#define PIN_H8 8
-#define PIN_H9 9
-#define PIN_H10 10
-#define PIN_H11 11
-#define PIN_H12 12
+/* Z3 allocation for CareCore-Hub; generated from solve_family_architecture(). */
+#define PIN_CT_HI_ADC 39
+#define PIN_CT_LO_ADC 36
+#define PIN_EOLR_ADC 35
+#define PIN_WATER_ADC 34
+#define PIN_ALS_ADC 33
+#define PIN_VBUS_SENSE 32
+#define PIN_DOOR_CONTACT 25
+#define PIN_MMWAVE_RX 18
+#define PIN_I2C_SDA 17
+#define PIN_I2C_SCL 16
+#define PIN_BUZZER_PWM 14
+#define PIN_NIGHT_LIGHT_PWM 13
+#define PIN_RS485_RX 3
+#define PIN_RS485_TX 1

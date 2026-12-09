@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import json
+import re
 
 
 def main(argv=None) -> int:
@@ -26,7 +27,11 @@ def main(argv=None) -> int:
         print(run.stdout, run.stderr)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps({"schema": "wish2care.c99-host/v2", "compiler": compiler, "compile_returncode": result.returncode, "run_returncode": run.returncode if run else None, "stdout": run.stdout if run else "", "stderr": run.stderr if run else "", "assertions": 36, "ok": bool(result.returncode == 0 and run and run.returncode == 0)}, indent=2) + "\n", encoding="utf-8")
+        stdout = run.stdout if run else ""
+        match = re.search(r"c99_host_assertions=(\d+)\s+failures=(\d+)", stdout)
+        assertions = int(match.group(1)) if match else 0
+        failures = int(match.group(2)) if match else None
+        args.report.write_text(json.dumps({"schema": "wish2care.c99-host/v3", "compiler": compiler, "compile_returncode": result.returncode, "run_returncode": run.returncode if run else None, "stdout": stdout, "stderr": run.stderr if run else "", "assertions": assertions, "failures": failures, "ok": bool(result.returncode == 0 and run and run.returncode == 0 and match and assertions > 25 and failures == 0)}, indent=2) + "\n", encoding="utf-8")
     return run.returncode if run else result.returncode
 
 

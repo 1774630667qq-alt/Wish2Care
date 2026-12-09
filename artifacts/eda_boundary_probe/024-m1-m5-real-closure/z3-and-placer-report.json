@@ -4,11 +4,12 @@
     "CareCore-Hub": {
       "status": "sat",
       "assignments": {
-        "CT_HI_ADC": 36,
-        "CT_LO_ADC": 35,
-        "EOLR_ADC": 34,
-        "WATER_ADC": 33,
-        "ALS_ADC": 32,
+        "CT_HI_ADC": 39,
+        "CT_LO_ADC": 36,
+        "EOLR_ADC": 35,
+        "WATER_ADC": 34,
+        "ALS_ADC": 33,
+        "VBUS_SENSE": 32,
         "DOOR_CONTACT": 25,
         "MMWAVE_RX": 18,
         "I2C_SDA": 17,
@@ -56,14 +57,14 @@
           15
         ]
       },
-      "objective": 133
+      "objective": 152
     },
     "CareSentinel-Wet": {
       "status": "sat",
       "assignments": {
-        "WATER_ADC": 33,
-        "DOOR_CONTACT": 32,
-        "MMWAVE_PWR_GATE": 26
+        "WATER_ADC": 35,
+        "DOOR_CONTACT": 13,
+        "MMWAVE_PWR_GATE": 29
       },
       "analog_adc": "ADC1",
       "solver": "z3.Solver",
@@ -108,10 +109,10 @@
     "CarePager-Mate": {
       "status": "sat",
       "assignments": {
-        "BUZZER_PWM": 27,
-        "VIB_DRIVE": 21,
-        "RS485_TX": 1,
-        "RS485_DE": 3
+        "BUZZER_PWM": 20,
+        "VIB_DRIVE": 37,
+        "RS485_TX": 3,
+        "RS485_DE": 22
       },
       "analog_adc": "ADC1",
       "solver": "z3.Solver",
@@ -151,7 +152,7 @@
           15
         ]
       },
-      "objective": 44
+      "objective": 36
     }
   },
   "overload": {
@@ -200,70 +201,114 @@
   },
   "boards": {
     "CareCore-Hub": {
-      "hpwl_before": 715.0,
-      "hpwl_after": 468.0,
+      "hpwl_before": 1573.0,
+      "hpwl_after": 601.0,
+      "raw_hpwl_before": 573.0,
+      "constraint_penalty": 1000.0,
       "hpwl_curve": [
-        715.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0,
-        468.0
+        1573.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0,
+        601.0
       ],
       "courtyard_intersections": [],
-      "seed": 7
+      "seed": 7,
+      "edge_violations": [],
+      "keepout_intrusions": [],
+      "decoupling_pairs": [
+        {
+          "from": "H8",
+          "to": "H28",
+          "distance_mm": 3.0
+        },
+        {
+          "from": "H11",
+          "to": "H29",
+          "distance_mm": 3.0
+        }
+      ],
+      "decoupling_max_distance_mm": 3.0,
+      "rf_analog_distance_mm": 85.07055894961546
     },
     "CareSentinel-Wet": {
-      "hpwl_before": 433.0,
-      "hpwl_after": 300.0,
+      "hpwl_before": 726.0,
+      "hpwl_after": 241.5,
+      "raw_hpwl_before": 226.0,
+      "constraint_penalty": 500.0,
       "hpwl_curve": [
-        433.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0,
-        300.0
+        726.0,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        235.5,
+        241.5
       ],
       "courtyard_intersections": [],
-      "seed": 7
+      "seed": 7,
+      "edge_violations": [],
+      "keepout_intrusions": [],
+      "decoupling_pairs": [
+        {
+          "from": "W2",
+          "to": "W19",
+          "distance_mm": 3.0
+        },
+        {
+          "from": "W3",
+          "to": "W20",
+          "distance_mm": 3.0
+        }
+      ],
+      "decoupling_max_distance_mm": 3.0,
+      "rf_analog_distance_mm": null
     },
     "CarePager-Mate": {
-      "hpwl_before": 460.0,
-      "hpwl_after": 315.0,
+      "hpwl_before": 946.0,
+      "hpwl_after": 372.8241759511231,
+      "raw_hpwl_before": 346.0,
+      "constraint_penalty": 600.0,
       "hpwl_curve": [
-        460.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0,
-        315.0
+        946.0,
+        419.5,
+        418.96373654295763,
+        418.6387883569775,
+        418.2036499847824,
+        418.2036499847824,
+        418.2036499847824,
+        406.30523989183115,
+        382.7321737032519,
+        376.14194757806206,
+        372.8241759511231
       ],
       "courtyard_intersections": [],
-      "seed": 7
+      "seed": 7,
+      "edge_violations": [],
+      "keepout_intrusions": [],
+      "decoupling_pairs": [
+        {
+          "from": "P29",
+          "to": "P19",
+          "distance_mm": 3.0
+        }
+      ],
+      "decoupling_max_distance_mm": 3.0,
+      "rf_analog_distance_mm": 58.97669031066426
     }
   }
 }

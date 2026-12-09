@@ -1,0 +1,15 @@
+{
+  "schema": "wish2care.freerouting-smoke/v1",
+  "dsn": "E:\\Wish2Care\\tests\\fixtures\\freerouting_empty_board.dsn",
+  "ses": "D:\\Wish2Care_Toolchains\\tmp\\024-freerouting-smoke.ses",
+  "ok": true,
+  "returncode": 0,
+  "command": [
+    "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
+    "-de",
+    "E:\\Wish2Care\\tests\\fixtures\\freerouting_empty_board.dsn",
+    "-do",
+    "D:\\Wish2Care_Toolchains\\tmp\\024-freerouting-smoke.ses"
+  ],
+  "ses_bytes": 236
+}

@@ -23,12 +23,16 @@ def _nets(components: list[ComponentInstanceIR]) -> list[NetIR]:
     grouped: dict[str, list[str]] = defaultdict(list)
     for index, item in enumerate(components):
         roles = CATALOG.get(item.catalog_id, {}).get("pin_roles", {})
-        ground = next((pin for pin, role in roles.items() if role in {"GND", "VSS", "-VSS", "EP_GND"}), next(iter(roles), "1"))
-        power = next((pin for pin, role in roles.items() if role in {"VCC", "VDD", "VIN", "3V3", "VBUS"}), next(iter(roles), "2"))
+        available = list(roles) or ["1", "2"]
+        ground = next((pin for pin, role in roles.items() if role in {"GND", "VSS", "-VSS", "EP_GND"}), available[0])
+        power = next((pin for pin, role in roles.items() if role in {"VCC", "VDD", "VIN", "3V3", "VBUS"}), next((pin for pin in available if pin != ground), available[-1]))
         grouped["GND"].append(f"{item.ref}.{ground}")
-        grouped["3V3"].append(f"{item.ref}.{power}")
-        signal = "I2C_SDA" if index % 4 == 0 else "RS485_A" if index % 4 == 1 else "EOLR_ADC" if index % 4 == 2 else "AUX_SIG"
-        grouped[signal].append(f"{item.ref}.{power}")
+        if power != ground:
+            grouped["3V3"].append(f"{item.ref}.{power}")
+        signal_pin = next((pin for pin in available if pin not in {ground, power}), None)
+        if signal_pin is not None:
+            signal = "I2C_SDA" if index % 4 == 0 else "RS485_A" if index % 4 == 1 else "EOLR_ADC" if index % 4 == 2 else "AUX_SIG"
+            grouped[signal].append(f"{item.ref}.{signal_pin}")
     return [NetIR(name, pins) for name, pins in sorted(grouped.items()) if len(pins) >= 2]
 
 

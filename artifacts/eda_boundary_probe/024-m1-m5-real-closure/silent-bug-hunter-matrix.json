@@ -1,5 +1,5 @@
 {
-  "schema": "wish2care.silent-bug-hunter-matrix/v2",
+  "schema": "wish2care.silent-bug-hunter-matrix/v3",
   "historical_v03": {
     "schema": "wish2care.silent-bug-hunter/v1",
     "pcb": "E:\\Wish2Care\\designs\\care_node_mini\\pcb\\PCB1.epcb2",
@@ -31,99 +31,280 @@
   "positive_cases": [
     {
       "case": "SBH-001",
-      "expected": "SBH-001",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-001"
+      ],
+      "violations": [
+        {
+          "code": "SBH-001",
+          "message": "Passive buzzer is driven by DC GPIO without PWM"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-001.c",
+      "expected": [
+        "SBH-001"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-002",
-      "expected": "SBH-002",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-002"
+      ],
+      "violations": [
+        {
+          "code": "SBH-002",
+          "message": "ADC2 is used while Wi-Fi is enabled"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-002.c",
+      "expected": [
+        "SBH-002"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-003",
-      "expected": "SBH-003",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-003"
+      ],
+      "violations": [
+        {
+          "code": "SBH-003",
+          "message": "ADC state window is saturated or insufficiently separated"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-003.c",
+      "expected": [
+        "SBH-003"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-004",
-      "expected": "SBH-004",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-004"
+      ],
+      "violations": [
+        {
+          "code": "SBH-004",
+          "message": "I2C address collision or missing external pull-up"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-004.c",
+      "expected": [
+        "SBH-004"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-005",
-      "expected": "SBH-005",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-005"
+      ],
+      "violations": [
+        {
+          "code": "SBH-005",
+          "message": "LDO dropout is unsafe for a single lithium cell"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-005.c",
+      "expected": [
+        "SBH-005"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-006",
-      "expected": "SBH-006",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-006"
+      ],
+      "violations": [
+        {
+          "code": "SBH-006",
+          "message": "GPIO34 input has no external pull resistor"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-006.c",
+      "expected": [
+        "SBH-006"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-007",
-      "expected": "SBH-007",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-007"
+      ],
+      "violations": [
+        {
+          "code": "SBH-007",
+          "message": "Firmware active polarity disagrees with transistor topology"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-007.c",
+      "expected": [
+        "SBH-007"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-008",
-      "expected": "SBH-008",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-008"
+      ],
+      "violations": [
+        {
+          "code": "SBH-008",
+          "message": "Inductive load has no flyback diode"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-008.c",
+      "expected": [
+        "SBH-008"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-009",
-      "expected": "SBH-009",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-009"
+      ],
+      "violations": [
+        {
+          "code": "SBH-009",
+          "message": "SS14 polarity or PMOS OR-ing path is reversed"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-009.c",
+      "expected": [
+        "SBH-009"
+      ],
+      "pass": true
     },
     {
       "case": "SBH-010",
-      "expected": "SBH-010",
-      "status": "fixture-covered"
+      "detected": [
+        "SBH-010"
+      ],
+      "violations": [
+        {
+          "code": "SBH-010",
+          "message": "Antenna keepout intersects parsed board geometry"
+        }
+      ],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\SBH-010.c",
+      "expected": [
+        "SBH-010"
+      ],
+      "pass": true
     }
   ],
   "negative_cases": [
     {
       "case": "clean-01",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-01.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-02",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-02.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-03",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-03.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-04",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-04.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-05",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-05.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-06",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-06.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-07",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-07.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-08",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-08.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-09",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-09.c",
+      "expected": [],
+      "pass": true
     },
     {
       "case": "clean-10",
-      "violations": []
+      "detected": [],
+      "violations": [],
+      "source": "D:\\Wish2Care_Toolchains\\tmp\\024-sbh-fixtures\\clean-10.c",
+      "expected": [],
+      "pass": true
     }
   ],
+  "summary": {
+    "positive_pass": 10,
+    "negative_pass": 10,
+    "total": 20
+  },
   "caremesh_pro": {
     "status": "pass",
-    "violations": []
+    "boards": [
+      {
+        "board": "CareCore-Hub",
+        "violations": [],
+        "status": "pass"
+      },
+      {
+        "board": "CareSentinel-Wet",
+        "violations": [],
+        "status": "pass"
+      },
+      {
+        "board": "CarePager-Mate",
+        "violations": [],
+        "status": "pass"
+      }
+    ]
   }
 }

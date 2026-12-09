@@ -1,14 +1,6 @@
 #pragma once
-/* Z3 allocation for CarePager-Mate */
-#define PIN_P1 1
-#define PIN_P2 2
-#define PIN_P3 3
-#define PIN_P4 4
-#define PIN_P5 5
-#define PIN_P6 6
-#define PIN_P7 7
-#define PIN_P8 8
-#define PIN_P9 9
-#define PIN_P10 10
-#define PIN_P11 11
-#define PIN_P12 12
+/* Z3 allocation for CarePager-Mate; generated from solve_family_architecture(). */
+#define PIN_BUZZER_PWM 20
+#define PIN_VIB_DRIVE 37
+#define PIN_RS485_TX 3
+#define PIN_RS485_DE 22

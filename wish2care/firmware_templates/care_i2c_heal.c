@@ -1,13 +1,13 @@
 #include "care_i2c_heal.h"
+#include "care_hal.h"
 
-bool care_i2c_recover(unsigned sda_stuck_clock) { return sda_stuck_clock <= 9U; }
+bool care_i2c_recover(unsigned sda_stuck_clock) { return sda_stuck_clock <= 9U && hal_i2c_bus_recover_9clk(); }
 
 care_i2c_recovery_report_t care_i2c_recover_report(bool stuck) {
     care_i2c_recovery_report_t report = {0U, false, false};
     if (!stuck) return report;
-    for (unsigned clock = 0U; clock < 9U; ++clock) { report.clocks++; }
-    report.stop_generated = true;
-    report.reinitialized = true;
+    report.reinitialized = hal_i2c_bus_recover_9clk();
+    if (report.reinitialized) { report.clocks = 9U; report.stop_generated = true; }
     return report;
 }
 
