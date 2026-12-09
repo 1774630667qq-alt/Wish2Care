@@ -1,0 +1,83 @@
+{
+  "auditor": "Gemini 4",
+  "audited_handoff": "docs/handoffs/024-m1-m5-real-closure-implementation-review.md",
+  "audited_commit_range": "2ae82af..6e99ab78",
+  "audited_head_commit": "6e99ab78a21dd7e1eb67b9681e78ff17dd83f6a6",
+  "decision": "changes_requested",
+  "verified_accepted_subsystems": {
+    "R1_toolchain_d_drive_provisioning": {
+      "status": "accepted",
+      "doctor_strict_exit_code": 0,
+      "c_drive_platformio_exists": false,
+      "ngspice_47_exe": "D:/Wish2Care_Toolchains/ngspice/Spice64/bin/ngspice_con.exe",
+      "freerouting_2_6_0_cli": "D:/Wish2Care_Toolchains/freerouting/freerouting-cli.exe",
+      "freerouting_dsn_to_ses_smoke_bytes": 236
+    },
+    "R7_ci_and_test_harness_foundation": {
+      "status": "accepted_foundation",
+      "local_pytest": "117 passed, 10 subtests passed in 12.67s",
+      "github_actions_run_id": 48279521519,
+      "github_actions_conclusion": "success",
+      "gcc_c99_host_assertions": 33,
+      "platformio_3_board_builds": "passed (261360 / 261392 / 263360 bytes, hal_esp32.c linked, .pio cleaned)"
+    }
+  },
+  "blocking_hardware_and_eda_p0_defects": [
+    {
+      "id": "P0-A",
+      "severity": "P0",
+      "category": "short_circuit_modulo4_netlist_and_dummy_2x2mm_courtyards",
+      "files": [
+        "wish2care/families/care_mesh_pro.py:10,22-36,60-68",
+        "wish2care/subcircuits/analog_afe.py:8",
+        "wish2care/subcircuits/peripherals_and_bus.py:8"
+      ],
+      "evidence": "care_mesh_pro.py:_nets() connects Pin 1 to GND and Pin 2 to 3V3 on every 2-pin resistor, LED, diode, PTC fuse, and tactile button (shorting 3V3 to GND across dozens of parts!) and assigns Pin 3 of 3+ pin ICs via index % 4 (I2C_SDA / RS485_A / EOLR_ADC / AUX_SIG) without composing subcircuits or wiring Z3 MCU GPIOs. Every component (including 18x25.5mm ESP32-WROOM) has a fake 2x2mm courtyard [(-1,-1),(1,-1),(1,1),(-1,1)] and non-standard H1..H41 refdes colliding with mechanical holes H1..H4. Also peripherals_and_bus.py wires I2C_SDA/SCL to SP3485 pins 4/3, and analog_afe.py connects R_REF_UP.1 to both VREF_1V32 and 3V3."
+    },
+    {
+      "id": "P0-B",
+      "severity": "P0",
+      "category": "z3_assigns_nonexistent_esp32_wroom_gpios_and_uart0",
+      "files": [
+        "wish2care/z3_architect.py:11-57,72-75",
+        "artifacts/eda_boundary_probe/024-m1-m5-real-closure/z3-and-placer-report.json:19-20,67,112-114",
+        "firmware/care_mesh_pro/caresentinel_wet/src/board_pins.h",
+        "firmware/care_mesh_pro/carepager_mate/src/board_pins.h"
+      ],
+      "evidence": "z3_architect.py allows range(40) without excluding unexposed/non-existent ESP32-WROOM-32E/32U pins {20, 24, 28, 29, 30, 31, 37, 38} or UART0 console/flashing pins {1, 3}. Consequently Z3 assigned PIN_MMWAVE_PWR_GATE=29 on CareSentinel-Wet, PIN_BUZZER_PWM=20 and PIN_VIB_DRIVE=37 on CarePager-Mate, and PIN_RS485_TX/RX=1/3 on CareCore-Hub & CarePager-Mate, while omitting I2C/LED/ACK/BAT_ADC pins on Boards 2 and 3."
+    },
+    {
+      "id": "P0-C",
+      "severity": "P0",
+      "category": "ups_spice_shorts_v3v3_to_4v47_vsys_and_smt_optimizer_still_dummy",
+      "files": [
+        "wish2care/spice_verifier.py:65-91",
+        "wish2care/smt_optimizer.py:21-25"
+      ],
+      "evidence": "spice_verifier.py:_netlist_ups() puts 'Vreg v3v3 vsys 0V', shorting v3v3 directly to vsys (4.467V before blackout, exceeding ESP32 3.6V absolute max and modeling zero LDO regulation/dropout) and uses a 0.52V diode on VBAT instead of an AO3401A PMOS ideal-diode switch + 3.3V LDO model. _netlist_ct() omits the 1.320V virtual ground and 1x/7.67x dual-range op-amp gain stages. smt_optimizer.py lines 21-24 still minimize unconstrained [0,1] flags to objective=0."
+    },
+    {
+      "id": "P0-D",
+      "severity": "P0",
+      "category": "esp32_hal_adc1_channel_cast_bug_and_hardcoded_loop_inputs",
+      "files": [
+        "wish2care/firmware_templates/common/hal_esp32.c:42-56",
+        "wish2care/firmware_gen.py:318-334",
+        "wish2care/firmware_templates/care_bathroom_syncope.c:18-22"
+      ],
+      "evidence": "firmware_gen.py passes GPIO numbers (32..39) to hal_adc1_read_mv(), which casts GPIO 35 directly to (adc1_channel_t)35 (ESP-IDF ADC1 channels are 0..7, causing runtime invalid-channel failure), and hal_esp32.c never calls ledc_timer_config/ledc_channel_config or gpio_set_direction before PWM/GPIO writes. Generated main.cpp files feed hardcoded g_samples[8] and 25.0f/70.0f constants and discard state-machine outputs with (void) casts instead of reading real sensors and driving GPIO/PWM/ESP-NOW/RS-485/NVS. care_bathroom_syncope.c suppresses all falls whenever input.water==true even after shower grace expires."
+    },
+    {
+      "id": "P0-E",
+      "severity": "P0",
+      "category": "sbh_missed_shorted_family_ir_and_placer_flatline_hpwl",
+      "files": [
+        "wish2care/audit/rules_electrical.py:66-72",
+        "wish2care/audit/rules_interface_layout.py:15-22",
+        "wish2care/audit/sbh_fixtures.py:99-111",
+        "eda_adapter/pcb_placer.py:132-173"
+      ],
+      "evidence": "SBH-009 only checks pin_nets=={'1':'VBUS','2':'VBAT'} so it missed SS14/AO3401A shorted across 3V3 and GND in CareMesh Pro; SBH-010 only checks board['polygons'] (empty in family_board_dict) and ignores component courtyards encroaching keepouts. pcb_placer.py artificially adds +1000 constraint_penalty only to hpwl_before (raw_hpwl_before=573 -> hpwl_after=601 flatline across all annealing checkpoints on CareCore-Hub) and places 18x25.5mm ESP32 at (width-2, height-4) using fake 2x2mm courtyards."
+    }
+  ]
+}
