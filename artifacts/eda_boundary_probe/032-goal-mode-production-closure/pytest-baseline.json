@@ -1,0 +1,10 @@
+{
+  "schema": "wish2care.pytest/v1",
+  "command": "D:/Wish2Care_Toolchains/venv/Scripts/python.exe -m pytest -q",
+  "returnCode": 0,
+  "status": "passed",
+  "stdout": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 32.97s\n",
+  "stderr": "",
+  "platformioCacheUnderC": false,
+  "passed": 165
+}

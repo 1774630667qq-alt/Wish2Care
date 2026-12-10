@@ -87,6 +87,7 @@ class HarnessLinkSpec:
     target_board: str
     pins: list[str] = field(default_factory=list)
     keyed: bool = True
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

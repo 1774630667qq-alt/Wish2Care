@@ -1,0 +1,236 @@
+{
+  "schema": "wish2care.theater-trace/v4",
+  "engine": "ngspice-batch+gcc-c99+fleet",
+  "ok": true,
+  "c99_host_assertions": 35,
+  "c99_host": {
+    "schema": "wish2care.c99-host/v3",
+    "compiler": "C:\\MinGW\\bin\\gcc.EXE",
+    "compile_returncode": 0,
+    "run_returncode": 0,
+    "stdout": "c99_host_assertions=35 failures=0\n",
+    "stderr": "",
+    "assertions": 35,
+    "failures": 0,
+    "ok": true
+  },
+  "fleet": {
+    "schema": "wish2care.sim-fleet/v1",
+    "ok": true,
+    "boards": [
+      "CareCore-Hub",
+      "CareSentinel-Wet",
+      "CarePager-Mate"
+    ],
+    "frames": [
+      {
+        "board_id": 1,
+        "sequence": 1,
+        "event_mask": 1,
+        "value": 0,
+        "crc": 174,
+        "links": [
+          "esp-now",
+          "rs485"
+        ]
+      },
+      {
+        "board_id": 3,
+        "sequence": 2,
+        "event_mask": 4,
+        "value": 1,
+        "crc": 168,
+        "links": [
+          "esp-now",
+          "rs485"
+        ]
+      },
+      {
+        "board_id": 2,
+        "sequence": 3,
+        "event_mask": 2,
+        "value": 1875,
+        "crc": 138,
+        "links": [
+          "esp-now",
+          "rs485"
+        ]
+      }
+    ]
+  },
+  "waveforms": {
+    "ups_v3v3": [
+      {
+        "t_ms": 0,
+        "voltage_v": 3.3
+      },
+      {
+        "t_ms": 10,
+        "voltage_v": 3.285068
+      },
+      {
+        "t_ms": 20,
+        "voltage_v": 3.285068
+      },
+      {
+        "t_ms": 30,
+        "voltage_v": 3.285068
+      },
+      {
+        "t_ms": 40,
+        "voltage_v": 3.285068
+      },
+      {
+        "t_ms": 50,
+        "voltage_v": 3.285068
+      },
+      {
+        "t_ms": 60,
+        "voltage_v": 3.285068
+      },
+      {
+        "t_ms": 70,
+        "voltage_v": 3.285068
+      }
+    ],
+    "ct_samples": [
+      {
+        "t_ms": 0,
+        "power_w": 2200.0
+      },
+      {
+        "t_ms": 2,
+        "power_w": 65.0
+      },
+      {
+        "t_ms": 4,
+        "power_w": 2200.0
+      },
+      {
+        "t_ms": 6,
+        "power_w": 65.0
+      },
+      {
+        "t_ms": 8,
+        "power_w": 2200.0
+      },
+      {
+        "t_ms": 10,
+        "power_w": 65.0
+      },
+      {
+        "t_ms": 12,
+        "power_w": 2200.0
+      },
+      {
+        "t_ms": 14,
+        "power_w": 65.0
+      },
+      {
+        "t_ms": 16,
+        "power_w": 2200.0
+      },
+      {
+        "t_ms": 18,
+        "power_w": 65.0
+      },
+      {
+        "t_ms": 20,
+        "power_w": 2200.0
+      },
+      {
+        "t_ms": 22,
+        "power_w": 65.0
+      }
+    ],
+    "eolr_states": [
+      {
+        "t_ms": 0,
+        "state": "SHORT",
+        "voltage_v": 3.299995e-06
+      },
+      {
+        "t_ms": 25,
+        "state": "PANIC",
+        "voltage_v": 0.6016569
+      },
+      {
+        "t_ms": 50,
+        "state": "ARMED",
+        "voltage_v": 1.344444
+      },
+      {
+        "t_ms": 75,
+        "state": "OPEN",
+        "voltage_v": 2.268594
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "t_ms": 0,
+      "board": "CareCore-Hub",
+      "event": "GPIO",
+      "action": "blackout_detected"
+    },
+    {
+      "t_ms": 40,
+      "board": "CareCore-Hub",
+      "event": "RS485",
+      "action": "panic_broadcast"
+    },
+    {
+      "t_ms": 80,
+      "board": "CarePager-Mate",
+      "event": "ACK",
+      "action": "ack_pressed"
+    },
+    {
+      "t_ms": 120,
+      "board": "CareCore-Hub",
+      "event": "NVS",
+      "action": "ack_persisted"
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "name": "shower-suppression",
+      "alarm_count": 0,
+      "mmwave_power_gate": "ON"
+    },
+    {
+      "act": 2,
+      "name": "fall-blackout-ack",
+      "v3v3_min_v": 3.285068,
+      "wifi": "OFF",
+      "esp_now": "ON"
+    },
+    {
+      "act": 3,
+      "name": "appliance-unattended",
+      "ct_cutoff_hz": 331.1311
+    },
+    {
+      "act": 4,
+      "name": "eolr",
+      "states_v": {
+        "SHORT": 3.299995e-06,
+        "PANIC": 0.6016569,
+        "ARMED": 1.344444,
+        "OPEN": 2.268594
+      }
+    },
+    {
+      "act": 5,
+      "name": "safety-block",
+      "blocked": [
+        "mains_switch",
+        "gas_valve",
+        "door_lock",
+        "medical_dosing",
+        "camera"
+      ]
+    }
+  ]
+}

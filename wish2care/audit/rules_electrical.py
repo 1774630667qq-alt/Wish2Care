@@ -22,6 +22,29 @@ def _net_names(board: dict[str, Any]) -> set[str]:
     return names
 
 
+def _component_resistance(component: dict[str, Any]) -> str:
+    value = " ".join(str(component.get(key, "")) for key in ("value", "device_name", "catalog_id", "lcsc_id"))
+    value = value.replace("Ω", "ohm").replace("Ω", "ohm").lower()
+    if any(token in value for token in ("4.7k", "4k7", "4700", "4701", "c23162", "c25900", "res_4k7")):
+        return "4.7k"
+    if any(token in value for token in ("10k", "10000", "c25804", "res_10k")):
+        return "10k"
+    return ""
+
+
+def _i2c_pullup_nets(board: dict[str, Any]) -> set[str]:
+    result: set[str] = set()
+    for component in board.get("components", []):
+        if not _component_resistance(component):
+            continue
+        pin_nets = {str(pin): str(net) for pin, net in (component.get("pin_nets") or {}).items() if net}
+        values = set(pin_nets.values())
+        for signal in ("I2C_SDA", "I2C_SCL", "SDA", "SCL"):
+            if signal in values and ("3V3" in values or "VDD" in values):
+                result.add(signal)
+    return result
+
+
 def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[dict[str, Any]]:
     violations: list[dict[str, Any]] = []
     text = firmware.get("text", "")
@@ -36,8 +59,12 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
     if any(value > 2450 or (index and value - thresholds[index - 1] < 150) for index, value in enumerate(thresholds)):
         violations.append({"code": "SBH-003", "message": "ADC state window is saturated or insufficiently separated"})
     addresses = firmware.get("i2c_addresses", [])
-    pullups = [item for item in board.get("components", []) if str(item.get("value", "")).lower() in {"4.7k", "10k", "4700", "10000"} or str(item.get("catalog_id", "")) in {"res_4k7_basic", "res_10k_basic"}]
-    if len(addresses) > 1 and (len(addresses) != len(set(addresses)) or (re.search(r"I2C_(?:SDA|SCL)", text) and not pullups and not any("PULLUP" in str(item).upper() for item in board.get("pads", [])))):
+    pullups = [item for item in board.get("components", []) if _component_resistance(item)]
+    pullup_nets = _i2c_pullup_nets(board)
+    has_i2c = bool(addresses or re.search(r"Wire\.beginTransmission|hal_i2c_xfer|i2c_(?:write|read|transfer)", text))
+    topology_known = any(item.get("pin_nets") for item in pullups)
+    missing_pullups = has_i2c and bool(re.search(r"I2C_(?:SDA|SCL)", text)) and ((topology_known and not (set(pullup_nets) >= {"I2C_SDA", "I2C_SCL"})) or (not topology_known and not pullups)) and not any("PULLUP" in str(item).upper() for item in board.get("pads", []))
+    if len(addresses) > 1 and (len(addresses) != len(set(addresses)) or missing_pullups):
         violations.append({"code": "SBH-004", "message": "I2C address collision or missing external pull-up"})
     unsafe_ldo = any(str(item.get("catalog_id", "")) in {"reg_3v3", "C6186"} or "AMS1117" in str(item) or float(item.get("v_dropout_mv", 0) or 0) > 600 for item in board.get("components", []))
     if unsafe_ldo and ("VBAT" in nets or firmware.get("single_cell") or "BAT" in text.upper()):

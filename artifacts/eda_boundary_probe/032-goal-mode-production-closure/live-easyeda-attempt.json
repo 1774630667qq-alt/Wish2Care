@@ -1,0 +1,13 @@
+{
+  "schema": "wish2care.easyeda-live-attempt/v1",
+  "client": "E:/lceda-pro/lceda-pro.exe",
+  "version": "4.1.126",
+  "session": "17329c9e-6293-444a-bf03-93bda8e998da",
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "result": "blocked",
+  "completed": ["GM-1.2 page creation", "GM-3.3 eprj3 UUID closure", "GM-3.3 staging sync"],
+  "blocked": ["GM-1.1/1.3 native schematic DRC", "GM-1.4 PCB import parity", "GM-2 FreeRouting board DSN/SES", "GM-3 manufacturing exports"],
+  "failure": "family_builder invoke session crashed during the first full schematic wiring pass after the 9-page tree was created",
+  "panel": "PNL primitive namespace is undefined in the 4.1.126 runtime, so panel geometry remains an explicit capability gap",
+  "truth_policy": "No live DRC, parity, DSN/SES, manufacturing or SBH failure was converted to pass."
+}

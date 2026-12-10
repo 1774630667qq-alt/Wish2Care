@@ -41,53 +41,107 @@
         "name": "Schematic1",
         "board": "b24252aaa51204e3",
         "source": "",
-        "version": "1796903174736",
-        "updateTime": 1796903174736
+        "version": "1796926575285",
+        "updateTime": 1796926575285
       },
       "dbc07ac334039afd": {
         "uuid": "dbc07ac334039afd",
         "name": "Schematic2",
         "board": "46fff81ad698890f",
         "source": "",
-        "version": "1796903654396",
-        "updateTime": 1796903654396
+        "version": "1796926305229",
+        "updateTime": 1796926305229
       },
       "929be72d8ecb5ec3": {
         "uuid": "929be72d8ecb5ec3",
         "name": "Schematic3",
         "board": "73f3b02f34f1eb5e",
         "source": "",
-        "version": "1796903715797",
-        "updateTime": 1796903715797
+        "version": "1796926335819",
+        "updateTime": 1796926335819
       }
     },
     "sheets": {
       "ff7e32f2126acf6b": {
         "uuid": "ff7e32f2126acf6b",
-        "title": "P1",
+        "title": "P1_Power_ZeroReset_UPS",
         "schematic_uuid": "1ae04e5ebdeb7ed1",
         "zIndex": 1,
         "source": "",
-        "version": "1796903174736",
-        "updateTime": 1796903174736
+        "version": "1796926575285",
+        "updateTime": 1796926575285
       },
       "b1bcfdd5e25a4b8d": {
         "uuid": "b1bcfdd5e25a4b8d",
-        "title": "P1",
+        "title": "P1_Battery_LDO_ESP32",
         "schematic_uuid": "dbc07ac334039afd",
         "zIndex": 1,
         "source": "",
-        "version": "1796903654396",
-        "updateTime": 1796903654396
+        "version": "1796926298007",
+        "updateTime": 1796926298007
       },
       "6b38496d705c1bb2": {
         "uuid": "6b38496d705c1bb2",
-        "title": "P1",
+        "title": "P1_USB_UPS_LDO",
         "schematic_uuid": "929be72d8ecb5ec3",
         "zIndex": 1,
         "source": "",
-        "version": "1796903715797",
-        "updateTime": 1796903715797
+        "version": "1796926329598",
+        "updateTime": 1796926329598
+      },
+      "6c6c0e1cddbd6529": {
+        "uuid": "6c6c0e1cddbd6529",
+        "title": "P2_ESP32_Core_Debug",
+        "schematic_uuid": "1ae04e5ebdeb7ed1",
+        "zIndex": 2,
+        "source": "",
+        "version": "1796926288710",
+        "updateTime": 1796926288710
+      },
+      "a7f641e67f8001ef": {
+        "uuid": "a7f641e67f8001ef",
+        "title": "P3_DualRange_CT_And_EOLR_AFE",
+        "schematic_uuid": "1ae04e5ebdeb7ed1",
+        "zIndex": 3,
+        "source": "",
+        "version": "1796926290617",
+        "updateTime": 1796926290617
+      },
+      "8be05f1d6fbe3db1": {
+        "uuid": "8be05f1d6fbe3db1",
+        "title": "P4_RS485_I2C_Actuators",
+        "schematic_uuid": "1ae04e5ebdeb7ed1",
+        "zIndex": 4,
+        "source": "",
+        "version": "1796926292737",
+        "updateTime": 1796926292737
+      },
+      "4042dd9c13df3d20": {
+        "uuid": "4042dd9c13df3d20",
+        "title": "P2_SHT30_Water_Door_Radar",
+        "schematic_uuid": "dbc07ac334039afd",
+        "zIndex": 2,
+        "source": "",
+        "version": "1796926305229",
+        "updateTime": 1796926305229
+      },
+      "8d6c6528b7e46ccd": {
+        "uuid": "8d6c6528b7e46ccd",
+        "title": "P2_ESP32_RS485",
+        "schematic_uuid": "929be72d8ecb5ec3",
+        "zIndex": 2,
+        "source": "",
+        "version": "1796926332927",
+        "updateTime": 1796926332927
+      },
+      "d45a5cb63be21111": {
+        "uuid": "d45a5cb63be21111",
+        "title": "P3_Warble_Vib_QuadLED_ACK",
+        "schematic_uuid": "929be72d8ecb5ec3",
+        "zIndex": 3,
+        "source": "",
+        "version": "1796926335819",
+        "updateTime": 1796926335819
       }
     },
     "pcbs": {

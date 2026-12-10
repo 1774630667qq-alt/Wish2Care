@@ -547,33 +547,33 @@ const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.
 const pinIndex=new Map(); for(const ref of new Set([...placed.map(item=>item.ref),...spec.connections.flatMap(g=>g.endpoints.map(e=>e[0]))])){{ const comp=componentByRef.get(ref); if(!comp) throw new Error('placed component disappeared: '+ref); const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; for(const pin of pins){{ const key=ref+'|'+pin.pinNumber; if(!pinIndex.has(key)) pinIndex.set(key,[]); pinIndex.get(key).push({{...pin,ref}}); }} }}
 const endpointPins=(ref,number)=>{{ const pins=pinIndex.get(ref+'|'+number)||[]; if(pins.length)return pins; throw new Error('missing runtime pin '+ref+':'+number); }};
 const connectedIds=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) connectedIds.add(pin.primitiveId); }}
-if(false && ['schematic_wire','schematic_flags'].includes(spec.phase)){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
-if(false){{ for(const id of connectedIds){{ const pin=await eda.sch_PrimitivePin.get(id); if(!pin) throw new Error('missing connected pin '+id); const edit=pin.toAsync(); edit.setState_NoConnected(false); await edit.done(); }} }}
+if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{
+  for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{
+    const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[];
+    const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId));
+    for(const pin of objects){{ const edit=pin.toAsync(); edit.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await edit.done(); }}
+    for(const id of connectedIds){{ const pin=await eda.sch_PrimitivePin.get(id); if(!pin) throw new Error('missing connected pin '+id); const edit=pin.toAsync(); edit.setState_NoConnected(false); await edit.done(); }}
+  }}
+}}
 const cleanPoints=(values)=>{{ const out=[]; for(const point of values){{ const last=out[out.length-1]; if(!last||last[0]!==point[0]||last[1]!==point[1]) out.push(point); }} return out.flat(); }};
 const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:comp.getState_X(),y:comp.getState_Y()}}; }};
 const outwardStub=(pin,length)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-length,pin.y]; if(pin.x>center.x) return [pin.x+length,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-length]; return [pin.x,pin.y+length]; }};
-/* A net is one continuous orthogonal wire group.  A separate pin stub plus
-   net port per pin creates visually plausible labels but does not create a
-   connected graph in the native netlist.  Join every endpoint to a dedicated
-   Manhattan bus and let the pin itself remain the exact wire endpoint. */
-if(spec.phase!=='schematic_drc'){{
+/* Every endpoint gets its own native label at a runtime-calibrated pin.  The
+   labels provide the electrical join without a page-spanning wire bus. */
+if(['schematic_wire','schematic_signals'].includes(spec.phase)){{
   const oldWires=await eda.sch_PrimitiveWire.getAll();
   if(oldWires.length) await eda.sch_PrimitiveWire.delete(oldWires.map(w=>w.getState_PrimitiveId()));
-  for(let groupIndex=0;groupIndex<spec.connections.length;groupIndex++){{
-    const group=spec.connections[groupIndex];
-    const busY=40+groupIndex*12;
-    let endpointIndex=0;
-    const busXs=[];
+  for(const group of spec.connections){{
     for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)){{
-      const busX=1120+groupIndex+endpointIndex;
-      endpointIndex++;
-      busXs.push(busX);
-      const stub=outwardStub(pin,18);
-      const line=[pin.x,pin.y,stub[0],stub[1],busX,stub[1],busX,busY];
-      try{{ await eda.sch_PrimitiveWire.create(line,group.net); }}catch(_wireError){{}}
-    }}
-    if(busXs.length>1){{
-      try{{ await eda.sch_PrimitiveWire.create([busXs[0],busY,busXs[busXs.length-1],busY],group.net); }}catch(_busError){{}}
+      const rawStub=outwardStub(pin,20); const stub=[Math.round(rawStub[0]/5)*5,Math.round(rawStub[1]/5)*5];
+      const marker=(group.net==='GND'||group.net==='3V3'||group.net==='VBUS'||group.net==='VBUS_PROT'||group.net==='VBAT'||group.net==='VSYS')
+        ? await eda.sch_PrimitiveComponent.createNetFlag(group.net==='GND'?'Ground':'Power',group.net,stub[0],stub[1],0,false)
+        : await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,stub[0],stub[1],0,false);
+      if(!marker) throw new Error('failed to create runtime net marker '+group.net);
+      const markerPins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(marker.getState_PrimitiveId())||[];
+      const markerPin=markerPins[0]; if(!markerPin) throw new Error('marker has no runtime pin '+group.net);
+      const line=cleanPoints([pin.x,pin.y,stub[0],stub[1],markerPin.x,markerPin.y]);
+      await eda.sch_PrimitiveWire.create(line,group.net);
     }}
   }}
 }}

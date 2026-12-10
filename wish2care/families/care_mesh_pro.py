@@ -192,8 +192,13 @@ def _pager():
 def build_care_mesh_pro() -> FamilyDesignIR:
     core, wet, pager = _core(), _wet(), _pager()
     panel = PanelIR("CareCore-Overlay", 85.0, 60.0, ["ACK", "SOS", "STATUS", "POWER", "WATER"])
-    links = [HarnessLinkSpec("RS485_CORE_PAGER", core.name, pager.name, ["A", "B", "GND"], True),
-             HarnessLinkSpec("RS485_CORE_WET", core.name, wet.name, ["A", "B", "GND"], True),
-             HarnessLinkSpec("EOLR_SUPERVISION_1", core.name, wet.name, ["EOLR1", "GND"], True),
-             HarnessLinkSpec("EOLR_SUPERVISION_2", core.name, pager.name, ["EOLR2", "GND"], True)]
+    links = [
+        HarnessLinkSpec("RS485_CORE_PAGER", core.name, pager.name, ["RS485_A", "RS485_B", "GND"], True,
+                        {"domain": "wired_rs485", "source_order": ["RS485_A", "RS485_B", "GND"], "target_order": ["RS485_A", "RS485_B", "GND"]}),
+        HarnessLinkSpec("WET_ESP_NOW_ISOLATION", wet.name, core.name, ["VBAT", "GND", "ESP_NOW"], True,
+                        {"domain": "wireless_isolation", "physical_cable": False, "local_connectors": ["J1", "J3", "J4", "J5"]}),
+        HarnessLinkSpec("CORE_EXTERNAL_EOLR_SCT013", core.name, core.name,
+                        ["EOLR1_ADC", "EOLR2_ADC", "GND", "VREF_DIV", "CT_SENSE"], True,
+                        {"domain": "external_safety_loop", "eolr": ["10kΩ", "3.3kΩ"], "sct013": ["VREF_DIV", "CT_SENSE"]}),
+    ]
     return FamilyDesignIR("CareMesh Pro", [core, wet, pager], panel, links)

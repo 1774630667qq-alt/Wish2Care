@@ -1,0 +1,53 @@
+{
+  "CareCore-Hub": [
+    {
+      "uuid": "ff7e32f2126acf6b",
+      "name": "P1_Power_ZeroReset_UPS",
+      "rectangles": 1
+    },
+    {
+      "uuid": "6c6c0e1cddbd6529",
+      "name": "P2_ESP32_Core_Debug",
+      "rectangles": 1
+    },
+    {
+      "uuid": "a7f641e67f8001ef",
+      "name": "P3_DualRange_CT_And_EOLR_AFE",
+      "rectangles": 1
+    },
+    {
+      "uuid": "8be05f1d6fbe3db1",
+      "name": "P4_RS485_I2C_Actuators",
+      "rectangles": 1
+    }
+  ],
+  "CareSentinel-Wet": [
+    {
+      "uuid": "b1bcfdd5e25a4b8d",
+      "name": "P1_Battery_LDO_ESP32",
+      "rectangles": 1
+    },
+    {
+      "uuid": "4042dd9c13df3d20",
+      "name": "P2_SHT30_Water_Door_Radar",
+      "rectangles": 1
+    }
+  ],
+  "CarePager-Mate": [
+    {
+      "uuid": "6b38496d705c1bb2",
+      "name": "P1_USB_UPS_LDO",
+      "rectangles": 1
+    },
+    {
+      "uuid": "8d6c6528b7e46ccd",
+      "name": "P2_ESP32_RS485",
+      "rectangles": 1
+    },
+    {
+      "uuid": "d45a5cb63be21111",
+      "name": "P3_Warble_Vib_QuadLED_ACK",
+      "rectangles": 1
+    }
+  ]
+}

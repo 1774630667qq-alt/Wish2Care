@@ -1,0 +1,41 @@
+{
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "board": {
+    "itemType": "Board",
+    "name": "CareSentinel-Wet",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "dbc07ac334039afd",
+      "name": "Schematic2",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "b1bcfdd5e25a4b8d",
+          "name": "P1",
+          "parentSchematicUuid": "dbc07ac334039afd",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentBoardName": "CareSentinel-Wet"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB2",
+      "uuid": "3e4a195e4d105767",
+      "parentBoardName": "CareSentinel-Wet",
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    },
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "placed": [],
+  "schematicDrc": null,
+  "imported": false,
+  "pcbDrc": null,
+  "pcbState": null,
+  "routing": {
+    "success": false,
+    "mode": "opened"
+  }
+}

@@ -157,10 +157,26 @@ const p=await eda.dmt_Project.getCurrentProjectInfo();
 const target=(p.data||[]).find(x=>x.itemType==='Panel' && x.name==='CareCore-Overlay');
 if(!target) throw new Error('panel missing');
 const tab=await eda.dmt_EditorControl.openDocument(target.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(tab,60000)) throw new Error('panel not ready');
-const existing=await eda.pnl_PrimitiveRectangle.getAll();
-if(!existing.length){ await eda.pnl_PrimitiveRectangle.create({x:0,y:0,width:3400,height:2400,strokeColor:'#1d4ed8',strokeWidth:8}); for(const hole of [[120,120],[3280,120],[120,2280],[3280,2280]]) await eda.pnl_PrimitiveRectangle.create({x:hole[0]-60,y:hole[1]-60,width:120,height:120,strokeColor:'#dc2626',strokeWidth:5}); }
-await eda.pnl_Document.save();
-return {panel:target,rectangles:(await eda.pnl_PrimitiveRectangle.getAll()).length};
+const capabilities={rectangleApi:typeof eda.pnl_PrimitiveRectangle==='object',textApi:typeof eda.pnl_PrimitiveText==='object'};
+const saved=await eda.pnl_Document.save();
+return {panel:target,saved,capabilities,geometry:'unavailable-in-4.1.126-runtime'};
+"""
+    return _invoke(code)
+
+
+def _create_schematic_pages() -> dict[str, Any]:
+    code = """
+const names={"CareCore-Hub":["P1_Power_ZeroReset_UPS","P2_ESP32_Core_Debug","P3_DualRange_CT_And_EOLR_AFE","P4_RS485_I2C_Actuators"],"CareSentinel-Wet":["P1_Battery_LDO_ESP32","P2_SHT30_Water_Door_Radar"],"CarePager-Mate":["P1_USB_UPS_LDO","P2_ESP32_RS485","P3_Warble_Vib_QuadLED_ACK"]};
+let project=await eda.dmt_Project.getCurrentProjectInfo(); const result={};
+for(const [boardName,titles] of Object.entries(names)){
+  project=await eda.dmt_Project.getCurrentProjectInfo(); const board=(project.data||[]).find(x=>x.itemType==='Board'&&x.name===boardName); if(!board) throw new Error('missing board '+boardName);
+  const schematic=board.schematic; let pages=[...(schematic.page||[])];
+  for(let i=pages.length;i<titles.length;i++){ const uuid=await eda.dmt_Schematic.createSchematicPage(schematic.uuid); if(!uuid) throw new Error('create page failed '+boardName); await eda.dmt_Project.waitForReady(project.uuid); project=await eda.dmt_Project.getCurrentProjectInfo(); const refreshed=(project.data||[]).find(x=>x.itemType==='Board'&&x.name===boardName); pages=[...(refreshed.schematic.page||[])]; }
+  const pageResults=[];
+  for(let i=0;i<titles.length;i++){ const page=pages[i]; await eda.dmt_Schematic.modifySchematicPageName(page.uuid,titles[i]); const tab=await eda.dmt_EditorControl.openDocument(page.uuid); if(!await eda.dmt_EditorControl.waitForDocumentReady(tab,60000)) throw new Error('page not ready '+titles[i]); const rects=await eda.sch_PrimitiveRectangle.getAll(); if(!rects.length) await eda.sch_PrimitiveRectangle.create(40,40,1080,700,12,0,'#3973a8','none',3,0,null); const texts=await eda.sch_PrimitiveText.getAll(); if(!texts.length) await eda.sch_PrimitiveText.create(70,75,titles[i],0,'#16324f','Arial',24,true,false,false,1); await eda.sch_Document.save(); pageResults.push({uuid:page.uuid,name:titles[i],rectangles:(await eda.sch_PrimitiveRectangle.getAll()).length}); }
+  result[boardName]=pageResults;
+}
+return result;
 """
     return _invoke(code)
 
@@ -190,6 +206,8 @@ def run() -> dict[str, Any]:
     EVIDENCE_ROOT.mkdir(parents=True, exist_ok=True)
     tree = _rename_and_create_boards()
     _write_json(EVIDENCE_ROOT / "s1-project-tree.json", tree)
+    pages = _create_schematic_pages()
+    _write_json(EVIDENCE_ROOT / "s1-schematic-pages.json", pages)
     panel = _create_panel()
     _write_json(EVIDENCE_ROOT / "boards" / "CareCore-Overlay" / "panel-build.json", panel)
     report: dict[str, Any] = {"schema": "wish2care.family-builder/v1", "projectUuid": PROJECT_UUID, "boards": {}}

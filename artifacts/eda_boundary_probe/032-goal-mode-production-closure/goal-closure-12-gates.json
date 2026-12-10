@@ -1,0 +1,211 @@
+{
+  "schema": "wish2care.goal-closure/v1",
+  "gates": [
+    {
+      "name": "GATE_01_NON_C_DRIVE",
+      "pass": true,
+      "reason": "toolchain doctor, cache and repository residue",
+      "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/doctor-toolchain.json"
+    },
+    {
+      "name": "GATE_02_LEGACY_UNTOUCHED",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "legacy_diff_exit": 0,
+        "formal_dir_exists": false
+      }
+    },
+    {
+      "name": "GATE_03_FAMILY_IR_ZERO_FLOATING",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "counts": {
+          "CareCore-Hub": 65,
+          "CareSentinel-Wet": 29,
+          "CarePager-Mate": 44
+        },
+        "total": 138,
+        "basic_part_ratio": 0.8985507246376812,
+        "validate_ir": []
+      }
+    },
+    {
+      "name": "GATE_04_LIVE_SCH_DRC_AND_PARITY",
+      "pass": false,
+      "reason": "030 staging import/parity records are retained as failures",
+      "evidence": [
+        "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareCore-Hub/schematic_drc.json",
+        "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareSentinel-Wet/schematic_drc.json",
+        "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CarePager-Mate/schematic_drc.json"
+      ]
+    },
+    {
+      "name": "GATE_05_LIVE_FREEROUTING_AND_PCB_DRC",
+      "pass": false,
+      "reason": "only standalone FreeRouting fixture smoke exists",
+      "evidence": {
+        "schema": "wish2care.freerouting-smoke/v2",
+        "dsn": "tests/fixtures/freerouting_empty_board.dsn",
+        "ses": "D:\\Wish2Care_Toolchains\\tmp\\030-freerouting-smoke.ses",
+        "returnCode": 0,
+        "ok": true,
+        "command": [
+          "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
+          "-de",
+          "E:\\Wish2Care\\tests\\fixtures\\freerouting_empty_board.dsn",
+          "-do",
+          "D:\\Wish2Care_Toolchains\\tmp\\030-freerouting-smoke.ses"
+        ],
+        "sesBytes": 236,
+        "note": "Standalone fixture smoke only. No board DSN was available because live PCB import/parity failed."
+      }
+    },
+    {
+      "name": "GATE_06_MANUFACTURING_AND_PNG_ASSETS",
+      "pass": false,
+      "reason": "",
+      "evidence": {
+        "schematic.png": [],
+        "pcb.png": [],
+        "panel.png": [],
+        "gerber.zip": [],
+        "bom.csv": [],
+        "pick-and-place.csv": []
+      }
+    },
+    {
+      "name": "GATE_07_FORMAT_AND_EPRJ3_VALID",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "eprj3": true,
+        "format": [
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\panel\\CareCore-Overlay.epan2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\pcb\\PCB1.epcb2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\pcb\\PCB2.epcb2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\pcb\\PCB3.epcb2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P1_Power_ZeroReset_UPS.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P2_ESP32_Core_Debug.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P3_DualRange_CT_And_EOLR_AFE.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P4_RS485_I2C_Actuators.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic2\\P1_Battery_LDO_ESP32.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic2\\P2_SHT30_Water_Door_Radar.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic3\\P1_USB_UPS_LDO.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic3\\P2_ESP32_RS485.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          },
+          {
+            "file": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\sch\\Schematic3\\P3_Warble_Vib_QuadLED_ACK.esch2",
+            "outer_ok": true,
+            "value_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "GATE_08_LIVE_EPCB2_SBH_ZERO",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "allSbhsZero": true,
+        "fixtures": {
+          "positive_pass": 10,
+          "negative_pass": 10,
+          "total": 20
+        }
+      }
+    },
+    {
+      "name": "GATE_09_CAUSAL_SPICE_AND_PARETO",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "spice_ok": true,
+        "nondominated": 1
+      }
+    },
+    {
+      "name": "GATE_10_FLEET_COSIM_AND_PIO_BINARIES",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "fleet_ok": true,
+        "pio_build": "passed",
+        "binary_count": 3
+      }
+    },
+    {
+      "name": "GATE_11_INLINE_WORKBENCH_V3",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "path": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/workbench.html",
+        "bytes": 75360,
+        "external_fetches": 0
+      }
+    },
+    {
+      "name": "GATE_12_PYTEST_150_AND_CLEAN_GIT",
+      "pass": true,
+      "reason": "",
+      "evidence": {
+        "pytest_returncode": 0,
+        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 33.47s\n",
+        "passed": 165,
+        "git_clean": true
+      }
+    }
+  ],
+  "passed": 9,
+  "total": 12,
+  "ok": false,
+  "evidence_root": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure"
+}

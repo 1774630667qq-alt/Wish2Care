@@ -16,6 +16,9 @@ from .audit.engine import audit_project
 from .workbench import build_workbench
 from .spice_verifier import verify_circuits
 from .sim.mixed_signal_theater import run_theater
+from .families.care_mesh_pro import build_care_mesh_pro
+from .ir import validate_ir
+from .z3_architect import DEFAULT_FAMILY_REQUIREMENTS, solve_architecture
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -92,6 +95,9 @@ def main() -> int:
     theater_parser.add_argument("--output", "-o", type=Path, required=True)
     family_eda_parser = sub.add_parser("build-family-eda", help="Build the disposable live three-board EasyEDA staging project")
     family_eda_parser.add_argument("--output", "-o", type=Path)
+    family_plan_parser = sub.add_parser("family-plan", help="Compile a Chinese care wish into the deterministic CareMesh Pro family plan")
+    family_plan_parser.add_argument("text")
+    family_plan_parser.add_argument("--output", "-o", type=Path)
     args = parser.parse_args()
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
@@ -171,6 +177,25 @@ def main() -> int:
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"projectUuid": result.get("projectUuid"), "boards": list(result.get("boards", {})), "stagingRoot": result.get("stagingRoot")}, ensure_ascii=False, indent=2))
         return 0
+    if args.command == "family-plan":
+        try:
+            wish, plan = compile_wish(args.text, mode="offline")
+        except (RuntimeError, ValueError) as exc:
+            print(f"family planning blocked: {exc}")
+            return 2
+        family = build_care_mesh_pro()
+        boards = []
+        for board in family.boards:
+            architecture = solve_architecture(DEFAULT_FAMILY_REQUIREMENTS[board.name])
+            boards.append({"name": board.name, "components": len(board.components), "nets": len(board.nets), "architecture": architecture,
+                           "bring_up": [{"name": point.name, "net": point.net, "voltage": point.expected_voltage, "tolerance": point.tolerance} for point in board.test_points]})
+        result = {"schema": "wish2care.family-plan/v1", "wish": wish, "validation": plan.get("validation", {}), "family": family.to_dict(), "boards": boards,
+                  "bom": [{"catalog_id": item.catalog_id, "ref": item.ref, "board": board.name} for board in family.boards for item in board.components], "ir_errors": validate_ir(family)}
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if not result["ir_errors"] and plan.get("validation", {}).get("status") != "blocked" else 2
     return 1
 
 

@@ -1,0 +1,14 @@
+{
+  "panel": {
+    "itemType": "Panel",
+    "uuid": "8c0d81525afb1a8a",
+    "name": "CareCore-Overlay",
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "saved": true,
+  "capabilities": {
+    "rectangleApi": false,
+    "textApi": false
+  },
+  "geometry": "unavailable-in-4.1.126-runtime"
+}

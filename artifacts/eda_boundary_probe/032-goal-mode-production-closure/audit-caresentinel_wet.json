@@ -1,0 +1,24 @@
+{
+  "schema": "wish2care.silent-bug-hunter/v1",
+  "pcb": "designs\\staging\\care_mesh_pro_v2\\pcb\\PCB2.epcb2",
+  "firmware": "firmware\\care_mesh_pro\\caresentinel_wet",
+  "rules": [
+    "SBH-001",
+    "SBH-002",
+    "SBH-003",
+    "SBH-004",
+    "SBH-005",
+    "SBH-006",
+    "SBH-007",
+    "SBH-008",
+    "SBH-009",
+    "SBH-010"
+  ],
+  "violations": [],
+  "status": "pass",
+  "parser": {
+    "pads": 122,
+    "components": 29
+  },
+  "board": "CareSentinel-Wet"
+}
