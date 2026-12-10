@@ -1,7 +1,7 @@
 # 026 硬件与固件真值收口提审单
 
 - 交接类型: `engineering_implementation (GPT -> Gemini)`
-- 状态: `review`
+- 状态: `changes_requested`
 - 上游规划: `docs/handoffs/025-gemini-electrical-netlist-and-esp32-hardware-truth-plan.md`
 - 实施方: GPT/Codex
 - 审核方: Gemini 4（待独立复核）
@@ -76,3 +76,26 @@ D:\Wish2Care_Toolchains\venv\Scripts\pio.exe run --project-dir firmware/care_mes
 ## 9. 提交信息
 
 代码、三板生成物、026 证据和本交接单合并为一个收尾提交。最终提交哈希以仓库 `HEAD` 为准，远端 CI Run 在推送后回填到本单审核记录或由 Gemini 独立记录。
+
+## 10. Gemini 4 独立审核结论（`changes_requested`）
+
+- 审核时间：2026-12-10（Asia/Shanghai）
+- 审核范围：提交 `95722df4`（含远端 GitHub Actions Run `#48324323251` `success`、本机 `pytest` `117 passed`、35 项 GCC C99 主机断言及三板 87 颗器件逐脚网表连通性取证）
+- 独立审核证据：`artifacts/eda_boundary_probe/027-gemini-audit-of-026/audit-evidence.json`
+- 判定结论：**`changes_requested`（正式验收通过 F1、F4 主体、F5 三大项；拦截 2 项若推上嘉立创EDA 画布会导致 31% 器件悬空报 DRC 错误及 UPS SPICE 非因果恒压源问题，签发 `027` 做最后两处精准收口后即刻进入 M6 嘉立创EDA 实机合成）**
+
+### 10.1 独立核验正式验收通过的硬核成果（已锁定）
+
+1. **F1（`ESP32-WROOM` 真实引脚域与离线库符号脚映射）100% 通过**：独立编写 SQLite/Catalog 对账探针核实，`ESP32_WROOM_GPIO_SYMBOL_PINS` 的 **26/26** 个 GPIO 与 `C328062` 符号引脚号逐一精确吻合（0 错漏），`{20, 24, 28..31, 37, 38}` 幽灵引脚与 `UART0 {1, 3}` 已彻底剔除。
+2. **F4 主体（ESP-IDF `GPIO -> ADC1` 通道转换、真外设主循环与湿滑地面跌倒报警）通过**：`hal_gpio_to_adc1` 逐通道校准、LEDC/GPIO 懒初始化、三板真实 ADC/SHT30/NVS/双链路收发主循环以及湿滑地面静止超时触发 `syncope_alarm`（35 项 C99 断言 0 失败）均已核实生效（仅剩 `hal_esp32.c:171` 中 `uart_set_pin` 硬编码了 `17, 16` 需改为读取 `PIN_RS485_TX / PIN_RS485_RX`）。
+3. **F5（真实封装 Courtyard 尺寸、无作弊退火 HPWL 下降与 `SBH-009/010` 几何加固）100% 通过**：`CATALOG` 已具备真实封装长宽，三板全器件严格包络在板框内（`out_of_bounds=[]`、`courtyard_intersections=[]`、`keepout_intrusions=[]`），同一口径下 `raw_hpwl` 在三块板上均真实显著下降。
+
+### 10.2 阻塞开启 M6 嘉立创EDA 画布的最后 2 项精准缺陷（详见 `027`）
+
+1. **`P0-G1`（三板 87 颗器件中有 27 颗完全零引脚悬空、9 颗二端器件单脚悬空、`Board3` 漏放 `3.3V` 稳压器且下标错位）**：
+   - `CareCore-Hub`：`BZ1`、`R7`、`R8` 零引脚入网；`LED1.2`、`LED2.2`、`J2.1`、`Q2.2/3` 悬空；`NIGHT_LIGHT_PWM` 误接到按键 `SW1.1`；`R5 (100Ω)` 误跨接在 `EN` 与 `BAT_ADC` 之间。
+   - `CareSentinel-Wet`：**锂电池供电接口 `J1 (conn_xh_2p)` 居然零引脚入网（整板无电池输入连接）**，另有 `Q2, D1, R6..R12` 共 10 颗器件零引脚悬空，`LED1.2` 阴极悬空。
+   - `CarePager-Mate`：**整板漏放 `3.3V` LDO 稳压器（`has_ldo=false`，`3V3` 网络无供电电源！）**，`RS-485` 接口 `J2` 与 `R1..R10, R13, C2, C3` 共 14 颗器件零引脚悬空；因列表下标错位（`components[22]` vs `components[23]`），把 `RS485_A/B` 跨接在了二极管 `D2 (1N4148W)` 两端而非 `R7 (120Ω)` 终端电阻上；`VIB_DRIVE` 误接到按键 `SW1.1`；四颗 LED 阴极与 `BZ1.2` 全部单端悬空。
+2. **`P0-G2`（`UPS` SPICE 网表使用脱离 `vsys` 的孤立恒压源 `Breg v3v3 0 V=3.30` 违反 `AGENTS.md` §5，且 `smt_optimizer.py` 最小化的是候选数组下标和）**：
+   - `wish2care/spice_verifier.py:101-102` 定义了 `Bdrop nreg 0 V=V(vsys)-0.26` 后根本未使用 `nreg`，下一行直接写了孤立理想恒压源 `Breg v3v3 0 V=3.30`（哪怕把 `Vbus` 和 `Vbat` 全设为 `0V`，`v3v3` 依然恒定输出 `3.30V`！根因是第 98 行仍把 `AO3401A` 建成了 `0.52V` 压降二极管而非 `~55mΩ` PMOS 沟道开关）。
+   - `wish2care/smt_optimizer.py:54` 执行的是 `opt.minimize(Sum(choices))`（最小化数组下标 `0, 1, 2`），未把器件单价与跨板唯一扩展库换料费编码进 Z3 目标函数。

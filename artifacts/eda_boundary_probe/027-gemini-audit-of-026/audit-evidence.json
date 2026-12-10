@@ -1,0 +1,64 @@
+{
+  "auditor": "Gemini 4",
+  "audited_handoff": "docs/handoffs/026-hardware-truth-closure-implementation-review.md",
+  "audited_commit_range": "ceae3f5..95722df4",
+  "audited_head_commit": "95722df43c942f6bf239f9087c7452d747651546",
+  "decision": "changes_requested",
+  "verified_accepted_items": {
+    "F1_esp32_wroom_pin_truth": {
+      "status": "accepted",
+      "elib_symbol_lcsc": "C328062",
+      "verified_gpio_to_symbol_pins": 26,
+      "mismatches": 0,
+      "nonexistent_and_uart0_excluded": true
+    },
+    "F4_esp32_hal_and_syncope_logic": {
+      "status": "accepted_with_minor_note",
+      "gpio_to_adc1_channel_lookup_verified": true,
+      "c99_host_assertions": 35,
+      "c99_failures": 0,
+      "minor_note": "hal_esp32.c:171 hardcodes TX=17, RX=16 in uart_set_pin(UART_NUM_1, ...) instead of reading PIN_RS485_TX and PIN_RS485_RX from board_pins.h"
+    },
+    "F5_real_courtyard_placer_and_sbh_geometry": {
+      "status": "accepted",
+      "catalog_body_dimensions_populated": true,
+      "courtyard_intersections": 0,
+      "out_of_bounds": 0,
+      "keepout_intrusions": 0,
+      "raw_hpwl_reduction_verified": {
+        "CareCore-Hub": [1216.4, 866.1],
+        "CareSentinel-Wet": [549.9, 281.3],
+        "CarePager-Mate": [644.5, 472.35]
+      }
+    },
+    "ci_and_d_drive_hygiene": {
+      "c_drive_platformio_exists": false,
+      "local_pytest": "117 passed, 10 subtests passed in 9.79s",
+      "github_actions_run_id": 48324323251,
+      "github_actions_conclusion": "success"
+    }
+  },
+  "remaining_blocking_p0_defects": [
+    {
+      "id": "P0-G1",
+      "severity": "P0",
+      "category": "floating_unconnected_components_missing_board3_ldo_and_index_off_by_one",
+      "files": [
+        "wish2care/families/care_mesh_pro.py:87-191",
+        "wish2care/ir.py:171-234"
+      ],
+      "evidence": "Forensic pin-coverage audit across all 87 components in CareMesh Pro revealed 27 completely unconnected components (0 pins in any net = 31% of the BOM!) and 9 two-terminal components with only 1 pin connected (other end floating in mid-air): CareCore-Hub leaves BZ1, R7, R8 with 0 pins connected, LED1.2/LED2.2/J2.1/Q2.2/Q2.3 floating, NIGHT_LIGHT_PWM wired to SW1.1, and R5 (100R) wired between EN and BAT_ADC; CareSentinel-Wet leaves battery connector J1 (conn_xh_2p) plus R6..R12, Q2, D1 with 0 pins connected and LED1.2 floating; CarePager-Mate omits a 3.3V LDO completely (has_ldo=false, leaving 3V3 unpowered!), leaves RS-485 connector J2 and 13 passives with 0 pins connected, wires RS485_A/B across D2 (1N4148W diode, components[22]) instead of R7 (120R, components[23]) due to off-by-one list indexing, wires VIB_DRIVE to SW1.1, and leaves LED1..4.2 and BZ1.2 floating."
+    },
+    {
+      "id": "P0-G2",
+      "severity": "P0",
+      "category": "non_causal_constant_3v3_source_in_ups_spice_and_index_sum_in_smt_optimizer",
+      "files": [
+        "wish2care/spice_verifier.py:91-108",
+        "wish2care/smt_optimizer.py:43-57",
+        "wish2care/firmware_templates/common/hal_esp32.c:171"
+      ],
+      "evidence": "wish2care/spice_verifier.py:101-102 defines 'Bdrop nreg 0 V=V(vsys)-0.26' (leaving nreg completely unused!) and 'Breg v3v3 0 V=3.30' — an isolated constant 3.30V voltage source disconnected from vsys that outputs 3.30V even if Vbus=0V and Vbat=0V, because line 98 modeled AO3401A PMOS as a 0.52V drop PN diode instead of a ~55mOhm PMOS channel switch. In wish2care/smt_optimizer.py:54, Z3 calls opt.minimize(Sum(choices)) on candidate array indices [0..N-1] rather than encoding candidate RMB cost + unique Extended LCSC changeover penalties inside Z3. Also hal_esp32.c:171 hardcodes UART1 pins 17/16 instead of PIN_RS485_TX/PIN_RS485_RX."
+    }
+  ]
+}
