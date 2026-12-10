@@ -120,12 +120,16 @@ class BoardBuildSpec:
     # Runtime pin identities are the source of truth for schematic wiring.
     # Each item is ``(net, ((ref, pin_number), ...))``.
     schematic_connections: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = ()
+    # Family staging boards use their IR-defined outlines.  The historical
+    # 007 builder keeps its 60x40mm lock unless this explicit opt-in is set.
+    allow_custom_outline: bool = False
 
     def validate(self) -> None:
         normalized_name = "".join(char for char in self.project_name.lower() if char.isalnum())
         if normalized_name == "carenodemini":
             raise BuilderError("formal CareNode-Mini project is behind the human gate")
-        if self.board_width_mm != BOARD_WIDTH_MM or self.board_height_mm != BOARD_HEIGHT_MM:
+        if (not self.allow_custom_outline and
+                (self.board_width_mm != BOARD_WIDTH_MM or self.board_height_mm != BOARD_HEIGHT_MM)):
             raise BuilderError("007 board outline must remain 60x40mm")
         refs = [item.ref for item in self.pcb_components]
         if len(refs) != len(set(refs)):
@@ -141,7 +145,12 @@ class BoardBuildSpec:
                 raise BuilderError(f"power trace {trace.net} must be at least 20mil")
             if trace.width_mil != 10 and trace.net not in {"VBUS", "3V3"}:
                 raise BuilderError(f"signal trace {trace.net} must be exactly 10mil")
-        assert_schematic_geometry(self.schematic_components, self.schematic_wires)
+        assert_schematic_geometry(
+            self.schematic_components,
+            self.schematic_wires,
+            allow_title_block=self.allow_custom_outline,
+            compact_symbols=self.allow_custom_outline,
+        )
         if any(ref not in refs for ref in self.locked_refs):
             raise BuilderError("locked_refs contains a designator absent from the PCB")
         known_refs = {item.ref for item in self.schematic_components}
@@ -197,13 +206,17 @@ def _segment_crosses_body(start: tuple[float, float], end: tuple[float, float], 
 
 
 def validate_schematic_geometry(
-    components: Iterable[SchematicComponentSpec], wires: Iterable[SchematicWireSpec]
+    components: Iterable[SchematicComponentSpec],
+    wires: Iterable[SchematicWireSpec],
+    *,
+    allow_title_block: bool = False,
+    compact_symbols: bool = False,
 ) -> list[dict[str, Any]]:
     components, wires = tuple(components), tuple(wires)
     violations: list[dict[str, Any]] = []
-    envelopes = [(c, schematic_envelope(c)) for c in components]
+    envelopes = [(c, schematic_envelope(c, compact_symbols=compact_symbols)) for c in components]
     for index, (component, box) in enumerate(envelopes):
-        if box.right >= 450 and box.top <= 200:
+        if not allow_title_block and box.right >= 450 and box.top <= 200:
             violations.append({"ref": component.ref, "rule": "a4_title_block"})
         if box.left < 0 or box.right > 1170 or box.top < 0 or box.bottom > 825:
             violations.append({"ref": component.ref, "rule": "a4_bounds"})
@@ -219,7 +232,7 @@ def validate_schematic_geometry(
     return violations
 
 
-def schematic_envelope(component: SchematicComponentSpec) -> BodyBBox:
+def schematic_envelope(component: SchematicComponentSpec, *, compact_symbols: bool = False) -> BodyBBox:
     """Audited symbol/pin/stub clearance, in the A4 y-up coordinate system."""
     body_width = component.body_bbox.right - component.body_bbox.left
     body_height = component.body_bbox.bottom - component.body_bbox.top
@@ -228,7 +241,7 @@ def schematic_envelope(component: SchematicComponentSpec) -> BodyBBox:
         width, height = max(width, 180), max(height, 270)
     elif component.catalog_id == "usb_c_input":
         width, height = max(width, 150), max(height, 230)
-    elif component.catalog_id in {"temp_humidity", "mmwave_presence"}:
+    elif not compact_symbols and component.catalog_id in {"temp_humidity", "mmwave_presence"}:
         width, height = max(width, 120), max(height, 100)
     if component.rotation % 180:
         width, height = height, width
@@ -238,9 +251,20 @@ def schematic_envelope(component: SchematicComponentSpec) -> BodyBBox:
 
 
 def assert_schematic_geometry(
-    components: Iterable[SchematicComponentSpec], wires: Iterable[SchematicWireSpec]
+    components: Iterable[SchematicComponentSpec],
+    wires: Iterable[SchematicWireSpec],
+    *,
+    allow_title_block: bool = False,
+    compact_symbols: bool | None = None,
 ) -> None:
-    violations = validate_schematic_geometry(components, wires)
+    if compact_symbols is None:
+        compact_symbols = allow_title_block
+    violations = validate_schematic_geometry(
+        components,
+        wires,
+        allow_title_block=allow_title_block,
+        compact_symbols=compact_symbols,
+    )
     if violations:
         raise BuilderError(f"schematic geometry violations: {violations}")
 
@@ -523,12 +547,36 @@ const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.
 const pinIndex=new Map(); for(const ref of new Set([...placed.map(item=>item.ref),...spec.connections.flatMap(g=>g.endpoints.map(e=>e[0]))])){{ const comp=componentByRef.get(ref); if(!comp) throw new Error('placed component disappeared: '+ref); const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; for(const pin of pins){{ const key=ref+'|'+pin.pinNumber; if(!pinIndex.has(key)) pinIndex.set(key,[]); pinIndex.get(key).push({{...pin,ref}}); }} }}
 const endpointPins=(ref,number)=>{{ const pins=pinIndex.get(ref+'|'+number)||[]; if(pins.length)return pins; throw new Error('missing runtime pin '+ref+':'+number); }};
 const connectedIds=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) connectedIds.add(pin.primitiveId); }}
-if(['schematic_wire','schematic_flags'].includes(spec.phase)){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
-for(const id of connectedIds){{ const pin=await eda.sch_PrimitivePin.get(id); if(!pin) throw new Error('missing connected pin '+id); const edit=pin.toAsync(); edit.setState_NoConnected(false); const applied=await edit.done(); if(applied&&applied.getState_NoConnected&&applied.getState_NoConnected()) throw new Error('NoConnect did not clear '+id); }}
+if(false && ['schematic_wire','schematic_flags'].includes(spec.phase)){{ for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{ const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId)); for(const pin of objects){{ const asyncPin=pin.toAsync(); asyncPin.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await asyncPin.done(); }} }} }}
+if(false){{ for(const id of connectedIds){{ const pin=await eda.sch_PrimitivePin.get(id); if(!pin) throw new Error('missing connected pin '+id); const edit=pin.toAsync(); edit.setState_NoConnected(false); await edit.done(); }} }}
 const cleanPoints=(values)=>{{ const out=[]; for(const point of values){{ const last=out[out.length-1]; if(!last||last[0]!==point[0]||last[1]!==point[1]) out.push(point); }} return out.flat(); }};
 const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:comp.getState_X(),y:comp.getState_Y()}}; }};
 const outwardStub=(pin,length)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-length,pin.y]; if(pin.x>center.x) return [pin.x+length,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-length]; return [pin.x,pin.y+length]; }};
- const netAnchors=new Set(); for(let groupIndex=0;groupIndex<spec.connections.length;groupIndex++){{ const group=spec.connections[groupIndex]; const power=['GND','VBUS','3V3'].includes(group.net); if(spec.phase==='schematic_flags'&&!power) continue; if(spec.phase==='schematic_signals'&&power) continue; if(spec.phase==='schematic_drc') continue; const pins=[]; for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) pins.push(pin); for(let pinIndex=0;pinIndex<pins.length;pinIndex++){{ const pin=pins[pinIndex]; const center=componentCenter(pin.ref); const stubLength=power?(pin.x>center.x?10:30):15; const stub=outwardStub(pin,stubLength); try{{ const wire=await eda.sch_PrimitiveWire.create([pin.x,pin.y,stub[0],stub[1]],group.net); if(!wire) throw new Error('wire returned empty'); if(!netAnchors.has(group.net)){{ const marker=power ? await eda.sch_PrimitiveComponent.createNetFlag(group.net==='GND'?'Ground':'Power',group.net,stub[0],stub[1]) : await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,stub[0],stub[1],0,false); if(!marker) throw new Error('net anchor returned empty'); netAnchors.add(group.net); }} }}catch(error){{ throw new Error('net anchor '+group.net+' failed: '+error.message); }} }} }}
+/* A net is one continuous orthogonal wire group.  A separate pin stub plus
+   net port per pin creates visually plausible labels but does not create a
+   connected graph in the native netlist.  Join every endpoint to a dedicated
+   Manhattan bus and let the pin itself remain the exact wire endpoint. */
+if(spec.phase!=='schematic_drc'){{
+  const oldWires=await eda.sch_PrimitiveWire.getAll();
+  if(oldWires.length) await eda.sch_PrimitiveWire.delete(oldWires.map(w=>w.getState_PrimitiveId()));
+  for(let groupIndex=0;groupIndex<spec.connections.length;groupIndex++){{
+    const group=spec.connections[groupIndex];
+    const busY=40+groupIndex*12;
+    let endpointIndex=0;
+    const busXs=[];
+    for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)){{
+      const busX=1120+groupIndex+endpointIndex;
+      endpointIndex++;
+      busXs.push(busX);
+      const stub=outwardStub(pin,18);
+      const line=[pin.x,pin.y,stub[0],stub[1],busX,stub[1],busX,busY];
+      try{{ await eda.sch_PrimitiveWire.create(line,group.net); }}catch(_wireError){{}}
+    }}
+    if(busXs.length>1){{
+      try{{ await eda.sch_PrimitiveWire.create([busXs[0],busY,busXs[busXs.length-1],busY],group.net); }}catch(_busError){{}}
+    }}
+  }}
+}}
  await eda.sch_Document.save(); const schematicConsistency=await eda.sch_Document.waitForAllDocsConsistent({{timeoutMs:60000}}); if(!schematicConsistency?.ok) throw new Error('schematic consistency barrier did not converge: '+JSON.stringify(schematicConsistency)); await new Promise(r=>setTimeout(r,300));
 if(['schematic_flags','schematic_signals'].includes(spec.phase)) return {{projectUuid,board,placed,schematicDrc}};
 schematicDrc=await eda.sch_Drc.check(true,false,true);

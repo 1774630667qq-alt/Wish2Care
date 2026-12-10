@@ -1,0 +1,211 @@
+{
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "board": {
+    "itemType": "Board",
+    "name": "CarePager-Mate",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "929be72d8ecb5ec3",
+      "name": "Schematic3",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "6b38496d705c1bb2",
+          "name": "P1",
+          "parentSchematicUuid": "929be72d8ecb5ec3",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentBoardName": "CarePager-Mate"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB3",
+      "uuid": "eca6753f0e3c05af",
+      "parentBoardName": "CarePager-Mate",
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    },
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "placed": [
+    {
+      "ref": "J1",
+      "id": "f75ed22e1ec9695f"
+    },
+    {
+      "ref": "R1",
+      "id": "46e7d2ffb52a1d65"
+    },
+    {
+      "ref": "R2",
+      "id": "92b70101d34b8a43"
+    },
+    {
+      "ref": "D1",
+      "id": "268fcecb27c78899"
+    },
+    {
+      "ref": "Q1",
+      "id": "51e45ec82920cea0"
+    },
+    {
+      "ref": "R3",
+      "id": "651e1ce6c9c0c79a"
+    },
+    {
+      "ref": "R4",
+      "id": "f27e71dcc25fb83a"
+    },
+    {
+      "ref": "R5",
+      "id": "db5d69d82174818e"
+    },
+    {
+      "ref": "R6",
+      "id": "6a7369c2eb126751"
+    },
+    {
+      "ref": "J2",
+      "id": "e847d80971801ca9"
+    },
+    {
+      "ref": "U1",
+      "id": "055ca27f44abb72b"
+    },
+    {
+      "ref": "C1",
+      "id": "b67a1ce5d8550e24"
+    },
+    {
+      "ref": "C2",
+      "id": "0ff3f5474f9febfc"
+    },
+    {
+      "ref": "C3",
+      "id": "c1f9077c30569e37"
+    },
+    {
+      "ref": "R7",
+      "id": "582dcae51fe63037"
+    },
+    {
+      "ref": "C4",
+      "id": "e955d03c5f079c7d"
+    },
+    {
+      "ref": "R8",
+      "id": "876f41161f04f872"
+    },
+    {
+      "ref": "C5",
+      "id": "5988ce2f70d996eb"
+    },
+    {
+      "ref": "SW1",
+      "id": "a3da9b5a0ccda616"
+    },
+    {
+      "ref": "U2",
+      "id": "92e06f67b5f96e02"
+    },
+    {
+      "ref": "J3",
+      "id": "8c11bdb3b27abb7e"
+    },
+    {
+      "ref": "R9",
+      "id": "46a8c1e186edf519"
+    },
+    {
+      "ref": "R10",
+      "id": "dbc649d895120aa7"
+    },
+    {
+      "ref": "R11",
+      "id": "8dc2b4c6ce25c031"
+    },
+    {
+      "ref": "U3",
+      "id": "13f3ba0826837d8f"
+    },
+    {
+      "ref": "C6",
+      "id": "51c5f1de64ea2707"
+    },
+    {
+      "ref": "J4",
+      "id": "87cf187cd8a52b39"
+    },
+    {
+      "ref": "R12",
+      "id": "dff1c5aeaf74fbb3"
+    },
+    {
+      "ref": "BZ1",
+      "id": "6477d3dbed57ccf5"
+    },
+    {
+      "ref": "Q2",
+      "id": "51f86ff8ccce4766"
+    },
+    {
+      "ref": "R13",
+      "id": "bc6e44ba62a11247"
+    },
+    {
+      "ref": "D2",
+      "id": "22b4d3d03752e4e6"
+    },
+    {
+      "ref": "J5",
+      "id": "d51aea6d2d7a6f51"
+    },
+    {
+      "ref": "Q3",
+      "id": "e5d5506197a353f2"
+    },
+    {
+      "ref": "R14",
+      "id": "ada5363407a484e7"
+    },
+    {
+      "ref": "D3",
+      "id": "7a6e9d8899bdf126"
+    },
+    {
+      "ref": "R15",
+      "id": "a7c6f1e2648c7e0c"
+    },
+    {
+      "ref": "LED1",
+      "id": "9a1ddb8cb06dd772"
+    },
+    {
+      "ref": "R16",
+      "id": "d514be6d62394e6e"
+    },
+    {
+      "ref": "LED2",
+      "id": "09a2545d2a5c3999"
+    },
+    {
+      "ref": "R17",
+      "id": "d675a214bdc4b1b0"
+    },
+    {
+      "ref": "LED3",
+      "id": "8427fcc5d3575944"
+    },
+    {
+      "ref": "R18",
+      "id": "49f685bec03d245b"
+    },
+    {
+      "ref": "LED4",
+      "id": "09f9c19fea14efa3"
+    }
+  ],
+  "schematicDrc": null
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "wish2care.pio-esp32/v4",
+  "toolchainRoot": "D:/Wish2Care_Toolchains",
+  "platformioCoreDir": "D:/Wish2Care_Toolchains/platformio",
+  "buildRoot": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build",
+  "platformioVersion": "6.1.x",
+  "gcc": "15.2.0",
+  "buildStatus": "passed",
+  "returnCode": 0,
+  "binaries": [
+    {
+      "board": "CareCore-Hub",
+      "environment": "carecore_hub",
+      "elf": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build\\carecore_hub\\firmware.elf",
+      "bin": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build\\carecore_hub\\firmware.bin",
+      "elfExists": true,
+      "binExists": true,
+      "elfBytes": 5776996,
+      "binBytes": 262272,
+      "elfSha256": "ff0e4666eaf7152beac4b1c31b0446b57538a5fd40bc68bd83aee41244df6e48",
+      "binSha256": "878dc1bb4a97b7f64ab79e64d78687e5acb1e5c18b8f5ae573b1846a4dacbb1d"
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "environment": "caresentinel_wet",
+      "elf": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build\\caresentinel_wet\\firmware.elf",
+      "bin": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build\\caresentinel_wet\\firmware.bin",
+      "elfExists": true,
+      "binExists": true,
+      "elfBytes": 5781424,
+      "binBytes": 263024,
+      "elfSha256": "5473e70fedf9b0ea702227ef55c6f17a70e7cc9cc5cc94a6f1921d4bd79aaa63",
+      "binSha256": "e7f4658c0dd40f45889c641c61daee5ab9f4b301c55cd4fa0c1c4ec055f04076"
+    },
+    {
+      "board": "CarePager-Mate",
+      "environment": "carepager_mate",
+      "elf": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build\\carepager_mate\\firmware.elf",
+      "bin": "D:\\Wish2Care_Toolchains\\pio-build-030\\firmware\\care_mesh_pro\\.pio\\build\\carepager_mate\\firmware.bin",
+      "elfExists": true,
+      "binExists": true,
+      "elfBytes": 5786400,
+      "binBytes": 263488,
+      "elfSha256": "c66bdecd4f0a6c506dcc1fdb54819d7d66e5329a7eaf7d4af5b8255af420dc7e",
+      "binSha256": "6de73e2c498e6440b60af0cbe0a40bddefd5b5555dab1cc96acd2d6af77723b4"
+    }
+  ]
+}

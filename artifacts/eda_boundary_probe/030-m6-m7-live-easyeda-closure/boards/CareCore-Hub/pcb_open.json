@@ -1,0 +1,41 @@
+{
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "board": {
+    "itemType": "Board",
+    "name": "CareCore-Hub",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "1ae04e5ebdeb7ed1",
+      "name": "Schematic1",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "ff7e32f2126acf6b",
+          "name": "P1",
+          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentBoardName": "CareCore-Hub"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB1",
+      "uuid": "932229f1bd088f19",
+      "parentBoardName": "CareCore-Hub",
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    },
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "placed": [],
+  "schematicDrc": null,
+  "imported": false,
+  "pcbDrc": null,
+  "pcbState": null,
+  "routing": {
+    "success": false,
+    "mode": "opened"
+  }
+}

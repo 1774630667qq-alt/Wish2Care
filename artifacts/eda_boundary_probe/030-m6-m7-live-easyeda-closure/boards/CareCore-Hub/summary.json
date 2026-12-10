@@ -1,0 +1,59 @@
+{
+  "schema": "wish2care.board-manufacturing-summary/v2",
+  "board": "CareCore-Hub",
+  "source": "live EasyEDA 4.1.126 session 17329c9e-6293-444a-bf03-93bda8e998da",
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "dimensionsMm": {
+    "width": 85,
+    "height": 60
+  },
+  "irComponentCount": 65,
+  "irNetCount": 41,
+  "placedComponentCount": 0,
+  "schematicDrc": {
+    "status": "blocked",
+    "issueCount": 32,
+    "fatalErrorCount": 1,
+    "warningCount": 31,
+    "evidence": "CareCore-Hub/schematic_drc.json"
+  },
+  "pcbImport": {
+    "status": "blocked",
+    "evidence": "CareCore-Hub/pcb_import-error.json",
+    "detail": "EasyEDA invoke failed: {'ok': False, 'error': {'code': 'EXECUTION_ERROR', 'message': 'PCB importChanges returned false', 'cause': {'name': 'Error'}}}"
+  },
+  "netlistParity": {
+    "status": "blocked",
+    "value": null,
+    "reason": "Live PCB import/parity did not converge. The native importChanges/parity evidence is retained."
+  },
+  "freeRouting": {
+    "status": "blocked",
+    "dsn": null,
+    "ses": null,
+    "reason": "No board DSN was available after PCB import/parity failure. Standalone FreeRouting smoke is recorded at freerouting-smoke.json."
+  },
+  "pcbDrc": {
+    "status": "blocked",
+    "value": null,
+    "reason": "No verified imported/routed PCB state."
+  },
+  "unroutedRatlines": {
+    "status": "blocked",
+    "value": null
+  },
+  "manufacturingExports": {
+    "status": "blocked",
+    "files": {
+      "schematic.png": false,
+      "pcb.png": false,
+      "gerber.zip": false,
+      "bom.csv": false,
+      "pick-and-place.csv": false
+    }
+  },
+  "notes": [
+    "Staging source is retained in designs/staging/care_mesh_pro_v2/.",
+    "The failure is reported as blocked and is not converted into a pass."
+  ]
+}

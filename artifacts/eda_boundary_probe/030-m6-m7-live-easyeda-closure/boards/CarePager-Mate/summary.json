@@ -1,0 +1,59 @@
+{
+  "schema": "wish2care.board-manufacturing-summary/v2",
+  "board": "CarePager-Mate",
+  "source": "live EasyEDA 4.1.126 session 17329c9e-6293-444a-bf03-93bda8e998da",
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "dimensionsMm": {
+    "width": 60,
+    "height": 55
+  },
+  "irComponentCount": 44,
+  "irNetCount": 32,
+  "placedComponentCount": 0,
+  "schematicDrc": {
+    "status": "blocked",
+    "issueCount": 30,
+    "fatalErrorCount": 0,
+    "warningCount": 30,
+    "evidence": "CarePager-Mate/schematic_drc.json"
+  },
+  "pcbImport": {
+    "status": "blocked",
+    "evidence": "CarePager-Mate/pcb_import-error.json",
+    "detail": "EasyEDA invoke failed: {'ok': False, 'error': {'code': 'EXECUTION_ERROR', 'message': 'netlist parity failed: [{\"ref\":\"J1\",\"pin\":\"A1\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"J1\",\"pin\":\"A12\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"J1\",\"pin\":\"0\",\"expected\":\"GND\",\"actual\":[\"3V3\",\"3V3\",\"3V3\",\"3V3\"]},{\"ref\":\"R1\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"$1N60\"]},{\"ref\":\"R2\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"R4\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"R6\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"J2\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"$1N65\"]},{\"ref\":\"U1\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"C1\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"C2\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"C3\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"C4\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"C5\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"SW1\",\"pin\":\"3\",\"expected\":\"GND\",\"actual\":[\"$1N31\"]},{\"ref\":\"SW1\",\"pin\":\"4\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"1\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"15\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"38\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"39\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"J3\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"R9\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"R11\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"U3\",\"pin\":\"5\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"C6\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"$1N111\"]},{\"ref\":\"J4\",\"pin\":\"3\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"Q2\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"R13\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"$1N85\"]},{\"ref\":\"Q3\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"R14\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"LED1\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"$1N49\"]},{\"ref\":\"LED2\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"LED3\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"LED4\",\"pin\":\"2\",\"expected\":\"GND\",\"actual\":[\"3V3\"]},{\"ref\":\"J1\",\"pin\":\"A4\",\"expected\":\"VBUS\",\"actual\":[\"3V3\"]},{\"ref\":\"J1\",\"pin\":\"A9\",\"expected\":\"VBUS\",\"actual\":[\"3V3\"]},{\"ref\":\"D1\",\"pin\":\"2\",\"expected\":\"VBUS\",\"actual\":[\"3V3\"]},{\"ref\":\"R3\",\"pin\":\"1\",\"expected\":\"VBUS\",\"actual\":[\"3V3\"]},{\"ref\":\"R5\",\"pin\":\"1\",\"expected\":\"VBUS\",\"actual\":[\"3V3\"]},{\"ref\":\"J1\",\"pin\":\"A5\",\"expected\":\"CC1\",\"actual\":[\"3V3\"]},{\"ref\":\"R1\",\"pin\":\"1\",\"expected\":\"CC1\",\"actual\":[\"$1N60\"]},{\"ref\":\"J1\",\"pin\":\"B5\",\"expected\":\"CC2\",\"actual\":[\"$1N58\"]},{\"ref\":\"R2\",\"pin\":\"1\",\"expected\":\"CC2\",\"actual\":[\"$1N60\"]},{\"ref\":\"D1\",\"pin\":\"1\",\"expected\":\"VSYS\",\"actual\":[\"3V3\"]},{\"ref\":\"Q1\",\"pin\":\"3\",\"expected\":\"VSYS\",\"actual\":[\"3V3\"]},{\"ref\":\"U1\",\"pin\":\"1\",\"expected\":\"VSYS\",\"actual\":[\"$1N66\"]},{\"ref\":\"U1\",\"pin\":\"3\",\"expected\":\"VSYS\",\"actual\":[\"$1N65\"]},{\"ref\":\"C1\",\"pin\":\"1\",\"expected\":\"VSYS\",\"actual\":[\"3V3\"]},{\"ref\":\"C2\",\"pin\":\"1\",\"expected\":\"VSYS\",\"actual\":[\"3V3\"]},{\"ref\":\"Q1\",\"pin\":\"1\",\"expected\":\"OR_GATE\",\"actual\":[\"3V3\"]},{\"ref\":\"R3\",\"pin\":\"2\",\"expected\":\"OR_GATE\",\"actual\":[\"3V3\"]},{\"ref\":\"R4\",\"pin\":\"1\",\"expected\":\"OR_GATE\",\"actual\":[\"3V3\"]},{\"ref\":\"Q1\",\"pin\":\"2\",\"expected\":\"VBAT\",\"actual\":[\"3V3\"]},{\"ref\":\"J2\",\"pin\":\"1\",\"expected\":\"VBAT\",\"actual\":[\"$1N66\"]},{\"ref\":\"R10\",\"pin\":\"1\",\"expected\":\"VBAT\",\"actual\":[\"3V3\"]},{\"ref\":\"R5\",\"pin\":\"2\",\"expected\":\"VBUS_SENSE_ADC\",\"actual\":[\"3V3\"]},{\"ref\":\"R6\",\"pin\":\"1\",\"expected\":\"VBUS_SENSE_ADC\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"8\",\"expected\":\"VBUS_SENSE_ADC\",\"actual\":[\"3V3\"]},{\"ref\":\"R8\",\"pin\":\"1\",\"expected\":\"3V3\",\"actual\":[\"$1N70\"]},{\"ref\":\"C6\",\"pin\":\"1\",\"expected\":\"3V3\",\"actual\":[\"$1N111\"]},{\"ref\":\"D2\",\"pin\":\"1\",\"expected\":\"3V3\",\"actual\":[\"$1N85\"]},{\"ref\":\"D3\",\"pin\":\"1\",\"expected\":\"3V3\",\"actual\":[\"$1N81\"]},{\"ref\":\"R7\",\"pin\":\"2\",\"expected\":\"EN\",\"actual\":[\"3V3\"]},{\"ref\":\"C4\",\"pin\":\"1\",\"expected\":\"EN\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"3\",\"expected\":\"EN\",\"actual\":[\"3V3\"]},{\"ref\":\"R8\",\"pin\":\"2\",\"expected\":\"ACK_BTN\",\"actual\":[\"3V3\"]},{\"ref\":\"C5\",\"pin\":\"1\",\"expected\":\"ACK_BTN\",\"actual\":[\"3V3\"]},{\"ref\":\"SW1\",\"pin\":\"1\",\"expected\":\"ACK_BTN\",\"actual\":[\"$1N84\"]},{\"ref\":\"SW1\",\"pin\":\"2\",\"expected\":\"ACK_BTN\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"30\",\"expected\":\"ACK_BTN\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"9\",\"expected\":\"BAT_ADC\",\"actual\":[\"3V3\"]},{\"ref\":\"R10\",\"pin\":\"2\",\"expected\":\"BAT_ADC\",\"actual\":[\"3V3\"]},{\"ref\":\"R11\",\"pin\":\"1\",\"expected\":\"BAT_ADC\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"26\",\"expected\":\"BUZZER_PWM\",\"actual\":[\"3V3\"]},{\"ref\":\"Q2\",\"pin\":\"1\",\"expected\":\"BUZZER_PWM\",\"actual\":[\"3V3\"]},{\"ref\":\"R13\",\"pin\":\"1\",\"expected\":\"BUZZER_PWM\",\"actual\":[\"$1N86\"]},{\"ref\":\"U2\",\"pin\":\"16\",\"expected\":\"VIB_DRIVE\",\"actual\":[\"3V3\"]},{\"ref\":\"Q3\",\"pin\":\"1\",\"expected\":\"VIB_DRIVE\",\"actual\":[\"3V3\"]},{\"ref\":\"R14\",\"pin\":\"1\",\"expected\":\"VIB_DRIVE\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"13\",\"expected\":\"RS485_TX\",\"actual\":[\"3V3\"]},{\"ref\":\"U3\",\"pin\":\"4\",\"expected\":\"RS485_TX\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"27\",\"expected\":\"RS485_RX\",\"actual\":[\"3V3\"]},{\"ref\":\"U3\",\"pin\":\"1\",\"expected\":\"RS485_RX\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"28\",\"expected\":\"RS485_DE\",\"actual\":[\"3V3\"]},{\"ref\":\"U3\",\"pin\":\"2\",\"expected\":\"RS485_DE\",\"actual\":[\"3V3\"]},{\"ref\":\"U3\",\"pin\":\"3\",\"expected\":\"RS485_DE\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"31\",\"expected\":\"LED_R\",\"actual\":[\"3V3\"]},{\"ref\":\"R15\",\"pin\":\"1\",\"expected\":\"LED_R\",\"actual\":[\"$1N115\"]},{\"ref\":\"U2\",\"pin\":\"33\",\"expected\":\"LED_G\",\"actual\":[\"3V3\"]},{\"ref\":\"R16\",\"pin\":\"1\",\"expected\":\"LED_G\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"36\",\"expected\":\"LED_A\",\"actual\":[\"3V3\"]},{\"ref\":\"R17\",\"pin\":\"1\",\"expected\":\"LED_A\",\"actual\":[\"$1N103\"]},{\"ref\":\"U2\",\"pin\":\"37\",\"expected\":\"LED_W\",\"actual\":[\"3V3\"]},{\"ref\":\"R18\",\"pin\":\"1\",\"expected\":\"LED_W\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"10\",\"expected\":\"BAT_ADC_EN\",\"actual\":[\"3V3\"]},{\"ref\":\"R9\",\"pin\":\"1\",\"expected\":\"BAT_ADC_EN\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"35\",\"expected\":\"TXD0\",\"actual\":[\"3V3\"]},{\"ref\":\"J3\",\"pin\":\"3\",\"expected\":\"TXD0\",\"actual\":[\"3V3\"]},{\"ref\":\"U2\",\"pin\":\"34\",\"expected\":\"RXD0\",\"actual\":[\"3V3\"]},{\"ref\":\"J3\",\"pin\":\"4\",\"expected\":\"RXD0\",\"actual\":[\"3V3\"]},{\"ref\":\"U3\",\"pin\":\"6\",\"expected\":\"RS485_A\",\"actual\":[\"3V3\"]},{\"ref\":\"J4\",\"pin\":\"1\",\"expected\":\"RS485_A\",\"actual\":[\"3V3\"]},{\"ref\":\"R12\",\"pin\":\"1\",\"expected\":\"RS485_A\",\"actual\":[\"$1N111\"]},{\"ref\":\"U3\",\"pin\":\"7\",\"expected\":\"RS485_B\",\"actual\":[\"3V3\"]},{\"ref\":\"J4\",\"pin\":\"2\",\"expected\":\"RS485_B\",\"actual\":[\"$1N111\"]},{\"ref\":\"R12\",\"pin\":\"2\",\"expected\":\"RS485_B\",\"actual\":[\"3V3\"]},{\"ref\":\"BZ1\",\"pin\":\"2\",\"expected\":\"BUZZER_LOW\",\"actual\":[\"3V3\"]},{\"ref\":\"Q2\",\"pin\":\"3\",\"expected\":\"BUZZER_LOW\",\"actual\":[\"3V3\"]},{\"ref\":\"D2\",\"pin\":\"2\",\"expected\":\"BUZZER_LOW\",\"actual\":[\"3V3\"]},{\"ref\":\"J5\",\"pin\":\"2\",\"expected\":\"VIB_LOW\",\"actual\":[\"3V3\"]},{\"ref\":\"Q3\",\"pin\":\"3\",\"expected\":\"VIB_LOW\",\"actual\":[\"3V3\"]},{\"ref\":\"D3\",\"pin\":\"2\",\"expected\":\"VIB_LOW\",\"actual\":[\"$1N115\"]},{\"ref\":\"R15\",\"pin\":\"2\",\"expected\":\"LED_R_ANODE\",\"actual\":[\"3V3\"]},{\"ref\":\"LED1\",\"pin\":\"1\",\"expected\":\"LED_R_ANODE\",\"actual\":[\"3V3\"]},{\"ref\":\"R16\",\"pin\":\"2\",\"expected\":\"LED_G_ANODE\",\"actual\":[\"3V3\"]},{\"ref\":\"LED2\",\"pin\":\"1\",\"expected\":\"LED_G_ANODE\",\"actual\":[\"$1N116\"]},{\"ref\":\"R17\",\"pin\":\"2\",\"expected\":\"LED_A_ANODE\",\"actual\":[\"3V3\"]},{\"ref\":\"LED3\",\"pin\":\"1\",\"expected\":\"LED_A_ANODE\",\"actual\":[\"$1N119\"]},{\"ref\":\"R18\",\"pin\":\"2\",\"expected\":\"LED_W_ANODE\",\"actual\":[\"3V3\"]},{\"ref\":\"LED4\",\"pin\":\"1\",\"expected\":\"LED_W_ANODE\",\"actual\":[\"3V3\"]}]', 'cause': {'name': 'Error'}}}"
+  },
+  "netlistParity": {
+    "status": "blocked",
+    "value": null,
+    "reason": "Live PCB import/parity did not converge. The native importChanges/parity evidence is retained."
+  },
+  "freeRouting": {
+    "status": "blocked",
+    "dsn": null,
+    "ses": null,
+    "reason": "No board DSN was available after PCB import/parity failure. Standalone FreeRouting smoke is recorded at freerouting-smoke.json."
+  },
+  "pcbDrc": {
+    "status": "blocked",
+    "value": null,
+    "reason": "No verified imported/routed PCB state."
+  },
+  "unroutedRatlines": {
+    "status": "blocked",
+    "value": null
+  },
+  "manufacturingExports": {
+    "status": "blocked",
+    "files": {
+      "schematic.png": false,
+      "pcb.png": false,
+      "gerber.zip": false,
+      "bom.csv": false,
+      "pick-and-place.csv": false
+    }
+  },
+  "notes": [
+    "Staging source is retained in designs/staging/care_mesh_pro_v2/.",
+    "The failure is reported as blocked and is not converted into a pass."
+  ]
+}

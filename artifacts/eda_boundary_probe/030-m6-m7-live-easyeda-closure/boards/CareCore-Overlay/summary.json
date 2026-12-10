@@ -1,0 +1,22 @@
+{
+  "schema": "wish2care.panel-summary/v1",
+  "panel": "CareCore-Overlay",
+  "source": "designs/staging/care_mesh_pro_v2/panel/CareCore-Overlay.epan2",
+  "dimensionsMm": {
+    "width": 85.0,
+    "height": 60.0
+  },
+  "alignmentHoles": 4,
+  "labels": [
+    "ACK",
+    "SOS",
+    "STATUS",
+    "POWER",
+    "WATER"
+  ],
+  "panelPng": false,
+  "status": "staging-only",
+  "notes": [
+    "Panel source persisted and format-validated. PNG export was not available from the live session before the board import blocker."
+  ]
+}

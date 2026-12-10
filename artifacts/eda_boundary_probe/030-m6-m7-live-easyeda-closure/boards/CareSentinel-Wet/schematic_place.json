@@ -1,0 +1,209 @@
+{
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "board": {
+    "itemType": "Board",
+    "name": "CareSentinel-Wet",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "dbc07ac334039afd",
+      "name": "Schematic2",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "b1bcfdd5e25a4b8d",
+          "name": "P1",
+          "parentSchematicUuid": "dbc07ac334039afd",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentBoardName": "CareSentinel-Wet"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB2",
+      "uuid": "3e4a195e4d105767",
+      "parentBoardName": "CareSentinel-Wet",
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    },
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "placed": [
+    {
+      "ref": "J1",
+      "id": "09c41052f99ba73d",
+      "uniqueId": "gge1",
+      "channelId": "$1I2"
+    },
+    {
+      "ref": "U1",
+      "id": "91aff378a76bb5f7",
+      "uniqueId": "gge2",
+      "channelId": "$1I3"
+    },
+    {
+      "ref": "C1",
+      "id": "b9fe5ae4f867906a",
+      "uniqueId": "gge3",
+      "channelId": "$1I4"
+    },
+    {
+      "ref": "C2",
+      "id": "03ae9eee3aec9cd8",
+      "uniqueId": "gge4",
+      "channelId": "$1I5"
+    },
+    {
+      "ref": "R1",
+      "id": "c2eceda93148f553",
+      "uniqueId": "gge5",
+      "channelId": "$1I6"
+    },
+    {
+      "ref": "C3",
+      "id": "c8038394676b04d9",
+      "uniqueId": "gge6",
+      "channelId": "$1I7"
+    },
+    {
+      "ref": "R2",
+      "id": "6daea9bba580dfd4",
+      "uniqueId": "gge7",
+      "channelId": "$1I8"
+    },
+    {
+      "ref": "C4",
+      "id": "73772b78de70d784",
+      "uniqueId": "gge8",
+      "channelId": "$1I9"
+    },
+    {
+      "ref": "SW1",
+      "id": "4894c69ebbd9e5ae",
+      "uniqueId": "gge9",
+      "channelId": "$1I10"
+    },
+    {
+      "ref": "U2",
+      "id": "7337e5898ea20b14",
+      "uniqueId": "gge10",
+      "channelId": "$1I11"
+    },
+    {
+      "ref": "J2",
+      "id": "f2b5b9a74019d26a",
+      "uniqueId": "gge11",
+      "channelId": "$1I12"
+    },
+    {
+      "ref": "R3",
+      "id": "2b3d4652ccb2f9b1",
+      "uniqueId": "gge12",
+      "channelId": "$1I13"
+    },
+    {
+      "ref": "R4",
+      "id": "40a84901469ae887",
+      "uniqueId": "gge13",
+      "channelId": "$1I14"
+    },
+    {
+      "ref": "R5",
+      "id": "2505d86d6af0625d",
+      "uniqueId": "gge14",
+      "channelId": "$1I15"
+    },
+    {
+      "ref": "U3",
+      "id": "b22bfd7df4b752a8",
+      "uniqueId": "gge15",
+      "channelId": "$1I16"
+    },
+    {
+      "ref": "C5",
+      "id": "ba918a0d86f7a3a0",
+      "uniqueId": "gge16",
+      "channelId": "$1I17"
+    },
+    {
+      "ref": "R6",
+      "id": "ae0086b324603334",
+      "uniqueId": "gge17",
+      "channelId": "$1I18"
+    },
+    {
+      "ref": "R7",
+      "id": "aca62a7dfb748128",
+      "uniqueId": "gge18",
+      "channelId": "$1I19"
+    },
+    {
+      "ref": "J3",
+      "id": "b59812d7279be406",
+      "uniqueId": "gge19",
+      "channelId": "$1I20"
+    },
+    {
+      "ref": "R8",
+      "id": "c3fbe5f536b9e284",
+      "uniqueId": "gge20",
+      "channelId": "$1I21"
+    },
+    {
+      "ref": "J4",
+      "id": "466029ed344494a1",
+      "uniqueId": "gge21",
+      "channelId": "$1I22"
+    },
+    {
+      "ref": "R9",
+      "id": "46cd039293a62e9f",
+      "uniqueId": "gge22",
+      "channelId": "$1I23"
+    },
+    {
+      "ref": "J5",
+      "id": "62921834f0e82b27",
+      "uniqueId": "gge23",
+      "channelId": "$1I24"
+    },
+    {
+      "ref": "Q1",
+      "id": "57e6fba9d452e86b",
+      "uniqueId": "gge24",
+      "channelId": "$1I25"
+    },
+    {
+      "ref": "R10",
+      "id": "de5f33bee8ac1873",
+      "uniqueId": "gge25",
+      "channelId": "$1I26"
+    },
+    {
+      "ref": "R11",
+      "id": "3893baf52d39833b",
+      "uniqueId": "gge26",
+      "channelId": "$1I27"
+    },
+    {
+      "ref": "R12",
+      "id": "bf67aae5644dada5",
+      "uniqueId": "gge27",
+      "channelId": "$1I28"
+    },
+    {
+      "ref": "R13",
+      "id": "27cd4b02615a763b",
+      "uniqueId": "gge28",
+      "channelId": "$1I29"
+    },
+    {
+      "ref": "LED1",
+      "id": "b50b9bf35876084f",
+      "uniqueId": "gge29",
+      "channelId": "$1I30"
+    }
+  ],
+  "schematicDrc": null
+}

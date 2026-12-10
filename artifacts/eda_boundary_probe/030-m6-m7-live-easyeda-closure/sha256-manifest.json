@@ -1,0 +1,218 @@
+{
+  "schema": "wish2care.sha256-manifest/v1",
+  "stage": "030-m6-m7-live-easyeda-closure",
+  "root": "E:/Wish2Care",
+  "items": [
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/audit-carecore_hub.json",
+      "bytes": 599,
+      "sha256": "e8a2f4f66fe8a0127361cfcbc92f1af945d49b1f703c040760f5430e10c98ead"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/audit-carepager_mate.json",
+      "bytes": 487,
+      "sha256": "e97885baf380b1505c712c6feacb6a76d7a0698c970776db853dcd925081a540"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/audit-caresentinel_wet.json",
+      "bytes": 602,
+      "sha256": "f22edebf5e5a3f2483c75f7461b720a5a36bf376d5ffe98b8ccc796ac24aef13"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/pcb_import-error.json",
+      "bytes": 194,
+      "sha256": "fe50cacfa617347aa4985243802cdf66e0e05c601711d99dee537039a71836c0"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/pcb_open.json",
+      "bytes": 1209,
+      "sha256": "20d00ded3a82695394cd75a1a4bd090a55d8b61f57c43256dc4109f28a8d8348"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/schematic_drc.json",
+      "bytes": 19284,
+      "sha256": "3c0efc6e6ca4d68a592fd5a294d4c8b21a35d19d7bc0fce7562a60c0aa0758bf"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/schematic_place.json",
+      "bytes": 9154,
+      "sha256": "e56079ed77e808e15adbe46bfcb5c792162afe2e7c38a0e7dfaf3544f912f983"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/schematic_signals.json",
+      "bytes": 5466,
+      "sha256": "b98415b1e3debf7516bea2b71722cf038a14f60442a19e997740e1fe05428495"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/spec.json",
+      "bytes": 41992,
+      "sha256": "a414a0783a17fb8450c9ce0e295ad87783b4b5927b69c2d95d68fbae22c20b22"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Hub/summary.json",
+      "bytes": 1865,
+      "sha256": "744591fda43c971e055875e782b9a9442d72c32dc60f32e899fa65820ea6aa61"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareCore-Overlay/summary.json",
+      "bytes": 543,
+      "sha256": "ebfe9f4e3d4fe6dbae29b157a622783b292b65f3c1af11689b59930952610c23"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CarePager-Mate/pcb_import-error.json",
+      "bytes": 9408,
+      "sha256": "434a1e763423728301edaa6f5b647f96c6d93e9de6a4fc3edadd4a77fe2dae1f"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CarePager-Mate/pcb_open.json",
+      "bytes": 1215,
+      "sha256": "d9d80e8a493d02b7be624ae7c98e4722c32d02f2c4c58c0dba2fbc2404af5624"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CarePager-Mate/schematic_drc.json",
+      "bytes": 15139,
+      "sha256": "735ae97f7fa4c62b4302149014bec77cc815ef4615deae561567c67db9715dd8"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CarePager-Mate/schematic_place.json",
+      "bytes": 6547,
+      "sha256": "04cdd719ef6907fa07e34cd92e010fa6f7cb0fff0703833cc6c871bed10366ce"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CarePager-Mate/schematic_signals.json",
+      "bytes": 4056,
+      "sha256": "76e5cf3541b3fcf5a850ce9e66402fb1f2cc58caa33adde7ef083687342ed548"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CarePager-Mate/summary.json",
+      "bytes": 11085,
+      "sha256": "1eb568fc924b925950550b93ec04883658b7d5d9266bf3f6a4184c743983bfb7"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareSentinel-Wet/pcb_import-error.json",
+      "bytes": 6043,
+      "sha256": "c21327fa9fdeecf5d2000c8bf0de9f26a6e5f7fa8b300d7bea8af6416df2ae18"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareSentinel-Wet/pcb_open.json",
+      "bytes": 1221,
+      "sha256": "57cedb97bdf029ae21e1dc8f011c941844e89163435a4eef508f37cc13e953e2"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareSentinel-Wet/schematic_drc.json",
+      "bytes": 11053,
+      "sha256": "950757da8522564055079eea13a8bfc15c565bc899c0eac666203733138cf515"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareSentinel-Wet/schematic_place.json",
+      "bytes": 4681,
+      "sha256": "89b5ae5cbe0f2dd16095eaaf86dded5ea0d94ac1dc674223d7bebf6c5775d022"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareSentinel-Wet/schematic_signals.json",
+      "bytes": 3045,
+      "sha256": "c3b47cdb17b67db2fca5dd6fecd14e25cb23945b0e8bd55231256f296fe0cba3"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/boards/CareSentinel-Wet/summary.json",
+      "bytes": 7726,
+      "sha256": "392331eed4e0f3ca50a22b8b162fd96d3c0c03cdd8abbb94b6636a2837110a2b"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/format-validate.json",
+      "bytes": 13706,
+      "sha256": "77cace0a4cbe94705eca80da7d2b5dff1de8b4f002536877d4e8bad4d2e15608"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/freerouting-smoke.json",
+      "bytes": 589,
+      "sha256": "4f5bad8a8d7038074c88ac1fbd2065bede3b470744bd7f347200563b5f55a2b2"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/live-epcb2-sbh-audit.json",
+      "bytes": 2613,
+      "sha256": "754aa7cba9c97e28648940ef72616c7c4436d3d5b5ee4444a71130e8adf93150"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/pio-esp32-binaries-report.json",
+      "bytes": 2236,
+      "sha256": "ca112ca21585e55aa4720a78bfe95a736535cd938947fa0cd03941de3f3eab8e"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/pytest-030.json",
+      "bytes": 425,
+      "sha256": "82c11f702ed8a3a799a7b28fde826d502e2565290564b3de9eeb2b9a353edc47"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/s1-project-tree.json",
+      "bytes": 3691,
+      "sha256": "f851ba2084aed99c9da7c30e9759cf7ec9b0ce89ee96a892a36518b0d9dddcbe"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/theater-trace.json",
+      "bytes": 1224,
+      "sha256": "7b0e618abee7f6d3cf93fc5d9ba44da20b22d3c30e187e124a1ad1a3d6324f7f"
+    },
+    {
+      "path": "artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure/workbench.html",
+      "bytes": 15534,
+      "sha256": "cfd576ec5e6140631d3c3a8d42e808a58de658fef046e8bc3d007944494e79c5"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/Wish2Care CareMesh-Pro Staging 030.eprj3",
+      "bytes": 4264,
+      "sha256": "d07bd803c7a4d6ce31576a9697f274c44ba89b90a4f60f56dca127db3e4f6cf4"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/panel/CareCore-Overlay.epan2",
+      "bytes": 545,
+      "sha256": "cc4f30a8b0a287d6fc6a5f0d6c147edfab7f5d4df6cada14fc6a636a9da5cd98"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/pcb/PCB1.epcb2",
+      "bytes": 1458172,
+      "sha256": "f9626012f988a15ca9847cc8c8274ac5c567086222101c3b7021a59fb71e41b9"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/pcb/PCB2.epcb2",
+      "bytes": 664395,
+      "sha256": "73e05c4cbb38adc28fcf2f3631c43484f0a093e0e30396772ea234caac569c3f"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/pcb/PCB3.epcb2",
+      "bytes": 1055121,
+      "sha256": "ef0cfa5d4cd17b1c743d59ade3fa39bf973386a39f20324f6873181e7b430ce3"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/sch/Schematic1/P1.esch2",
+      "bytes": 4972379,
+      "sha256": "3e9e3ad65db51fdf636e83c2b1363fc1759a4311e59147e35665584b40a802bc"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/sch/Schematic1/Schematic1.ecfg",
+      "bytes": 306,
+      "sha256": "2a4dbcce2cc76318bf45201b821e205c5fe9cb715a16e25d9f97b25d4fe0516e"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/sch/Schematic2/P1.esch2",
+      "bytes": 1231071,
+      "sha256": "4a5d57d676651e70887f740c5753f43f1a310f70eab242e2fea6a79ed130c7be"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 310,
+      "sha256": "d4e455da466e468560068f121d8d76cdd38983b0cb6bcba8fae5701da7fa033b"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/sch/Schematic3/P1.esch2",
+      "bytes": 2387738,
+      "sha256": "59510259dadf9028476f574c7a84163b4476f896692f1f52d93e7db8a4212410"
+    },
+    {
+      "path": "designs/staging/care_mesh_pro_v2/sch/Schematic3/Schematic3.ecfg",
+      "bytes": 310,
+      "sha256": "5c4f74581c0750f5ffd019721d3ae4dadac4dbf73bb4ee603722e38c1fc36bcd"
+    }
+  ],
+  "count": 42
+}

@@ -1,0 +1,151 @@
+{
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "board": {
+    "itemType": "Board",
+    "name": "CareSentinel-Wet",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "dbc07ac334039afd",
+      "name": "Schematic2",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "b1bcfdd5e25a4b8d",
+          "name": "P1",
+          "parentSchematicUuid": "dbc07ac334039afd",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentBoardName": "CareSentinel-Wet"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB2",
+      "uuid": "3e4a195e4d105767",
+      "parentBoardName": "CareSentinel-Wet",
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    },
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "placed": [
+    {
+      "ref": "J1",
+      "id": "09c41052f99ba73d"
+    },
+    {
+      "ref": "U1",
+      "id": "91aff378a76bb5f7"
+    },
+    {
+      "ref": "C1",
+      "id": "b9fe5ae4f867906a"
+    },
+    {
+      "ref": "C2",
+      "id": "03ae9eee3aec9cd8"
+    },
+    {
+      "ref": "R1",
+      "id": "c2eceda93148f553"
+    },
+    {
+      "ref": "C3",
+      "id": "c8038394676b04d9"
+    },
+    {
+      "ref": "R2",
+      "id": "6daea9bba580dfd4"
+    },
+    {
+      "ref": "C4",
+      "id": "73772b78de70d784"
+    },
+    {
+      "ref": "SW1",
+      "id": "4894c69ebbd9e5ae"
+    },
+    {
+      "ref": "U2",
+      "id": "7337e5898ea20b14"
+    },
+    {
+      "ref": "J2",
+      "id": "f2b5b9a74019d26a"
+    },
+    {
+      "ref": "R3",
+      "id": "2b3d4652ccb2f9b1"
+    },
+    {
+      "ref": "R4",
+      "id": "40a84901469ae887"
+    },
+    {
+      "ref": "R5",
+      "id": "2505d86d6af0625d"
+    },
+    {
+      "ref": "U3",
+      "id": "b22bfd7df4b752a8"
+    },
+    {
+      "ref": "C5",
+      "id": "ba918a0d86f7a3a0"
+    },
+    {
+      "ref": "R6",
+      "id": "ae0086b324603334"
+    },
+    {
+      "ref": "R7",
+      "id": "aca62a7dfb748128"
+    },
+    {
+      "ref": "J3",
+      "id": "b59812d7279be406"
+    },
+    {
+      "ref": "R8",
+      "id": "c3fbe5f536b9e284"
+    },
+    {
+      "ref": "J4",
+      "id": "466029ed344494a1"
+    },
+    {
+      "ref": "R9",
+      "id": "46cd039293a62e9f"
+    },
+    {
+      "ref": "J5",
+      "id": "62921834f0e82b27"
+    },
+    {
+      "ref": "Q1",
+      "id": "57e6fba9d452e86b"
+    },
+    {
+      "ref": "R10",
+      "id": "de5f33bee8ac1873"
+    },
+    {
+      "ref": "R11",
+      "id": "3893baf52d39833b"
+    },
+    {
+      "ref": "R12",
+      "id": "bf67aae5644dada5"
+    },
+    {
+      "ref": "R13",
+      "id": "27cd4b02615a763b"
+    },
+    {
+      "ref": "LED1",
+      "id": "b50b9bf35876084f"
+    }
+  ],
+  "schematicDrc": null
+}

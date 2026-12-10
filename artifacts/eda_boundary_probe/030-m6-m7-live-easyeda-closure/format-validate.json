@@ -1,0 +1,426 @@
+{
+  "schema": "wish2care.format-validate/v1",
+  "cli": "E:\\lceda-pro\\lceda-pro.exe",
+  "files": [
+    {
+      "file": "designs/staging/care_mesh_pro_v2/Wish2Care CareMesh-Pro Staging 030.eprj3",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": false,
+      "bytes": 4264,
+      "errorCount": 1,
+      "warningCount": 0,
+      "infoCount": 0,
+      "byCode": {
+        "UNSUPPORTED_FORMAT": 1
+      },
+      "problems": [
+        {
+          "severity": "error",
+          "code": "UNSUPPORTED_FORMAT",
+          "message": "输入不是 eprj3 记录流：整份内容是单个 JSON（folder 清单等）",
+          "hint": "本校验器只处理 DOCHEAD 记录流（整工程/整文件导出，或工程目录下的 .esch2 / .epcb2 / .epan2 / .ecfg）。2.x 的 JSON 行格式，以及 .eprj3 这种 folder 清单（它只是索引，不含记录）不在校验范围内。",
+          "fileLine": 1,
+          "offset": 0
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/sch/Schematic1/P1.esch2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 4972379,
+      "errorCount": 0,
+      "warningCount": 2555,
+      "infoCount": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 2554,
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      },
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 34,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1254,
+          "fileLine": 1255,
+          "offset": 360941,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapYSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapYSize",
+          "docIndex": 34,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1254,
+          "fileLine": 1255,
+          "offset": 360941,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 37,
+          "docUuid": "4a4cd6b5d5684719",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1539,
+          "fileLine": 1540,
+          "offset": 436893,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/sch/Schematic2/P1.esch2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 1231071,
+      "errorCount": 0,
+      "warningCount": 17,
+      "infoCount": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 16,
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      },
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 16,
+          "docUuid": "df202bc598320c91",
+          "docType": "FOOTPRINT",
+          "recordIndex": 759,
+          "fileLine": 760,
+          "offset": 215741,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapYSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapYSize",
+          "docIndex": 16,
+          "docUuid": "df202bc598320c91",
+          "docType": "FOOTPRINT",
+          "recordIndex": 759,
+          "fileLine": 760,
+          "offset": 215741,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 17,
+          "docUuid": "66a7a9a5ebaf3aed",
+          "docType": "FOOTPRINT",
+          "recordIndex": 908,
+          "fileLine": 909,
+          "offset": 251747,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/sch/Schematic3/P1.esch2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 2387738,
+      "errorCount": 0,
+      "warningCount": 28,
+      "infoCount": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 27,
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      },
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 26,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1030,
+          "fileLine": 1031,
+          "offset": 297268,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapYSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapYSize",
+          "docIndex": 26,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1030,
+          "fileLine": 1031,
+          "offset": 297268,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 28,
+          "docUuid": "23287e866ad942f7",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1268,
+          "fileLine": 1269,
+          "offset": 362158,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/pcb/PCB1.epcb2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 1458172,
+      "errorCount": 0,
+      "warningCount": 39,
+      "infoCount": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 39,
+        "REF_UNVERIFIABLE": 1
+      },
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 34,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1254,
+          "fileLine": 1255,
+          "offset": 360941,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapYSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapYSize",
+          "docIndex": 34,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1254,
+          "fileLine": 1255,
+          "offset": 360941,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 37,
+          "docUuid": "4a4cd6b5d5684719",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1539,
+          "fileLine": 1540,
+          "offset": 436893,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/pcb/PCB2.epcb2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 664395,
+      "errorCount": 0,
+      "warningCount": 20,
+      "infoCount": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 20,
+        "REF_UNVERIFIABLE": 1
+      },
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 16,
+          "docUuid": "df202bc598320c91",
+          "docType": "FOOTPRINT",
+          "recordIndex": 759,
+          "fileLine": 760,
+          "offset": 215741,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapYSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapYSize",
+          "docIndex": 16,
+          "docUuid": "df202bc598320c91",
+          "docType": "FOOTPRINT",
+          "recordIndex": 759,
+          "fileLine": 760,
+          "offset": 215741,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 17,
+          "docUuid": "66a7a9a5ebaf3aed",
+          "docType": "FOOTPRINT",
+          "recordIndex": 908,
+          "fileLine": 909,
+          "offset": 251747,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/pcb/PCB3.epcb2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 1055121,
+      "errorCount": 0,
+      "warningCount": 31,
+      "infoCount": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 31,
+        "REF_UNVERIFIABLE": 1
+      },
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 26,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1030,
+          "fileLine": 1031,
+          "offset": 297268,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapYSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapYSize",
+          "docIndex": 26,
+          "docUuid": "6ddfd6c748a63810",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1030,
+          "fileLine": 1031,
+          "offset": 297268,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        },
+        {
+          "severity": "warning",
+          "code": "SCHEMA_REQUIRED",
+          "message": "缺少必填字段 \"snapXSize\"",
+          "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+          "field": "snapXSize",
+          "docIndex": 28,
+          "docUuid": "23287e866ad942f7",
+          "docType": "FOOTPRINT",
+          "recordIndex": 1268,
+          "fileLine": 1269,
+          "offset": 362158,
+          "type": "CANVAS",
+          "id": "CANVAS"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "designs/staging/care_mesh_pro_v2/panel/CareCore-Overlay.epan2",
+      "command": "lceda-pro format validate --file <path> --lenient true",
+      "exitCode": 0,
+      "outerOk": true,
+      "valueOk": true,
+      "bytes": 545,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "byCode": {},
+      "problems": [],
+      "stderr": ""
+    }
+  ]
+}

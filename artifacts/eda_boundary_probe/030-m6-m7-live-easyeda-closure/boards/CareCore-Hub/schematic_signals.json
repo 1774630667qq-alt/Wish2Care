@@ -1,0 +1,295 @@
+{
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "board": {
+    "itemType": "Board",
+    "name": "CareCore-Hub",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "1ae04e5ebdeb7ed1",
+      "name": "Schematic1",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "ff7e32f2126acf6b",
+          "name": "P1",
+          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentBoardName": "CareCore-Hub"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB1",
+      "uuid": "932229f1bd088f19",
+      "parentBoardName": "CareCore-Hub",
+      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    },
+    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+  },
+  "placed": [
+    {
+      "ref": "J1",
+      "id": "da5c31bfd5153469"
+    },
+    {
+      "ref": "R1",
+      "id": "1267f70e6a585fee"
+    },
+    {
+      "ref": "R2",
+      "id": "3e43b2138714bf35"
+    },
+    {
+      "ref": "F1",
+      "id": "aa3432beb404c65e"
+    },
+    {
+      "ref": "D1",
+      "id": "87265f319539efb2"
+    },
+    {
+      "ref": "D2",
+      "id": "9bea7a1c4d70e867"
+    },
+    {
+      "ref": "Q1",
+      "id": "b1c0660fe669414b"
+    },
+    {
+      "ref": "R3",
+      "id": "7c5da036a0000133"
+    },
+    {
+      "ref": "R4",
+      "id": "6c576ad2ffcdc5aa"
+    },
+    {
+      "ref": "R5",
+      "id": "c165e47ed868e8cc"
+    },
+    {
+      "ref": "R6",
+      "id": "340518ecaa3ceac5"
+    },
+    {
+      "ref": "U1",
+      "id": "d109add5f3f8f55a"
+    },
+    {
+      "ref": "R7",
+      "id": "4bc68efe147c6021"
+    },
+    {
+      "ref": "J2",
+      "id": "86fc23cb89bd0277"
+    },
+    {
+      "ref": "U2",
+      "id": "5e362b284bbc56dc"
+    },
+    {
+      "ref": "C1",
+      "id": "e433512afa923b36"
+    },
+    {
+      "ref": "C2",
+      "id": "e86fe5412ddf71f3"
+    },
+    {
+      "ref": "C3",
+      "id": "67c6a2892a1face8"
+    },
+    {
+      "ref": "R8",
+      "id": "e432ea416514af2a"
+    },
+    {
+      "ref": "C4",
+      "id": "3f907843c25a3449"
+    },
+    {
+      "ref": "R9",
+      "id": "01f99ed1bcddcc9f"
+    },
+    {
+      "ref": "C5",
+      "id": "a03d6e8eba59a63a"
+    },
+    {
+      "ref": "SW1",
+      "id": "6fe9ae2370cbe694"
+    },
+    {
+      "ref": "U3",
+      "id": "1063a1221bac8e96"
+    },
+    {
+      "ref": "J3",
+      "id": "aa3392583d6dd234"
+    },
+    {
+      "ref": "R10",
+      "id": "cd673735fef3518e"
+    },
+    {
+      "ref": "R11",
+      "id": "ddc944b7e0b268ed"
+    },
+    {
+      "ref": "R12",
+      "id": "2a0faed8eeef7815"
+    },
+    {
+      "ref": "U4",
+      "id": "20f42aacca9e9993"
+    },
+    {
+      "ref": "C6",
+      "id": "250ba464ce2ae100"
+    },
+    {
+      "ref": "J4",
+      "id": "b1a85ecb9c6f68f5"
+    },
+    {
+      "ref": "R13",
+      "id": "178e626d91681b38"
+    },
+    {
+      "ref": "J5",
+      "id": "728c9bb07052720d"
+    },
+    {
+      "ref": "R14",
+      "id": "f7dea0858675eb41"
+    },
+    {
+      "ref": "R15",
+      "id": "9e91b0e9dc0cf4b9"
+    },
+    {
+      "ref": "C7",
+      "id": "e3c8d2e754703587"
+    },
+    {
+      "ref": "R16",
+      "id": "72fec003f082c015"
+    },
+    {
+      "ref": "U5",
+      "id": "9445feb6cc02dc69"
+    },
+    {
+      "ref": "C8",
+      "id": "0c80d80837111d91"
+    },
+    {
+      "ref": "R17",
+      "id": "b35a19c6438ce01a"
+    },
+    {
+      "ref": "R18",
+      "id": "195b1003dd9e94c7"
+    },
+    {
+      "ref": "R19",
+      "id": "28e9485b6865b71a"
+    },
+    {
+      "ref": "C9",
+      "id": "9716b3b1402be1f5"
+    },
+    {
+      "ref": "R20",
+      "id": "62065ea07a7f864f"
+    },
+    {
+      "ref": "C10",
+      "id": "4fd22c4097a9bf88"
+    },
+    {
+      "ref": "J6",
+      "id": "55403733f30327bb"
+    },
+    {
+      "ref": "R21",
+      "id": "2686111a232c74c9"
+    },
+    {
+      "ref": "R22",
+      "id": "19a16515205a7671"
+    },
+    {
+      "ref": "R23",
+      "id": "40559f475c345d27"
+    },
+    {
+      "ref": "R24",
+      "id": "d895a4e80f4a71e3"
+    },
+    {
+      "ref": "J7",
+      "id": "b07e2facdbb61db8"
+    },
+    {
+      "ref": "R25",
+      "id": "609caa9b86bc758e"
+    },
+    {
+      "ref": "R26",
+      "id": "037a8805f5d0077d"
+    },
+    {
+      "ref": "BZ1",
+      "id": "9ac6c896162ddfb0"
+    },
+    {
+      "ref": "Q2",
+      "id": "68428d711551c937"
+    },
+    {
+      "ref": "R27",
+      "id": "4c9ecaaf8d2073a0"
+    },
+    {
+      "ref": "D3",
+      "id": "9f6f452d5438b628"
+    },
+    {
+      "ref": "J8",
+      "id": "1175bdb93eda17ad"
+    },
+    {
+      "ref": "Q3",
+      "id": "17835e28ca1b0fe9"
+    },
+    {
+      "ref": "R28",
+      "id": "1432f1957c36532b"
+    },
+    {
+      "ref": "D4",
+      "id": "160c9bd057becac0"
+    },
+    {
+      "ref": "R29",
+      "id": "84a9a91b8640b505"
+    },
+    {
+      "ref": "LED1",
+      "id": "f300174d50e09b44"
+    },
+    {
+      "ref": "R30",
+      "id": "a039e4bd23172928"
+    },
+    {
+      "ref": "LED2",
+      "id": "050b39f3dbde71cb"
+    }
+  ],
+  "schematicDrc": null
+}

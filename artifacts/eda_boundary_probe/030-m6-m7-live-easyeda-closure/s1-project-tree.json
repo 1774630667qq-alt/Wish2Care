@@ -1,0 +1,114 @@
+{
+  "schema": "wish2care.live-family-tree/v1",
+  "session": "17329c9e-6293-444a-bf03-93bda8e998da",
+  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "boards": [
+    {
+      "name": "CareCore-Hub",
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "932229f1bd088f19",
+        "parentBoardName": "CareCore-Hub",
+        "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+      },
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "1ae04e5ebdeb7ed1",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "ff7e32f2126acf6b",
+            "name": "P1",
+            "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+            "showTitleBlock": true,
+            "titleBlockData": {}
+          }
+        ],
+        "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+        "parentBoardName": "CareCore-Hub"
+      },
+      "pcbOpenEvidence": "boards/CareCore-Hub/pcb_open.json"
+    },
+    {
+      "name": "CareSentinel-Wet",
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB2",
+        "uuid": "3e4a195e4d105767",
+        "parentBoardName": "CareSentinel-Wet",
+        "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+      },
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "dbc07ac334039afd",
+        "name": "Schematic2",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "b1bcfdd5e25a4b8d",
+            "name": "P1",
+            "parentSchematicUuid": "dbc07ac334039afd",
+            "showTitleBlock": true,
+            "titleBlockData": {}
+          }
+        ],
+        "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+        "parentBoardName": "CareSentinel-Wet"
+      },
+      "pcbOpenEvidence": "boards/CareSentinel-Wet/pcb_open.json"
+    },
+    {
+      "name": "CarePager-Mate",
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB3",
+        "uuid": "eca6753f0e3c05af",
+        "parentBoardName": "CarePager-Mate",
+        "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+      },
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "929be72d8ecb5ec3",
+        "name": "Schematic3",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "6b38496d705c1bb2",
+            "name": "P1",
+            "parentSchematicUuid": "929be72d8ecb5ec3",
+            "showTitleBlock": true,
+            "titleBlockData": {}
+          }
+        ],
+        "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+        "parentBoardName": "CarePager-Mate"
+      },
+      "pcbOpenEvidence": "boards/CarePager-Mate/pcb_open.json"
+    }
+  ],
+  "panel": {
+    "schema": "wish2care.panel-summary/v1",
+    "panel": "CareCore-Overlay",
+    "source": "designs/staging/care_mesh_pro_v2/panel/CareCore-Overlay.epan2",
+    "dimensionsMm": {
+      "width": 85.0,
+      "height": 60.0
+    },
+    "alignmentHoles": 4,
+    "labels": [
+      "ACK",
+      "SOS",
+      "STATUS",
+      "POWER",
+      "WATER"
+    ],
+    "panelPng": false,
+    "status": "staging-only",
+    "notes": [
+      "Panel source persisted and format-validated. PNG export was not available from the live session before the board import blocker."
+    ]
+  },
+  "stagingRoot": "designs/staging/care_mesh_pro_v2"
+}

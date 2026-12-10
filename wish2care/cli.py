@@ -14,6 +14,8 @@ from .nl_parser import compile_wish
 from .toolchain import doctor as doctor_toolchain
 from .audit.engine import audit_project
 from .workbench import build_workbench
+from .spice_verifier import verify_circuits
+from .sim.mixed_signal_theater import run_theater
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -85,6 +87,11 @@ def main() -> int:
     workbench_parser = sub.add_parser("build-workbench", help="Build the offline engineering workbench HTML")
     workbench_parser.add_argument("--output", "-o", type=Path, required=True)
     workbench_parser.add_argument("--pcb", type=Path)
+    sub.add_parser("verify-circuits", help="Run the deterministic ngspice circuit verification suite")
+    theater_parser = sub.add_parser("run-theater", help="Run the five-act mixed-signal verification theater")
+    theater_parser.add_argument("--output", "-o", type=Path, required=True)
+    family_eda_parser = sub.add_parser("build-family-eda", help="Build the disposable live three-board EasyEDA staging project")
+    family_eda_parser.add_argument("--output", "-o", type=Path)
     args = parser.parse_args()
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
@@ -147,6 +154,22 @@ def main() -> int:
     if args.command == "build-workbench":
         result = build_workbench(args.output, pcb=args.pcb)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "verify-circuits":
+        result = verify_circuits()
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result.get("ok") else 2
+    if args.command == "run-theater":
+        result = run_theater(args.output)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result.get("ok") else 2
+    if args.command == "build-family-eda":
+        from eda_adapter.family_builder import run as run_family_builder
+        result = run_family_builder()
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({"projectUuid": result.get("projectUuid"), "boards": list(result.get("boards", {})), "stagingRoot": result.get("stagingRoot")}, ensure_ascii=False, indent=2))
         return 0
     return 1
 

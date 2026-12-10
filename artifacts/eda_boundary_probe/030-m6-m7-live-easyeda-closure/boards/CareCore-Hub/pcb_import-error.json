@@ -1,0 +1,4 @@
+{
+  "status": "blocked",
+  "error": "EasyEDA invoke failed: {'ok': False, 'error': {'code': 'EXECUTION_ERROR', 'message': 'PCB importChanges returned false', 'cause': {'name': 'Error'}}}"
+}

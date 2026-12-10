@@ -1,0 +1,3 @@
+{"type":"DOCHEAD","ticket":314560}||{"docType":"PANEL","client":"36d96435735cf678","uuid":"8c0d81525afb1a8a","updateTime":1796903830079,"version":"1796903830079","editVersion":"4.1.126","user":{}}|
+{"type":"META","ticket":153,"id":"META"}||{"title":"CareCore-Overlay","zIndex":null}|
+{"type":"CANVAS","ticket":314561,"id":"CANVAS"}||{"material":"acrylic","thickness":"0.8mm","print":"Bottom Side","craft":"Transparent","desc":"","coverColor":"white","width":"393mm","height":"579mm","originX":0,"originY":0,"orderWidth":"579mm","orderHeight":""}

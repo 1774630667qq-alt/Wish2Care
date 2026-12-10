@@ -1,0 +1,103 @@
+{
+  "schema": "wish2care.live-epcb2-sbh-audit/v1",
+  "pcbSource": "designs/staging/care_mesh_pro_v2/pcb/*.epcb2",
+  "firmwareSource": "firmware/care_mesh_pro/*",
+  "status": "blocked",
+  "allSbhsZero": false,
+  "boards": [
+    {
+      "board": "CareCore-Hub",
+      "environment": "carecore_hub",
+      "pcb": "designs/staging/care_mesh_pro_v2/pcb/PCB1.epcb2",
+      "firmware": "firmware/care_mesh_pro/carecore_hub",
+      "command": "python -m wish2care.cli audit-project ...",
+      "returnCode": 2,
+      "status": "fail",
+      "violationCount": 1,
+      "parser": {
+        "pads": 135,
+        "components": 65
+      },
+      "rules": [
+        "SBH-001",
+        "SBH-002",
+        "SBH-003",
+        "SBH-004",
+        "SBH-005",
+        "SBH-006",
+        "SBH-007",
+        "SBH-008",
+        "SBH-009",
+        "SBH-010"
+      ],
+      "violations": [
+        {
+          "code": "SBH-004",
+          "message": "I2C address collision or missing external pull-up"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "environment": "caresentinel_wet",
+      "pcb": "designs/staging/care_mesh_pro_v2/pcb/PCB2.epcb2",
+      "firmware": "firmware/care_mesh_pro/caresentinel_wet",
+      "command": "python -m wish2care.cli audit-project ...",
+      "returnCode": 2,
+      "status": "fail",
+      "violationCount": 1,
+      "parser": {
+        "pads": 78,
+        "components": 29
+      },
+      "rules": [
+        "SBH-001",
+        "SBH-002",
+        "SBH-003",
+        "SBH-004",
+        "SBH-005",
+        "SBH-006",
+        "SBH-007",
+        "SBH-008",
+        "SBH-009",
+        "SBH-010"
+      ],
+      "violations": [
+        {
+          "code": "SBH-004",
+          "message": "I2C address collision or missing external pull-up"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "board": "CarePager-Mate",
+      "environment": "carepager_mate",
+      "pcb": "designs/staging/care_mesh_pro_v2/pcb/PCB3.epcb2",
+      "firmware": "firmware/care_mesh_pro/carepager_mate",
+      "command": "python -m wish2care.cli audit-project ...",
+      "returnCode": 0,
+      "status": "pass",
+      "violationCount": 0,
+      "parser": {
+        "pads": 109,
+        "components": 44
+      },
+      "rules": [
+        "SBH-001",
+        "SBH-002",
+        "SBH-003",
+        "SBH-004",
+        "SBH-005",
+        "SBH-006",
+        "SBH-007",
+        "SBH-008",
+        "SBH-009",
+        "SBH-010"
+      ],
+      "violations": [],
+      "stderr": ""
+    }
+  ]
+}

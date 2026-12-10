@@ -1,0 +1,23 @@
+{
+  "schema": "wish2care.silent-bug-hunter/v1",
+  "pcb": "E:\\Wish2Care\\designs\\staging\\care_mesh_pro_v2\\pcb\\PCB3.epcb2",
+  "firmware": "E:\\Wish2Care\\firmware\\care_mesh_pro\\carepager_mate",
+  "rules": [
+    "SBH-001",
+    "SBH-002",
+    "SBH-003",
+    "SBH-004",
+    "SBH-005",
+    "SBH-006",
+    "SBH-007",
+    "SBH-008",
+    "SBH-009",
+    "SBH-010"
+  ],
+  "violations": [],
+  "status": "pass",
+  "parser": {
+    "pads": 109,
+    "components": 44
+  }
+}
