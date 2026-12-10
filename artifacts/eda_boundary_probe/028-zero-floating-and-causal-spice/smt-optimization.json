@@ -1,0 +1,47 @@
+{
+  "schema": "wish2care.smt-economics/v2",
+  "board_count": 3,
+  "extended_parts": [
+    "buzzer_2k7_smd",
+    "jack_ct_3p5mm",
+    "ldo_me6211_3v3",
+    "mcu_esp32_wroom_32u",
+    "pptc_500ma_0805",
+    "temp_hum_hdc1080",
+    "temp_hum_sht30",
+    "tvs_5v_smaj",
+    "usb_c_16p"
+  ],
+  "selected_extended_parts": [
+    "temp_hum_hdc1080"
+  ],
+  "unique_extended_count": 9,
+  "basic_part_ratio": 0.8985507246376812,
+  "estimated_changeover_savings_rmb": 100,
+  "independent_extended_count": 14,
+  "bom_cost_rmb": 141.8,
+  "selected_roles": {
+    "0": {
+      "regulator": "ldo_xc6206_3v3",
+      "low_side_switch": "nmos_ao3400a",
+      "environment_sensor": "temp_hum_hdc1080",
+      "status_indicator": "led_red_0603"
+    },
+    "1": {
+      "regulator": "ldo_xc6206_3v3",
+      "low_side_switch": "nmos_ao3400a",
+      "environment_sensor": "temp_hum_hdc1080",
+      "status_indicator": "led_green_0603"
+    },
+    "2": {
+      "regulator": "ldo_xc6206_3v3",
+      "low_side_switch": "nmos_ao3400a",
+      "environment_sensor": "temp_hum_hdc1080",
+      "status_indicator": "led_red_0603"
+    }
+  },
+  "cost": 138,
+  "solver": "z3.Optimize",
+  "objective_cents": 16960,
+  "objective": 169.6
+}

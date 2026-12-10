@@ -53,6 +53,20 @@ static int hal_rs485_de_pin(void) {
     return 4;
 #endif
 }
+static int hal_rs485_tx_pin(void) {
+#ifdef PIN_RS485_TX
+    return PIN_RS485_TX;
+#else
+    return 19;
+#endif
+}
+static int hal_rs485_rx_pin(void) {
+#ifdef PIN_RS485_RX
+    return PIN_RS485_RX;
+#else
+    return 18;
+#endif
+}
 static int hal_wakeup_pin(void) {
 #ifdef PIN_DOOR_CONTACT
     return PIN_DOOR_CONTACT;
@@ -168,7 +182,7 @@ bool hal_i2c_bus_recover_9clk(void) {
 }
 static void hal_mesh_init(void) { if (hal_mesh_ready) return; esp_wifi_set_mode(WIFI_MODE_STA); hal_mesh_ready = esp_now_init() == ESP_OK; }
 bool hal_mesh_broadcast(const uint8_t *frame, uint8_t length) { hal_mesh_init(); return hal_mesh_ready && esp_now_send(NULL, frame, length) == ESP_OK; }
-bool hal_rs485_send(const uint8_t *frame, uint8_t length) { hal_gpio_write((uint8_t)hal_rs485_de_pin(), true); uart_driver_install(UART_NUM_1, 1024, 0, 0, NULL, 0); uart_set_pin(UART_NUM_1, 17, 16, hal_rs485_de_pin(), UART_PIN_NO_CHANGE); const int written = uart_write_bytes(UART_NUM_1, (const char *)frame, length); uart_wait_tx_done(UART_NUM_1, pdMS_TO_TICKS(100)); hal_gpio_write((uint8_t)hal_rs485_de_pin(), false); return written == (int)length; }
+bool hal_rs485_send(const uint8_t *frame, uint8_t length) { hal_gpio_write((uint8_t)hal_rs485_de_pin(), true); uart_driver_install(UART_NUM_1, 1024, 0, 0, NULL, 0); uart_set_pin(UART_NUM_1, hal_rs485_tx_pin(), hal_rs485_rx_pin(), hal_rs485_de_pin(), UART_PIN_NO_CHANGE); const int written = uart_write_bytes(UART_NUM_1, (const char *)frame, length); uart_wait_tx_done(UART_NUM_1, pdMS_TO_TICKS(100)); hal_gpio_write((uint8_t)hal_rs485_de_pin(), false); return written == (int)length; }
 void hal_nvs_append_event(const char *event) { nvs_flash_init(); nvs_handle_t handle; if (nvs_open("care", NVS_READWRITE, &handle) == ESP_OK) { nvs_set_str(handle, "last_event", event ? event : ""); nvs_commit(handle); nvs_close(handle); } }
 void hal_enter_deep_sleep(uint32_t seconds) { esp_sleep_enable_ext0_wakeup((gpio_num_t)hal_wakeup_pin(), 0); esp_sleep_enable_timer_wakeup((uint64_t)seconds * 1000000ULL); esp_deep_sleep_start(); }
 #else

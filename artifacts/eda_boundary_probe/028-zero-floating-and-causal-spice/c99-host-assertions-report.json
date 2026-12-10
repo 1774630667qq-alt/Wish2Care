@@ -1,0 +1,11 @@
+{
+  "schema": "wish2care.c99-host/v3",
+  "compiler": "C:\\MinGW\\bin\\gcc.EXE",
+  "compile_returncode": 0,
+  "run_returncode": 0,
+  "stdout": "c99_host_assertions=35 failures=0\n",
+  "stderr": "",
+  "assertions": 35,
+  "failures": 0,
+  "ok": true
+}

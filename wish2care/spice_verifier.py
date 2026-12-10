@@ -88,20 +88,25 @@ Rlo_load ct_lo_out 0 1Meg
 """
 
 
-def _netlist_ups() -> str:
-    return """* UPS hold-up with SS14/AO3401A ideal-diode OR and ME6211C33 behavior
-Vbus vbus 0 PULSE(5V 0V 2m 1u 1u 20m 40m)
-Vbat vbat 0 3.7V
+def _netlist_ups(*, vbus: str = "5V", vbat: str = "3.7V") -> str:
+    return f"""* UPS hold-up with causal SS14/AO3401A OR-ing and ME6211C33 behavior
+Vbus vbus 0 PULSE({vbus} 0V 2m 1u 1u 20m 40m)
+Vbat vbat 0 {vbat}
 D_bus vbus vsys Dsch
-D_pmos vbat vsys Dpmos
 .model Dsch D(Is=1n Rs=0.05 N=1)
-.model Dpmos D(Is=1n Rs=0.05 N=1)
+* AO3401A is represented as a unilateral low-R channel.  The USB rail holds
+* its gate high at or above 3.5 V, so the battery path is disabled while USB
+* power is present and cannot back-feed the battery.
+B_pmos vbat vsys I={{(V(vbus)<3.5) ? max(0,(V(vbat)-V(vsys))/0.055) : 0}}
 Cstorage vsys 0 44u
-Rload_sys vsys 0 11
-Bdrop nreg 0 V=V(vsys)-0.26
-Breg v3v3 0 V=3.30
+Rbleed vsys 0 1Meg
+* ME6211C33 output is causally limited by VSYS and includes dropout and ESR.
+B_ldo n_ldo 0 V={{min(3.30,max(0,V(vsys)-0.26))}}
+R_ldo_esr n_ldo v3v3 0.05
 Cout v3v3 0 22u
 Rload v3v3 0 11
+* The output load is reflected into the VSYS storage node.
+B_isys vsys 0 I={{max(0,V(v3v3)/11)}}
 .tran 10u 10m
 .print tran time v(vsys) v(v3v3)
 .end
@@ -174,7 +179,14 @@ def verify_ups_transient(*, output_dir: str | Path | None = None) -> dict[str, A
     values = [row["v(v3v3)"] for row in rows]
     minimum = min(values, default=None)
     maximum = max(values, default=None)
-    return {"run": result, "rows": rows, "v3v3_min_v": minimum, "v3v3_max_v": maximum, "load_ma": 300.0, "ok": minimum is not None and maximum is not None and 3.15 <= minimum <= maximum <= 3.35}
+    zero_result = _run("ups-zero-power", _netlist_ups(vbus="0V", vbat="0V"), Path(output_dir) if output_dir else None)
+    zero_rows = _parse_table(zero_result.get("stdout", ""), ["time", "v(vsys)", "v(v3v3)"]) if zero_result.get("ok") else []
+    zero_values = [row["v(v3v3)"] for row in zero_rows]
+    zero_maximum = max(zero_values, default=None)
+    return {"run": result, "rows": rows, "zero_power_run": zero_result, "zero_power_rows": zero_rows,
+            "v3v3_min_v": minimum, "v3v3_max_v": maximum, "zero_power_v3v3_max_v": zero_maximum,
+            "load_ma": 300.0, "ok": minimum is not None and maximum is not None and zero_maximum is not None
+            and 3.15 <= minimum <= maximum <= 3.35 and zero_maximum < 0.05}
 
 
 def verify_circuits(*, output: str | Path | None = None, output_dir: str | Path | None = None) -> dict[str, Any]:

@@ -162,8 +162,8 @@ BASE_COMPONENTS = ["mcu_esp32_wroom_32", "usb_c_input", "reg_3v3"]
 # verifier, and cross-domain audit.  The IDs and pin roles are the immutable
 # anchors used by the offline EasyEDA library verifier.
 _V2_PARTS = {
-    "mcu_esp32_wroom_32u": ("ESP32-WROOM-32U-N4", "C328062", "Extended Part", "Module-38P", {"iq_ua": 80000, "pin_roles": {"1": "GND", "2": "3V3", "3": "EN", "4": "GPIO36", "5": "GPIO39", "6": "GPIO34", "7": "GPIO35", "8": "GPIO32", "9": "GPIO33", "10": "GPIO25", "11": "GPIO26", "12": "GPIO27", "13": "GPIO14", "14": "GPIO12", "16": "GPIO13", "23": "GPIO15", "24": "GPIO2", "25": "GPIO0", "26": "GPIO4", "27": "GPIO16", "28": "GPIO17", "29": "GPIO5", "30": "GPIO18", "31": "GPIO19", "33": "GPIO21", "34": "GPIO3", "35": "GPIO1", "36": "GPIO22", "37": "GPIO23"}}),
-    "usb_c_16p": ("918-418K2023S40001", "C167321", "Extended Part", "TYPE-C-16P", {"pin_roles": {"A4": "VBUS", "A5": "CC1", "B5": "CC2", "A1": "GND"}}),
+    "mcu_esp32_wroom_32u": ("ESP32-WROOM-32U-N4", "C328062", "Extended Part", "Module-38P", {"iq_ua": 80000, "pin_roles": {"1": "GND", "2": "3V3", "3": "EN", "4": "GPIO36", "5": "GPIO39", "6": "GPIO34", "7": "GPIO35", "8": "GPIO32", "9": "GPIO33", "10": "GPIO25", "11": "GPIO26", "12": "GPIO27", "13": "GPIO14", "14": "GPIO12", "15": "GND", "16": "GPIO13", "23": "GPIO15", "24": "GPIO2", "25": "GPIO0", "26": "GPIO4", "27": "GPIO16", "28": "GPIO17", "29": "GPIO5", "30": "GPIO18", "31": "GPIO19", "33": "GPIO21", "34": "GPIO3", "35": "GPIO1", "36": "GPIO22", "37": "GPIO23", "38": "GND", "39": "GND"}}),
+    "usb_c_16p": ("918-418K2023S40001", "C167321", "Extended Part", "TYPE-C-16P", {"pin_roles": {"A4": "VBUS", "A9": "VBUS", "A5": "CC1", "B5": "CC2", "A1": "GND", "A12": "GND", "0": "GND"}}),
     "pptc_500ma_0805": ("0805L050WR", "C207022", "Extended Part", "0805", {"pin_roles": {"1": "VBUS", "2": "VBUS_PROT"}}),
     "tvs_5v_smaj": ("SMAJ5.0A", "C113952", "Extended Part", "SMA", {"pin_roles": {"1": "GND", "2": "VBUS_PROT"}}),
     "esd_srv05_4": ("SRV05-4-P-T7", "C85364", "Basic Part", "SOT-23-6", {"pin_roles": {"2": "GND", "5": "3V3", "1": "IO1", "3": "IO2", "4": "IO3", "6": "IO4"}}),
@@ -189,17 +189,17 @@ _V2_PARTS = {
     "led_green_0603": ("19-217/GHC", "C72043", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "C"}}),
     "led_amber_0603": ("19-213/Y2C", "C72038", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "C"}}),
     "led_white_0603": ("KT-0603W", "C2290", "Basic Part", "0603", {"pin_roles": {"1": "A", "2": "K"}}),
-    "res_100_basic": ("100R 0603", "C22775", "Basic Part", "R0603", {"value_ohm": 100}),
-    "res_120_basic": ("120R 0603", "C22787", "Basic Part", "R0603", {"value_ohm": 120}),
-    "res_330_basic": ("330R 0603", "C23138", "Basic Part", "R0603", {"value_ohm": 330}),
-    "res_2k2_basic": ("2.2kR 0603", "C4190", "Basic Part", "R0603", {"value_ohm": 2200}),
-    "res_3k3_basic": ("3.3kR 0603", "C22978", "Basic Part", "R0603", {"value_ohm": 3300}),
-    "res_15k_basic": ("15kR 0603", "C22809", "Basic Part", "R0603", {"value_ohm": 15000}),
-    "res_22k_basic": ("22kR 0603", "C31850", "Basic Part", "R0603", {"value_ohm": 22000}),
-    "res_47k_basic": ("47kR 0603", "C25819", "Basic Part", "R0603", {"value_ohm": 47000}),
-    "res_100k_basic": ("100kR 0603", "C25803", "Basic Part", "R0603", {"value_ohm": 100000}),
-    "cap_1nf_basic": ("1nF 0603", "C1588", "Basic Part", "C0603", {"value_nf": 1}),
-    "cap_22uf_basic": ("22uF 0805", "C45783", "Basic Part", "C0805", {"value_uf": 22}),
+    "res_100_basic": ("100R 0603", "C22775", "Basic Part", "R0603", {"value_ohm": 100, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_120_basic": ("120R 0603", "C22787", "Basic Part", "R0603", {"value_ohm": 120, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_330_basic": ("330R 0603", "C23138", "Basic Part", "R0603", {"value_ohm": 330, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_2k2_basic": ("2.2kR 0603", "C4190", "Basic Part", "R0603", {"value_ohm": 2200, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_3k3_basic": ("3.3kR 0603", "C22978", "Basic Part", "R0603", {"value_ohm": 3300, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_15k_basic": ("15kR 0603", "C22809", "Basic Part", "R0603", {"value_ohm": 15000, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_22k_basic": ("22kR 0603", "C31850", "Basic Part", "R0603", {"value_ohm": 22000, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_47k_basic": ("47kR 0603", "C25819", "Basic Part", "R0603", {"value_ohm": 47000, "pin_roles": {"1": "A", "2": "B"}}),
+    "res_100k_basic": ("100kR 0603", "C25803", "Basic Part", "R0603", {"value_ohm": 100000, "pin_roles": {"1": "A", "2": "B"}}),
+    "cap_1nf_basic": ("1nF 0603", "C1588", "Basic Part", "C0603", {"value_nf": 1, "pin_roles": {"1": "A", "2": "B"}}),
+    "cap_22uf_basic": ("22uF 0805", "C45783", "Basic Part", "C0805", {"value_uf": 22, "pin_roles": {"1": "A", "2": "B"}}),
 }
 
 for _key, (_name, _lcsc, _class, _package, _extra) in _V2_PARTS.items():
@@ -256,3 +256,20 @@ for _record in CATALOG.values():
 
 CATALOG.setdefault("temp_hum_sht30", CATALOG["temp_humidity"])
 CATALOG["temp_hum_sht30"].update({"pin_roles": {"1": "SDA", "2": "SCL", "3": "VDD", "4": "GND"}, "i2c_addr": "0x44", "body_width_mm": 2.5, "body_height_mm": 2.5})
+
+# Exact audited symbol pin domains used by the pin-level family builder.
+for _resistor in ("res_1k_basic", "res_4k7_basic", "res_10k_basic", "cc_pulldown_5k1", "res_100_basic", "res_120_basic", "res_330_basic", "res_2k2_basic", "res_3k3_basic", "res_15k_basic", "res_22k_basic", "res_47k_basic", "res_100k_basic"):
+    if _resistor in CATALOG:
+        CATALOG[_resistor]["pin_roles"] = {"1": "A", "2": "B"}
+for _capacitor in ("cap_100nf_basic", "cap_1nf_basic", "cap_22uf_basic"):
+    if _capacitor in CATALOG:
+        CATALOG[_capacitor]["pin_roles"] = {"1": "A", "2": "B"}
+for _part in ("mmwave_presence", "door_contact", "water_leak"):
+    if _part in CATALOG:
+        CATALOG[_part]["pin_roles"] = {"1": "VCC", "2": "GND", "3": "SIGNAL", "4": "AUX"} if _part == "mmwave_presence" else {"1": "SIGNAL", "2": "GND"}
+CATALOG["temp_hum_sht30"]["pin_roles"] = {
+    "1": "SDA", "2": "ADDR", "3": "ALERT", "4": "SCL", "5": "VDD",
+    "6": "nRESET", "7": "R", "8": "VSS", "9": "EPAD",
+}
+CATALOG["nmos_2n7002"]["pin_roles"] = {"1": "G", "2": "S", "3": "D"}
+CATALOG["diode_1n4148w"]["pin_roles"] = {"1": "K", "2": "A"}

@@ -215,17 +215,49 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
                 declared = pin_map.get(ref, {})
                 if declared and number not in declared:
                     errors.append(f"{board.name}:{net.name}: {pin} is absent from catalog pin roles")
+        # Every physical component must participate in the graph.  Two-terminal
+        # parts and MOSFETs are checked pin-by-pin so a one-sided placeholder
+        # cannot pass the IR boundary.
+        for item in board.components:
+            roles = pin_map.get(item.ref, {})
+            connected = {pin: ({assigned_pins[f"{item.ref}.{pin}"]} if f"{item.ref}.{pin}" in assigned_pins else set()) for pin in roles}
+            if not any(connected.values()):
+                errors.append(f"{board.name}:{item.ref}: unconnected component")
+            if len(roles) == 2:
+                if any(not nets for nets in connected.values()):
+                    errors.append(f"{board.name}:{item.ref}: single-pin floating two-terminal")
+                elif len({next(iter(nets)) for nets in connected.values()}) != 2:
+                    errors.append(f"{board.name}:{item.ref}: two-terminal pins share one net")
+            if item.catalog_id in {"pmos_ao3401a", "nmos_ao3400a", "nmos_2n7002"}:
+                if any(not connected.get(pin) for pin in ("1", "2", "3")):
+                    errors.append(f"{board.name}:{item.ref}: MOSFET pin floating")
+                elif len({next(iter(connected[pin])) for pin in ("1", "2", "3")}) != 3:
+                    errors.append(f"{board.name}:{item.ref}: MOSFET pins share one net")
+        if any(net.name == "3V3" for net in board.nets):
+            regulators = [item for item in board.components if item.catalog_id.startswith("ldo_")]
+            if not regulators:
+                errors.append(f"{board.name}: 3V3 rail has no LDO regulator")
+            for regulator in regulators:
+                roles = pin_map.get(regulator.ref, {})
+                by_role = {role.upper(): assigned_pins.get(f"{regulator.ref}.{pin}", "")
+                           for pin, role in roles.items()}
+                if by_role.get("VOUT", by_role.get("OUT")) != "3V3":
+                    errors.append(f"{board.name}:{regulator.ref}: LDO output is not on 3V3")
+                if by_role.get("VIN", by_role.get("IN")) not in {"VSYS", "VBAT"}:
+                    errors.append(f"{board.name}:{regulator.ref}: LDO input is not on VSYS/VBAT")
+                if by_role.get("GND", by_role.get("VSS")) != "GND":
+                    errors.append(f"{board.name}:{regulator.ref}: LDO ground is not on GND")
         power_rails = {"3V3", "VSYS", "VBUS", "VBUS_PROT", "VBAT"}
         exempt = {"cap", "tvs"}
         for item in board.components:
             roles = pin_map.get(item.ref, {})
             if len(roles) != 2 or item.catalog_id.startswith(("cap_", "tvs_")):
                 continue
-            connected = [pin_nets.get(f"{item.ref}.{pin}", set()) for pin in roles]
+            connected = [({assigned_pins[f"{item.ref}.{pin}"]} if f"{item.ref}.{pin}" in assigned_pins else set()) for pin in roles]
             if len(connected) != 2:
                 continue
             flat = [next(iter(nets), "") for nets in connected]
-            if ((flat[0] in power_rails and flat[1] in {"GND", "GND_RETURN"}) or
+            if item.catalog_id != "conn_xh_2p" and ((flat[0] in power_rails and flat[1] in {"GND", "GND_RETURN"}) or
                     (flat[1] in power_rails and flat[0] in {"GND", "GND_RETURN"})):
                 errors.append(f"{board.name}:{item.ref}: two-terminal power-to-ground short")
     for link in family.harness_links:

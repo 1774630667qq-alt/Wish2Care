@@ -1,0 +1,39 @@
+{
+  "schema": "wish2care.pio-esp32/v3",
+  "toolchain_root": "D:/Wish2Care_Toolchains",
+  "platformio_core_dir": "D:/Wish2Care_Toolchains/platformio",
+  "hal": "hal_esp32.c",
+  "build_status": "passed",
+  "binaries": [
+    {
+      "board": "CareCore-Hub",
+      "env": "carecore_hub",
+      "elf": "D:\\Wish2Care_Toolchains\\pio-build-028\\carecore_hub\\firmware.elf",
+      "bin": "D:\\Wish2Care_Toolchains\\pio-build-028\\carecore_hub\\firmware.bin",
+      "elf_bytes": 5776972,
+      "bin_bytes": 262272,
+      "elf_sha256": "aa4a578efb8a32bc8f03b6cc6dc73de6cb1db915e668a7f2b5530c6ea2f8cb91",
+      "bin_sha256": "d1fa0f09d0fe20eaaa2ec4f938a25f35d247aa8b17526d83a974be0c61b96ebb"
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "env": "caresentinel_wet",
+      "elf": "D:\\Wish2Care_Toolchains\\pio-build-028\\caresentinel_wet\\firmware.elf",
+      "bin": "D:\\Wish2Care_Toolchains\\pio-build-028\\caresentinel_wet\\firmware.bin",
+      "elf_bytes": 5781480,
+      "bin_bytes": 263024,
+      "elf_sha256": "602fbd77035dcbe0ed73666416ec0a967ed6eef4ae359b7147f59bf8b789c297",
+      "bin_sha256": "179ba9cea2e5fce70e3e70a9579bda7a10ba3dbd45397dbcacb01616841ef85c"
+    },
+    {
+      "board": "CarePager-Mate",
+      "env": "carepager_mate",
+      "elf": "D:\\Wish2Care_Toolchains\\pio-build-028\\carepager_mate\\firmware.elf",
+      "bin": "D:\\Wish2Care_Toolchains\\pio-build-028\\carepager_mate\\firmware.bin",
+      "elf_bytes": 5786376,
+      "bin_bytes": 263488,
+      "elf_sha256": "96a2f1e99759336f101a994878af09d951c083b58d1710b0ba361e324d396a14",
+      "bin_sha256": "c0a7e0d35ad491bf89b6fac48cd8e75808aa397f30a79a5e1e7ca4bc2dedf27e"
+    }
+  ]
+}

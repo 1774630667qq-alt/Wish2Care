@@ -1,13 +1,13 @@
 {
   "board": "CareCore-Hub",
-  "width_mm": 85.0,
-  "height_mm": 60.0,
+  "width_mm": 85,
+  "height_mm": 60,
   "components": [
     {
       "ref": "J1",
       "catalog_id": "usb_c_16p",
       "x_mm": 5.0,
-      "y_mm": 5.0,
+      "y_mm": 5,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -32,10 +32,66 @@
       ]
     },
     {
+      "ref": "R1",
+      "catalog_id": "cc_pulldown_5k1",
+      "x_mm": 20.0,
+      "y_mm": 5,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R2",
+      "catalog_id": "cc_pulldown_5k1",
+      "x_mm": 35.0,
+      "y_mm": 5,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
       "ref": "F1",
       "catalog_id": "pptc_500ma_0805",
-      "x_mm": 20.0,
-      "y_mm": 5.0,
+      "x_mm": 50.0,
+      "y_mm": 5,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -62,84 +118,28 @@
     {
       "ref": "D1",
       "catalog_id": "tvs_5v_smaj",
-      "x_mm": 35.0,
-      "y_mm": 5.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -2.7,
-          -1.45
-        ],
-        [
-          2.7,
-          -1.45
-        ],
-        [
-          2.7,
-          1.45
-        ],
-        [
-          -2.7,
-          1.45
-        ]
-      ]
-    },
-    {
-      "ref": "U1",
-      "catalog_id": "charger_tp4056",
-      "x_mm": 50.0,
-      "y_mm": 5.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -2.6,
-          -3.1
-        ],
-        [
-          2.6,
-          -3.1
-        ],
-        [
-          2.6,
-          3.1
-        ],
-        [
-          -2.6,
-          3.1
-        ]
-      ]
-    },
-    {
-      "ref": "Q1",
-      "catalog_id": "pmos_ao3401a",
       "x_mm": 65.0,
-      "y_mm": 5.0,
+      "y_mm": 5,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
       "locked": false,
       "courtyard": [
         [
-          -1.6,
-          -1.5
+          -2.7,
+          -1.45
         ],
         [
-          1.6,
-          -1.5
+          2.7,
+          -1.45
         ],
         [
-          1.6,
-          1.5
+          2.7,
+          1.45
         ],
         [
-          -1.6,
-          1.5
+          -2.7,
+          1.45
         ]
       ]
     },
@@ -147,7 +147,7 @@
       "ref": "D2",
       "catalog_id": "diode_ss14",
       "x_mm": 5.0,
-      "y_mm": 11.25,
+      "y_mm": 9,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -168,238 +168,462 @@
         [
           -2.7,
           1.45
+        ]
+      ]
+    },
+    {
+      "ref": "Q1",
+      "catalog_id": "pmos_ao3401a",
+      "x_mm": 20.0,
+      "y_mm": 9,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          -1.6,
+          1.5
+        ]
+      ]
+    },
+    {
+      "ref": "R3",
+      "catalog_id": "res_1k_basic",
+      "x_mm": 35.0,
+      "y_mm": 9,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R4",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 50.0,
+      "y_mm": 9,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R5",
+      "catalog_id": "res_15k_basic",
+      "x_mm": 65.0,
+      "y_mm": 9,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R6",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 5.0,
+      "y_mm": 13,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "U1",
+      "catalog_id": "charger_tp4056",
+      "x_mm": 20.0,
+      "y_mm": 13,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -2.6,
+          -3.1
+        ],
+        [
+          2.6,
+          -3.1
+        ],
+        [
+          2.6,
+          3.1
+        ],
+        [
+          -2.6,
+          3.1
+        ]
+      ]
+    },
+    {
+      "ref": "R7",
+      "catalog_id": "res_2k2_basic",
+      "x_mm": 35.0,
+      "y_mm": 13,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "J2",
+      "catalog_id": "conn_xh_2p",
+      "x_mm": 50.0,
+      "y_mm": 13,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          2.9
+        ],
+        [
+          -6.25,
+          2.9
         ]
       ]
     },
     {
       "ref": "U2",
       "catalog_id": "ldo_me6211_3v3",
-      "x_mm": 20.0,
-      "y_mm": 11.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          1.5
-        ],
-        [
-          -1.6,
-          1.5
-        ]
-      ]
-    },
-    {
-      "ref": "U3",
-      "catalog_id": "mcu_esp32_wroom_32u",
-      "x_mm": 35.0,
-      "y_mm": 11.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -9.0,
-          -12.75
-        ],
-        [
-          9.0,
-          -12.75
-        ],
-        [
-          9.0,
-          12.75
-        ],
-        [
-          -9.0,
-          12.75
-        ]
-      ]
-    },
-    {
-      "ref": "J2",
-      "catalog_id": "jack_ct_3p5mm",
-      "x_mm": 50.0,
-      "y_mm": 11.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -6.0,
-          -3.25
-        ],
-        [
-          6.0,
-          -3.25
-        ],
-        [
-          6.0,
-          3.25
-        ],
-        [
-          -6.0,
-          3.25
-        ]
-      ]
-    },
-    {
-      "ref": "U4",
-      "catalog_id": "opamp_mcp6002",
       "x_mm": 65.0,
-      "y_mm": 11.25,
+      "y_mm": 13,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
       "locked": false,
       "courtyard": [
         [
-          -2.6,
-          -3.1
+          -1.6,
+          -1.5
         ],
         [
-          2.6,
-          -3.1
+          1.6,
+          -1.5
         ],
         [
-          2.6,
-          3.1
+          1.6,
+          1.5
         ],
         [
-          -2.6,
-          3.1
+          -1.6,
+          1.5
         ]
       ]
     },
     {
-      "ref": "U5",
-      "catalog_id": "rs485_sp3485",
+      "ref": "C1",
+      "catalog_id": "cap_22uf_basic",
       "x_mm": 5.0,
-      "y_mm": 17.5,
+      "y_mm": 17,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
       "locked": false,
       "courtyard": [
         [
-          -2.6,
-          -3.1
+          -1.2,
+          -0.8
         ],
         [
-          2.6,
-          -3.1
+          1.2,
+          -0.8
         ],
         [
-          2.6,
-          3.1
+          1.2,
+          0.8
         ],
         [
-          -2.6,
-          3.1
+          -1.2,
+          0.8
         ]
       ]
     },
     {
-      "ref": "J3",
-      "catalog_id": "conn_xh_3p",
+      "ref": "C2",
+      "catalog_id": "cap_22uf_basic",
       "x_mm": 20.0,
-      "y_mm": 17.5,
+      "y_mm": 17,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
       "locked": false,
       "courtyard": [
         [
-          -6.25,
-          -2.9
+          -1.2,
+          -0.8
         ],
         [
-          6.25,
-          -2.9
+          1.2,
+          -0.8
         ],
         [
-          6.25,
-          2.9
+          1.2,
+          0.8
         ],
         [
-          -6.25,
-          2.9
+          -1.2,
+          0.8
         ]
       ]
     },
     {
-      "ref": "J4",
-      "catalog_id": "conn_xh_4p",
+      "ref": "C3",
+      "catalog_id": "cap_22uf_basic",
       "x_mm": 35.0,
-      "y_mm": 17.5,
+      "y_mm": 17,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
       "locked": false,
       "courtyard": [
         [
-          -6.25,
-          -2.9
+          -1.2,
+          -0.8
         ],
         [
-          6.25,
-          -2.9
+          1.2,
+          -0.8
         ],
         [
-          6.25,
-          2.9
+          1.2,
+          0.8
         ],
         [
-          -6.25,
-          2.9
+          -1.2,
+          0.8
         ]
       ]
     },
     {
-      "ref": "BZ1",
-      "catalog_id": "buzzer_2k7_smd",
+      "ref": "R8",
+      "catalog_id": "res_10k_basic",
       "x_mm": 50.0,
-      "y_mm": 17.5,
+      "y_mm": 17,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
       "locked": false,
       "courtyard": [
         [
-          -4.8,
-          -4.8
+          -0.9,
+          -0.55
         ],
         [
-          4.8,
-          -4.8
+          0.9,
+          -0.55
         ],
         [
-          4.8,
-          4.8
+          0.9,
+          0.55
         ],
         [
-          -4.8,
-          4.8
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "C4",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 65.0,
+      "y_mm": 17,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R9",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 5.0,
+      "y_mm": 21,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "C5",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 20.0,
+      "y_mm": 21,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
         ]
       ]
     },
     {
       "ref": "SW1",
       "catalog_id": "sw_tactile_smd",
-      "x_mm": 65.0,
-      "y_mm": 17.5,
+      "x_mm": 35.0,
+      "y_mm": 21,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -424,10 +648,122 @@
       ]
     },
     {
+      "ref": "U3",
+      "catalog_id": "mcu_esp32_wroom_32u",
+      "x_mm": 50.0,
+      "y_mm": 21,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -9.0,
+          -12.75
+        ],
+        [
+          9.0,
+          -12.75
+        ],
+        [
+          9.0,
+          12.75
+        ],
+        [
+          -9.0,
+          12.75
+        ]
+      ]
+    },
+    {
+      "ref": "J3",
+      "catalog_id": "conn_xh_4p",
+      "x_mm": 65.0,
+      "y_mm": 21,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          2.9
+        ],
+        [
+          -6.25,
+          2.9
+        ]
+      ]
+    },
+    {
       "ref": "Q2",
-      "catalog_id": "nmos_ao3400a",
+      "catalog_id": "nmos_2n7002",
       "x_mm": 5.0,
-      "y_mm": 23.75,
+      "y_mm": 25,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R10",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 20.0,
+      "y_mm": 25,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "Q3",
+      "catalog_id": "pmos_ao3401a",
+      "x_mm": 35.0,
+      "y_mm": 25,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -448,14 +784,1078 @@
         [
           -1.6,
           1.5
+        ]
+      ]
+    },
+    {
+      "ref": "R11",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 50.0,
+      "y_mm": 25,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R12",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 65.0,
+      "y_mm": 25,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R13",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 5.0,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "U4",
+      "catalog_id": "rs485_sp3485",
+      "x_mm": 20.0,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -2.6,
+          -3.1
+        ],
+        [
+          2.6,
+          -3.1
+        ],
+        [
+          2.6,
+          3.1
+        ],
+        [
+          -2.6,
+          3.1
+        ]
+      ]
+    },
+    {
+      "ref": "C6",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 35.0,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "J4",
+      "catalog_id": "conn_xh_3p",
+      "x_mm": 50.0,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          2.9
+        ],
+        [
+          -6.25,
+          2.9
+        ]
+      ]
+    },
+    {
+      "ref": "R14",
+      "catalog_id": "res_120_basic",
+      "x_mm": 65.0,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "J5",
+      "catalog_id": "jack_ct_3p5mm",
+      "x_mm": 5.0,
+      "y_mm": 33,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.0,
+          -3.25
+        ],
+        [
+          6.0,
+          -3.25
+        ],
+        [
+          6.0,
+          3.25
+        ],
+        [
+          -6.0,
+          3.25
+        ]
+      ]
+    },
+    {
+      "ref": "R15",
+      "catalog_id": "res_15k_basic",
+      "x_mm": 20.0,
+      "y_mm": 33,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R16",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 35.0,
+      "y_mm": 33,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "C7",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 50.0,
+      "y_mm": 33,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R17",
+      "catalog_id": "res_100_basic",
+      "x_mm": 65.0,
+      "y_mm": 33,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "U5",
+      "catalog_id": "opamp_mcp6002",
+      "x_mm": 5.0,
+      "y_mm": 37,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -2.6,
+          -3.1
+        ],
+        [
+          2.6,
+          -3.1
+        ],
+        [
+          2.6,
+          3.1
+        ],
+        [
+          -2.6,
+          3.1
+        ]
+      ]
+    },
+    {
+      "ref": "C8",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 20.0,
+      "y_mm": 37,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R18",
+      "catalog_id": "res_22k_basic",
+      "x_mm": 35.0,
+      "y_mm": 37,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R19",
+      "catalog_id": "res_3k3_basic",
+      "x_mm": 50.0,
+      "y_mm": 37,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R20",
+      "catalog_id": "res_4k7_basic",
+      "x_mm": 65.0,
+      "y_mm": 37,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "C9",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 5.0,
+      "y_mm": 41,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R21",
+      "catalog_id": "res_4k7_basic",
+      "x_mm": 20.0,
+      "y_mm": 41,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "C10",
+      "catalog_id": "cap_100nf_basic",
+      "x_mm": 35.0,
+      "y_mm": 41,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "J6",
+      "catalog_id": "conn_xh_3p",
+      "x_mm": 50.0,
+      "y_mm": 41,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          2.9
+        ],
+        [
+          -6.25,
+          2.9
+        ]
+      ]
+    },
+    {
+      "ref": "R22",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 65.0,
+      "y_mm": 41,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R23",
+      "catalog_id": "res_22k_basic",
+      "x_mm": 5.0,
+      "y_mm": 45,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R24",
+      "catalog_id": "res_10k_basic",
+      "x_mm": 20.0,
+      "y_mm": 45,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R25",
+      "catalog_id": "res_22k_basic",
+      "x_mm": 35.0,
+      "y_mm": 45,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "J7",
+      "catalog_id": "conn_xh_4p",
+      "x_mm": 50.0,
+      "y_mm": 45,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          2.9
+        ],
+        [
+          -6.25,
+          2.9
+        ]
+      ]
+    },
+    {
+      "ref": "R26",
+      "catalog_id": "res_4k7_basic",
+      "x_mm": 65.0,
+      "y_mm": 45,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R27",
+      "catalog_id": "res_4k7_basic",
+      "x_mm": 5.0,
+      "y_mm": 49,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "BZ1",
+      "catalog_id": "buzzer_2k7_smd",
+      "x_mm": 20.0,
+      "y_mm": 49,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -4.8,
+          -4.8
+        ],
+        [
+          4.8,
+          -4.8
+        ],
+        [
+          4.8,
+          4.8
+        ],
+        [
+          -4.8,
+          4.8
+        ]
+      ]
+    },
+    {
+      "ref": "Q4",
+      "catalog_id": "nmos_ao3400a",
+      "x_mm": 35.0,
+      "y_mm": 49,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          -1.6,
+          1.5
+        ]
+      ]
+    },
+    {
+      "ref": "R28",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 50.0,
+      "y_mm": 49,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "D3",
+      "catalog_id": "diode_1n4148w",
+      "x_mm": 65.0,
+      "y_mm": 49,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.85,
+          -0.9
+        ],
+        [
+          1.85,
+          -0.9
+        ],
+        [
+          1.85,
+          0.9
+        ],
+        [
+          -1.85,
+          0.9
+        ]
+      ]
+    },
+    {
+      "ref": "J8",
+      "catalog_id": "conn_xh_2p",
+      "x_mm": 5.0,
+      "y_mm": 53,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          -2.9
+        ],
+        [
+          6.25,
+          2.9
+        ],
+        [
+          -6.25,
+          2.9
+        ]
+      ]
+    },
+    {
+      "ref": "Q5",
+      "catalog_id": "nmos_ao3400a",
+      "x_mm": 20.0,
+      "y_mm": 53,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          -1.6,
+          1.5
+        ]
+      ]
+    },
+    {
+      "ref": "R29",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 35.0,
+      "y_mm": 53,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "D4",
+      "catalog_id": "diode_1n4148w",
+      "x_mm": 50.0,
+      "y_mm": 53,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.85,
+          -0.9
+        ],
+        [
+          1.85,
+          -0.9
+        ],
+        [
+          1.85,
+          0.9
+        ],
+        [
+          -1.85,
+          0.9
+        ]
+      ]
+    },
+    {
+      "ref": "R30",
+      "catalog_id": "res_330_basic",
+      "x_mm": 65.0,
+      "y_mm": 53,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
         ]
       ]
     },
     {
       "ref": "LED1",
       "catalog_id": "led_green_0603",
+      "x_mm": 5.0,
+      "y_mm": 57,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          -0.55
+        ],
+        [
+          0.9,
+          0.55
+        ],
+        [
+          -0.9,
+          0.55
+        ]
+      ]
+    },
+    {
+      "ref": "R31",
+      "catalog_id": "res_330_basic",
       "x_mm": 20.0,
-      "y_mm": 23.75,
+      "y_mm": 57,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -483,343 +1883,7 @@
       "ref": "LED2",
       "catalog_id": "led_red_0603",
       "x_mm": 35.0,
-      "y_mm": 23.75,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R1",
-      "catalog_id": "res_15k_basic",
-      "x_mm": 50.0,
-      "y_mm": 23.75,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R2",
-      "catalog_id": "res_10k_basic",
-      "x_mm": 65.0,
-      "y_mm": 23.75,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R3",
-      "catalog_id": "res_22k_basic",
-      "x_mm": 5.0,
-      "y_mm": 30.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R4",
-      "catalog_id": "res_4k7_basic",
-      "x_mm": 20.0,
-      "y_mm": 30.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R5",
-      "catalog_id": "res_100_basic",
-      "x_mm": 35.0,
-      "y_mm": 30.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R6",
-      "catalog_id": "res_120_basic",
-      "x_mm": 50.0,
-      "y_mm": 30.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R7",
-      "catalog_id": "res_330_basic",
-      "x_mm": 65.0,
-      "y_mm": 30.0,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "C1",
-      "catalog_id": "cap_100nf_basic",
-      "x_mm": 5.0,
-      "y_mm": 36.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "C2",
-      "catalog_id": "cap_22uf_basic",
-      "x_mm": 20.0,
-      "y_mm": 36.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -1.2,
-          -0.8
-        ],
-        [
-          1.2,
-          -0.8
-        ],
-        [
-          1.2,
-          0.8
-        ],
-        [
-          -1.2,
-          0.8
-        ]
-      ]
-    },
-    {
-      "ref": "R8",
-      "catalog_id": "res_2k2_basic",
-      "x_mm": 35.0,
-      "y_mm": 36.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R9",
-      "catalog_id": "res_3k3_basic",
-      "x_mm": 50.0,
-      "y_mm": 36.25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R10",
-      "catalog_id": "res_100k_basic",
-      "x_mm": 65.0,
-      "y_mm": 36.25,
+      "y_mm": 57,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
