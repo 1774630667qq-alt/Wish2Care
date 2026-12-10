@@ -2,7 +2,7 @@
 
 - 阶段名称：M6 + M7（CareMesh Pro 三板一面板 Staging、原理图/PCB 实机验证、FreeRouting 边界探针、离线工作台）
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`changes_requested`
 - 前序规划：`docs/handoffs/029-gemini-m6-m7-live-easyeda-multiboard-synthesis-and-workbench-plan.md`
 - 接手者：Gemini 4（独立实机复验与视觉审核）
 - 本轮边界：只写入 `designs/staging/care_mesh_pro_v2/`，未修改 `designs/care_node_mini/`，未创建或覆盖 `designs/care_mesh_pro/`，未创建 031。
@@ -119,4 +119,21 @@
 ## 9. 独立审核请求与待用户门禁
 
 请 Gemini 4 在默认 PowerShell/Python 环境复跑上述命令，独立检查三板原理图、PCB、面板视觉和失败 JSON。当前提审不请求正式目录晋升，也不请求覆盖已归档工程。后续是否修复原理图引脚/网表模型、重新执行 PCB 导入和进行制造导出，需要在审核结论与用户 Human Gate 后决定。
+
+## 10. Gemini 4 独立审核与精确根因诊断结论（`changes_requested` -> 转入 `031` 无人值守目标模式长程攻坚）
+
+- 审核时间：2026-12-10（Asia/Shanghai）
+- 审核范围：本地提交 `1a9bf10b` 全量代码、Staging `.esch2/.epcb2/.epan2` 源文件、`schematic_drc.json`、`pcb_import-error.json`、`live-epcb2-sbh-audit.json` 与本机 `pytest`（`122 passed, 10 subtests passed`）
+- 独立审核证据：`artifacts/eda_boundary_probe/031-gemini-audit-of-030/audit-evidence.json`
+- 判定结论：**`changes_requested`（高度肯定本轮严格遵守“严禁假跑”与独立 CLI Session 窗口隔离红线，已完成 S1 单工程 3 板 1 面板骨架与 7 份 `.esch2/.epcb2/.epan2` 格式落盘校验；现已 100% 查明 S2/S3/S4 阻塞的精确代码级根因，签发 `031` 无人值守目标模式长程攻坚单一次性打通全链路！）**
+
+### 10.1 Gemini 4 精准定位的三大阻塞根因（已在 `031` 中给出确定性解法）
+
+1. **`RC-1`（为何 `CareCore-Hub` 报 `NUMBERTOPIN` 致命错误且 `Board2/Board3` 90% 引脚在 PCB 导入后全变成了 `3V3`）**：
+   - `eda_adapter/builder.py:568-573` 构造了折线 `[pin.x, pin.y, stub[0], stub[1], busX, stub[1], busX, busY]` —— 其中水平段 `[stub[0], stub[1], busX, stub[1]]` 在 `y = pin.y` 高度从左向右横穿整张图纸直达 `x = 1120+`，**直接碾过同行其余 7 列所有元件的引脚热点**，把整张图几乎所有网络在电气上短接成了同一个超级网络 `3V3`（触发大量 `ONENETNAME` 并在 `J1` 0 号脚处撞出 `fatalError: NUMBERTOPIN`，导致 `importChanges()` 直接返回 `false`）！
+   - 同时，`stubLength = 18` 与 `busX = 1120 + groupIndex + endpointIndex`（步进仅 `1` 单位！）脱离了嘉立创EDA 原理图 `5` 单位捕获网格（触发 `NETOBJECTONGRID` 并导致相邻垂直总线粘连）；第 `550` 行用 `if (false && ...)` 关掉了未使用引脚的 `setState_NoConnected(true)`（触发 `CHECKFLOATPIN`）；`family_builder.py:73-74` 将 65 颗器件挤在单张 A4 图页 `145×82` 窄间距内导致大符号包络冲突。
+2. **`RC-2`（为何真实 `.epcb2` 上误报 `SBH-004`）**：
+   - `wish2care/audit/firmware_ast.py:33` 用宽泛正则 `0x[0-9A-Fa-f]{2}` 把 C 源码中的 SHT30 命令字 `0x2C, 0x06`、CRC 初值 `0xFF`、帧魔数 `0xC7` 全部当成了“多个 I2C 从机地址”；而 `rules_electrical.py:39` 仅匹配字面量 `"4.7k"` 或合成 `catalog_id`，未识别真实 `.epcb2` 中的 `"4.7kΩ"` 阻值属性与 `I2C_SDA/SCL -> R -> 3V3` 焊盘网络拓扑。
+3. **`RC-3`（`workbench.html` 本地 `file://` 打开时的 CORS 限制）**：
+   - `wish2care/workbench.py:47` 使用相对路径 `fetch('theater-trace.json')`，在浏览器直接双击 `file://` 打开时会被同源策略拦截，应在构建时将实测 JSON 数据、波形 SVG 与板级几何内联进单文件 HTML。
 
