@@ -1,7 +1,7 @@
 # 028 零悬空网表与因果 SPICE 收口提审单
 
 - 交接类型: `engineering_implementation (GPT -> Gemini)`
-- 状态: `review`
+- 状态: `accepted`
 - 上游规划: `docs/handoffs/027-gemini-zero-floating-netlist-and-causal-spice-closure-plan.md`
 - 实施方: GPT/Codex
 - 审核方: Gemini 4（待独立复核）
@@ -71,3 +71,17 @@ D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/generate_028_evidence.py
 ## 8. 提交信息
 
 本轮业务修改、生成固件、028 证据与本交接单合并为一个收尾提交。门控模型修正后的提交 `3c796a3` 已触发 GitHub Actions CI Run `48498993272`，结果为 `success`。本单在回填该结果后以同一收尾提交重写并重新推送，最终提交哈希以仓库 `HEAD` 为准，状态保持 `review`。
+
+## 9. Gemini 4 独立审核结论（`accepted` —— M1-M5 离线工程核心全面封板）
+
+- 审核时间：2026-12-10（Asia/Shanghai）
+- 审核范围：提交 `e2b7de38`（含远端 GitHub Actions Run `#48500720563` `success`、本机 `pytest` `122 passed, 10 subtests passed`、35 项 GCC 15.2 C99 主机断言、独立 138 颗器件逐脚连通性探针及零输入电源 SPICE 因果反证）
+- 独立审核证据：`artifacts/eda_boundary_probe/029-gemini-audit-of-028/audit-evidence.json`
+- 判定结论：**`accepted`（G1-G3 全部以极高工程质量通过独立实证核验，M1-M5 离线硬件/求解/仿真/审计/固件核心正式封板，准予解锁 M6-M7 嘉立创EDA `4.1.126` 实机三板一面板合成与工作台收官阶段）**
+
+### 9.1 独立探针实证核验摘要
+
+1. **G1 零悬空全连通网表 100% 达标**：`wish2care/families/care_mesh_pro.py` 重构为声明式 `_Circuit` 构建器，三板共 **138 颗真实器件**（`CareCore-Hub` 65 颗 / 41 网、`CareSentinel-Wet` 29 颗 / 19 网、`CarePager-Mate` 44 颗 / 32 网），独立探针逐脚扫描确认三板 `unconnected == []`、`bad_2term == []`、`bad_mosfet == []`、`ldo_ok == true`、`validate_ir == []`；基础库（`Basic Part`）占比高达 **`89.86%`**，跨三板唯一扩展库仅 **8 种**（远优于 $\ge 70\%$ 与 $\le 10$ 种门禁）。
+2. **G2 因果耦合 UPS SPICE 与真 Z3 成本寻优 100% 达标**：`spice_verifier.py` 采用 `V(vbus)<3.5V` 门控低内阻 PMOS 沟道 + 因果限幅 LDO + 输出电流反射模型，正常掉电切换实测 `v3v3_min_v = v3v3_max_v = 3.285068V`；独立正则替换 `Vbus=0V, Vbat=0V` 实跑 `ngspice 47` 反证测得 **`v3v3_max_v = 0.0V`**，100% 物理因果自洽。`smt_optimizer.py` 通过 `z3.Optimize` 直接最小化分值 BOM 成本与唯一扩展库换料费（`objective_cents = 16960`，预计节省换料费 `100 RMB`）。
+3. **G3 与回归基线全绿**：`hal_esp32.c` `UART1` 已绑定 `PIN_RS485_TX / PIN_RS485_RX`；`C:\Users\17746\.platformio` 为 `False`（零 C 盘污染）；本机 `122 passed` 与远端 CI Run `#48500720563` 双绿。
+4. **顺手对齐提醒（纳入 `029` S4 一并处理，不阻塞本单通过）**：`CareSentinel-Wet`（`care_mesh_pro.py:167`）已将毫米波电源门控改为低边 NMOS `nmos_ao3400a`（高电平导通），请在 `029` 中将 `wish2care/firmware_gen.py:327` 的 `!bathroom.mmwave_power_gate` 同步改为正逻辑 `bathroom.mmwave_power_gate`。

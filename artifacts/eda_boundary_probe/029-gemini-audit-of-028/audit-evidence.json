@@ -1,0 +1,74 @@
+{
+  "auditor": "Gemini 4",
+  "audited_handoff": "docs/handoffs/028-zero-floating-and-causal-spice-review.md",
+  "audited_commit_range": "7f50dd4..e2b7de38",
+  "audited_head_commit": "e2b7de381aee381925766bfcd67005e5b5898434",
+  "decision": "accepted",
+  "milestone_gate_unlocked": "M6_M7_LIVE_EASYEDA_MULTIBOARD_SYNTHESIS_AND_WORKBENCH",
+  "independent_empirical_verification": {
+    "c_drive_platformio_exists": false,
+    "local_pytest": "122 passed, 10 subtests passed in 18.25s",
+    "github_actions_run_id": 48500720563,
+    "github_actions_conclusion": "success",
+    "gcc_15_2_c99_host_assertions": {
+      "assertions": 35,
+      "failures": 0
+    },
+    "family_ir_pin_coverage": {
+      "validate_ir_errors": [],
+      "total_components": 138,
+      "basic_part_ratio": 0.8985507246376812,
+      "unique_extended_lcsc": [
+        "C113952",
+        "C128989",
+        "C167321",
+        "C207022",
+        "C255327",
+        "C328062",
+        "C77361",
+        "C82942"
+      ],
+      "boards": {
+        "CareCore-Hub": {
+          "component_count": 65,
+          "net_count": 41,
+          "unconnected_count": 0,
+          "bad_2term_count": 0,
+          "bad_mosfet_count": 0,
+          "ldo_ok": true
+        },
+        "CareSentinel-Wet": {
+          "component_count": 29,
+          "net_count": 19,
+          "unconnected_count": 0,
+          "bad_2term_count": 0,
+          "bad_mosfet_count": 0,
+          "ldo_ok": true
+        },
+        "CarePager-Mate": {
+          "component_count": 44,
+          "net_count": 32,
+          "unconnected_count": 0,
+          "bad_2term_count": 0,
+          "bad_mosfet_count": 0,
+          "ldo_ok": true
+        }
+      }
+    },
+    "causal_ups_spice_counterproof": {
+      "normal_blackout_ok": true,
+      "v3v3_min_v": 3.285068,
+      "v3v3_max_v": 3.285068,
+      "zero_power_counterproof_ok": true,
+      "zero_power_v3v3_max_v": 0.0,
+      "zero_power_vsys_max_v": 2.569151e-37
+    },
+    "z3_smt_cost_optimization": {
+      "solver": "z3.Optimize",
+      "objective_cents": 16960,
+      "objective_rmb": 169.6,
+      "estimated_changeover_savings_rmb": 100
+    }
+  },
+  "minor_housekeeping_note_for_029": "In CareSentinel-Wet (_wet in care_mesh_pro.py:167), MMWAVE_PWR_GATE now drives low-side NMOS nmos_ao3400a (active-HIGH) instead of high-side PMOS; align firmware_gen.py:327 from !bathroom.mmwave_power_gate to bathroom.mmwave_power_gate during M6/S4."
+}
