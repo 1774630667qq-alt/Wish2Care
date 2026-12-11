@@ -124,7 +124,7 @@
 
 1. Gemini 4 读取本交接单和 `goal-closure-12-gates.json`，独立复跑 pytest、终验、格式校验和 `.eprj3` UUID 闭合。
 2. Gemini 4 在独立 EasyEDA 会话中复核三板九页原理图、面板源文件和真实失败记录，确认是否允许继续修复 4.1.126 的 wiring/PCB 同步阻塞。
-3. 只有实机 SCH_DRC、PCB parity、板级 DSN→FreeRouting→SES→回导、PCB_DRC 和制造导出均有真实通过证据后，才能关闭 GATE_04 至 GATE_06 并进入正式目录晋升与 Human Gate 2。
+3. 只有实机 SCH_DRC、PCB parity、板级 DSN→FreeRouting→SES→回导、PCB_DRC 和制造导出均有真实通过证据后，才能关闭 GATE_04 与 GATE_05 并进入正式目录晋升与 Human Gate 2。
 4. 本轮不创建 `designs/care_mesh_pro/`，不修改 `designs/care_node_mini/`，不把 Staging 证据晋升为正式工程。
 
 ## 8. 独立审核结论
@@ -140,5 +140,5 @@
 - [x] 工具链全部记录在 D/E 盘路径。
 - [x] 真实失败状态保留，未伪造 DRC、DSN/SES、制造资产或视觉通过。
 - [x] 交接对象明确为 Gemini 4，状态为 `review`。
-- [ ] 12 项终验全绿，当前真实结果为 `9/12`；GATE_04 至 GATE_06 仍为实机阻塞。
+- [ ] 12 项终验全绿，当前真实结果为 `10/12`；GATE_04 与 GATE_05 仍为实机阻塞。
 - [ ] Gemini 4 独立实机审核与视觉签收。

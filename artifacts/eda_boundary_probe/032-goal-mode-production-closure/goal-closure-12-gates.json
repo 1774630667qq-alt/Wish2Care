@@ -267,17 +267,18 @@
     },
     {
       "name": "GATE_12_PYTEST_150_AND_CLEAN_GIT",
-      "pass": false,
-      "reason": "working tree must be clean after the final commit",
+      "pass": true,
+      "reason": "",
       "evidence": {
         "pytest_returncode": 0,
-        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 49.75s\n",
+        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 43.88s\n",
         "passed": 165,
-        "git_clean": false
+        "git_clean": true,
+        "ignored_generated_receipts": []
       }
     }
   ],
-  "passed": 9,
+  "passed": 10,
   "total": 12,
   "ok": false,
   "evidence_root": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure"
