@@ -1,0 +1,39 @@
+2026-12-11 20:36:41.793 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-11 20:36:41.797 INFO   Hardware: 12 CPU cores, 32534 MB RAM
+2026-12-11 20:36:42.134 INFO   [0922D3\76CC0D] Loading board file 'pager-repacked-clear6.dsn'...
+2026-12-11 20:36:42.178 INFO   1 multi-pin net-tie cluster(s) identified and indexed.
+2026-12-11 20:36:42.179 INFO   [0922D3\76CC0D] Job '0922D3\76CC0D' started at 2026-12-11T12:36:42.179823300Z.
+2026-12-11 20:36:42.203 INFO   [0922D3\76CC0D] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=11.
+2026-12-11 20:36:42.208 INFO   [0922D3\76CC0D] Fanout stage started on board 'bc964607c48832d6796c096df13a1460' with 127 of 160 SMD pins needing fanout (0 already connected, 33 netless, 0 ignored).
+2026-12-11 20:36:42.210 INFO   BGA detector: evaluated 1 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-11 20:36:42.210 INFO   [0922D3\76CC0D] BGA detector: evaluated 1 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-11 20:36:43.931 INFO   [0922D3\76CC0D] Fanout pass #1 on board '48205b8b87d0df1660c135b9fdba7640' completed in 1.71 seconds with 126 SMD pins fanouted, 0 not routed, 0 insert errors, +89 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-11 20:36:44.106 INFO   [0922D3\76CC0D] Fanout pass #2 on board 'c2336d77559fdd2f9ac06e16ef7dea2f' completed in 0.17 seconds with 6 SMD pins fanouted, 0 not routed, 0 insert errors, +6 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-11 20:36:44.151 INFO   [0922D3\76CC0D] Fanout pass #3 on board 'c2336d77559fdd2f9ac06e16ef7dea2f' completed in 0.03 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-11 20:36:44.156 INFO   [0922D3\76CC0D] Fanout stage completed: started with 127 total SMD pins, completed in 1.95 seconds, escaped pins: 126/127 (99.2%), using 1.80 total CPU seconds, 0.60 GB total allocated, and 115.3 MB peak heap usage.
+2026-12-11 20:36:44.182 INFO   [0922D3\76CC0D] Auto-routing stage started on board 'c2336d77559fdd2f9ac06e16ef7dea2f' with baseline score 224.56 for 63 unrouted items.
+2026-12-11 20:36:52.920 INFO   [0922D3\76CC0D] Auto-routing pass #1 on board 'c2336d77559fdd2f9ac06e16ef7dea2f' was completed in 8.72 seconds with score 803.51 (14 unrouted and 0 violations).
+2026-12-11 20:36:55.994 INFO   [0922D3\76CC0D] Auto-routing pass #2 on board '2764bba00144a65f5a55596a27f44320' was completed in 3.05 seconds with score 915.79 (6 unrouted and 0 violations).
+2026-12-11 20:36:57.910 INFO   [0922D3\76CC0D] Auto-routing pass #3 on board '252f6f209b7a195cb1d17b9499c3c32d' was completed in 1.87 seconds with score 985.96 (1 unrouted and 0 violations).
+2026-12-11 20:36:58.362 INFO   [0922D3\76CC0D] Auto-routing pass #4 on board '5df6f7c42d1aae771ac027e9540ef900' was completed in 0.40 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-11 20:36:58.430 INFO   [0922D3\76CC0D] Auto-routing pass #5 on board '593021265607f7d3006966c11e53cbcd' was completed in 0.02 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-11 20:36:58.985 INFO   [0922D3\76CC0D] Auto-routing stage completed: started with 94 unrouted nets, completed in 16.75 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 104.9 MB peak heap usage.
+2026-12-11 20:36:59.066 INFO   [0922D3\76CC0D] Optimization stage started on board '514e25731f49485e9572e1e75cce71ac'. Baseline router score: 1000.00, optimizer score: 119.40, incomplete connections: 0, clearance violations: 0.
+2026-12-11 20:37:07.919 INFO   [0922D3\76CC0D] Optimizer pass #1 on board '1157c40389d17da2baba51ec46398717' was completed in 8.76 seconds with the score of 126.83 (0 unrouted and 0 violations).
+2026-12-11 20:37:07.953 INFO   [0922D3\76CC0D] Optimizer pass #1: optimizer score 119.40 -> 126.83 (IMPROVED, 6.2238%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-11 20:37:14.849 INFO   [0922D3\76CC0D] Optimizer pass #2 on board '5ff55522ac2fd5fa9e21b63f9829cd0c' was completed in 6.80 seconds with the score of 137.26 (0 unrouted and 0 violations).
+2026-12-11 20:37:14.874 INFO   [0922D3\76CC0D] Optimizer pass #2: optimizer score 126.83 -> 137.26 (IMPROVED, 8.2157%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-11 20:37:22.895 INFO   [0922D3\76CC0D] Optimizer pass #3 on board 'ab0264f6561af3ef32cfcac515934ef9' was completed in 7.95 seconds with the score of 130.93 (0 unrouted and 0 violations).
+2026-12-11 20:37:22.915 INFO   [0922D3\76CC0D] Optimizer pass #3 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 137.26, incomplete connections: 0, clearance violations: 0).
+2026-12-11 20:37:22.973 INFO   [0922D3\76CC0D] Optimizer pass #3: optimizer score 137.26 -> 130.93 (REGRESSED, -4.6080%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-11 20:37:38.949 INFO   [0922D3\76CC0D] Optimizer pass #4 on board '914f031e15c49842fc27680c8a00231a' was completed in 15.86 seconds with the score of 157.52 (0 unrouted and 0 violations).
+2026-12-11 20:37:39.009 INFO   [0922D3\76CC0D] Optimizer pass #4: optimizer score 137.26 -> 157.52 (IMPROVED, 14.7633%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-11 20:37:50.944 INFO   [0922D3\76CC0D] Optimizer pass #5 on board '06def6a4e57c132ec86eb9de3d764259' was completed in 11.81 seconds with the score of 143.72 (0 unrouted and 0 violations).
+2026-12-11 20:37:50.980 INFO   [0922D3\76CC0D] Optimizer pass #5 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 157.52, incomplete connections: 0, clearance violations: 0).
+2026-12-11 20:37:51.258 INFO   [0922D3\76CC0D] Optimizer pass #5: optimizer score 157.52 -> 143.72 (REGRESSED, -8.7615%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-11 20:37:51.258 INFO   [0922D3\76CC0D] Stopping optimizer because the improvement in this pass (0.0000%) is below the threshold (2.50%).
+2026-12-11 20:37:51.476 INFO   [0922D3\76CC0D] Step slide: 2 of 44 tried moves kept in 2 passes, trace length 1880.05 -> 1880.05 mm, bends 225 -> 223, vias 70 -> 70, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.19 seconds using 0.20 CPU seconds.
+2026-12-11 20:37:51.546 INFO   [0922D3\76CC0D] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 119.40, final router score: 1000.00, final optimizer score: 160.53, completed in 52.46 seconds, using 169.28 total CPU seconds, 36.20 GB total allocated, and 483.2 MB peak heap usage.
+2026-12-11 20:37:51.564 INFO   [0922D3\76CC0D] Job '0922D3\76CC0D' finished with state: COMPLETED (elapsed: 1 minute 9.38 seconds, finished at UTC: 2026-12-11T12:37:51.563636800Z).
+2026-12-11 20:37:51.608 INFO   Saving output file 'D:\Wish2Care_Toolchains\goal-032\pager-repacked-clear6.ses' (SES)...
+2026-12-11 20:37:51.616 INFO   Successfully saved output file 'D:\Wish2Care_Toolchains\goal-032\pager-repacked-clear6.ses' (45577 bytes).

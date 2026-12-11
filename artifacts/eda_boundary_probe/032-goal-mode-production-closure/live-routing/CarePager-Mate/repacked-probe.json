@@ -1,0 +1,37 @@
+{
+  "schema": "wish2care.goal032.pager-repacked-probe/v1",
+  "timestamp": "2026-12-11T21:04:00+08:00",
+  "projectUuid": "7c014ec243bf6992dfaa855bfcd1c5e58cf5b74341c279f8e61b86d635dc6a53",
+  "board": "CarePager-Mate",
+  "edaVersion": "4.1.126",
+  "bridgeWindow": "7f8b7705-1192-415d-ab83-38c3b57332aa",
+  "componentCount": 44,
+  "boardOutlinePolylines": 1,
+  "layout": "real-pad-envelope repack, 300mil placement pitch",
+  "dsn": {
+    "bytes": 25993,
+    "path": "CarePager-Mate-repacked.dsn"
+  },
+  "freerouting": {
+    "sesBytes": 45577,
+    "exitCode": 0,
+    "version": "2.6.0",
+    "log": "CarePager-Mate-repacked-freerouting.log",
+    "command": "freerouting-cli.exe -de pager-repacked.dsn -do pager-repacked-clear6.ses",
+    "routerFinal": "0 unrouted and 0 violations"
+  },
+  "sesImport": {
+    "pcbDrcPassed": false,
+    "imported": true,
+    "vias": 70,
+    "ratlinesAfterImport": 0,
+    "drcGroups": [
+      {
+        "count": 3,
+        "name": "Clearance Error"
+      }
+    ],
+    "lines": 501
+  },
+  "status": "real probe remains review evidence; GATE_05 is not passed because PCB_DRC has 3 clearance errors"
+}

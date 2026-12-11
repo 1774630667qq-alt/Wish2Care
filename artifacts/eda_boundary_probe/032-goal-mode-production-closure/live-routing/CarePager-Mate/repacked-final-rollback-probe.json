@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "result": {
+    "file": {
+      "name": "pager-repacked-clear6.ses",
+      "size": 45577
+    },
+    "imported": true,
+    "ratlines": 0,
+    "drc": {
+      "state": "failed",
+      "totalCount": 3,
+      "failedItems": 0,
+      "violations": [
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            1,
+            12
+          ],
+          "position": {
+            "x": 449.2321262012368,
+            "y": 303.9794228721846
+          },
+          "obj1": "e6e5466d1ecb54b2",
+          "obj1Type": "Track",
+          "obj2": "609bb4d6cee51b0be29",
+          "obj2Type": "Slot Region",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0.9241005492234524,
+          "clearance": 1.1811,
+          "globalIndex": "err4290"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            1,
+            12
+          ],
+          "position": {
+            "x": 448.2796280238233,
+            "y": 303.04158836208444
+          },
+          "obj1": "ceeea9e482220a24",
+          "obj1Type": "Track",
+          "obj2": "609bb4d6cee51b0be29",
+          "obj2Type": "Slot Region",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0.9186965979521828,
+          "clearance": 1.1811,
+          "globalIndex": "err4291"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            2,
+            12
+          ],
+          "position": {
+            "x": 236.20000000000002,
+            "y": 266.8
+          },
+          "obj1": "283eba94122cafe0",
+          "obj1Type": "Track",
+          "obj2": "609bb4d6cee51b0be28",
+          "obj2Type": "Slot Region",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0.6999999999999993,
+          "clearance": 1.1811,
+          "globalIndex": "err4292"
+        }
+      ],
+      "checkedAt": 1796997449489,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 1
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    }
+  },
+  "windowId": "7f8b7705-1192-415d-ab83-38c3b57332aa"
+}
