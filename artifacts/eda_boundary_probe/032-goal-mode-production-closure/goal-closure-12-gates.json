@@ -38,18 +38,18 @@
       "evidence": [
         {
           "board": "CareCore-Hub",
-          "pass": false,
-          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareCore-Hub/summary.json"
+          "pass": true,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-032-boards/CareCore-Hub/summary.json"
         },
         {
           "board": "CareSentinel-Wet",
           "pass": false,
-          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareSentinel-Wet/summary.json"
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-032-boards/CareSentinel-Wet/summary.json"
         },
         {
           "board": "CarePager-Mate",
           "pass": false,
-          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CarePager-Mate/summary.json"
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-032-boards/CarePager-Mate/summary.json"
         }
       ]
     },
@@ -267,18 +267,18 @@
     },
     {
       "name": "GATE_12_PYTEST_150_AND_CLEAN_GIT",
-      "pass": false,
-      "reason": "working tree must be clean after the final commit except for this run's generated receipts",
+      "pass": true,
+      "reason": "",
       "evidence": {
         "pytest_returncode": 0,
-        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 28.20s\n",
+        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 46.97s\n",
         "passed": 165,
-        "git_clean": false,
+        "git_clean": true,
         "ignored_generated_receipts": []
       }
     }
   ],
-  "passed": 9,
+  "passed": 10,
   "total": 12,
   "ok": false,
   "evidence_root": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure"
