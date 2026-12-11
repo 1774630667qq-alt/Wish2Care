@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-11T04:48:29.5465928+08:00",
+  "bridge": {
+    "port": 49620,
+    "health": {
+      "service": "easyeda-bridge",
+      "status": "ok",
+      "edaConnected": true,
+      "edaWindowCount": 2,
+      "activeWindowId": "bad862a7-b798-4b9e-87c1-384b6b2e9651",
+      "pendingRequests": 0,
+      "timestamp": 1796935709357
+    },
+    "reused": true,
+    "processId": null,
+    "originProbe": {
+      "statusCode": 403,
+      "guarded": true,
+      "error": "Response status code does not indicate success: 403 (Forbidden)."
+    },
+    "restarted": false
+  },
+  "node": {
+    "path": "C:\\Program Files\\nodejs\\node.exe",
+    "version": "v24.22.1",
+    "major": 24
+  },
+  "skillBridge": "C:\\Users\\17746\\.agents\\skills\\easyeda-api\\scripts\\bridge-server.mjs"
+}

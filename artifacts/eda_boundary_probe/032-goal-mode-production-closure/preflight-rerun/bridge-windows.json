@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "response": {
+    "windows": [
+      {
+        "windowId": "bad862a7-b798-4b9e-87c1-384b6b2e9651",
+        "connected": true,
+        "active": true
+      },
+      {
+        "windowId": "a93e33a5-9633-46e2-a958-24648269ba19",
+        "connected": true,
+        "active": false
+      }
+    ],
+    "activeWindowId": "bad862a7-b798-4b9e-87c1-384b6b2e9651",
+    "count": 2
+  },
+  "error": null
+}

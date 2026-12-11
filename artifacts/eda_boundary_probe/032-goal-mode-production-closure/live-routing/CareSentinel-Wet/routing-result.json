@@ -1,0 +1,37 @@
+{
+  "board": "CareSentinel-Wet",
+  "source": "EasyEDA 4.1.126 + FreeRouting 2.6.0",
+  "autoRouting": {
+    "ratlinesBeforeSes": 5,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-4"
+  },
+  "freeRouting": {
+    "processState": "COMPLETED",
+    "unrouted": 3,
+    "dsn": "D:\\Wish2Care_Toolchains\\goal-032\\CareSentinel-Wet\\CareSentinel-Wet.dsn",
+    "ses": "D:\\Wish2Care_Toolchains\\goal-032\\CareSentinel-Wet\\CareSentinel-Wet.ses",
+    "clearanceViolations": 1
+  },
+  "sesImport": {
+    "imported": true,
+    "drcGroups": [
+      {
+        "name": "Clearance Error",
+        "count": 234
+      },
+      {
+        "name": "Connection Error",
+        "count": 8
+      }
+    ],
+    "ratlinesAfterSes": 4
+  },
+  "manufacturing": {
+    "bom": "bom.csv",
+    "pcb": "pcb.png",
+    "pickAndPlace": "pick-and-place.csv",
+    "gerber": "gerber.zip"
+  }
+}

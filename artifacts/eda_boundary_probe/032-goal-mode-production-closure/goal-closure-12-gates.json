@@ -34,45 +34,118 @@
     {
       "name": "GATE_04_LIVE_SCH_DRC_AND_PARITY",
       "pass": false,
-      "reason": "030 staging import/parity records are retained as failures",
+      "reason": "each real board must report zero schematic issues and netlist parity=true",
       "evidence": [
-        "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareCore-Hub/schematic_drc.json",
-        "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareSentinel-Wet/schematic_drc.json",
-        "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CarePager-Mate/schematic_drc.json"
+        {
+          "board": "CareCore-Hub",
+          "pass": false,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareCore-Hub/summary.json"
+        },
+        {
+          "board": "CareSentinel-Wet",
+          "pass": false,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CareSentinel-Wet/summary.json"
+        },
+        {
+          "board": "CarePager-Mate",
+          "pass": false,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-030-boards/CarePager-Mate/summary.json"
+        }
       ]
     },
     {
       "name": "GATE_05_LIVE_FREEROUTING_AND_PCB_DRC",
       "pass": false,
-      "reason": "only standalone FreeRouting fixture smoke exists",
-      "evidence": {
-        "schema": "wish2care.freerouting-smoke/v2",
-        "dsn": "tests/fixtures/freerouting_empty_board.dsn",
-        "ses": "D:\\Wish2Care_Toolchains\\tmp\\030-freerouting-smoke.ses",
-        "returnCode": 0,
-        "ok": true,
-        "command": [
-          "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
-          "-de",
-          "E:\\Wish2Care\\tests\\fixtures\\freerouting_empty_board.dsn",
-          "-do",
-          "D:\\Wish2Care_Toolchains\\tmp\\030-freerouting-smoke.ses"
-        ],
-        "sesBytes": 236,
-        "note": "Standalone fixture smoke only. No board DSN was available because live PCB import/parity failed."
-      }
+      "reason": "each real board must have a non-empty DSN/SES pair, zero unrouted connections, and zero PCB DRC groups",
+      "evidence": [
+        {
+          "board": "CareCore-Hub",
+          "pass": false,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/routing-result.json",
+          "dsn": true,
+          "ses": false,
+          "unrouted": 26,
+          "ratlinesAfterSes": null,
+          "drcGroups": [
+            {
+              "name": "Clearance Error",
+              "count": 60
+            },
+            {
+              "name": "Connection Error",
+              "count": 55
+            }
+          ]
+        },
+        {
+          "board": "CareSentinel-Wet",
+          "pass": false,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/routing-result.json",
+          "dsn": true,
+          "ses": true,
+          "unrouted": 3,
+          "ratlinesAfterSes": 4,
+          "drcGroups": [
+            {
+              "name": "Clearance Error",
+              "count": 234
+            },
+            {
+              "name": "Connection Error",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "board": "CarePager-Mate",
+          "pass": false,
+          "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/routing-result.json",
+          "dsn": true,
+          "ses": false,
+          "unrouted": 28,
+          "ratlinesAfterSes": null,
+          "drcGroups": [
+            {
+              "count": 39,
+              "name": "Clearance Error"
+            },
+            {
+              "count": 53,
+              "name": "Connection Error"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "GATE_06_MANUFACTURING_AND_PNG_ASSETS",
-      "pass": false,
-      "reason": "",
+      "pass": true,
+      "reason": "all three boards and the overlay must contain real non-empty manufacturing and PNG assets",
       "evidence": {
-        "schematic.png": [],
-        "pcb.png": [],
-        "panel.png": [],
-        "gerber.zip": [],
-        "bom.csv": [],
-        "pick-and-place.csv": []
+        "CareCore-Hub": {
+          "schematic.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/schematic.png",
+          "pcb.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/pcb.png",
+          "gerber.zip": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/gerber.zip",
+          "bom.csv": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/bom.csv",
+          "pick-and-place.csv": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/pick-and-place.csv"
+        },
+        "CareSentinel-Wet": {
+          "schematic.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/schematic.png",
+          "pcb.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/pcb.png",
+          "gerber.zip": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/gerber.zip",
+          "bom.csv": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/bom.csv",
+          "pick-and-place.csv": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/pick-and-place.csv"
+        },
+        "CarePager-Mate": {
+          "schematic.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/schematic.png",
+          "pcb.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/pcb.png",
+          "gerber.zip": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/gerber.zip",
+          "bom.csv": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/bom.csv",
+          "pick-and-place.csv": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/pick-and-place.csv"
+        },
+        "CareCore-Overlay": {
+          "panel.png": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Overlay/panel.png"
+        }
       }
     },
     {
@@ -194,13 +267,13 @@
     },
     {
       "name": "GATE_12_PYTEST_150_AND_CLEAN_GIT",
-      "pass": true,
-      "reason": "",
+      "pass": false,
+      "reason": "working tree must be clean after the final commit",
       "evidence": {
         "pytest_returncode": 0,
-        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 33.47s\n",
+        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 49.75s\n",
         "passed": 165,
-        "git_clean": true
+        "git_clean": false
       }
     }
   ],

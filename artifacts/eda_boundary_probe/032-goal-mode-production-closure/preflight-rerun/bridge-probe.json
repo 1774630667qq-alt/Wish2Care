@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "response": {
+    "success": true,
+    "result": {
+      "client": true,
+      "halfOffline": false,
+      "version": "4.1.126",
+      "project": null,
+      "document": null
+    },
+    "windowId": "bad862a7-b798-4b9e-87c1-384b6b2e9651"
+  },
+  "error": null
+}

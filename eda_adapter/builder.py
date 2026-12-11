@@ -558,22 +558,16 @@ if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].incl
 const cleanPoints=(values)=>{{ const out=[]; for(const point of values){{ const last=out[out.length-1]; if(!last||last[0]!==point[0]||last[1]!==point[1]) out.push(point); }} return out.flat(); }};
 const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:comp.getState_X(),y:comp.getState_Y()}}; }};
 const outwardStub=(pin,length)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-length,pin.y]; if(pin.x>center.x) return [pin.x+length,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-length]; return [pin.x,pin.y+length]; }};
-/* Every endpoint gets its own native label at a runtime-calibrated pin.  The
-   labels provide the electrical join without a page-spanning wire bus. */
+/* Every endpoint gets a native net label at the runtime pin coordinate.  This
+   keeps the electrical join local and avoids the renderer instability observed
+   when hundreds of NetPort/NetFlag symbols are created in 4.1.126. */
 if(['schematic_wire','schematic_signals'].includes(spec.phase)){{
   const oldWires=await eda.sch_PrimitiveWire.getAll();
   if(oldWires.length) await eda.sch_PrimitiveWire.delete(oldWires.map(w=>w.getState_PrimitiveId()));
   for(const group of spec.connections){{
     for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)){{
-      const rawStub=outwardStub(pin,20); const stub=[Math.round(rawStub[0]/5)*5,Math.round(rawStub[1]/5)*5];
-      const marker=(group.net==='GND'||group.net==='3V3'||group.net==='VBUS'||group.net==='VBUS_PROT'||group.net==='VBAT'||group.net==='VSYS')
-        ? await eda.sch_PrimitiveComponent.createNetFlag(group.net==='GND'?'Ground':'Power',group.net,stub[0],stub[1],0,false)
-        : await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,stub[0],stub[1],0,false);
-      if(!marker) throw new Error('failed to create runtime net marker '+group.net);
-      const markerPins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(marker.getState_PrimitiveId())||[];
-      const markerPin=markerPins[0]; if(!markerPin) throw new Error('marker has no runtime pin '+group.net);
-      const line=cleanPoints([pin.x,pin.y,stub[0],stub[1],markerPin.x,markerPin.y]);
-      await eda.sch_PrimitiveWire.create(line,group.net);
+      const label=await eda.sch_PrimitiveAttribute.createNetLabel(pin.x,pin.y,group.net);
+      if(label===null) throw new Error('failed to create native net label '+group.net);
     }}
   }}
 }}

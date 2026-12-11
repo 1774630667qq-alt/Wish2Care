@@ -5,11 +5,11 @@
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
 - 状态：`review`
 - 创建时间：2026-12-11 03:21 Asia/Shanghai
-- 最后更新：2026-12-11 03:21 Asia/Shanghai
+- 最后更新：2026-12-11 08:45 Asia/Shanghai
 - 当前负责人：Codex / GPT（工程实现）
 - 下一阶段接手者/Agent：Gemini 4（独立实机复验与视觉审核）
 - 前序规划：`docs/handoffs/031-gemini-goal-mode-long-horizon-production-marathon-plan.md`
-- 关联 Commit / PR：`2ae50d8`
+- 关联 Commit / PR：`1d39b20`（本轮最终收尾提交见 Git 历史）
 
 ## 1. 本阶段目标
 
@@ -28,7 +28,10 @@
 ### GM-2 布局、FreeRouting 与 DRC
 
 - 固化 FreeRouting 2.6.0 独立空板烟测，命令返回码为 0，输出 236 bytes SES。
-- 真实三板因 PCB import/parity 未闭合，没有生成可宣称的板级 DSN/SES、双面铺铜或 PCB_DRC 通过证据。
+- 在独立 4.1.126 Staging 窗口对 Wet 板完成原生自动布线作业 `autoroute-4`，作业状态为 `completed`，但仍有 5 条 ratline、99 个 Clearance Error 和 10 个 Connection Error。
+- Wet 板真实导出 `.dsn`，由 FreeRouting 2.6.0 生成 `.ses` 并回导。FreeRouting 日志保留 3 条未布通连接与 1 个不可修复间距违例，回导后仍有 4 条 ratline、234 个 Clearance Error 和 8 个 Connection Error。
+- Core 板真实 `.dsn` 暴露 10 个不可修复焊盘/板框间距违例，FreeRouting 首轮仍有 26 条未连项。Pager 板暴露 5 个不可修复焊盘间距违例，FreeRouting 单轮仍有 28 条未连项，原生自动布线作业结束时仍有 31 条 ratline、60 个 Clearance Error 和 55 个 Connection Error。
+- 三板已导出真实 PCB PNG、Gerber、BOM 与 P&P 文件作为失败现场资产。三板仍没有满足零飞线、零 DRC 的闭环证据，未把部分 SES 或制造资产写成通过。
 
 ### GM-3 面板、格式与工程容器
 
@@ -36,7 +39,7 @@
 - `tools/eda_boundary/validate_eprj3_bundle.py` 验证 `.eprj3` UUID 引用闭合，`missing_uuids=[]`。
 - 新增 `tools/eda_boundary/normalize_staging_format.py`，按 EasyEDA 格式文档补齐共享符号记录的 `snapXSize`、`snapYSize`、`preferenceConfig`、`display`、`strikeout` 和 ATTR 默认字段。
 - 使用 `E:\lceda-pro\lceda-pro.exe format validate --lenient false` 对 13 个 `.epcb2/.esch2/.epan2` 文件逐个复验，全部 `outer_ok=true`、`value_ok=true`。
-- 因实机 PCB 同步失败，三板 PNG、Gerber、BOM、P&P 和板级制造导出仍未形成。
+- 实机重试后已形成三板原理图 PNG、PCB PNG、Gerber、BOM、P&P 与 Overlay PNG。它们只作为真实失败现场资产归档，不能替代 GATE_04/GATE_05 的 DRC 与布线通过条件。
 
 ### GM-4 SBH 与线束真值
 
@@ -73,6 +76,7 @@
 - 终验摘要：`goal-closure-12-gates.json`
 - SHA-256：`sha256-manifest.json`
 - EasyEDA 实机失败与会话边界：`live-easyeda-attempt.json`、`live-030-boards/`
+- 本轮实机布线重试：`live-routing/<board>/routing-result.json`，交换文件在 `D:\Wish2Care_Toolchains\goal-032\`
 - SBH：`live-epcb2-sbh-audit.json`、`audit-carecore_hub.json`、`audit-caresentinel_wet.json`、`audit-carepager_mate.json`
 - 线束：`live-harness-verification.json`
 - 工作台：`workbench.html`
@@ -83,7 +87,7 @@
 | 命令/检查 | 结果 | 证据 |
 |---|---|---|
 | `D:\Wish2Care_Toolchains\venv\Scripts\python.exe -m pytest -q` | `165 passed, 10 subtests passed` | `pytest-baseline.json` |
-| `D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/verify_031_goal_closure.py` | `9/12 PASS`，退出码 1；GATE_12 在提交后 clean git 状态下通过 | `goal-closure-12-gates.json` |
+| `D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/verify_031_goal_closure.py` | 重构为读取最新实机分板证据；仍保持真实失败门禁，退出码 1 | `goal-closure-12-gates.json` |
 | 4.1.126 `format validate --lenient false` | 13/13 `outer_ok && value_ok` | `format-validation.json` |
 | `validate_eprj3_bundle.py designs/staging/care_mesh_pro_v2` | `ok=true`, 无缺失 UUID | `eprj3-closure.json` |
 | `rg -n --hidden --glob '!.git' 'sk-[A-Za-z0-9]' .` | 未发现 API key 格式命中，命中均为普通 `sk-` 文本 | 命令输出 |
@@ -105,8 +109,8 @@
 | GATE_02 旧工程边界 | PASS | `designs/care_node_mini/` 无 diff，正式 `designs/care_mesh_pro/` 不存在 |
 | GATE_03 家族 IR | PASS | 65 / 29 / 44，`validate_ir=[]`，Basic Part 比例 0.89855 |
 | GATE_04 实机 SCH_DRC 与 parity | FAIL | 三板 `schematic_drc.json` 仍有告警，Core 有 `NUMBERTOPIN`，PCB import/parity 失败 |
-| GATE_05 实机 FreeRouting 与 PCB_DRC | FAIL | 只有独立空板烟测，没有真实板 DSN/SES、铺铜或 PCB_DRC 通过 |
-| GATE_06 制造与 PNG | FAIL | 没有真实 schematic/pcb/panel PNG、Gerber、BOM、P&P 文件 |
+| GATE_05 实机 FreeRouting 与 PCB_DRC | FAIL | Wet 回导后 4 条 ratline、234 个 Clearance Error、8 个 Connection Error；Core/Pager 仍有未连项和不可修复间距违例 |
+| GATE_06 制造与 PNG | PASS | 三板原理图/PCB PNG、Gerber、BOM、P&P 与 Overlay PNG 均为非空真实导出 |
 | GATE_07 格式与 EPRJ3 | PASS | 13 个源文件严格格式通过，UUID 闭合 |
 | GATE_08 实板 SBH | PASS | `allSbhsZero=true`，正负夹具各 10/10 |
 | GATE_09 因果 SPICE 与 Pareto | PASS | ngspice 通过且有非支配解 |
@@ -114,7 +118,7 @@
 | GATE_11 内联工作台 | PASS | 零 `fetch(`、零外部 CDN、证书与波形内联 |
 | GATE_12 pytest 与 clean git | PASS | 最终提交前复跑时记录 `165 passed` 且 `git_clean=true` |
 
-实机阻塞根因保留在 `live-easyeda-attempt.json`。4.1.126 运行时缺少 `eda.pnl_PrimitiveRectangle` / `eda.pnl_PrimitiveText`，全量 schematic wiring 后出现 `render-process-gone: crashed`，随后 PCB `importChanges` 返回 false。该事实阻止了板级 DSN/SES、回导、PCB_DRC 与制造导出。
+实机阻塞根因保留在 `live-easyeda-attempt.json` 与 `live-routing/`。4.1.126 运行时缺少 `eda.pnl_PrimitiveRectangle` / `eda.pnl_PrimitiveText`，全量 schematic wiring 后出现 `render-process-gone: crashed`，随后 PCB `importChanges` 返回 false。后续直接在现有 PCB 上做原生自动布线和 DSN→FreeRouting→SES 尝试，真实结果仍暴露布局造成的不可修复间距、未布通连接和 DRC 错误。制造文件的存在只作为失败现场证据，不代表制造门禁通过。
 
 ## 7. 下一阶段规划与接手清单
 

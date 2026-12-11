@@ -1,0 +1,37 @@
+{
+  "board": "CareCore-Hub",
+  "source": "EasyEDA 4.1.126 native routing + FreeRouting 2.6.0",
+  "autoRouting": {
+    "ratlinesAfterNative": 31,
+    "progress": 100,
+    "state": "completed",
+    "jobId": "autoroute-1"
+  },
+  "freeRouting": {
+    "clearanceViolations": 10,
+    "unrouted": 26,
+    "processState": "INTERRUPTED_AFTER_EXTERNAL_DIAGNOSTIC",
+    "nativeDsn": "D:\\Wish2Care_Toolchains\\goal-032\\CareCore-Hub\\CareCore-Hub-native.dsn",
+    "dsn": "D:\\Wish2Care_Toolchains\\goal-032\\CareCore-Hub\\CareCore-Hub.dsn"
+  },
+  "sesImport": {
+    "drcGroups": [
+      {
+        "name": "Clearance Error",
+        "count": 60
+      },
+      {
+        "name": "Connection Error",
+        "count": 55
+      }
+    ],
+    "imported": false,
+    "ratlinesAfterSes": null
+  },
+  "manufacturing": {
+    "pcb": "pcb.png",
+    "gerber": "gerber.zip",
+    "pickAndPlace": "pick-and-place.csv",
+    "bom": "bom.csv"
+  }
+}

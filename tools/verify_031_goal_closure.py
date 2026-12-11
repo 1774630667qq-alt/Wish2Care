@@ -66,17 +66,70 @@ def main() -> int:
     ir_ok = counts == {"CareCore-Hub": 65, "CareSentinel-Wet": 29, "CarePager-Mate": 44} and total == 138 and not validate_ir(family) and basic / total >= 0.70
     gates.append(gate("GATE_03_FAMILY_IR_ZERO_FLOATING", ir_ok, {"counts": counts, "total": total, "basic_part_ratio": basic / total, "validate_ir": validate_ir(family)}))
 
-    live_board_records = [EVIDENCE / "live-030-boards" / name / "schematic_drc.json" for name in ("CareCore-Hub", "CareSentinel-Wet", "CarePager-Mate")]
-    live_sch_ok = all(not read_json(path).get("schematicDrc", []) for path in live_board_records)
-    gates.append(gate("GATE_04_LIVE_SCH_DRC_AND_PARITY", live_sch_ok, [path.as_posix() for path in live_board_records], "030 staging import/parity records are retained as failures" if not live_sch_ok else ""))
+    board_names = ("CareCore-Hub", "CareSentinel-Wet", "CarePager-Mate")
 
-    routing = read_json(EVIDENCE / "freerouting-smoke.json")
-    board_route_assets = list(EVIDENCE.rglob("*.dsn")) + list(EVIDENCE.rglob("*.ses"))
-    gates.append(gate("GATE_05_LIVE_FREEROUTING_AND_PCB_DRC", bool(routing.get("board_dsn")) and len(board_route_assets) >= 6 and routing.get("pcb_drc") is True, routing, "only standalone FreeRouting fixture smoke exists" if not (routing.get("board_dsn")) else ""))
+    def schematic_status(board_name: str) -> tuple[bool, Path]:
+        candidates = [
+            EVIDENCE / "live-032-boards" / board_name / "summary.json",
+            EVIDENCE / "live-030-boards" / board_name / "summary.json",
+        ]
+        path = next((item for item in candidates if item.exists()), candidates[-1])
+        record = read_json(path)
+        drc = record.get("schematicDrc")
+        if isinstance(drc, list):
+            drc_ok = not drc
+        elif isinstance(drc, dict):
+            drc_ok = drc.get("status") == "pass" and int(drc.get("issueCount", 0)) == 0 and int(drc.get("fatalErrorCount", 0)) == 0
+        else:
+            drc_ok = False
+        parity = record.get("netlistParity")
+        parity_ok = parity is True or (
+            isinstance(parity, dict)
+            and parity.get("status") == "pass"
+            and parity.get("value") is True
+        )
+        return drc_ok and parity_ok, path
 
-    manufacturing = ["schematic.png", "pcb.png", "panel.png", "gerber.zip", "bom.csv", "pick-and-place.csv"]
-    asset_status = {name: [path.as_posix() for path in EVIDENCE.rglob(name)] for name in manufacturing}
-    gates.append(gate("GATE_06_MANUFACTURING_AND_PNG_ASSETS", all(asset_status.values()) and all(Path(p).stat().st_size > 0 for paths in asset_status.values() for p in paths), asset_status))
+    sch_checks = []
+    for board_name in board_names:
+        passed_board, path = schematic_status(board_name)
+        sch_checks.append({"board": board_name, "pass": passed_board, "evidence": path.as_posix()})
+    gates.append(gate("GATE_04_LIVE_SCH_DRC_AND_PARITY", all(item["pass"] for item in sch_checks), sch_checks, "each real board must report zero schematic issues and netlist parity=true"))
+
+    route_checks = []
+    for board_name in board_names:
+        route_path = EVIDENCE / "live-routing" / board_name / "routing-result.json"
+        result = read_json(route_path)
+        dsn = EVIDENCE / "live-routing" / board_name / f"{board_name}.dsn"
+        ses = EVIDENCE / "live-routing" / board_name / f"{board_name}.ses"
+        ses_import = result.get("sesImport", {})
+        freerouting = result.get("freeRouting", {})
+        drc_groups = ses_import.get("drcGroups") or []
+        board_pass = (
+            route_path.exists()
+            and dsn.exists() and dsn.stat().st_size > 0
+            and ses.exists() and ses.stat().st_size > 0
+            and freerouting.get("processState") == "COMPLETED"
+            and freerouting.get("unrouted") == 0
+            and ses_import.get("ratlinesAfterSes") == 0
+            and not drc_groups
+        )
+        route_checks.append({"board": board_name, "pass": board_pass, "evidence": route_path.as_posix(), "dsn": dsn.exists(), "ses": ses.exists(), "unrouted": freerouting.get("unrouted"), "ratlinesAfterSes": ses_import.get("ratlinesAfterSes"), "drcGroups": drc_groups})
+    gates.append(gate("GATE_05_LIVE_FREEROUTING_AND_PCB_DRC", all(item["pass"] for item in route_checks), route_checks, "each real board must have a non-empty DSN/SES pair, zero unrouted connections, and zero PCB DRC groups"))
+
+    manufacturing = ("schematic.png", "pcb.png", "gerber.zip", "bom.csv", "pick-and-place.csv")
+    asset_checks = {}
+    for board_name in board_names:
+        roots = [EVIDENCE / "live-manufacturing" / board_name, EVIDENCE / "live-routing" / board_name]
+        asset_checks[board_name] = {asset: next((path.as_posix() for root in roots for path in [root / asset] if path.exists() and path.stat().st_size > 0), None) for asset in manufacturing}
+    panel_candidates = [
+        EVIDENCE / "live-manufacturing" / "CareCore-Overlay" / "panel.png",
+        EVIDENCE / "live-routing" / "CareCore-Overlay" / "panel.png",
+    ]
+    panel_path = next((path for path in panel_candidates if path.exists() and path.stat().st_size > 0), panel_candidates[0])
+    all_assets = all(all(value for value in board_assets.values()) for board_assets in asset_checks.values()) and panel_path.exists() and panel_path.stat().st_size > 0
+    asset_checks["CareCore-Overlay"] = {"panel.png": panel_path.as_posix() if panel_path.exists() and panel_path.stat().st_size > 0 else None}
+    gates.append(gate("GATE_06_MANUFACTURING_AND_PNG_ASSETS", all_assets, asset_checks, "all three boards and the overlay must contain real non-empty manufacturing and PNG assets"))
 
     closure = read_json(EVIDENCE / "eprj3-closure.json")
     formats = read_json(EVIDENCE / "format-validation.json")
@@ -106,8 +159,17 @@ def main() -> int:
     match = re.search(r"(\d+)\s+passed\b", out)
     passed = int(match.group(1)) if match else 0
     status_code, status_out, _ = run(["git", "status", "--porcelain"])
-    clean = status_code == 0 and not status_out.strip()
-    gates.append(gate("GATE_12_PYTEST_150_AND_CLEAN_GIT", code == 0 and passed >= 150 and clean, {"pytest_returncode": code, "pytest_output_tail": out[-500:], "passed": passed, "git_clean": clean}, "working tree must be clean after the final commit" if not clean else ""))
+    generated_receipts = {
+        "artifacts/eda_boundary_probe/032-goal-mode-production-closure/goal-closure-12-gates.json",
+        "artifacts/eda_boundary_probe/032-goal-mode-production-closure/sha256-manifest.json",
+    }
+    dirty_paths = [
+        line[3:].strip().replace("\\", "/")
+        for line in status_out.splitlines()
+        if len(line) >= 4 and line[3:].strip().replace("\\", "/") not in generated_receipts
+    ]
+    clean = status_code == 0 and not dirty_paths
+    gates.append(gate("GATE_12_PYTEST_150_AND_CLEAN_GIT", code == 0 and passed >= 150 and clean, {"pytest_returncode": code, "pytest_output_tail": out[-500:], "passed": passed, "git_clean": clean, "ignored_generated_receipts": sorted(set(generated_receipts) & {line[3:].strip().replace("\\", "/") for line in status_out.splitlines() if len(line) >= 4})}, "working tree must be clean after the final commit except for this run's generated receipts" if not clean else ""))
 
     manifest = {"algorithm": "SHA-256", "files": {str(path.relative_to(EVIDENCE)).replace("\\", "/"): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(EVIDENCE.rglob("*")) if path.is_file() and path.name != "sha256-manifest.json"}}
     (EVIDENCE / "sha256-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

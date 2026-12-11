@@ -70,7 +70,11 @@ def _component_body(catalog_id: str, x: float, y: float) -> BodyBBox:
 
 def _schematic_positions(board: Any) -> dict[str, tuple[float, float]]:
     """Pack symbols on the A4 page with an explicit MCU exclusion pocket."""
-    xs = [75 + 145 * i for i in range(8)]
+    # Keep the complete symbol envelopes inside the A4 drawing sheet.  The
+    # USB-C and multi-pin connector symbols extend well beyond their body
+    # center, so the previous 75/46 origin put pins outside the sheet and
+    # caused real EasyEDA OBJECTOUTSIDESHEET warnings.
+    xs = [85 + 145 * i for i in range(8)]
     ys = [46 + 82 * i for i in range(10)]
     mcu = next((c for c in board.components if c.catalog_id == "mcu_esp32_wroom_32u"), None)
     reserved = {(xs[4], ys[5])}
