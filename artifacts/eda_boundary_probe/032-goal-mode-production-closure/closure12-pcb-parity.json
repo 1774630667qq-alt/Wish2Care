@@ -1,0 +1,1528 @@
+{
+  "success": true,
+  "result": {
+    "checked": [
+      {
+        "ref": "J1",
+        "pin": "A1",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J1",
+        "pin": "A12",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J1",
+        "pin": "0",
+        "expected": "GND",
+        "actual": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "ref": "R1",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R2",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "D1",
+        "pin": "1",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R4",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R6",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "1",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "3",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "9",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R7",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J2",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U2",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C1",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C2",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C3",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C4",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C5",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "SW1",
+        "pin": "3",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "SW1",
+        "pin": "4",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "1",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "15",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "38",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "39",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J3",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R10",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R12",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "5",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C6",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J4",
+        "pin": "3",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R15",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C7",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "4",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C8",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C9",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "C10",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J6",
+        "pin": "3",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R22",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R24",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J7",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "Q2",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R27",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "Q3",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "R28",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "LED1",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "LED2",
+        "pin": "2",
+        "expected": "GND",
+        "actual": [
+          "GND"
+        ]
+      },
+      {
+        "ref": "J1",
+        "pin": "A4",
+        "expected": "VBUS",
+        "actual": [
+          "VBUS"
+        ]
+      },
+      {
+        "ref": "J1",
+        "pin": "A9",
+        "expected": "VBUS",
+        "actual": [
+          "VBUS"
+        ]
+      },
+      {
+        "ref": "F1",
+        "pin": "1",
+        "expected": "VBUS",
+        "actual": [
+          "VBUS"
+        ]
+      },
+      {
+        "ref": "J1",
+        "pin": "A5",
+        "expected": "CC1",
+        "actual": [
+          "CC1"
+        ]
+      },
+      {
+        "ref": "R1",
+        "pin": "1",
+        "expected": "CC1",
+        "actual": [
+          "CC1"
+        ]
+      },
+      {
+        "ref": "J1",
+        "pin": "B5",
+        "expected": "CC2",
+        "actual": [
+          "CC2"
+        ]
+      },
+      {
+        "ref": "R2",
+        "pin": "1",
+        "expected": "CC2",
+        "actual": [
+          "CC2"
+        ]
+      },
+      {
+        "ref": "F1",
+        "pin": "2",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "D1",
+        "pin": "2",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "D2",
+        "pin": "2",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "R3",
+        "pin": "1",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "R5",
+        "pin": "1",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "4",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "8",
+        "expected": "VBUS_PROT",
+        "actual": [
+          "VBUS_PROT"
+        ]
+      },
+      {
+        "ref": "D2",
+        "pin": "1",
+        "expected": "VSYS",
+        "actual": [
+          "VSYS"
+        ]
+      },
+      {
+        "ref": "Q1",
+        "pin": "3",
+        "expected": "VSYS",
+        "actual": [
+          "VSYS"
+        ]
+      },
+      {
+        "ref": "U2",
+        "pin": "1",
+        "expected": "VSYS",
+        "actual": [
+          "VSYS"
+        ]
+      },
+      {
+        "ref": "U2",
+        "pin": "3",
+        "expected": "VSYS",
+        "actual": [
+          "VSYS"
+        ]
+      },
+      {
+        "ref": "C1",
+        "pin": "1",
+        "expected": "VSYS",
+        "actual": [
+          "VSYS"
+        ]
+      },
+      {
+        "ref": "C2",
+        "pin": "1",
+        "expected": "VSYS",
+        "actual": [
+          "VSYS"
+        ]
+      },
+      {
+        "ref": "Q1",
+        "pin": "1",
+        "expected": "OR_GATE",
+        "actual": [
+          "OR_GATE"
+        ]
+      },
+      {
+        "ref": "R3",
+        "pin": "2",
+        "expected": "OR_GATE",
+        "actual": [
+          "OR_GATE"
+        ]
+      },
+      {
+        "ref": "R4",
+        "pin": "1",
+        "expected": "OR_GATE",
+        "actual": [
+          "OR_GATE"
+        ]
+      },
+      {
+        "ref": "Q1",
+        "pin": "2",
+        "expected": "VBAT",
+        "actual": [
+          "VBAT"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "5",
+        "expected": "VBAT",
+        "actual": [
+          "VBAT"
+        ]
+      },
+      {
+        "ref": "J2",
+        "pin": "1",
+        "expected": "VBAT",
+        "actual": [
+          "VBAT"
+        ]
+      },
+      {
+        "ref": "R11",
+        "pin": "1",
+        "expected": "VBAT",
+        "actual": [
+          "VBAT"
+        ]
+      },
+      {
+        "ref": "R5",
+        "pin": "2",
+        "expected": "VBUS_SENSE_ADC",
+        "actual": [
+          "VBUS_SENSE_ADC"
+        ]
+      },
+      {
+        "ref": "R6",
+        "pin": "1",
+        "expected": "VBUS_SENSE_ADC",
+        "actual": [
+          "VBUS_SENSE_ADC"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "9",
+        "expected": "VBUS_SENSE_ADC",
+        "actual": [
+          "VBUS_SENSE_ADC"
+        ]
+      },
+      {
+        "ref": "U1",
+        "pin": "2",
+        "expected": "PROG",
+        "actual": [
+          "PROG"
+        ]
+      },
+      {
+        "ref": "R7",
+        "pin": "1",
+        "expected": "PROG",
+        "actual": [
+          "PROG"
+        ]
+      },
+      {
+        "ref": "U2",
+        "pin": "5",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "C3",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R8",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R9",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "2",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "J3",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "8",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "C6",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R14",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "8",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "C8",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R21",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R23",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "J7",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R25",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R26",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "BZ1",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "D3",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "J8",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "D4",
+        "pin": "1",
+        "expected": "3V3",
+        "actual": [
+          "3V3"
+        ]
+      },
+      {
+        "ref": "R8",
+        "pin": "2",
+        "expected": "EN",
+        "actual": [
+          "EN"
+        ]
+      },
+      {
+        "ref": "C4",
+        "pin": "1",
+        "expected": "EN",
+        "actual": [
+          "EN"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "3",
+        "expected": "EN",
+        "actual": [
+          "EN"
+        ]
+      },
+      {
+        "ref": "R9",
+        "pin": "2",
+        "expected": "LOCAL_ACK_BTN",
+        "actual": [
+          "LOCAL_ACK_BTN"
+        ]
+      },
+      {
+        "ref": "C5",
+        "pin": "1",
+        "expected": "LOCAL_ACK_BTN",
+        "actual": [
+          "LOCAL_ACK_BTN"
+        ]
+      },
+      {
+        "ref": "SW1",
+        "pin": "1",
+        "expected": "LOCAL_ACK_BTN",
+        "actual": [
+          "LOCAL_ACK_BTN"
+        ]
+      },
+      {
+        "ref": "SW1",
+        "pin": "2",
+        "expected": "LOCAL_ACK_BTN",
+        "actual": [
+          "LOCAL_ACK_BTN"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "26",
+        "expected": "LOCAL_ACK_BTN",
+        "actual": [
+          "LOCAL_ACK_BTN"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "5",
+        "expected": "CT_HI_ADC",
+        "actual": [
+          "CT_HI_ADC"
+        ]
+      },
+      {
+        "ref": "R19",
+        "pin": "2",
+        "expected": "CT_HI_ADC",
+        "actual": [
+          "CT_HI_ADC"
+        ]
+      },
+      {
+        "ref": "C9",
+        "pin": "1",
+        "expected": "CT_HI_ADC",
+        "actual": [
+          "CT_HI_ADC"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "4",
+        "expected": "CT_LO_ADC",
+        "actual": [
+          "CT_LO_ADC"
+        ]
+      },
+      {
+        "ref": "R20",
+        "pin": "2",
+        "expected": "CT_LO_ADC",
+        "actual": [
+          "CT_LO_ADC"
+        ]
+      },
+      {
+        "ref": "C10",
+        "pin": "1",
+        "expected": "CT_LO_ADC",
+        "actual": [
+          "CT_LO_ADC"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "7",
+        "expected": "EOLR1_ADC",
+        "actual": [
+          "EOLR1_ADC"
+        ]
+      },
+      {
+        "ref": "J6",
+        "pin": "1",
+        "expected": "EOLR1_ADC",
+        "actual": [
+          "EOLR1_ADC"
+        ]
+      },
+      {
+        "ref": "R21",
+        "pin": "2",
+        "expected": "EOLR1_ADC",
+        "actual": [
+          "EOLR1_ADC"
+        ]
+      },
+      {
+        "ref": "R22",
+        "pin": "1",
+        "expected": "EOLR1_ADC",
+        "actual": [
+          "EOLR1_ADC"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "6",
+        "expected": "EOLR2_ADC",
+        "actual": [
+          "EOLR2_ADC"
+        ]
+      },
+      {
+        "ref": "J6",
+        "pin": "2",
+        "expected": "EOLR2_ADC",
+        "actual": [
+          "EOLR2_ADC"
+        ]
+      },
+      {
+        "ref": "R23",
+        "pin": "2",
+        "expected": "EOLR2_ADC",
+        "actual": [
+          "EOLR2_ADC"
+        ]
+      },
+      {
+        "ref": "R24",
+        "pin": "1",
+        "expected": "EOLR2_ADC",
+        "actual": [
+          "EOLR2_ADC"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "8",
+        "expected": "BAT_ADC",
+        "actual": [
+          "BAT_ADC"
+        ]
+      },
+      {
+        "ref": "R11",
+        "pin": "2",
+        "expected": "BAT_ADC",
+        "actual": [
+          "BAT_ADC"
+        ]
+      },
+      {
+        "ref": "R12",
+        "pin": "1",
+        "expected": "BAT_ADC",
+        "actual": [
+          "BAT_ADC"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "10",
+        "expected": "BAT_ADC_EN",
+        "actual": [
+          "BAT_ADC_EN"
+        ]
+      },
+      {
+        "ref": "R10",
+        "pin": "1",
+        "expected": "BAT_ADC_EN",
+        "actual": [
+          "BAT_ADC_EN"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "37",
+        "expected": "I2C_SDA",
+        "actual": [
+          "I2C_SDA"
+        ]
+      },
+      {
+        "ref": "J7",
+        "pin": "3",
+        "expected": "I2C_SDA",
+        "actual": [
+          "I2C_SDA"
+        ]
+      },
+      {
+        "ref": "R25",
+        "pin": "2",
+        "expected": "I2C_SDA",
+        "actual": [
+          "I2C_SDA"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "36",
+        "expected": "I2C_SCL",
+        "actual": [
+          "I2C_SCL"
+        ]
+      },
+      {
+        "ref": "J7",
+        "pin": "4",
+        "expected": "I2C_SCL",
+        "actual": [
+          "I2C_SCL"
+        ]
+      },
+      {
+        "ref": "R26",
+        "pin": "2",
+        "expected": "I2C_SCL",
+        "actual": [
+          "I2C_SCL"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "33",
+        "expected": "BUZZER_PWM",
+        "actual": [
+          "BUZZER_PWM"
+        ]
+      },
+      {
+        "ref": "Q2",
+        "pin": "1",
+        "expected": "BUZZER_PWM",
+        "actual": [
+          "BUZZER_PWM"
+        ]
+      },
+      {
+        "ref": "R27",
+        "pin": "1",
+        "expected": "BUZZER_PWM",
+        "actual": [
+          "BUZZER_PWM"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "31",
+        "expected": "NIGHT_LIGHT_PWM",
+        "actual": [
+          "NIGHT_LIGHT_PWM"
+        ]
+      },
+      {
+        "ref": "Q3",
+        "pin": "1",
+        "expected": "NIGHT_LIGHT_PWM",
+        "actual": [
+          "NIGHT_LIGHT_PWM"
+        ]
+      },
+      {
+        "ref": "R28",
+        "pin": "1",
+        "expected": "NIGHT_LIGHT_PWM",
+        "actual": [
+          "NIGHT_LIGHT_PWM"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "30",
+        "expected": "RS485_TX",
+        "actual": [
+          "RS485_TX"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "4",
+        "expected": "RS485_TX",
+        "actual": [
+          "RS485_TX"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "28",
+        "expected": "RS485_RX",
+        "actual": [
+          "RS485_RX"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "1",
+        "expected": "RS485_RX",
+        "actual": [
+          "RS485_RX"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "27",
+        "expected": "RS485_DE",
+        "actual": [
+          "RS485_DE"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "2",
+        "expected": "RS485_DE",
+        "actual": [
+          "RS485_DE"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "3",
+        "expected": "RS485_DE",
+        "actual": [
+          "RS485_DE"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "13",
+        "expected": "STATUS_LED_G",
+        "actual": [
+          "STATUS_LED_G"
+        ]
+      },
+      {
+        "ref": "R29",
+        "pin": "1",
+        "expected": "STATUS_LED_G",
+        "actual": [
+          "STATUS_LED_G"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "16",
+        "expected": "STATUS_LED_R",
+        "actual": [
+          "STATUS_LED_R"
+        ]
+      },
+      {
+        "ref": "R30",
+        "pin": "1",
+        "expected": "STATUS_LED_R",
+        "actual": [
+          "STATUS_LED_R"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "35",
+        "expected": "TXD0",
+        "actual": [
+          "TXD0"
+        ]
+      },
+      {
+        "ref": "J3",
+        "pin": "3",
+        "expected": "TXD0",
+        "actual": [
+          "TXD0"
+        ]
+      },
+      {
+        "ref": "U3",
+        "pin": "34",
+        "expected": "RXD0",
+        "actual": [
+          "RXD0"
+        ]
+      },
+      {
+        "ref": "J3",
+        "pin": "4",
+        "expected": "RXD0",
+        "actual": [
+          "RXD0"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "6",
+        "expected": "RS485_A",
+        "actual": [
+          "RS485_A"
+        ]
+      },
+      {
+        "ref": "J4",
+        "pin": "1",
+        "expected": "RS485_A",
+        "actual": [
+          "RS485_A"
+        ]
+      },
+      {
+        "ref": "R13",
+        "pin": "1",
+        "expected": "RS485_A",
+        "actual": [
+          "RS485_A"
+        ]
+      },
+      {
+        "ref": "U4",
+        "pin": "7",
+        "expected": "RS485_B",
+        "actual": [
+          "RS485_B"
+        ]
+      },
+      {
+        "ref": "J4",
+        "pin": "2",
+        "expected": "RS485_B",
+        "actual": [
+          "RS485_B"
+        ]
+      },
+      {
+        "ref": "R13",
+        "pin": "2",
+        "expected": "RS485_B",
+        "actual": [
+          "RS485_B"
+        ]
+      },
+      {
+        "ref": "J5",
+        "pin": "1",
+        "expected": "VREF_DIV",
+        "actual": [
+          "VREF_DIV"
+        ]
+      },
+      {
+        "ref": "R14",
+        "pin": "2",
+        "expected": "VREF_DIV",
+        "actual": [
+          "VREF_DIV"
+        ]
+      },
+      {
+        "ref": "R15",
+        "pin": "1",
+        "expected": "VREF_DIV",
+        "actual": [
+          "VREF_DIV"
+        ]
+      },
+      {
+        "ref": "C7",
+        "pin": "1",
+        "expected": "VREF_DIV",
+        "actual": [
+          "VREF_DIV"
+        ]
+      },
+      {
+        "ref": "R16",
+        "pin": "2",
+        "expected": "VREF_DIV",
+        "actual": [
+          "VREF_DIV"
+        ]
+      },
+      {
+        "ref": "R18",
+        "pin": "2",
+        "expected": "VREF_DIV",
+        "actual": [
+          "VREF_DIV"
+        ]
+      },
+      {
+        "ref": "J5",
+        "pin": "4",
+        "expected": "CT_SENSE",
+        "actual": [
+          "CT_SENSE"
+        ]
+      },
+      {
+        "ref": "R16",
+        "pin": "1",
+        "expected": "CT_SENSE",
+        "actual": [
+          "CT_SENSE"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "3",
+        "expected": "CT_SENSE",
+        "actual": [
+          "CT_SENSE"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "5",
+        "expected": "CT_SENSE",
+        "actual": [
+          "CT_SENSE"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "1",
+        "expected": "CT_HI",
+        "actual": [
+          "CT_HI"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "2",
+        "expected": "CT_HI",
+        "actual": [
+          "CT_HI"
+        ]
+      },
+      {
+        "ref": "R19",
+        "pin": "1",
+        "expected": "CT_HI",
+        "actual": [
+          "CT_HI"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "6",
+        "expected": "CT_FB",
+        "actual": [
+          "CT_FB"
+        ]
+      },
+      {
+        "ref": "R17",
+        "pin": "2",
+        "expected": "CT_FB",
+        "actual": [
+          "CT_FB"
+        ]
+      },
+      {
+        "ref": "R18",
+        "pin": "1",
+        "expected": "CT_FB",
+        "actual": [
+          "CT_FB"
+        ]
+      },
+      {
+        "ref": "U5",
+        "pin": "7",
+        "expected": "CT_LO",
+        "actual": [
+          "CT_LO"
+        ]
+      },
+      {
+        "ref": "R17",
+        "pin": "1",
+        "expected": "CT_LO",
+        "actual": [
+          "CT_LO"
+        ]
+      },
+      {
+        "ref": "R20",
+        "pin": "1",
+        "expected": "CT_LO",
+        "actual": [
+          "CT_LO"
+        ]
+      },
+      {
+        "ref": "BZ1",
+        "pin": "2",
+        "expected": "BUZZER_LOW",
+        "actual": [
+          "BUZZER_LOW"
+        ]
+      },
+      {
+        "ref": "Q2",
+        "pin": "3",
+        "expected": "BUZZER_LOW",
+        "actual": [
+          "BUZZER_LOW"
+        ]
+      },
+      {
+        "ref": "D3",
+        "pin": "2",
+        "expected": "BUZZER_LOW",
+        "actual": [
+          "BUZZER_LOW"
+        ]
+      },
+      {
+        "ref": "J8",
+        "pin": "2",
+        "expected": "NIGHT_LIGHT_LOW",
+        "actual": [
+          "NIGHT_LIGHT_LOW"
+        ]
+      },
+      {
+        "ref": "Q3",
+        "pin": "3",
+        "expected": "NIGHT_LIGHT_LOW",
+        "actual": [
+          "NIGHT_LIGHT_LOW"
+        ]
+      },
+      {
+        "ref": "D4",
+        "pin": "2",
+        "expected": "NIGHT_LIGHT_LOW",
+        "actual": [
+          "NIGHT_LIGHT_LOW"
+        ]
+      },
+      {
+        "ref": "R29",
+        "pin": "2",
+        "expected": "STATUS_LED_G_ANODE",
+        "actual": [
+          "STATUS_LED_G_ANODE"
+        ]
+      },
+      {
+        "ref": "LED1",
+        "pin": "1",
+        "expected": "STATUS_LED_G_ANODE",
+        "actual": [
+          "STATUS_LED_G_ANODE"
+        ]
+      },
+      {
+        "ref": "R30",
+        "pin": "2",
+        "expected": "STATUS_LED_R_ANODE",
+        "actual": [
+          "STATUS_LED_R_ANODE"
+        ]
+      },
+      {
+        "ref": "LED2",
+        "pin": "1",
+        "expected": "STATUS_LED_R_ANODE",
+        "actual": [
+          "STATUS_LED_R_ANODE"
+        ]
+      }
+    ],
+    "mismatches": [
+      {
+        "ref": "J1",
+        "pin": "0",
+        "expected": "GND",
+        "actual": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "windowId": "7f8b7705-1192-415d-ab83-38c3b57332aa"
+}

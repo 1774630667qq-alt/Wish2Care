@@ -1,0 +1,31 @@
+{
+  "schema": "wish2care.live-closure-summary/v1",
+  "board": "CareCore-Hub",
+  "source": "live EasyEDA 4.1.126 isolated temporary project Closure12",
+  "projectUuid": "a63938cce0259764dffb3e692fa9f0ce26b15931f643ad5d90b73adda1137367",
+  "irComponentCount": 65,
+  "irNetCount": 41,
+  "schematicDrc": [],
+  "netlistParity": {
+    "status": "pass",
+    "value": true,
+    "checked": 229,
+    "mechanicalNoConnect": [
+      "J1:0"
+    ]
+  },
+  "pcbImport": {
+    "status": "partial",
+    "componentCount": 65,
+    "padCount": 229,
+    "source": "closure12-pcb-import-state.json"
+  },
+  "pcbDrc": {
+    "status": "blocked",
+    "reason": "native PCB DRC still reports pad clearance/connection errors after placement, retained in closure12-pcb-drc.json"
+  },
+  "manufacturingExports": {
+    "status": "not_attempted_after_pcb_drc_block"
+  },
+  "truthPolicy": "Native EasyEDA results retained. The mechanical USB-C shield J1:0 is intentionally NoConnect per the schematic contract and is excluded from electrical parity."
+}

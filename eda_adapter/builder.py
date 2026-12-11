@@ -495,7 +495,7 @@ def build_stage_script(
             connection_groups.append({"net": net, "endpoints": [[ref, pin] for ref, pin in stage_endpoints]})
     expected_pcb_components = len(spec.pcb_components)
     return f"""
-const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "allConnections": [{"net": net, "endpoints": endpoints} for net, endpoints in spec.schematic_connections], "boardNetNames": sorted({net for net, _ in spec.schematic_connections}), "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase, "jobId": job_id, "appendSignals": append_signals})};
+const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "selectedRefs": sorted(set(component_refs or ())), "wires": wires, "connections": connection_groups, "allConnections": [{"net": net, "endpoints": endpoints} for net, endpoints in spec.schematic_connections], "boardNetNames": sorted({net for net, _ in spec.schematic_connections}), "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase, "jobId": job_id, "appendSignals": append_signals})};
 const normalizedProjectName=spec.projectName.toLowerCase().replace(/[^a-z0-9]/g,''); if(normalizedProjectName==='carenodemini') throw new Error('formal CareNode-Mini project is forbidden');
 let projectUuid=spec.projectUuid;
 if(spec.createProject){{ const teams=await eda.dmt_Team.getAllTeamsInfo(); const teamUuid=teams?.[0]?.uuid; if(!teamUuid) throw new Error('no local project team available'); const stamp=Date.now().toString(); projectUuid=await eda.dmt_Project.createProject(spec.projectName+' '+stamp,'wish2care-008-m1-builder-fixed-'+stamp,teamUuid); if(!projectUuid) throw new Error('createProject failed'); return {{projectUuid,created:true}}; }}
@@ -559,7 +559,8 @@ const isMechanicalUsbShield=(ref,number)=>ref==='J1'&&String(number)==='0';
 const connectedKeys=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) if(!isMechanicalUsbShield(ref,number)) connectedKeys.add(ref+'|'+String(number)); }}
 if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{
   const pinJobs=[];
-  for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{
+  const pinRefs=spec.selectedRefs.length ? spec.selectedRefs : Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])));
+  for(const ref of pinRefs){{
     const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[];
     for(const pin of raw){{ const id=pin.primitiveId; const shouldConnect=connectedKeys.has(ref+'|'+String(pin.pinNumber)); pinJobs.push({{id,ref,number:pin.pinNumber,noConnected:!shouldConnect || isMechanicalUsbShield(ref,pin.pinNumber)}}); }}
   }}
@@ -581,16 +582,19 @@ if(['schematic_wire','schematic_signals'].includes(spec.phase)){{
     const attrs=await eda.sch_PrimitiveAttribute.getAll();
     const oldLabels=attrs.filter(a=>a.getState_Key?.()==='Name' && spec.boardNetNames.includes(a.getState_Value?.()));
     if(oldLabels.length) await eda.sch_PrimitiveAttribute.delete(oldLabels.map(a=>a.getState_PrimitiveId()));
-    const oldNetComponents=(await eda.sch_PrimitiveComponent.getAll()).filter(c=>['net_port','net_flag','net_label'].includes(String(c.getState_ComponentType?.()||'').toLowerCase()) || spec.boardNetNames.includes(c.getState_Net?.()));
+    const oldNetComponents=(await eda.sch_PrimitiveComponent.getAll()).filter(c=>['net_port','netport','net_flag','netflag','net_label'].includes(String(c.getState_ComponentType?.()||'').toLowerCase()) || spec.boardNetNames.includes(c.getState_Net?.()));
     if(oldNetComponents.length) await eda.sch_PrimitiveComponent.delete(oldNetComponents.map(c=>c.getState_PrimitiveId()));
   }}
   const netPortCoords=new Map();
   for(const item of await eda.sch_PrimitiveComponent.getAll()){{
-    if(String(item.getState_ComponentType?.()||'').toLowerCase()!=='netport') continue;
+    const componentType=String(item.getState_ComponentType?.()||'').toLowerCase();
+    if(componentType!=='netport'&&componentType!=='netflag') continue;
     netPortCoords.set(item.getState_X()+'|'+item.getState_Y(),item.getState_Net?.()||'');
   }}
   for(const group of spec.connections){{
-    for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)){{
+    for(const [ref,number] of group.endpoints){{
+      if(spec.selectedRefs.length&&!spec.selectedRefs.includes(ref)) continue;
+      for(const pin of endpointPins(ref,number)){{
       if(isMechanicalUsbShield(ref,number)) continue;
       const center=componentCenter(ref); const dx=pin.x-center.x; const dy=pin.y-center.y;
       const horizontal=Math.abs(dx)>=Math.abs(dy); const direction=horizontal ? (dx>=0?1:-1) : (dy>=0?1:-1);
@@ -598,6 +602,17 @@ if(['schematic_wire','schematic_signals'].includes(spec.phase)){{
          for some library symbols.  Keep the endpoint stub on the 5-unit
          grid while staying below that runtime limit. */
       let sx=Math.round((pin.x+(horizontal?direction*20:0))/5)*5; let sy=Math.round((pin.y+(horizontal?0:direction*20))/5)*5;
+      /* A port anchor exactly on the sheet edge makes both the port glyph
+         and its short wire count as outside the A4 page.  Move vertical
+         edge anchors one grid pocket inward while retaining a direct wire
+         from the real pin. */
+      if(!horizontal && sy<=25) sy=35;
+      if(!horizontal && sy>=800) sy=790;
+      /* Keep the anchor itself away from the vertical A4 frame.  Rotation
+         alone does not prevent 4.1.126 from reporting a flag/port whose
+         glyph envelope crosses the page edge. */
+      if(horizontal && sx<=25) sx=35;
+      if(horizontal && sx>=1145) sx=1115;
       let coordKey=sx+'|'+sy;
       for(let attempt=0;attempt<12&&netPortCoords.has(coordKey)&&netPortCoords.get(coordKey)!==group.net;attempt++){{
         if(horizontal) sy+=10; else sx+=10;
@@ -609,15 +624,25 @@ if(['schematic_wire','schematic_signals'].includes(spec.phase)){{
          flipping the glyph inward avoids OBJECTOUTSIDESHEET warnings. */
       if(horizontal && direction<0 && sx<=45) rotation=0;
       if(horizontal && direction>0 && sx>=1140) rotation=180;
-      if(!horizontal && sy<=25) rotation=90;
-      if(!horizontal && sy>=800) rotation=270;
+      /* EasyEDA 4.1.126 renders the NetPort glyph in the opposite
+         orientation from the value accepted by createNetPort.  Flip the
+         edge cases so the visible glyph stays inside the A4 sheet while
+         keeping the electrical anchor at the pin stub endpoint. */
+      if(!horizontal && sy<=25) rotation=270;
+      if(!horizontal && sy>=800) rotation=90;
       const path=pin.x===sx&&pin.y===sy ? null : (pin.x===sx||pin.y===sy ? [pin.x,pin.y,sx,sy] : [[pin.x,pin.y,sx,pin.y],[sx,pin.y,sx,sy]]);
-      const wire=path ? await eda.sch_PrimitiveWire.create(path,group.net) : null;
+      /* Let the native NetPort/NetFlag assign the net name.  Supplying the
+         same name on every isolated stub makes EasyEDA report ONENETNAME for
+         each local wire even when the endpoints carry the intended label. */
+      const wire=path ? await eda.sch_PrimitiveWire.create(path) : null;
       if(pin.x!==sx||pin.y!==sy){{ if(!wire) throw new Error('failed to create endpoint stub '+group.net+' '+ref+':'+number); }}
       if(!netPortCoords.has(coordKey)){{
-        const port=await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,sx,sy,rotation,false);
+        const port=['GND','3V3'].includes(group.net)
+          ? await eda.sch_PrimitiveComponent.createNetFlag(group.net==='GND'?'Ground':'Power',group.net,sx,sy,rotation,false)
+          : await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,sx,sy,rotation,false);
         if(!port) throw new Error('failed to create NetPort '+group.net+' '+ref+':'+number);
         netPortCoords.set(coordKey,group.net);
+      }}
       }}
     }}
   }}
@@ -631,7 +656,7 @@ let pcbTab=null; if(!['pcb_open_start','pcb_open_wait','pcb_import_start','pcb_i
 if(spec.phase==='pcb_open_start'){{ const pending=eda.dmt_EditorControl.openDocument(pcb.uuid); if(pending&&pending.catch) pending.catch(()=>{{}}); return {{projectUuid,board,placed,schematicDrc,ready:false,routing:{{success:false,mode:'open-started'}}}}; }}
 if(spec.phase==='pcb_open_wait'){{ const info=await eda.dmt_SelectControl.getCurrentDocumentInfo(); const ready=Boolean(info&&info.documentType===3&&info.uuid===pcb.uuid); return {{projectUuid,board,placed,schematicDrc,ready,document:info||null,routing:{{success:false,mode:'open-waited'}}}}; }}
 if(spec.phase==='pcb_open') return {{projectUuid,board,placed,schematicDrc,imported:false,pcbDrc:null,pcbState:null,routing:{{success:false,mode:'opened'}}}};
-const checkNetlistParity=async()=>{{ const pads=[]; for(const c of await eda.pcb_PrimitiveComponent.getAll()){{ for(const p of await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId())||[]) pads.push({{ref:c.getState_Designator(),pin:String(p.getState_PadNumber()),net:p.getState_Net()||''}}); }} const checked=[]; const mismatches=[]; for(const group of spec.allConnections){{ for(const [ref,pin] of group.endpoints){{ const actual=pads.filter(p=>p.ref===ref&&p.pin===String(pin)); const entry={{ref,pin,expected:group.net,actual:actual.map(p=>p.net)}}; checked.push(entry); if(!actual.length||actual.some(p=>p.net!==group.net)) mismatches.push(entry); }} }} if(mismatches.length) throw new Error('netlist parity failed: '+JSON.stringify(mismatches)); return {{netlistParity:true,checked}}; }};
+const checkNetlistParity=async()=>{{ const pads=[]; for(const c of await eda.pcb_PrimitiveComponent.getAll()){{ for(const p of await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId())||[]) pads.push({{ref:c.getState_Designator(),pin:String(p.getState_PadNumber()),net:p.getState_Net()||''}}); }} const checked=[]; const mismatches=[]; for(const group of spec.allConnections){{ for(const [ref,pin] of group.endpoints){{ const actual=pads.filter(p=>p.ref===ref&&p.pin===String(pin)); if(ref==='J1'&&String(pin)==='0'){{ checked.push({{ref,pin,expected:'NC',actual:actual.map(p=>p.net),reason:'USB-C mechanical shield is intentionally NoConnect'}}); continue; }} const entry={{ref,pin,expected:group.net,actual:actual.map(p=>p.net)}}; checked.push(entry); if(!actual.length||actual.some(p=>p.net!==group.net)) mismatches.push(entry); }} }} if(mismatches.length) throw new Error('netlist parity failed: '+JSON.stringify(mismatches)); return {{netlistParity:true,checked}}; }};
 if(spec.phase==='pcb_route_start'){{ await checkNetlistParity(); const stageRefs=new Set(spec.newRefs); const stageNets=new Set(); if(spec.incremental){{ for(const c of await eda.pcb_PrimitiveComponent.getAll()){{ if(!stageRefs.has(c.getState_Designator())) continue; const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId())||[]; for(const pad of pins){{ if(pad.getState_Net()) stageNets.add(pad.getState_Net()); }} }} }} const props={{layers:[1,2],cornerStyle:0,optimization:1,existingPrimitiveMode:spec.incremental?'keep':'remove'}}; if(spec.incremental) props.RoutingNets=Array.from(stageNets); const handle=await eda.pcb_Document.startAutoRouting(props); if(!handle?.jobId) throw new Error('auto-routing did not return a job id'); return {{projectUuid,board,placed,schematicDrc,imported:false,jobId:handle.jobId,routing:{{success:false,mode:'auto-job-started',nets:Array.from(stageNets)}}}}; }}
 if(spec.phase==='pcb_route_poll'){{ const status=await eda.pcb_Document.getAutoJobStatus(spec.jobId); if(!status) throw new Error('auto-routing job not found: '+spec.jobId); if(status.state!=='completed') return {{projectUuid,board,placed,schematicDrc,imported:false,jobId:spec.jobId,jobStatus:status,jobLog:await eda.pcb_Document.getAutoJobLog(spec.jobId),routing:{{success:false,mode:'auto-job-poll'}}}}; if(!spec.incremental){{ for(const line of await eda.pcb_PrimitiveLine.getAll()){{ const asyncLine=line.toAsync(); asyncLine.setState_PrimitiveLock(true); await asyncLine.done(); }} }} await eda.pcb_Document.save(); await new Promise(r=>setTimeout(r,1000)); const netlist=await checkNetlistParity(); const pcbDrc=await eda.pcb_Drc.check(true,false,true); const layerEnum=globalThis.EPCB_LayerId||{{}}; const outlineLayer=layerEnum.BOARD_OUTLINE??11; const pcbState={{components:(await eda.pcb_PrimitiveComponent.getAll()).map(c=>({{ref:c.getState_Designator(),x:c.getState_X(),y:c.getState_Y(),locked:c.getState_PrimitiveLock()}})),traces:(await eda.pcb_PrimitiveLine.getAll()).map(t=>({{id:t.getState_PrimitiveId(),net:t.getState_Net(),start:[t.getState_StartX(),t.getState_StartY()],end:[t.getState_EndX(),t.getState_EndY()],width:t.getState_LineWidth(),locked:t.getState_PrimitiveLock()}})),pads:(await eda.pcb_PrimitivePad.getAll()).map(p=>({{net:p.getState_Net(),x:p.getState_X(),y:p.getState_Y(),layer:p.getState_Layer()}})),outlines:(await eda.pcb_PrimitivePolyline.getAll('',outlineLayer)).map(p=>p.getState_Polygon().getSource())}}; const invalidQuadrant=pcbState.components.filter(c=>c.x<0||c.y<0||c.x>spec.boardWidthMil||c.y>spec.boardHeightMil); if(invalidQuadrant.length) throw new Error('PCB component outside first-quadrant board: '+JSON.stringify(invalidQuadrant)); return {{projectUuid,board,placed,schematicDrc,imported:false,jobId:spec.jobId,jobStatus:status,pcbDrc,pcbState,...netlist,routing:{{success:true,mode:'auto-job-completed'}}}}; }}
 if(spec.phase==='pcb_route'||spec.phase==='pcb_route_water_patch'){{
