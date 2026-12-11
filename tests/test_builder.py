@@ -55,6 +55,10 @@ class BuilderTests(unittest.TestCase):
             {'net': '3V3', 'endpoints': [['J2', '1'], ['R4', '1'], ['C5', '1']]},
             payload['connections'],
         )
+        self.assertIn('createNetPort', script)
+        self.assertNotIn('createNetLabel', script)
+        self.assertIn('isMechanicalUsbShield', script)
+        self.assertIn('connectedKeys', script)
 
     def test_water_eco_connects_existing_mcu_pin(self):
         cases = Path(__file__).parent / 'cases'
@@ -65,7 +69,7 @@ class BuilderTests(unittest.TestCase):
         water = next(group for group in payload['connections'] if group['net'] == 'WATER_SENSE')
         self.assertIn(['U1', '12'], water['endpoints'])
         self.assertNotIn('U1', payload['newRefs'])
-        self.assertIn('setState_NoConnected(false)', script)
+        self.assertIn('noConnected:!shouldConnect', script)
 
     def test_title_block_and_stub_envelopes_are_rejected(self):
         def part(ref, x, y):

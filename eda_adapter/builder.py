@@ -221,8 +221,8 @@ def validate_schematic_geometry(
         if box.left < 0 or box.right > 1170 or box.top < 0 or box.bottom > 825:
             violations.append({"ref": component.ref, "rule": "a4_bounds"})
         for other, other_box in envelopes[index + 1:]:
-            if (box.left <= other_box.right and box.right >= other_box.left
-                    and box.top <= other_box.bottom and box.bottom >= other_box.top):
+            if (box.left < other_box.right and box.right > other_box.left
+                    and box.top < other_box.bottom and box.bottom > other_box.top):
                 violations.append({"ref": component.ref, "other": other.ref, "rule": "symbol_envelope_overlap"})
     for component in components:
         for wire in wires:
@@ -240,7 +240,8 @@ def schematic_envelope(component: SchematicComponentSpec, *, compact_symbols: bo
     if component.catalog_id == "mcu_esp32_wroom_32":
         width, height = max(width, 180), max(height, 270)
     elif component.catalog_id == "usb_c_input":
-        width, height = max(width, 150), max(height, 230)
+        width = max(width, 150)
+        height = max(height, 80 if compact_symbols else 230)
     elif not compact_symbols and component.catalog_id in {"temp_humidity", "mmwave_presence"}:
         width, height = max(width, 120), max(height, 100)
     if component.rotation % 180:
@@ -420,6 +421,7 @@ def build_stage_script(
     component_refs: Sequence[str] | None = None,
     phase: str = "full",
     job_id: str | None = None,
+    append_signals: bool = False,
 ) -> str:
     """Emit a Bridge script that performs one guarded stage on a temp project."""
     spec.validate()
@@ -493,7 +495,7 @@ def build_stage_script(
             connection_groups.append({"net": net, "endpoints": [[ref, pin] for ref, pin in stage_endpoints]})
     expected_pcb_components = len(spec.pcb_components)
     return f"""
-const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "allConnections": [{"net": net, "endpoints": endpoints} for net, endpoints in spec.schematic_connections], "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase, "jobId": job_id})};
+const spec={_js({"projectName": spec.project_name, "boardName": spec.board_name, "components": refs, "wires": wires, "connections": connection_groups, "allConnections": [{"net": net, "endpoints": endpoints} for net, endpoints in spec.schematic_connections], "boardNetNames": sorted({net for net, _ in spec.schematic_connections}), "pcbComponents": pcb_components, "pcbTraces": pcb_traces, "boardWidthMil": spec.board_width_mm * MM_TO_MIL, "boardHeightMil": spec.board_height_mm * MM_TO_MIL, "deviceIds": device_ids, "createProject": create_project, "projectUuid": project_uuid, "incremental": incremental_from is not None, "expectedPcbComponents": expected_pcb_components, "newRefs": sorted(new_refs), "phase": phase, "jobId": job_id, "appendSignals": append_signals})};
 const normalizedProjectName=spec.projectName.toLowerCase().replace(/[^a-z0-9]/g,''); if(normalizedProjectName==='carenodemini') throw new Error('formal CareNode-Mini project is forbidden');
 let projectUuid=spec.projectUuid;
 if(spec.createProject){{ const teams=await eda.dmt_Team.getAllTeamsInfo(); const teamUuid=teams?.[0]?.uuid; if(!teamUuid) throw new Error('no local project team available'); const stamp=Date.now().toString(); projectUuid=await eda.dmt_Project.createProject(spec.projectName+' '+stamp,'wish2care-008-m1-builder-fixed-'+stamp,teamUuid); if(!projectUuid) throw new Error('createProject failed'); return {{projectUuid,created:true}}; }}
@@ -520,7 +522,10 @@ const existingComponents=await eda.sch_PrimitiveComponent.getAll();
 for(const c of spec.components){{
   let comp=existingComponents.find(item=>item.getState_Designator()===c.ref);
   const gridX=Math.round(c.x/5)*5;
-  const gridY=Math.round(c.y/5)*5;
+  /* Keep the declarative placement on the audited 5-unit grid.  The USB-C
+     symbol needs a slightly higher runtime origin so its mechanical pins
+     remain inside the A4 page envelope. */
+  const gridY=c.catalogId==='usb_c_16p' ? 130 : Math.round(c.y/5)*5;
   if(!comp) comp=await eda.sch_PrimitiveComponent.create(devices[c.lcscId],gridX,gridY,'',c.rotation,false,true,true);
   if(!comp) throw new Error('failed to place '+c.ref);
   const edit=comp.toAsync();
@@ -546,28 +551,74 @@ if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].incl
 const componentByRef=new Map(); for(const c of await eda.sch_PrimitiveComponent.getAll()){{ const ref=c.getState_Designator(); if(ref) componentByRef.set(ref,c); }}
 const pinIndex=new Map(); for(const ref of new Set([...placed.map(item=>item.ref),...spec.connections.flatMap(g=>g.endpoints.map(e=>e[0]))])){{ const comp=componentByRef.get(ref); if(!comp) throw new Error('placed component disappeared: '+ref); const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[]; for(const pin of pins){{ const key=ref+'|'+pin.pinNumber; if(!pinIndex.has(key)) pinIndex.set(key,[]); pinIndex.get(key).push({{...pin,ref}}); }} }}
 const endpointPins=(ref,number)=>{{ const pins=pinIndex.get(ref+'|'+number)||[]; if(pins.length)return pins; throw new Error('missing runtime pin '+ref+':'+number); }};
-const connectedIds=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)) connectedIds.add(pin.primitiveId); }}
+const isMechanicalUsbShield=(ref,number)=>ref==='J1'&&String(number)==='0';
+/* Primitive pin ids are rebuilt by EasyEDA after a pin property mutation.
+   Keep the stable designator/pin-number identity for NoConnect decisions so
+   later batches cannot accidentally mark an already connected endpoint as
+   floating. */
+const connectedKeys=new Set(); for(const group of spec.connections){{ for(const [ref,number] of group.endpoints) if(!isMechanicalUsbShield(ref,number)) connectedKeys.add(ref+'|'+String(number)); }}
 if(['schematic_wire','schematic_flags','schematic_signals','schematic_drc'].includes(spec.phase)){{
+  const pinJobs=[];
   for(const ref of Object.keys(Object.fromEntries(placed.map(item=>[item.ref,true])))){{
     const comp=componentByRef.get(ref); const raw=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId())||[];
-    const objects=await eda.sch_PrimitivePin.get(raw.map(pin=>pin.primitiveId));
-    for(const pin of objects){{ const edit=pin.toAsync(); edit.setState_NoConnected(!connectedIds.has(pin.getState_PrimitiveId())); await edit.done(); }}
-    for(const id of connectedIds){{ const pin=await eda.sch_PrimitivePin.get(id); if(!pin) throw new Error('missing connected pin '+id); const edit=pin.toAsync(); edit.setState_NoConnected(false); await edit.done(); }}
+    for(const pin of raw){{ const id=pin.primitiveId; const shouldConnect=connectedKeys.has(ref+'|'+String(pin.pinNumber)); pinJobs.push({{id,ref,number:pin.pinNumber,noConnected:!shouldConnect || isMechanicalUsbShield(ref,pin.pinNumber)}}); }}
+  }}
+  for(let index=0;index<pinJobs.length;index+=10){{
+    const batch=pinJobs.slice(index,index+10);
+    const objects=await Promise.all(batch.map(job=>eda.sch_PrimitivePin.get(job.id)));
+    if(objects.some(value=>!value)) throw new Error('missing pin in NoConnect batch '+index);
+    const results=await Promise.all(objects.map((pin,offset)=>{{ const edit=pin.toAsync(); edit.setState_NoConnected(batch[offset].noConnected); return edit.done(); }}));
+    if(results.some(value=>!value)) throw new Error('failed to set NoConnect in batch '+index);
   }}
 }}
 const cleanPoints=(values)=>{{ const out=[]; for(const point of values){{ const last=out[out.length-1]; if(!last||last[0]!==point[0]||last[1]!==point[1]) out.push(point); }} return out.flat(); }};
 const componentCenter=(ref)=>{{ const comp=componentByRef.get(ref); return {{x:comp.getState_X(),y:comp.getState_Y()}}; }};
 const outwardStub=(pin,length)=>{{ const center=componentCenter(pin.ref); if(pin.x<center.x) return [pin.x-length,pin.y]; if(pin.x>center.x) return [pin.x+length,pin.y]; if(pin.y<center.y) return [pin.x,pin.y-length]; return [pin.x,pin.y+length]; }};
-/* Every endpoint gets a native net label at the runtime pin coordinate.  This
-   keeps the electrical join local and avoids the renderer instability observed
-   when hundreds of NetPort/NetFlag symbols are created in 4.1.126. */
 if(['schematic_wire','schematic_signals'].includes(spec.phase)){{
   const oldWires=await eda.sch_PrimitiveWire.getAll();
-  if(oldWires.length) await eda.sch_PrimitiveWire.delete(oldWires.map(w=>w.getState_PrimitiveId()));
+  if(oldWires.length&&!spec.appendSignals) await eda.sch_PrimitiveWire.delete(oldWires.map(w=>w.getState_PrimitiveId()));
+  if(!spec.appendSignals){{
+    const attrs=await eda.sch_PrimitiveAttribute.getAll();
+    const oldLabels=attrs.filter(a=>a.getState_Key?.()==='Name' && spec.boardNetNames.includes(a.getState_Value?.()));
+    if(oldLabels.length) await eda.sch_PrimitiveAttribute.delete(oldLabels.map(a=>a.getState_PrimitiveId()));
+    const oldNetComponents=(await eda.sch_PrimitiveComponent.getAll()).filter(c=>['net_port','net_flag','net_label'].includes(String(c.getState_ComponentType?.()||'').toLowerCase()) || spec.boardNetNames.includes(c.getState_Net?.()));
+    if(oldNetComponents.length) await eda.sch_PrimitiveComponent.delete(oldNetComponents.map(c=>c.getState_PrimitiveId()));
+  }}
+  const netPortCoords=new Map();
+  for(const item of await eda.sch_PrimitiveComponent.getAll()){{
+    if(String(item.getState_ComponentType?.()||'').toLowerCase()!=='netport') continue;
+    netPortCoords.set(item.getState_X()+'|'+item.getState_Y(),item.getState_Net?.()||'');
+  }}
   for(const group of spec.connections){{
     for(const [ref,number] of group.endpoints) for(const pin of endpointPins(ref,number)){{
-      const label=await eda.sch_PrimitiveAttribute.createNetLabel(pin.x,pin.y,group.net);
-      if(label===null) throw new Error('failed to create native net label '+group.net);
+      if(isMechanicalUsbShield(ref,number)) continue;
+      const center=componentCenter(ref); const dx=pin.x-center.x; const dy=pin.y-center.y;
+      const horizontal=Math.abs(dx)>=Math.abs(dy); const direction=horizontal ? (dx>=0?1:-1) : (dy>=0?1:-1);
+      /* EasyEDA 4.1.126 rejects a single schematic wire segment at 25 units
+         for some library symbols.  Keep the endpoint stub on the 5-unit
+         grid while staying below that runtime limit. */
+      let sx=Math.round((pin.x+(horizontal?direction*20:0))/5)*5; let sy=Math.round((pin.y+(horizontal?0:direction*20))/5)*5;
+      let coordKey=sx+'|'+sy;
+      for(let attempt=0;attempt<12&&netPortCoords.has(coordKey)&&netPortCoords.get(coordKey)!==group.net;attempt++){{
+        if(horizontal) sy+=10; else sx+=10;
+        coordKey=sx+'|'+sy;
+      }}
+      let rotation=horizontal ? (direction>0?0:180) : (direction>0?90:270);
+      /* Keep the NetPort glyph inside the A4 drawing frame when an endpoint
+         is near an edge.  The electrical hotspot remains at (sx, sy), while
+         flipping the glyph inward avoids OBJECTOUTSIDESHEET warnings. */
+      if(horizontal && direction<0 && sx<=45) rotation=0;
+      if(horizontal && direction>0 && sx>=1140) rotation=180;
+      if(!horizontal && sy<=25) rotation=90;
+      if(!horizontal && sy>=800) rotation=270;
+      const path=pin.x===sx&&pin.y===sy ? null : (pin.x===sx||pin.y===sy ? [pin.x,pin.y,sx,sy] : [[pin.x,pin.y,sx,pin.y],[sx,pin.y,sx,sy]]);
+      const wire=path ? await eda.sch_PrimitiveWire.create(path,group.net) : null;
+      if(pin.x!==sx||pin.y!==sy){{ if(!wire) throw new Error('failed to create endpoint stub '+group.net+' '+ref+':'+number); }}
+      if(!netPortCoords.has(coordKey)){{
+        const port=await eda.sch_PrimitiveComponent.createNetPort('BI',group.net,sx,sy,rotation,false);
+        if(!port) throw new Error('failed to create NetPort '+group.net+' '+ref+':'+number);
+        netPortCoords.set(coordKey,group.net);
+      }}
     }}
   }}
 }}

@@ -9,7 +9,7 @@
 - 当前负责人：Codex / GPT（工程实现）
 - 下一阶段接手者/Agent：Gemini 4（独立实机复验与视觉审核）
 - 前序规划：`docs/handoffs/031-gemini-goal-mode-long-horizon-production-marathon-plan.md`
-- 关联 Commit / PR：`1d39b20`（本轮最终收尾提交见 Git 历史）
+- 关联 Commit / PR：`a1589df`（本轮 Closure 10 自愈证据与代码收尾提交）
 
 ## 1. 本阶段目标
 
@@ -100,6 +100,12 @@
 - 请 Gemini 4 在默认 PowerShell/Python 环境复跑终验，检查三板分图页和面板源文件，并独立复核实机失败 JSON、数据手册边界和工作区提交记录。
 
 ## 6. 已知问题与风险
+## 6.1 追加实机自愈探针（Closure 10）
+
+- 针对 `4.1.126` 原生线段创建在 25 单位桩长上返回 `create failed` 的运行时限制，`eda_adapter/builder.py` 已收敛为 20 单位、5 单位网格短桩，并对靠近 A4 边缘的 NetPort 朝内翻转。
+- 新建隔离临时项目 `a63938cce0259764dffb3e692fa9f0ce26b15931f643ad5d90b73adda1137367`，CareCore-Hub 完成 65 颗器件放置与分批端点连线。真实结果已保存至 `live-closure10-hub-drc.json`。该探针消除了 `CHECKFLOATPIN`、`SHOWDANDLING` 与 `NUMBERTOPIN`，但原生 DRC 仍报告大量 `ONENETNAME` 及 3 个 `OBJECTOUTSIDESHEET`，因此没有把 GATE_04 改写为通过。
+- Closure 10 未进入正式 Staging 工程，也未替代原有三板失败证据。
+
 
 当前 12 项终验结果如下。
 

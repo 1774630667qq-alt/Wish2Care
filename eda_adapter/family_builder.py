@@ -75,7 +75,9 @@ def _schematic_positions(board: Any) -> dict[str, tuple[float, float]]:
     # center, so the previous 75/46 origin put pins outside the sheet and
     # caused real EasyEDA OBJECTOUTSIDESHEET warnings.
     xs = [85 + 145 * i for i in range(8)]
-    ys = [46 + 82 * i for i in range(10)]
+    # Keep real connector and diode pin envelopes inside the A4 sheet.  The
+    # ESP32-WROOM-32U uses a runtime-safe placement override in builder.py.
+    ys = [45 + 80 * i for i in range(10)]
     mcu = next((c for c in board.components if c.catalog_id == "mcu_esp32_wroom_32u"), None)
     reserved = {(xs[4], ys[5])}
     if mcu:
