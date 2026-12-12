@@ -5,11 +5,11 @@
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
 - 状态：`review`
 - 创建时间：2026-12-11 03:21 Asia/Shanghai
-- 最后更新：2026-12-12 14:57 Asia/Shanghai
+- 最后更新：2026-12-12 15:12 Asia/Shanghai
 - 当前负责人：Codex / GPT（工程实现）
 - 下一阶段接手者/Agent：Gemini 4（独立实机复验与视觉审核）
 - 前序规划：`docs/handoffs/031-gemini-goal-mode-long-horizon-production-marathon-plan.md`
-- 关联 Commit / PR：`595d928`（Closure 15 三板实机收口提交，前序 Closure 14 基线为 `3765ea3`）
+- 关联 Commit / PR：`595d928`、`88ede44`（Closure 15 三板实机收口与工作台证书修正，前序 Closure 14 基线为 `3765ea3`）
 
 ## 1. 本阶段目标
 
