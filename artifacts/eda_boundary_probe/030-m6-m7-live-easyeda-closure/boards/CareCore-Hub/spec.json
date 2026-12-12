@@ -9,781 +9,781 @@
     {
       "ref": "J1",
       "catalogId": "usb_c_16p",
-      "x": 75,
-      "y": 46,
+      "x": 85,
+      "y": 45,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 45.5,
-        "right": 75.5,
-        "bottom": 46.5
+        "left": 84.5,
+        "top": 44.5,
+        "right": 85.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "R1",
       "catalogId": "cc_pulldown_5k1",
-      "x": 220,
-      "y": 46,
+      "x": 230,
+      "y": 45,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 45.5,
-        "right": 220.5,
-        "bottom": 46.5
+        "left": 229.5,
+        "top": 44.5,
+        "right": 230.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "R2",
       "catalogId": "cc_pulldown_5k1",
-      "x": 365,
-      "y": 46,
+      "x": 375,
+      "y": 45,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 45.5,
-        "right": 365.5,
-        "bottom": 46.5
+        "left": 374.5,
+        "top": 44.5,
+        "right": 375.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "F1",
       "catalogId": "pptc_500ma_0805",
-      "x": 510,
-      "y": 46,
+      "x": 520,
+      "y": 45,
       "bodyBBox": {
-        "left": 509.5,
-        "top": 45.5,
-        "right": 510.5,
-        "bottom": 46.5
+        "left": 519.5,
+        "top": 44.5,
+        "right": 520.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "D1",
       "catalogId": "tvs_5v_smaj",
-      "x": 655,
-      "y": 46,
+      "x": 665,
+      "y": 45,
       "bodyBBox": {
-        "left": 654.5,
-        "top": 45.5,
-        "right": 655.5,
-        "bottom": 46.5
+        "left": 664.5,
+        "top": 44.5,
+        "right": 665.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "D2",
       "catalogId": "diode_ss14",
-      "x": 800,
-      "y": 46,
+      "x": 810,
+      "y": 45,
       "bodyBBox": {
-        "left": 799.5,
-        "top": 45.5,
-        "right": 800.5,
-        "bottom": 46.5
+        "left": 809.5,
+        "top": 44.5,
+        "right": 810.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "Q1",
       "catalogId": "pmos_ao3401a",
-      "x": 945,
-      "y": 46,
+      "x": 955,
+      "y": 45,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 45.5,
-        "right": 945.5,
-        "bottom": 46.5
+        "left": 954.5,
+        "top": 44.5,
+        "right": 955.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "R3",
       "catalogId": "res_1k_basic",
-      "x": 1090,
-      "y": 46,
+      "x": 1100,
+      "y": 45,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 45.5,
-        "right": 1090.5,
-        "bottom": 46.5
+        "left": 1099.5,
+        "top": 44.5,
+        "right": 1100.5,
+        "bottom": 45.5
       }
     },
     {
       "ref": "R4",
       "catalogId": "res_100k_basic",
-      "x": 75,
-      "y": 128,
+      "x": 85,
+      "y": 125,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 127.5,
-        "right": 75.5,
-        "bottom": 128.5
+        "left": 84.5,
+        "top": 124.5,
+        "right": 85.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "R5",
       "catalogId": "res_15k_basic",
-      "x": 220,
-      "y": 128,
+      "x": 230,
+      "y": 125,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 127.5,
-        "right": 220.5,
-        "bottom": 128.5
+        "left": 229.5,
+        "top": 124.5,
+        "right": 230.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "R6",
       "catalogId": "res_10k_basic",
-      "x": 365,
-      "y": 128,
+      "x": 375,
+      "y": 125,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 127.5,
-        "right": 365.5,
-        "bottom": 128.5
+        "left": 374.5,
+        "top": 124.5,
+        "right": 375.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "U1",
       "catalogId": "charger_tp4056",
-      "x": 510,
-      "y": 128,
+      "x": 520,
+      "y": 125,
       "bodyBBox": {
-        "left": 509.5,
-        "top": 127.5,
-        "right": 510.5,
-        "bottom": 128.5
+        "left": 519.5,
+        "top": 124.5,
+        "right": 520.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "R7",
       "catalogId": "res_2k2_basic",
-      "x": 655,
-      "y": 128,
+      "x": 665,
+      "y": 125,
       "bodyBBox": {
-        "left": 654.5,
-        "top": 127.5,
-        "right": 655.5,
-        "bottom": 128.5
+        "left": 664.5,
+        "top": 124.5,
+        "right": 665.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "J2",
       "catalogId": "conn_xh_2p",
-      "x": 800,
-      "y": 128,
+      "x": 810,
+      "y": 125,
       "bodyBBox": {
-        "left": 799.5,
-        "top": 127.5,
-        "right": 800.5,
-        "bottom": 128.5
+        "left": 809.5,
+        "top": 124.5,
+        "right": 810.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "U2",
       "catalogId": "ldo_me6211_3v3",
-      "x": 945,
-      "y": 128,
+      "x": 955,
+      "y": 125,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 127.5,
-        "right": 945.5,
-        "bottom": 128.5
+        "left": 954.5,
+        "top": 124.5,
+        "right": 955.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "C1",
       "catalogId": "cap_22uf_basic",
-      "x": 1090,
-      "y": 128,
+      "x": 1100,
+      "y": 125,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 127.5,
-        "right": 1090.5,
-        "bottom": 128.5
+        "left": 1099.5,
+        "top": 124.5,
+        "right": 1100.5,
+        "bottom": 125.5
       }
     },
     {
       "ref": "C2",
       "catalogId": "cap_22uf_basic",
-      "x": 75,
-      "y": 210,
+      "x": 85,
+      "y": 205,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 209.5,
-        "right": 75.5,
-        "bottom": 210.5
+        "left": 84.5,
+        "top": 204.5,
+        "right": 85.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "C3",
       "catalogId": "cap_22uf_basic",
-      "x": 220,
-      "y": 210,
+      "x": 230,
+      "y": 205,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 209.5,
-        "right": 220.5,
-        "bottom": 210.5
+        "left": 229.5,
+        "top": 204.5,
+        "right": 230.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "R8",
       "catalogId": "res_10k_basic",
-      "x": 365,
-      "y": 210,
+      "x": 375,
+      "y": 205,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 209.5,
-        "right": 365.5,
-        "bottom": 210.5
+        "left": 374.5,
+        "top": 204.5,
+        "right": 375.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "C4",
       "catalogId": "cap_100nf_basic",
-      "x": 510,
-      "y": 210,
+      "x": 520,
+      "y": 205,
       "bodyBBox": {
-        "left": 509.5,
-        "top": 209.5,
-        "right": 510.5,
-        "bottom": 210.5
+        "left": 519.5,
+        "top": 204.5,
+        "right": 520.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "R9",
       "catalogId": "res_10k_basic",
-      "x": 655,
-      "y": 210,
+      "x": 665,
+      "y": 205,
       "bodyBBox": {
-        "left": 654.5,
-        "top": 209.5,
-        "right": 655.5,
-        "bottom": 210.5
+        "left": 664.5,
+        "top": 204.5,
+        "right": 665.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "C5",
       "catalogId": "cap_100nf_basic",
-      "x": 800,
-      "y": 210,
+      "x": 810,
+      "y": 205,
       "bodyBBox": {
-        "left": 799.5,
-        "top": 209.5,
-        "right": 800.5,
-        "bottom": 210.5
+        "left": 809.5,
+        "top": 204.5,
+        "right": 810.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "SW1",
       "catalogId": "sw_tactile_smd",
-      "x": 945,
-      "y": 210,
+      "x": 955,
+      "y": 205,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 209.5,
-        "right": 945.5,
-        "bottom": 210.5
+        "left": 954.5,
+        "top": 204.5,
+        "right": 955.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "U3",
       "catalogId": "mcu_esp32_wroom_32u",
-      "x": 655,
-      "y": 456,
+      "x": 665,
+      "y": 445,
       "bodyBBox": {
-        "left": 565.0,
-        "top": 321.0,
-        "right": 745.0,
-        "bottom": 591.0
+        "left": 575.0,
+        "top": 310.0,
+        "right": 755.0,
+        "bottom": 580.0
       }
     },
     {
       "ref": "J3",
       "catalogId": "conn_xh_4p",
-      "x": 1090,
-      "y": 210,
+      "x": 1100,
+      "y": 205,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 209.5,
-        "right": 1090.5,
-        "bottom": 210.5
+        "left": 1099.5,
+        "top": 204.5,
+        "right": 1100.5,
+        "bottom": 205.5
       }
     },
     {
       "ref": "R10",
       "catalogId": "res_100k_basic",
-      "x": 75,
-      "y": 292,
+      "x": 85,
+      "y": 285,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 291.5,
-        "right": 75.5,
-        "bottom": 292.5
+        "left": 84.5,
+        "top": 284.5,
+        "right": 85.5,
+        "bottom": 285.5
       }
     },
     {
       "ref": "R11",
       "catalogId": "res_10k_basic",
-      "x": 220,
-      "y": 292,
+      "x": 230,
+      "y": 285,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 291.5,
-        "right": 220.5,
-        "bottom": 292.5
+        "left": 229.5,
+        "top": 284.5,
+        "right": 230.5,
+        "bottom": 285.5
       }
     },
     {
       "ref": "R12",
       "catalogId": "res_10k_basic",
-      "x": 365,
-      "y": 292,
+      "x": 375,
+      "y": 285,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 291.5,
-        "right": 365.5,
-        "bottom": 292.5
+        "left": 374.5,
+        "top": 284.5,
+        "right": 375.5,
+        "bottom": 285.5
       }
     },
     {
       "ref": "U4",
       "catalogId": "rs485_sp3485",
-      "x": 945,
-      "y": 292,
+      "x": 955,
+      "y": 285,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 291.5,
-        "right": 945.5,
-        "bottom": 292.5
+        "left": 954.5,
+        "top": 284.5,
+        "right": 955.5,
+        "bottom": 285.5
       }
     },
     {
       "ref": "C6",
       "catalogId": "cap_100nf_basic",
-      "x": 1090,
-      "y": 292,
+      "x": 1100,
+      "y": 285,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 291.5,
-        "right": 1090.5,
-        "bottom": 292.5
+        "left": 1099.5,
+        "top": 284.5,
+        "right": 1100.5,
+        "bottom": 285.5
       }
     },
     {
       "ref": "J4",
       "catalogId": "conn_xh_3p",
-      "x": 75,
-      "y": 374,
+      "x": 85,
+      "y": 365,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 373.5,
-        "right": 75.5,
-        "bottom": 374.5
+        "left": 84.5,
+        "top": 364.5,
+        "right": 85.5,
+        "bottom": 365.5
       }
     },
     {
       "ref": "R13",
       "catalogId": "res_120_basic",
-      "x": 220,
-      "y": 374,
+      "x": 230,
+      "y": 365,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 373.5,
-        "right": 220.5,
-        "bottom": 374.5
+        "left": 229.5,
+        "top": 364.5,
+        "right": 230.5,
+        "bottom": 365.5
       }
     },
     {
       "ref": "J5",
       "catalogId": "jack_ct_3p5mm",
-      "x": 365,
-      "y": 374,
+      "x": 375,
+      "y": 365,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 373.5,
-        "right": 365.5,
-        "bottom": 374.5
+        "left": 374.5,
+        "top": 364.5,
+        "right": 375.5,
+        "bottom": 365.5
       }
     },
     {
       "ref": "R14",
       "catalogId": "res_15k_basic",
-      "x": 945,
-      "y": 374,
+      "x": 955,
+      "y": 365,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 373.5,
-        "right": 945.5,
-        "bottom": 374.5
+        "left": 954.5,
+        "top": 364.5,
+        "right": 955.5,
+        "bottom": 365.5
       }
     },
     {
       "ref": "R15",
       "catalogId": "res_10k_basic",
-      "x": 1090,
-      "y": 374,
+      "x": 1100,
+      "y": 365,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 373.5,
-        "right": 1090.5,
-        "bottom": 374.5
+        "left": 1099.5,
+        "top": 364.5,
+        "right": 1100.5,
+        "bottom": 365.5
       }
     },
     {
       "ref": "C7",
       "catalogId": "cap_100nf_basic",
-      "x": 75,
-      "y": 456,
+      "x": 85,
+      "y": 445,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 455.5,
-        "right": 75.5,
-        "bottom": 456.5
+        "left": 84.5,
+        "top": 444.5,
+        "right": 85.5,
+        "bottom": 445.5
       }
     },
     {
       "ref": "R16",
       "catalogId": "res_100_basic",
-      "x": 220,
-      "y": 456,
+      "x": 230,
+      "y": 445,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 455.5,
-        "right": 220.5,
-        "bottom": 456.5
+        "left": 229.5,
+        "top": 444.5,
+        "right": 230.5,
+        "bottom": 445.5
       }
     },
     {
       "ref": "U5",
       "catalogId": "opamp_mcp6002",
-      "x": 365,
-      "y": 456,
+      "x": 375,
+      "y": 445,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 455.5,
-        "right": 365.5,
-        "bottom": 456.5
+        "left": 374.5,
+        "top": 444.5,
+        "right": 375.5,
+        "bottom": 445.5
       }
     },
     {
       "ref": "C8",
       "catalogId": "cap_100nf_basic",
-      "x": 945,
-      "y": 456,
+      "x": 955,
+      "y": 445,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 455.5,
-        "right": 945.5,
-        "bottom": 456.5
+        "left": 954.5,
+        "top": 444.5,
+        "right": 955.5,
+        "bottom": 445.5
       }
     },
     {
       "ref": "R17",
       "catalogId": "res_22k_basic",
-      "x": 1090,
-      "y": 456,
+      "x": 1100,
+      "y": 445,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 455.5,
-        "right": 1090.5,
-        "bottom": 456.5
+        "left": 1099.5,
+        "top": 444.5,
+        "right": 1100.5,
+        "bottom": 445.5
       }
     },
     {
       "ref": "R18",
       "catalogId": "res_3k3_basic",
-      "x": 75,
-      "y": 538,
+      "x": 85,
+      "y": 525,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 537.5,
-        "right": 75.5,
-        "bottom": 538.5
+        "left": 84.5,
+        "top": 524.5,
+        "right": 85.5,
+        "bottom": 525.5
       }
     },
     {
       "ref": "R19",
       "catalogId": "res_4k7_basic",
-      "x": 220,
-      "y": 538,
+      "x": 230,
+      "y": 525,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 537.5,
-        "right": 220.5,
-        "bottom": 538.5
+        "left": 229.5,
+        "top": 524.5,
+        "right": 230.5,
+        "bottom": 525.5
       }
     },
     {
       "ref": "C9",
       "catalogId": "cap_100nf_basic",
-      "x": 365,
-      "y": 538,
+      "x": 375,
+      "y": 525,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 537.5,
-        "right": 365.5,
-        "bottom": 538.5
+        "left": 374.5,
+        "top": 524.5,
+        "right": 375.5,
+        "bottom": 525.5
       }
     },
     {
       "ref": "R20",
       "catalogId": "res_4k7_basic",
-      "x": 945,
-      "y": 538,
+      "x": 955,
+      "y": 525,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 537.5,
-        "right": 945.5,
-        "bottom": 538.5
+        "left": 954.5,
+        "top": 524.5,
+        "right": 955.5,
+        "bottom": 525.5
       }
     },
     {
       "ref": "C10",
       "catalogId": "cap_100nf_basic",
-      "x": 1090,
-      "y": 538,
+      "x": 1100,
+      "y": 525,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 537.5,
-        "right": 1090.5,
-        "bottom": 538.5
+        "left": 1099.5,
+        "top": 524.5,
+        "right": 1100.5,
+        "bottom": 525.5
       }
     },
     {
       "ref": "J6",
       "catalogId": "conn_xh_3p",
-      "x": 75,
-      "y": 620,
+      "x": 85,
+      "y": 605,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 619.5,
-        "right": 75.5,
-        "bottom": 620.5
+        "left": 84.5,
+        "top": 604.5,
+        "right": 85.5,
+        "bottom": 605.5
       }
     },
     {
       "ref": "R21",
       "catalogId": "res_10k_basic",
-      "x": 220,
-      "y": 620,
+      "x": 230,
+      "y": 605,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 619.5,
-        "right": 220.5,
-        "bottom": 620.5
+        "left": 229.5,
+        "top": 604.5,
+        "right": 230.5,
+        "bottom": 605.5
       }
     },
     {
       "ref": "R22",
       "catalogId": "res_22k_basic",
-      "x": 365,
-      "y": 620,
+      "x": 375,
+      "y": 605,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 619.5,
-        "right": 365.5,
-        "bottom": 620.5
+        "left": 374.5,
+        "top": 604.5,
+        "right": 375.5,
+        "bottom": 605.5
       }
     },
     {
       "ref": "R23",
       "catalogId": "res_10k_basic",
-      "x": 945,
-      "y": 620,
+      "x": 955,
+      "y": 605,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 619.5,
-        "right": 945.5,
-        "bottom": 620.5
+        "left": 954.5,
+        "top": 604.5,
+        "right": 955.5,
+        "bottom": 605.5
       }
     },
     {
       "ref": "R24",
       "catalogId": "res_22k_basic",
-      "x": 1090,
-      "y": 620,
+      "x": 1100,
+      "y": 605,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 619.5,
-        "right": 1090.5,
-        "bottom": 620.5
+        "left": 1099.5,
+        "top": 604.5,
+        "right": 1100.5,
+        "bottom": 605.5
       }
     },
     {
       "ref": "J7",
       "catalogId": "conn_xh_4p",
-      "x": 75,
-      "y": 702,
+      "x": 85,
+      "y": 685,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 701.5,
-        "right": 75.5,
-        "bottom": 702.5
+        "left": 84.5,
+        "top": 684.5,
+        "right": 85.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "R25",
       "catalogId": "res_4k7_basic",
-      "x": 220,
-      "y": 702,
+      "x": 230,
+      "y": 685,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 701.5,
-        "right": 220.5,
-        "bottom": 702.5
+        "left": 229.5,
+        "top": 684.5,
+        "right": 230.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "R26",
       "catalogId": "res_4k7_basic",
-      "x": 365,
-      "y": 702,
+      "x": 375,
+      "y": 685,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 701.5,
-        "right": 365.5,
-        "bottom": 702.5
+        "left": 374.5,
+        "top": 684.5,
+        "right": 375.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "BZ1",
       "catalogId": "buzzer_2k7_smd",
-      "x": 510,
-      "y": 702,
+      "x": 520,
+      "y": 685,
       "bodyBBox": {
-        "left": 509.5,
-        "top": 701.5,
-        "right": 510.5,
-        "bottom": 702.5
+        "left": 519.5,
+        "top": 684.5,
+        "right": 520.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "Q2",
       "catalogId": "nmos_ao3400a",
-      "x": 655,
-      "y": 702,
+      "x": 665,
+      "y": 685,
       "bodyBBox": {
-        "left": 654.5,
-        "top": 701.5,
-        "right": 655.5,
-        "bottom": 702.5
+        "left": 664.5,
+        "top": 684.5,
+        "right": 665.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "R27",
       "catalogId": "res_100k_basic",
-      "x": 800,
-      "y": 702,
+      "x": 810,
+      "y": 685,
       "bodyBBox": {
-        "left": 799.5,
-        "top": 701.5,
-        "right": 800.5,
-        "bottom": 702.5
+        "left": 809.5,
+        "top": 684.5,
+        "right": 810.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "D3",
       "catalogId": "diode_1n4148w",
-      "x": 945,
-      "y": 702,
+      "x": 955,
+      "y": 685,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 701.5,
-        "right": 945.5,
-        "bottom": 702.5
+        "left": 954.5,
+        "top": 684.5,
+        "right": 955.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "J8",
       "catalogId": "conn_xh_2p",
-      "x": 1090,
-      "y": 702,
+      "x": 1100,
+      "y": 685,
       "bodyBBox": {
-        "left": 1089.5,
-        "top": 701.5,
-        "right": 1090.5,
-        "bottom": 702.5
+        "left": 1099.5,
+        "top": 684.5,
+        "right": 1100.5,
+        "bottom": 685.5
       }
     },
     {
       "ref": "Q3",
       "catalogId": "nmos_ao3400a",
-      "x": 75,
-      "y": 784,
+      "x": 85,
+      "y": 765,
       "bodyBBox": {
-        "left": 74.5,
-        "top": 783.5,
-        "right": 75.5,
-        "bottom": 784.5
+        "left": 84.5,
+        "top": 764.5,
+        "right": 85.5,
+        "bottom": 765.5
       }
     },
     {
       "ref": "R28",
       "catalogId": "res_100k_basic",
-      "x": 220,
-      "y": 784,
+      "x": 230,
+      "y": 765,
       "bodyBBox": {
-        "left": 219.5,
-        "top": 783.5,
-        "right": 220.5,
-        "bottom": 784.5
+        "left": 229.5,
+        "top": 764.5,
+        "right": 230.5,
+        "bottom": 765.5
       }
     },
     {
       "ref": "D4",
       "catalogId": "diode_1n4148w",
-      "x": 365,
-      "y": 784,
+      "x": 375,
+      "y": 765,
       "bodyBBox": {
-        "left": 364.5,
-        "top": 783.5,
-        "right": 365.5,
-        "bottom": 784.5
+        "left": 374.5,
+        "top": 764.5,
+        "right": 375.5,
+        "bottom": 765.5
       }
     },
     {
       "ref": "R29",
       "catalogId": "res_330_basic",
-      "x": 510,
-      "y": 784,
+      "x": 520,
+      "y": 765,
       "bodyBBox": {
-        "left": 509.5,
-        "top": 783.5,
-        "right": 510.5,
-        "bottom": 784.5
+        "left": 519.5,
+        "top": 764.5,
+        "right": 520.5,
+        "bottom": 765.5
       }
     },
     {
       "ref": "LED1",
       "catalogId": "led_green_0603",
-      "x": 655,
-      "y": 784,
+      "x": 665,
+      "y": 765,
       "bodyBBox": {
-        "left": 654.5,
-        "top": 783.5,
-        "right": 655.5,
-        "bottom": 784.5
+        "left": 664.5,
+        "top": 764.5,
+        "right": 665.5,
+        "bottom": 765.5
       }
     },
     {
       "ref": "R30",
       "catalogId": "res_330_basic",
-      "x": 800,
-      "y": 784,
+      "x": 810,
+      "y": 765,
       "bodyBBox": {
-        "left": 799.5,
-        "top": 783.5,
-        "right": 800.5,
-        "bottom": 784.5
+        "left": 809.5,
+        "top": 764.5,
+        "right": 810.5,
+        "bottom": 765.5
       }
     },
     {
       "ref": "LED2",
       "catalogId": "led_red_0603",
-      "x": 945,
-      "y": 784,
+      "x": 955,
+      "y": 765,
       "bodyBBox": {
-        "left": 944.5,
-        "top": 783.5,
-        "right": 945.5,
-        "bottom": 784.5
+        "left": 954.5,
+        "top": 764.5,
+        "right": 955.5,
+        "bottom": 765.5
       }
     }
   ],
@@ -1751,8 +1751,8 @@
     {
       "ref": "J1",
       "catalogId": "usb_c_16p",
-      "xMm": 5.0,
-      "yMm": 5,
+      "xMm": 5.199999999999999,
+      "yMm": 4.3999999999999995,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1760,8 +1760,8 @@
     {
       "ref": "R1",
       "catalogId": "cc_pulldown_5k1",
-      "xMm": 20.0,
-      "yMm": 5,
+      "xMm": 11.299999999999999,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1769,8 +1769,8 @@
     {
       "ref": "R2",
       "catalogId": "cc_pulldown_5k1",
-      "xMm": 35.0,
-      "yMm": 5,
+      "xMm": 13.7,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1778,8 +1778,8 @@
     {
       "ref": "F1",
       "catalogId": "pptc_500ma_0805",
-      "xMm": 50.0,
-      "yMm": 5,
+      "xMm": 16.099999999999998,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1787,8 +1787,8 @@
     {
       "ref": "D1",
       "catalogId": "tvs_5v_smaj",
-      "xMm": 65.0,
-      "yMm": 5,
+      "xMm": 20.299999999999997,
+      "yMm": 2.05,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1796,8 +1796,8 @@
     {
       "ref": "D2",
       "catalogId": "diode_ss14",
-      "xMm": 5.0,
-      "yMm": 9,
+      "xMm": 26.299999999999997,
+      "yMm": 2.05,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1805,8 +1805,8 @@
     {
       "ref": "Q1",
       "catalogId": "pmos_ao3401a",
-      "xMm": 20.0,
-      "yMm": 9,
+      "xMm": 31.2,
+      "yMm": 2.1,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1814,8 +1814,8 @@
     {
       "ref": "R3",
       "catalogId": "res_1k_basic",
-      "xMm": 35.0,
-      "yMm": 9,
+      "xMm": 34.3,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1823,8 +1823,8 @@
     {
       "ref": "R4",
       "catalogId": "res_100k_basic",
-      "xMm": 50.0,
-      "yMm": 9,
+      "xMm": 36.699999999999996,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1832,8 +1832,8 @@
     {
       "ref": "R5",
       "catalogId": "res_15k_basic",
-      "xMm": 65.0,
-      "yMm": 9,
+      "xMm": 39.099999999999994,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1841,8 +1841,8 @@
     {
       "ref": "R6",
       "catalogId": "res_10k_basic",
-      "xMm": 5.0,
-      "yMm": 13,
+      "xMm": 41.49999999999999,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1850,8 +1850,8 @@
     {
       "ref": "U1",
       "catalogId": "charger_tp4056",
-      "xMm": 20.0,
-      "yMm": 13,
+      "xMm": 45.599999999999994,
+      "yMm": 3.7,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1859,8 +1859,8 @@
     {
       "ref": "R7",
       "catalogId": "res_2k2_basic",
-      "xMm": 35.0,
-      "yMm": 13,
+      "xMm": 49.69999999999999,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1868,8 +1868,8 @@
     {
       "ref": "J2",
       "catalogId": "conn_xh_2p",
-      "xMm": 50.0,
-      "yMm": 13,
+      "xMm": 57.44999999999999,
+      "yMm": 3.5,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1877,8 +1877,8 @@
     {
       "ref": "U2",
       "catalogId": "ldo_me6211_3v3",
-      "xMm": 65.0,
-      "yMm": 13,
+      "xMm": 65.89999999999998,
+      "yMm": 2.1,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1886,8 +1886,8 @@
     {
       "ref": "C1",
       "catalogId": "cap_22uf_basic",
-      "xMm": 5.0,
-      "yMm": 17,
+      "xMm": 69.29999999999998,
+      "yMm": 1.4,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1895,8 +1895,8 @@
     {
       "ref": "C2",
       "catalogId": "cap_22uf_basic",
-      "xMm": 20.0,
-      "yMm": 17,
+      "xMm": 72.29999999999998,
+      "yMm": 1.4,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1904,8 +1904,8 @@
     {
       "ref": "C3",
       "catalogId": "cap_22uf_basic",
-      "xMm": 35.0,
-      "yMm": 17,
+      "xMm": 75.29999999999998,
+      "yMm": 1.4,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1913,8 +1913,8 @@
     {
       "ref": "R8",
       "catalogId": "res_10k_basic",
-      "xMm": 50.0,
-      "yMm": 17,
+      "xMm": 77.99999999999999,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1922,8 +1922,8 @@
     {
       "ref": "C4",
       "catalogId": "cap_100nf_basic",
-      "xMm": 65.0,
-      "yMm": 17,
+      "xMm": 80.39999999999999,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1931,8 +1931,8 @@
     {
       "ref": "R9",
       "catalogId": "res_10k_basic",
-      "xMm": 5.0,
-      "yMm": 21,
+      "xMm": 82.8,
+      "yMm": 1.15,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1940,8 +1940,8 @@
     {
       "ref": "C5",
       "catalogId": "cap_100nf_basic",
-      "xMm": 20.0,
-      "yMm": 21,
+      "xMm": 1.5,
+      "yMm": 9.35,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1949,8 +1949,8 @@
     {
       "ref": "SW1",
       "catalogId": "sw_tactile_smd",
-      "xMm": 35.0,
-      "yMm": 21,
+      "xMm": 6.0,
+      "yMm": 11.799999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1958,8 +1958,8 @@
     {
       "ref": "U3",
       "catalogId": "mcu_esp32_wroom_32u",
-      "xMm": 50.0,
-      "yMm": 21,
+      "xMm": 18.6,
+      "yMm": 21.549999999999997,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1967,8 +1967,8 @@
     {
       "ref": "J3",
       "catalogId": "conn_xh_4p",
-      "xMm": 65.0,
-      "yMm": 21,
+      "xMm": 34.45,
+      "yMm": 11.7,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1976,8 +1976,8 @@
     {
       "ref": "R10",
       "catalogId": "res_100k_basic",
-      "xMm": 5.0,
-      "yMm": 25,
+      "xMm": 42.2,
+      "yMm": 9.35,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1985,8 +1985,8 @@
     {
       "ref": "R11",
       "catalogId": "res_10k_basic",
-      "xMm": 20.0,
-      "yMm": 25,
+      "xMm": 44.6,
+      "yMm": 9.35,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -1994,8 +1994,8 @@
     {
       "ref": "R12",
       "catalogId": "res_10k_basic",
-      "xMm": 35.0,
-      "yMm": 25,
+      "xMm": 47.0,
+      "yMm": 9.35,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2003,8 +2003,8 @@
     {
       "ref": "U4",
       "catalogId": "rs485_sp3485",
-      "xMm": 50.0,
-      "yMm": 25,
+      "xMm": 51.1,
+      "yMm": 11.899999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2012,8 +2012,8 @@
     {
       "ref": "C6",
       "catalogId": "cap_100nf_basic",
-      "xMm": 65.0,
-      "yMm": 25,
+      "xMm": 55.199999999999996,
+      "yMm": 9.35,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2021,8 +2021,8 @@
     {
       "ref": "J4",
       "catalogId": "conn_xh_3p",
-      "xMm": 5.0,
-      "yMm": 29,
+      "xMm": 62.949999999999996,
+      "yMm": 11.7,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2030,8 +2030,8 @@
     {
       "ref": "R13",
       "catalogId": "res_120_basic",
-      "xMm": 20.0,
-      "yMm": 29,
+      "xMm": 70.7,
+      "yMm": 9.35,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2039,8 +2039,8 @@
     {
       "ref": "J5",
       "catalogId": "jack_ct_3p5mm",
-      "xMm": 35.0,
-      "yMm": 29,
+      "xMm": 78.2,
+      "yMm": 12.049999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2048,8 +2048,8 @@
     {
       "ref": "R14",
       "catalogId": "res_15k_basic",
-      "xMm": 50.0,
-      "yMm": 29,
+      "xMm": 1.5,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2057,8 +2057,8 @@
     {
       "ref": "R15",
       "catalogId": "res_10k_basic",
-      "xMm": 65.0,
-      "yMm": 29,
+      "xMm": 3.9,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2066,8 +2066,8 @@
     {
       "ref": "C7",
       "catalogId": "cap_100nf_basic",
-      "xMm": 5.0,
-      "yMm": 33,
+      "xMm": 6.300000000000001,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2075,8 +2075,8 @@
     {
       "ref": "R16",
       "catalogId": "res_100_basic",
-      "xMm": 20.0,
-      "yMm": 33,
+      "xMm": 8.700000000000001,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2084,8 +2084,8 @@
     {
       "ref": "U5",
       "catalogId": "opamp_mcp6002",
-      "xMm": 35.0,
-      "yMm": 33,
+      "xMm": 12.8,
+      "yMm": 38.0,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2093,8 +2093,8 @@
     {
       "ref": "C8",
       "catalogId": "cap_100nf_basic",
-      "xMm": 50.0,
-      "yMm": 33,
+      "xMm": 16.9,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2102,8 +2102,8 @@
     {
       "ref": "R17",
       "catalogId": "res_22k_basic",
-      "xMm": 65.0,
-      "yMm": 33,
+      "xMm": 19.299999999999997,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2111,8 +2111,8 @@
     {
       "ref": "R18",
       "catalogId": "res_3k3_basic",
-      "xMm": 5.0,
-      "yMm": 37,
+      "xMm": 21.699999999999996,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2120,8 +2120,8 @@
     {
       "ref": "R19",
       "catalogId": "res_4k7_basic",
-      "xMm": 20.0,
-      "yMm": 37,
+      "xMm": 24.099999999999994,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2129,8 +2129,8 @@
     {
       "ref": "C9",
       "catalogId": "cap_100nf_basic",
-      "xMm": 35.0,
-      "yMm": 37,
+      "xMm": 26.499999999999993,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2138,8 +2138,8 @@
     {
       "ref": "R20",
       "catalogId": "res_4k7_basic",
-      "xMm": 50.0,
-      "yMm": 37,
+      "xMm": 28.89999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2147,8 +2147,8 @@
     {
       "ref": "C10",
       "catalogId": "cap_100nf_basic",
-      "xMm": 65.0,
-      "yMm": 37,
+      "xMm": 31.29999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2156,8 +2156,8 @@
     {
       "ref": "J6",
       "catalogId": "conn_xh_3p",
-      "xMm": 5.0,
-      "yMm": 41,
+      "xMm": 39.04999999999999,
+      "yMm": 37.8,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2165,8 +2165,8 @@
     {
       "ref": "R21",
       "catalogId": "res_10k_basic",
-      "xMm": 20.0,
-      "yMm": 41,
+      "xMm": 46.79999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2174,8 +2174,8 @@
     {
       "ref": "R22",
       "catalogId": "res_22k_basic",
-      "xMm": 35.0,
-      "yMm": 41,
+      "xMm": 49.19999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2183,8 +2183,8 @@
     {
       "ref": "R23",
       "catalogId": "res_10k_basic",
-      "xMm": 50.0,
-      "yMm": 41,
+      "xMm": 51.59999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2192,8 +2192,8 @@
     {
       "ref": "R24",
       "catalogId": "res_22k_basic",
-      "xMm": 65.0,
-      "yMm": 41,
+      "xMm": 53.999999999999986,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2201,8 +2201,8 @@
     {
       "ref": "J7",
       "catalogId": "conn_xh_4p",
-      "xMm": 5.0,
-      "yMm": 45,
+      "xMm": 61.749999999999986,
+      "yMm": 37.8,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2210,8 +2210,8 @@
     {
       "ref": "R25",
       "catalogId": "res_4k7_basic",
-      "xMm": 20.0,
-      "yMm": 45,
+      "xMm": 69.49999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2219,8 +2219,8 @@
     {
       "ref": "R26",
       "catalogId": "res_4k7_basic",
-      "xMm": 35.0,
-      "yMm": 45,
+      "xMm": 71.89999999999999,
+      "yMm": 35.449999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2228,8 +2228,8 @@
     {
       "ref": "BZ1",
       "catalogId": "buzzer_2k7_smd",
-      "xMm": 50.0,
-      "yMm": 45,
+      "xMm": 78.19999999999999,
+      "yMm": 39.699999999999996,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2237,8 +2237,8 @@
     {
       "ref": "Q2",
       "catalogId": "nmos_ao3400a",
-      "xMm": 65.0,
-      "yMm": 45,
+      "xMm": 2.2,
+      "yMm": 46.599999999999994,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2246,8 +2246,8 @@
     {
       "ref": "R27",
       "catalogId": "res_100k_basic",
-      "xMm": 5.0,
-      "yMm": 49,
+      "xMm": 5.300000000000001,
+      "yMm": 45.64999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2255,8 +2255,8 @@
     {
       "ref": "D3",
       "catalogId": "diode_1n4148w",
-      "xMm": 20.0,
-      "yMm": 49,
+      "xMm": 8.65,
+      "yMm": 45.99999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2264,8 +2264,8 @@
     {
       "ref": "J8",
       "catalogId": "conn_xh_2p",
-      "xMm": 35.0,
-      "yMm": 49,
+      "xMm": 17.35,
+      "yMm": 47.99999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2273,8 +2273,8 @@
     {
       "ref": "Q3",
       "catalogId": "nmos_ao3400a",
-      "xMm": 50.0,
-      "yMm": 49,
+      "xMm": 25.800000000000004,
+      "yMm": 46.599999999999994,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2282,8 +2282,8 @@
     {
       "ref": "R28",
       "catalogId": "res_100k_basic",
-      "xMm": 65.0,
-      "yMm": 49,
+      "xMm": 28.900000000000002,
+      "yMm": 45.64999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2291,8 +2291,8 @@
     {
       "ref": "D4",
       "catalogId": "diode_1n4148w",
-      "xMm": 5.0,
-      "yMm": 53,
+      "xMm": 32.25,
+      "yMm": 45.99999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2300,8 +2300,8 @@
     {
       "ref": "R29",
       "catalogId": "res_330_basic",
-      "xMm": 20.0,
-      "yMm": 53,
+      "xMm": 35.6,
+      "yMm": 45.64999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2309,8 +2309,8 @@
     {
       "ref": "LED1",
       "catalogId": "led_green_0603",
-      "xMm": 35.0,
-      "yMm": 53,
+      "xMm": 38.0,
+      "yMm": 45.64999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2318,8 +2318,8 @@
     {
       "ref": "R30",
       "catalogId": "res_330_basic",
-      "xMm": 50.0,
-      "yMm": 53,
+      "xMm": 40.4,
+      "yMm": 45.64999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"
@@ -2327,8 +2327,8 @@
     {
       "ref": "LED2",
       "catalogId": "led_red_0603",
-      "xMm": 65.0,
-      "yMm": 53,
+      "xMm": 42.8,
+      "yMm": 45.64999999999999,
       "rotation": 0,
       "locked": true,
       "layer": "EPCB_LayerId.TOP"

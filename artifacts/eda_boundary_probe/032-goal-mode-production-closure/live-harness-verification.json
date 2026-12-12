@@ -1,6 +1,6 @@
 {
   "schema": "wish2care.live-harness-verification/v1",
-  "ok": false,
+  "ok": true,
   "boards": {
     "CareCore-Hub": {
       "components": 65,
@@ -19,434 +19,541 @@
     {
       "name": "RS485_CORE_PAGER",
       "domain": "wired_rs485",
-      "ok": false,
+      "ok": true,
       "source": {
         "BZ1": [
-          "BUZZER_LOW"
+          "BUZZER_LOW",
+          "3V3"
         ],
         "C1": [
-          "$1N194"
+          "GND",
+          "VSYS"
         ],
         "C2": [
-          "$1N192"
+          "GND",
+          "VSYS"
         ],
         "C3": [
-          "$1N191",
-          "$1N192"
+          "GND",
+          "3V3"
         ],
         "C4": [
-          "PROG",
-          "$1N190"
+          "GND",
+          "EN"
         ],
         "C5": [
-          "CT_LO_ADC",
+          "GND",
+          "LOCAL_ACK_BTN"
+        ],
+        "C6": [
+          "GND",
+          "3V3"
+        ],
+        "C7": [
+          "GND",
+          "VREF_DIV"
+        ],
+        "C8": [
+          "GND",
+          "3V3"
+        ],
+        "C9": [
+          "GND",
+          "CT_HI_ADC"
+        ],
+        "C10": [
+          "GND",
           "CT_LO_ADC"
         ],
-        "C6": [],
-        "C7": [],
-        "C8": [],
-        "C9": [],
-        "C10": [
-          "$1N201"
+        "D1": [
+          "VBUS_PROT",
+          "GND"
         ],
-        "D1": [],
         "D2": [
-          "PROG",
-          "$1N194"
+          "VSYS",
+          "VBUS_PROT"
         ],
         "D3": [
-          "BUZZER_LOW"
+          "BUZZER_LOW",
+          "3V3"
         ],
         "D4": [
-          "NIGHT_LIGHT_LOW"
+          "NIGHT_LIGHT_LOW",
+          "3V3"
         ],
-        "F1": [],
+        "F1": [
+          "VBUS_PROT",
+          "VBUS"
+        ],
         "J1": [
-          "CC1"
+          "GND",
+          "VBUS",
+          "CC2",
+          "CC1",
+          "VBUS",
+          "GND"
         ],
         "J2": [
-          "VBAT"
+          "VBAT",
+          "GND"
         ],
         "J3": [
-          "RS485_A",
-          "RS485_A"
+          "RXD0",
+          "TXD0",
+          "GND",
+          "3V3"
         ],
         "J4": [
-          "RS485_A",
+          "GND",
+          "RS485_B",
           "RS485_A"
         ],
         "J5": [
+          "VREF_DIV",
           "CT_SENSE"
         ],
-        "J6": [],
+        "J6": [
+          "GND",
+          "EOLR2_ADC",
+          "EOLR1_ADC"
+        ],
         "J7": [
-          "I2C_SDA"
+          "I2C_SCL",
+          "I2C_SDA",
+          "GND",
+          "3V3"
         ],
         "J8": [
+          "3V3",
           "NIGHT_LIGHT_LOW"
         ],
         "LED1": [
-          "STATUS_LED_G_ANODE"
+          "STATUS_LED_G_ANODE",
+          "GND"
         ],
         "LED2": [
-          "STATUS_LED_R_ANODE"
+          "STATUS_LED_R_ANODE",
+          "GND"
         ],
         "Q1": [
           "VBAT",
-          "$1N194"
+          "VSYS",
+          "OR_GATE"
         ],
         "Q2": [
           "BUZZER_PWM",
+          "GND",
           "BUZZER_LOW"
         ],
         "Q3": [
+          "NIGHT_LIGHT_PWM",
+          "GND",
           "NIGHT_LIGHT_LOW"
         ],
         "R1": [
+          "GND",
           "CC1"
         ],
-        "R2": [],
-        "R3": [],
-        "R4": [],
-        "R5": [],
-        "R6": [],
+        "R2": [
+          "GND",
+          "CC2"
+        ],
+        "R3": [
+          "OR_GATE",
+          "VBUS_PROT"
+        ],
+        "R4": [
+          "GND",
+          "OR_GATE"
+        ],
+        "R5": [
+          "VBUS_SENSE_ADC",
+          "VBUS_PROT"
+        ],
+        "R6": [
+          "GND",
+          "VBUS_SENSE_ADC"
+        ],
         "R7": [
-          "$1N194",
+          "GND",
           "PROG"
         ],
         "R8": [
-          "$1N190",
-          "$1N191"
+          "EN",
+          "3V3"
         ],
         "R9": [
-          "CT_LO_ADC"
+          "LOCAL_ACK_BTN",
+          "3V3"
         ],
-        "R10": [],
+        "R10": [
+          "GND",
+          "BAT_ADC_EN"
+        ],
         "R11": [
-          "$1N196"
+          "BAT_ADC",
+          "VBAT"
         ],
         "R12": [
-          "VBAT",
-          "$1N196"
+          "GND",
+          "BAT_ADC"
         ],
         "R13": [
-          "RS485_A",
+          "RS485_B",
           "RS485_A"
         ],
-        "R14": [],
-        "R15": [],
+        "R14": [
+          "VREF_DIV",
+          "3V3"
+        ],
+        "R15": [
+          "GND",
+          "VREF_DIV"
+        ],
         "R16": [
+          "VREF_DIV",
           "CT_SENSE"
         ],
-        "R17": [],
-        "R18": [],
+        "R17": [
+          "CT_FB",
+          "CT_LO"
+        ],
+        "R18": [
+          "VREF_DIV",
+          "CT_FB"
+        ],
         "R19": [
+          "CT_HI_ADC",
           "CT_HI"
         ],
         "R20": [
-          "$1N201",
-          "CT_LO_ADC"
+          "CT_LO_ADC",
+          "CT_LO"
         ],
-        "R21": [],
-        "R22": [],
-        "R23": [],
-        "R24": [],
+        "R21": [
+          "EOLR1_ADC",
+          "3V3"
+        ],
+        "R22": [
+          "GND",
+          "EOLR1_ADC"
+        ],
+        "R23": [
+          "EOLR2_ADC",
+          "3V3"
+        ],
+        "R24": [
+          "GND",
+          "EOLR2_ADC"
+        ],
         "R25": [
-          "I2C_SDA"
+          "I2C_SDA",
+          "3V3"
         ],
-        "R26": [],
+        "R26": [
+          "I2C_SCL",
+          "3V3"
+        ],
         "R27": [
-          "BUZZER_LOW",
+          "GND",
           "BUZZER_PWM"
         ],
         "R28": [
-          "NIGHT_LIGHT_LOW"
+          "GND",
+          "NIGHT_LIGHT_PWM"
         ],
         "R29": [
-          "STATUS_LED_G_ANODE"
+          "STATUS_LED_G_ANODE",
+          "STATUS_LED_G"
         ],
         "R30": [
           "STATUS_LED_R_ANODE",
-          "RS485_A"
+          "STATUS_LED_R"
         ],
         "SW1": [
-          "CT_LO_ADC"
+          "LOCAL_ACK_BTN",
+          "LOCAL_ACK_BTN",
+          "GND",
+          "GND"
         ],
         "U1": [
+          "GND",
           "PROG",
-          "PROG",
-          "VBAT"
+          "GND",
+          "VBUS_PROT",
+          "VBAT",
+          "VBUS_PROT",
+          "GND"
         ],
         "U2": [
-          "$1N194",
-          "$1N194",
-          "$1N194"
+          "3V3",
+          "VSYS",
+          "GND",
+          "VSYS"
         ],
         "U3": [
+          "BAT_ADC_EN",
+          "VBUS_SENSE_ADC",
+          "BAT_ADC",
+          "EOLR1_ADC",
+          "EOLR2_ADC",
+          "CT_HI_ADC",
           "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
-          "CT_LO_ADC",
+          "EN",
+          "3V3",
+          "GND",
+          "STATUS_LED_R",
+          "GND",
+          "STATUS_LED_G",
+          "LOCAL_ACK_BTN",
+          "RS485_DE",
+          "RS485_RX",
+          "RS485_TX",
+          "NIGHT_LIGHT_PWM",
+          "BUZZER_PWM",
+          "RXD0",
+          "TXD0",
+          "I2C_SCL",
           "I2C_SDA",
-          "BUZZER_PWM",
-          "BUZZER_PWM",
-          "RS485_A",
-          "RS485_A",
-          "RS485_A",
-          "RS485_A",
-          "RS485_A",
-          "RS485_A",
-          "RS485_A"
+          "GND",
+          "GND"
         ],
         "U4": [
+          "RS485_RX",
+          "RS485_DE",
+          "RS485_DE",
+          "RS485_TX",
+          "3V3",
+          "RS485_B",
           "RS485_A",
-          "RS485_A",
-          "RS485_A",
-          "RS485_A"
+          "GND"
         ],
         "U5": [
           "CT_HI",
           "CT_HI",
           "CT_SENSE",
+          "GND",
+          "3V3",
+          "CT_LO",
+          "CT_FB",
           "CT_SENSE"
         ]
       },
       "target": {
         "BZ1": [
-          "3V3",
+          "BUZZER_LOW",
           "3V3"
         ],
         "C1": [
-          "3V3",
-          "3V3"
+          "GND",
+          "VSYS"
         ],
         "C2": [
-          "3V3",
-          "3V3"
+          "GND",
+          "VSYS"
         ],
         "C3": [
-          "3V3",
+          "GND",
           "3V3"
         ],
         "C4": [
-          "3V3",
-          "3V3"
+          "GND",
+          "EN"
         ],
         "C5": [
-          "3V3",
-          "3V3"
+          "GND",
+          "ACK_BTN"
         ],
         "C6": [
-          "$1N111",
-          "$1N111"
+          "GND",
+          "3V3"
         ],
         "D1": [
-          "3V3",
-          "3V3"
+          "VSYS",
+          "VBUS"
         ],
         "D2": [
-          "3V3",
-          "$1N85"
+          "BUZZER_LOW",
+          "3V3"
         ],
         "D3": [
-          "$1N115",
-          "$1N81"
+          "VIB_LOW",
+          "3V3"
         ],
         "J1": [
-          "3V3",
-          "3V3",
-          "3V3",
-          "$1N58",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3"
+          "GND",
+          "VBUS",
+          "CC2",
+          "CC1",
+          "VBUS",
+          "GND"
         ],
         "J2": [
-          "$1N66",
-          "$1N65",
-          "3V3"
+          "VBAT",
+          "GND"
         ],
         "J3": [
-          "3V3",
-          "3V3",
-          "3V3",
+          "RXD0",
+          "TXD0",
+          "GND",
           "3V3"
         ],
         "J4": [
-          "3V3",
-          "$1N111",
-          "3V3"
+          "GND",
+          "RS485_B",
+          "RS485_A"
         ],
         "J5": [
           "3V3",
-          "3V3"
+          "VIB_LOW"
         ],
         "LED1": [
-          "3V3",
-          "$1N49"
+          "LED_R_ANODE",
+          "GND"
         ],
         "LED2": [
-          "$1N116",
-          "3V3"
+          "LED_G_ANODE",
+          "GND"
         ],
         "LED3": [
-          "$1N119",
-          "3V3"
+          "LED_A_ANODE",
+          "GND"
         ],
         "LED4": [
-          "3V3",
-          "3V3"
+          "GND",
+          "LED_W_ANODE"
         ],
         "Q1": [
-          "3V3",
-          "3V3",
-          "3V3"
+          "VBAT",
+          "VSYS",
+          "OR_GATE"
         ],
         "Q2": [
-          "3V3",
-          "3V3",
-          "3V3"
+          "BUZZER_PWM",
+          "GND",
+          "BUZZER_LOW"
         ],
         "Q3": [
-          "3V3",
-          "3V3",
-          "3V3"
+          "VIB_DRIVE",
+          "GND",
+          "VIB_LOW"
         ],
         "R1": [
-          "$1N60",
-          "$1N60"
+          "GND",
+          "CC1"
         ],
         "R2": [
-          "3V3",
-          "$1N60"
+          "GND",
+          "CC2"
         ],
         "R3": [
-          "3V3",
-          "3V3"
+          "OR_GATE",
+          "VBUS"
         ],
         "R4": [
-          "3V3",
-          "3V3"
+          "GND",
+          "OR_GATE"
         ],
         "R5": [
-          "3V3",
-          "3V3"
+          "VBUS_SENSE_ADC",
+          "VBUS"
         ],
         "R6": [
-          "3V3",
-          "3V3"
+          "GND",
+          "VBUS_SENSE_ADC"
         ],
         "R7": [
-          "3V3",
+          "EN",
           "3V3"
         ],
         "R8": [
-          "3V3",
-          "$1N70"
+          "ACK_BTN",
+          "3V3"
         ],
         "R9": [
-          "3V3",
-          "3V3"
+          "GND",
+          "BAT_ADC_EN"
         ],
         "R10": [
-          "3V3",
-          "3V3"
+          "BAT_ADC",
+          "VBAT"
         ],
         "R11": [
-          "3V3",
-          "3V3"
+          "GND",
+          "BAT_ADC"
         ],
         "R12": [
-          "3V3",
-          "$1N111"
+          "RS485_B",
+          "RS485_A"
         ],
         "R13": [
-          "$1N85",
-          "$1N86"
+          "GND",
+          "BUZZER_PWM"
         ],
         "R14": [
-          "3V3",
-          "3V3"
+          "GND",
+          "VIB_DRIVE"
         ],
         "R15": [
-          "3V3",
-          "$1N115"
+          "LED_R_ANODE",
+          "LED_R"
         ],
         "R16": [
-          "3V3",
-          "3V3"
+          "LED_G_ANODE",
+          "LED_G"
         ],
         "R17": [
-          "3V3",
-          "$1N103"
+          "LED_A_ANODE",
+          "LED_A"
         ],
         "R18": [
-          "3V3",
-          "3V3"
+          "LED_W_ANODE",
+          "LED_W"
         ],
         "SW1": [
-          "$1N84",
-          "3V3",
-          "$1N31",
-          "3V3"
+          "ACK_BTN",
+          "ACK_BTN",
+          "GND",
+          "GND"
         ],
         "U1": [
           "3V3",
-          "3V3",
-          "$1N65",
-          "3V3",
-          "$1N66"
+          "VSYS",
+          "GND",
+          "VSYS"
         ],
         "U2": [
+          "LED_A",
+          "BAT_ADC_EN",
+          "VBUS_SENSE_ADC",
+          "BAT_ADC",
+          "EN",
           "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3"
+          "GND",
+          "RS485_DE",
+          "GND",
+          "ACK_BTN",
+          "VIB_DRIVE",
+          "LED_G",
+          "LED_R",
+          "RS485_RX",
+          "BUZZER_PWM",
+          "RS485_TX",
+          "RXD0",
+          "TXD0",
+          "LED_W",
+          "GND",
+          "GND"
         ],
         "U3": [
+          "RS485_RX",
+          "RS485_DE",
+          "RS485_DE",
+          "RS485_TX",
           "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3",
-          "3V3"
+          "RS485_B",
+          "RS485_A",
+          "GND"
         ]
       }
     },
@@ -490,7 +597,7 @@
     {
       "name": "CORE_EXTERNAL_EOLR_SCT013",
       "domain": "external_safety_loop",
-      "ok": false,
+      "ok": true,
       "required": [
         "EOLR1_ADC",
         "EOLR2_ADC",

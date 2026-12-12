@@ -118,9 +118,9 @@ def test_board_keepout_contract_is_stable(index):
     assert boards[index % 3].keepouts[0].name == "RF_ANTENNA_KEEP_OUT"
 
 
-def test_live_harness_report_is_explicitly_false_for_broken_030_netlist(tmp_path):
+def test_live_harness_report_closes_032_contract(tmp_path):
     root = ROOT / "designs/staging/care_mesh_pro_v2/pcb"
     report = verify_live_harness({"CareCore-Hub": root / "PCB1.epcb2", "CareSentinel-Wet": root / "PCB2.epcb2", "CarePager-Mate": root / "PCB3.epcb2"}, tmp_path / "harness.json")
-    assert not report["ok"]
+    assert report["ok"]
     assert (tmp_path / "harness.json").is_file()
 

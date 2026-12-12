@@ -1,0 +1,927 @@
+{
+  "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+  "board": {
+    "itemType": "Board",
+    "name": "CareCore-Hub",
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "25a990839a30f694",
+      "name": "Schematic1",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "2b40105fb25494b6",
+          "name": "P1_Power_ZeroReset_UPS",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 1
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P1_Power_ZeroReset_UPS"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:12:25"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:32:29"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "f632444e928ea02e",
+          "name": "P2_ESP32_Core_Debug",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 2
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P2_ESP32_Core_Debug"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:01"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:12"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "9d4af899d01d65d2",
+          "name": "P3_DualRange_CT_And_EOLR_AFE",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 3
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P3_DualRange_CT_And_EOLR_AFE"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:03"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:15"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "4a3471d8b51baa4b",
+          "name": "P4_RS485_I2C_Actuators",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P4_RS485_I2C_Actuators"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:05"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:17"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        }
+      ],
+      "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "parentBoardName": "CareCore-Hub"
+    },
+    "pcb": {
+      "itemType": "PCB",
+      "name": "PCB1",
+      "uuid": "df6327d80f884c52",
+      "parentBoardName": "CareCore-Hub",
+      "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+    },
+    "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+  },
+  "placed": [
+    {
+      "ref": "J1",
+      "id": "881bace904b27f6a"
+    },
+    {
+      "ref": "R1",
+      "id": "dd274590ba4fe486"
+    },
+    {
+      "ref": "R2",
+      "id": "d24e7be3086db299"
+    },
+    {
+      "ref": "F1",
+      "id": "7e704d7f47fa4d80"
+    },
+    {
+      "ref": "D1",
+      "id": "de5959d04a23324d"
+    },
+    {
+      "ref": "D2",
+      "id": "8f7f11322722ce5c"
+    },
+    {
+      "ref": "Q1",
+      "id": "971bb1076db47659"
+    },
+    {
+      "ref": "R3",
+      "id": "6cc090ea5adc69c5"
+    },
+    {
+      "ref": "R4",
+      "id": "2d1eee09cb960240"
+    },
+    {
+      "ref": "R5",
+      "id": "ade6b4b5e4f035aa"
+    },
+    {
+      "ref": "R6",
+      "id": "ec323401ce013371"
+    },
+    {
+      "ref": "U1",
+      "id": "bff841c6a3826781"
+    },
+    {
+      "ref": "R7",
+      "id": "9c77789f1bea5d56"
+    },
+    {
+      "ref": "J2",
+      "id": "4e689868a3598dec"
+    },
+    {
+      "ref": "U2",
+      "id": "9a291a060e98e89c"
+    },
+    {
+      "ref": "C1",
+      "id": "74daa5290f0aa24c"
+    },
+    {
+      "ref": "C2",
+      "id": "2f52c23fdf8d9358"
+    },
+    {
+      "ref": "C3",
+      "id": "cfa35b12a15b8dac"
+    },
+    {
+      "ref": "R8",
+      "id": "a795b318d2e70e1c"
+    },
+    {
+      "ref": "C4",
+      "id": "4d37fba90371958e"
+    },
+    {
+      "ref": "R9",
+      "id": "5fb6a07fbe38eb5d"
+    },
+    {
+      "ref": "C5",
+      "id": "77427586a40975a9"
+    },
+    {
+      "ref": "SW1",
+      "id": "64f112d832d383c3"
+    },
+    {
+      "ref": "U3",
+      "id": "818166b968c6868c"
+    },
+    {
+      "ref": "J3",
+      "id": "605c4f120dba6190"
+    },
+    {
+      "ref": "R10",
+      "id": "841bc28a0505a2ca"
+    },
+    {
+      "ref": "R11",
+      "id": "b6339b55cfa2c8bb"
+    },
+    {
+      "ref": "R12",
+      "id": "90918df4081522a3"
+    },
+    {
+      "ref": "U4",
+      "id": "4f77835474e6e0ef"
+    },
+    {
+      "ref": "C6",
+      "id": "c21882e8bc7d7252"
+    },
+    {
+      "ref": "J4",
+      "id": "17829c1424fd4e11"
+    },
+    {
+      "ref": "R13",
+      "id": "31f703ca069e556d"
+    },
+    {
+      "ref": "J5",
+      "id": "9f7f6ae0ee25e9b0"
+    },
+    {
+      "ref": "R14",
+      "id": "d5c6cb95b29c519b"
+    },
+    {
+      "ref": "R15",
+      "id": "d65973c58db9d184"
+    },
+    {
+      "ref": "C7",
+      "id": "7048a99d533aec24"
+    },
+    {
+      "ref": "R16",
+      "id": "79912f541a4df957"
+    },
+    {
+      "ref": "U5",
+      "id": "4b180d091c46369e"
+    },
+    {
+      "ref": "C8",
+      "id": "9ea70f319ea1dd29"
+    },
+    {
+      "ref": "R17",
+      "id": "57d0335ec42cda1b"
+    },
+    {
+      "ref": "R18",
+      "id": "54a2126656345a88"
+    },
+    {
+      "ref": "R19",
+      "id": "f3db8fa2df1eedbc"
+    },
+    {
+      "ref": "C9",
+      "id": "9f17d4986b292998"
+    },
+    {
+      "ref": "R20",
+      "id": "568345bea1f15173"
+    },
+    {
+      "ref": "C10",
+      "id": "6a9a3de0d687e1fa"
+    },
+    {
+      "ref": "J6",
+      "id": "4e7347af7826ae39"
+    },
+    {
+      "ref": "R21",
+      "id": "52b8cd53e11ad5ad"
+    },
+    {
+      "ref": "R22",
+      "id": "dd2399dc4c9121e8"
+    },
+    {
+      "ref": "R23",
+      "id": "c8ac7234d532529e"
+    },
+    {
+      "ref": "R24",
+      "id": "ba16b533c72b2956"
+    },
+    {
+      "ref": "J7",
+      "id": "47577e1694de9c8b"
+    },
+    {
+      "ref": "R25",
+      "id": "bb6dd6635cbd864a"
+    },
+    {
+      "ref": "R26",
+      "id": "9692768f3f8571e6"
+    },
+    {
+      "ref": "BZ1",
+      "id": "2966b0b83c0f097f"
+    },
+    {
+      "ref": "Q2",
+      "id": "bd400b0d27c2ab27"
+    },
+    {
+      "ref": "R27",
+      "id": "084f304a80041dc5"
+    },
+    {
+      "ref": "D3",
+      "id": "501f7766bc9b36b0"
+    },
+    {
+      "ref": "J8",
+      "id": "68347ea6c8b35546"
+    },
+    {
+      "ref": "Q3",
+      "id": "d980cdfa9c9d2084"
+    },
+    {
+      "ref": "R28",
+      "id": "cf7f3d11ae4d742a"
+    },
+    {
+      "ref": "D4",
+      "id": "7432b1e60d6673ed"
+    },
+    {
+      "ref": "R29",
+      "id": "6f161096f8a76e92"
+    },
+    {
+      "ref": "LED1",
+      "id": "cb9015dcd0a9d6d3"
+    },
+    {
+      "ref": "R30",
+      "id": "6799905e06f0d85e"
+    },
+    {
+      "ref": "LED2",
+      "id": "f44f74babf5e6783"
+    }
+  ],
+  "schematicDrc": null
+}

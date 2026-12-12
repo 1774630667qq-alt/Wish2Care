@@ -1,26 +1,18 @@
 {
-  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
   "board": {
     "itemType": "Board",
     "name": "CareCore-Hub",
     "schematic": {
       "itemType": "Schematic",
-      "uuid": "1ae04e5ebdeb7ed1",
+      "uuid": "25a990839a30f694",
       "name": "Schematic1",
       "page": [
         {
           "itemType": "Schematic Page",
-          "uuid": "ff7e32f2126acf6b",
+          "uuid": "2b40105fb25494b6",
           "name": "P1_Power_ZeroReset_UPS",
-          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
-          "showTitleBlock": true,
-          "titleBlockData": {}
-        },
-        {
-          "itemType": "Schematic Page",
-          "uuid": "6c6c0e1cddbd6529",
-          "name": "P2_ESP32_Core_Debug",
-          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+          "parentSchematicUuid": "25a990839a30f694",
           "showTitleBlock": true,
           "titleBlockData": {
             "Symbol": {
@@ -61,7 +53,7 @@
             "@Project Name": {
               "showTitle": false,
               "showValue": false,
-              "value": "Wish2Care CareMesh-Pro Staging 030"
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
             },
             "@Page Count": {
               "showTitle": false,
@@ -71,12 +63,172 @@
             "@Update Date": {
               "showTitle": false,
               "showValue": false,
-              "value": "2026-12-11"
+              "value": "2026-12-12"
             },
             "@Create Date": {
               "showTitle": false,
               "showValue": false,
-              "value": "2026-12-11"
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 1
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P1_Power_ZeroReset_UPS"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:12:25"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:24:00"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "f632444e928ea02e",
+          "name": "P2_ESP32_Core_Debug",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
             },
             "@Schematic Name": {
               "showTitle": false,
@@ -111,12 +263,12 @@
             "@Create Time": {
               "showTitle": null,
               "showValue": null,
-              "value": "02:11:12"
+              "value": "00:15:01"
             },
             "@Update Time": {
               "showTitle": null,
               "showValue": null,
-              "value": "02:11:28"
+              "value": "00:15:12"
             },
             "Border": {
               "showTitle": null,
@@ -178,9 +330,9 @@
         },
         {
           "itemType": "Schematic Page",
-          "uuid": "a7f641e67f8001ef",
+          "uuid": "9d4af899d01d65d2",
           "name": "P3_DualRange_CT_And_EOLR_AFE",
-          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+          "parentSchematicUuid": "25a990839a30f694",
           "showTitleBlock": true,
           "titleBlockData": {
             "Symbol": {
@@ -221,7 +373,7 @@
             "@Project Name": {
               "showTitle": false,
               "showValue": false,
-              "value": "Wish2Care CareMesh-Pro Staging 030"
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
             },
             "@Page Count": {
               "showTitle": false,
@@ -231,12 +383,12 @@
             "@Update Date": {
               "showTitle": false,
               "showValue": false,
-              "value": "2026-12-11"
+              "value": "2026-12-12"
             },
             "@Create Date": {
               "showTitle": false,
               "showValue": false,
-              "value": "2026-12-11"
+              "value": "2026-12-12"
             },
             "@Schematic Name": {
               "showTitle": false,
@@ -271,12 +423,12 @@
             "@Create Time": {
               "showTitle": null,
               "showValue": null,
-              "value": "02:11:15"
+              "value": "00:15:03"
             },
             "@Update Time": {
               "showTitle": null,
               "showValue": null,
-              "value": "02:11:30"
+              "value": "00:15:15"
             },
             "Border": {
               "showTitle": null,
@@ -338,9 +490,9 @@
         },
         {
           "itemType": "Schematic Page",
-          "uuid": "8be05f1d6fbe3db1",
+          "uuid": "4a3471d8b51baa4b",
           "name": "P4_RS485_I2C_Actuators",
-          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+          "parentSchematicUuid": "25a990839a30f694",
           "showTitleBlock": true,
           "titleBlockData": {
             "Symbol": {
@@ -381,7 +533,7 @@
             "@Project Name": {
               "showTitle": false,
               "showValue": false,
-              "value": "Wish2Care CareMesh-Pro Staging 030"
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
             },
             "@Page Count": {
               "showTitle": false,
@@ -391,12 +543,12 @@
             "@Update Date": {
               "showTitle": false,
               "showValue": false,
-              "value": "2026-12-11"
+              "value": "2026-12-12"
             },
             "@Create Date": {
               "showTitle": false,
               "showValue": false,
-              "value": "2026-12-11"
+              "value": "2026-12-12"
             },
             "@Schematic Name": {
               "showTitle": false,
@@ -431,12 +583,12 @@
             "@Create Time": {
               "showTitle": null,
               "showValue": null,
-              "value": "02:11:19"
+              "value": "00:15:05"
             },
             "@Update Time": {
               "showTitle": null,
               "showValue": null,
-              "value": "02:11:32"
+              "value": "00:15:17"
             },
             "Border": {
               "showTitle": null,
@@ -497,406 +649,406 @@
           }
         }
       ],
-      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
       "parentBoardName": "CareCore-Hub"
     },
     "pcb": {
       "itemType": "PCB",
       "name": "PCB1",
-      "uuid": "932229f1bd088f19",
+      "uuid": "df6327d80f884c52",
       "parentBoardName": "CareCore-Hub",
-      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+      "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
     },
-    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
   },
   "placed": [
     {
       "ref": "J1",
-      "id": "da5c31bfd5153469",
+      "id": "881bace904b27f6a",
       "uniqueId": "gge1",
       "channelId": "$1I2"
     },
     {
       "ref": "R1",
-      "id": "1267f70e6a585fee",
+      "id": "dd274590ba4fe486",
       "uniqueId": "gge2",
       "channelId": "$1I3"
     },
     {
       "ref": "R2",
-      "id": "3e43b2138714bf35",
+      "id": "d24e7be3086db299",
       "uniqueId": "gge3",
       "channelId": "$1I4"
     },
     {
       "ref": "F1",
-      "id": "aa3432beb404c65e",
+      "id": "7e704d7f47fa4d80",
       "uniqueId": "gge4",
       "channelId": "$1I5"
     },
     {
       "ref": "D1",
-      "id": "87265f319539efb2",
+      "id": "de5959d04a23324d",
       "uniqueId": "gge5",
       "channelId": "$1I6"
     },
     {
       "ref": "D2",
-      "id": "9bea7a1c4d70e867",
+      "id": "8f7f11322722ce5c",
       "uniqueId": "gge6",
       "channelId": "$1I7"
     },
     {
       "ref": "Q1",
-      "id": "b1c0660fe669414b",
+      "id": "971bb1076db47659",
       "uniqueId": "gge7",
       "channelId": "$1I8"
     },
     {
       "ref": "R3",
-      "id": "7c5da036a0000133",
+      "id": "6cc090ea5adc69c5",
       "uniqueId": "gge8",
       "channelId": "$1I9"
     },
     {
       "ref": "R4",
-      "id": "6c576ad2ffcdc5aa",
+      "id": "2d1eee09cb960240",
       "uniqueId": "gge9",
       "channelId": "$1I10"
     },
     {
       "ref": "R5",
-      "id": "c165e47ed868e8cc",
+      "id": "ade6b4b5e4f035aa",
       "uniqueId": "gge10",
       "channelId": "$1I11"
     },
     {
       "ref": "R6",
-      "id": "340518ecaa3ceac5",
+      "id": "ec323401ce013371",
       "uniqueId": "gge11",
       "channelId": "$1I12"
     },
     {
       "ref": "U1",
-      "id": "d109add5f3f8f55a",
+      "id": "bff841c6a3826781",
       "uniqueId": "gge12",
       "channelId": "$1I13"
     },
     {
       "ref": "R7",
-      "id": "4bc68efe147c6021",
+      "id": "9c77789f1bea5d56",
       "uniqueId": "gge13",
       "channelId": "$1I14"
     },
     {
       "ref": "J2",
-      "id": "86fc23cb89bd0277",
+      "id": "4e689868a3598dec",
       "uniqueId": "gge14",
       "channelId": "$1I15"
     },
     {
       "ref": "U2",
-      "id": "5e362b284bbc56dc",
+      "id": "9a291a060e98e89c",
       "uniqueId": "gge15",
       "channelId": "$1I16"
     },
     {
       "ref": "C1",
-      "id": "e433512afa923b36",
+      "id": "74daa5290f0aa24c",
       "uniqueId": "gge16",
       "channelId": "$1I17"
     },
     {
       "ref": "C2",
-      "id": "e86fe5412ddf71f3",
+      "id": "2f52c23fdf8d9358",
       "uniqueId": "gge17",
       "channelId": "$1I18"
     },
     {
       "ref": "C3",
-      "id": "67c6a2892a1face8",
+      "id": "cfa35b12a15b8dac",
       "uniqueId": "gge18",
       "channelId": "$1I19"
     },
     {
       "ref": "R8",
-      "id": "e432ea416514af2a",
+      "id": "a795b318d2e70e1c",
       "uniqueId": "gge19",
       "channelId": "$1I20"
     },
     {
       "ref": "C4",
-      "id": "3f907843c25a3449",
+      "id": "4d37fba90371958e",
       "uniqueId": "gge20",
       "channelId": "$1I21"
     },
     {
       "ref": "R9",
-      "id": "01f99ed1bcddcc9f",
+      "id": "5fb6a07fbe38eb5d",
       "uniqueId": "gge21",
       "channelId": "$1I22"
     },
     {
       "ref": "C5",
-      "id": "a03d6e8eba59a63a",
+      "id": "77427586a40975a9",
       "uniqueId": "gge22",
       "channelId": "$1I23"
     },
     {
       "ref": "SW1",
-      "id": "6fe9ae2370cbe694",
+      "id": "64f112d832d383c3",
       "uniqueId": "gge23",
       "channelId": "$1I24"
     },
     {
       "ref": "U3",
-      "id": "1063a1221bac8e96",
+      "id": "818166b968c6868c",
       "uniqueId": "gge24",
       "channelId": "$1I25"
     },
     {
       "ref": "J3",
-      "id": "aa3392583d6dd234",
+      "id": "605c4f120dba6190",
       "uniqueId": "gge25",
       "channelId": "$1I26"
     },
     {
       "ref": "R10",
-      "id": "cd673735fef3518e",
+      "id": "841bc28a0505a2ca",
       "uniqueId": "gge26",
       "channelId": "$1I27"
     },
     {
       "ref": "R11",
-      "id": "ddc944b7e0b268ed",
+      "id": "b6339b55cfa2c8bb",
       "uniqueId": "gge27",
       "channelId": "$1I28"
     },
     {
       "ref": "R12",
-      "id": "2a0faed8eeef7815",
+      "id": "90918df4081522a3",
       "uniqueId": "gge28",
       "channelId": "$1I29"
     },
     {
       "ref": "U4",
-      "id": "20f42aacca9e9993",
+      "id": "4f77835474e6e0ef",
       "uniqueId": "gge29",
       "channelId": "$1I30"
     },
     {
       "ref": "C6",
-      "id": "250ba464ce2ae100",
+      "id": "c21882e8bc7d7252",
       "uniqueId": "gge30",
       "channelId": "$1I31"
     },
     {
       "ref": "J4",
-      "id": "b1a85ecb9c6f68f5",
+      "id": "17829c1424fd4e11",
       "uniqueId": "gge31",
       "channelId": "$1I32"
     },
     {
       "ref": "R13",
-      "id": "178e626d91681b38",
+      "id": "31f703ca069e556d",
       "uniqueId": "gge32",
       "channelId": "$1I33"
     },
     {
       "ref": "J5",
-      "id": "728c9bb07052720d",
+      "id": "9f7f6ae0ee25e9b0",
       "uniqueId": "gge33",
       "channelId": "$1I34"
     },
     {
       "ref": "R14",
-      "id": "f7dea0858675eb41",
+      "id": "d5c6cb95b29c519b",
       "uniqueId": "gge34",
       "channelId": "$1I35"
     },
     {
       "ref": "R15",
-      "id": "9e91b0e9dc0cf4b9",
+      "id": "d65973c58db9d184",
       "uniqueId": "gge35",
       "channelId": "$1I36"
     },
     {
       "ref": "C7",
-      "id": "e3c8d2e754703587",
+      "id": "7048a99d533aec24",
       "uniqueId": "gge36",
       "channelId": "$1I37"
     },
     {
       "ref": "R16",
-      "id": "72fec003f082c015",
+      "id": "79912f541a4df957",
       "uniqueId": "gge37",
       "channelId": "$1I38"
     },
     {
       "ref": "U5",
-      "id": "9445feb6cc02dc69",
+      "id": "4b180d091c46369e",
       "uniqueId": "gge38",
       "channelId": "$1I39"
     },
     {
       "ref": "C8",
-      "id": "0c80d80837111d91",
+      "id": "9ea70f319ea1dd29",
       "uniqueId": "gge39",
       "channelId": "$1I40"
     },
     {
       "ref": "R17",
-      "id": "b35a19c6438ce01a",
+      "id": "57d0335ec42cda1b",
       "uniqueId": "gge40",
       "channelId": "$1I41"
     },
     {
       "ref": "R18",
-      "id": "195b1003dd9e94c7",
+      "id": "54a2126656345a88",
       "uniqueId": "gge41",
       "channelId": "$1I42"
     },
     {
       "ref": "R19",
-      "id": "28e9485b6865b71a",
+      "id": "f3db8fa2df1eedbc",
       "uniqueId": "gge42",
       "channelId": "$1I43"
     },
     {
       "ref": "C9",
-      "id": "9716b3b1402be1f5",
+      "id": "9f17d4986b292998",
       "uniqueId": "gge43",
       "channelId": "$1I44"
     },
     {
       "ref": "R20",
-      "id": "62065ea07a7f864f",
+      "id": "568345bea1f15173",
       "uniqueId": "gge44",
       "channelId": "$1I45"
     },
     {
       "ref": "C10",
-      "id": "4fd22c4097a9bf88",
+      "id": "6a9a3de0d687e1fa",
       "uniqueId": "gge45",
       "channelId": "$1I46"
     },
     {
       "ref": "J6",
-      "id": "55403733f30327bb",
+      "id": "4e7347af7826ae39",
       "uniqueId": "gge46",
       "channelId": "$1I47"
     },
     {
       "ref": "R21",
-      "id": "2686111a232c74c9",
+      "id": "52b8cd53e11ad5ad",
       "uniqueId": "gge47",
       "channelId": "$1I48"
     },
     {
       "ref": "R22",
-      "id": "19a16515205a7671",
+      "id": "dd2399dc4c9121e8",
       "uniqueId": "gge48",
       "channelId": "$1I49"
     },
     {
       "ref": "R23",
-      "id": "40559f475c345d27",
+      "id": "c8ac7234d532529e",
       "uniqueId": "gge49",
       "channelId": "$1I50"
     },
     {
       "ref": "R24",
-      "id": "d895a4e80f4a71e3",
+      "id": "ba16b533c72b2956",
       "uniqueId": "gge50",
       "channelId": "$1I51"
     },
     {
       "ref": "J7",
-      "id": "b07e2facdbb61db8",
+      "id": "47577e1694de9c8b",
       "uniqueId": "gge51",
       "channelId": "$1I52"
     },
     {
       "ref": "R25",
-      "id": "609caa9b86bc758e",
+      "id": "bb6dd6635cbd864a",
       "uniqueId": "gge52",
       "channelId": "$1I53"
     },
     {
       "ref": "R26",
-      "id": "037a8805f5d0077d",
+      "id": "9692768f3f8571e6",
       "uniqueId": "gge53",
       "channelId": "$1I54"
     },
     {
       "ref": "BZ1",
-      "id": "9ac6c896162ddfb0",
+      "id": "2966b0b83c0f097f",
       "uniqueId": "gge54",
       "channelId": "$1I55"
     },
     {
       "ref": "Q2",
-      "id": "68428d711551c937",
+      "id": "bd400b0d27c2ab27",
       "uniqueId": "gge55",
       "channelId": "$1I56"
     },
     {
       "ref": "R27",
-      "id": "4c9ecaaf8d2073a0",
+      "id": "084f304a80041dc5",
       "uniqueId": "gge56",
       "channelId": "$1I57"
     },
     {
       "ref": "D3",
-      "id": "9f6f452d5438b628",
+      "id": "501f7766bc9b36b0",
       "uniqueId": "gge57",
       "channelId": "$1I58"
     },
     {
       "ref": "J8",
-      "id": "1175bdb93eda17ad",
+      "id": "68347ea6c8b35546",
       "uniqueId": "gge58",
       "channelId": "$1I59"
     },
     {
       "ref": "Q3",
-      "id": "17835e28ca1b0fe9",
+      "id": "d980cdfa9c9d2084",
       "uniqueId": "gge59",
       "channelId": "$1I60"
     },
     {
       "ref": "R28",
-      "id": "1432f1957c36532b",
+      "id": "cf7f3d11ae4d742a",
       "uniqueId": "gge60",
       "channelId": "$1I61"
     },
     {
       "ref": "D4",
-      "id": "160c9bd057becac0",
+      "id": "7432b1e60d6673ed",
       "uniqueId": "gge61",
       "channelId": "$1I62"
     },
     {
       "ref": "R29",
-      "id": "84a9a91b8640b505",
+      "id": "6f161096f8a76e92",
       "uniqueId": "gge62",
       "channelId": "$1I63"
     },
     {
       "ref": "LED1",
-      "id": "f300174d50e09b44",
+      "id": "cb9015dcd0a9d6d3",
       "uniqueId": "gge63",
       "channelId": "$1I64"
     },
     {
       "ref": "R30",
-      "id": "a039e4bd23172928",
+      "id": "6799905e06f0d85e",
       "uniqueId": "gge64",
       "channelId": "$1I65"
     },
     {
       "ref": "LED2",
-      "id": "050b39f3dbde71cb",
+      "id": "f44f74babf5e6783",
       "uniqueId": "gge65",
       "channelId": "$1I66"
     }

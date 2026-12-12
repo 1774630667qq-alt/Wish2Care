@@ -11,6 +11,7 @@ import argparse
 import base64
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -29,11 +30,12 @@ from .builder import (
     export_stage,
     spec_to_dict,
 )
+from .pcb_placer import place_components
 
 CLI_PATH = Path(r"E:\lceda-pro\lceda-pro.exe")
-SESSION = "17329c9e-6293-444a-bf03-93bda8e998da"
-PROJECT_UUID = "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
-PROJECT_ROOT = Path(r"C:\Users\17746\Documents\LCEDA-Pro\projects\Wish2Care CareMesh-Pro Staging 030")
+SESSION = os.environ.get("WISH2CARE_EDA_SESSION", "17329c9e-6293-444a-bf03-93bda8e998da")
+PROJECT_UUID = os.environ.get("WISH2CARE_PROJECT_UUID", "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339")
+PROJECT_ROOT = Path(os.environ.get("WISH2CARE_PROJECT_ROOT", r"C:\Users\17746\Documents\LCEDA-Pro\projects\Wish2Care CareMesh-Pro Staging 030"))
 EVIDENCE_ROOT = Path("artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure")
 
 
@@ -97,6 +99,21 @@ def _schematic_positions(board: Any) -> dict[str, tuple[float, float]]:
 
 def make_spec(board: Any) -> BoardBuildSpec:
     positions = _schematic_positions(board)
+    packed = place_components(
+        [
+            {
+                "ref": component.ref,
+                "x_mm": component.x_mm,
+                "y_mm": component.y_mm,
+                "courtyard": component.courtyard,
+            }
+            for component in board.components
+        ],
+        width_mm=board.width_mm,
+        height_mm=board.height_mm,
+        margin_mm=0.6,
+    )
+    packed_by_ref = {item["ref"]: item for item in packed}
     schematic = tuple(
         SchematicComponentSpec(
             ref=c.ref,
@@ -113,7 +130,14 @@ def make_spec(board: Any) -> BoardBuildSpec:
         for net in board.nets
     )
     pcb = tuple(
-        PcbComponentSpec(c.ref, c.catalog_id, c.x_mm, c.y_mm, int(c.rotation_deg), locked=True)
+        PcbComponentSpec(
+            c.ref,
+            c.catalog_id,
+            packed_by_ref[c.ref]["x_mm"],
+            packed_by_ref[c.ref]["y_mm"],
+            int(c.rotation_deg),
+            locked=True,
+        )
         for c in board.components
     )
     return BoardBuildSpec(
@@ -222,7 +246,29 @@ def run() -> dict[str, Any]:
         board_dir.mkdir(parents=True, exist_ok=True)
         _write_json(board_dir / "spec.json", spec_to_dict(spec))
         stages: dict[str, Any] = {}
-        for phase in ("schematic_place", "schematic_flags", "schematic_signals", "schematic_drc", "pcb"):
+        for phase in ("schematic_place", "schematic_flags"):
+            script = build_stage_script(spec, project_uuid=PROJECT_UUID, phase=phase)
+            stages[phase] = _invoke(script, timeout=900_000)
+            _write_json(board_dir / f"{phase}.json", stages[phase])
+        signal_count = sum(len(endpoints) for _, endpoints in spec.schematic_connections)
+        signal_batches = []
+        for start in range(0, signal_count, 8):
+            end = min(signal_count, start + 8)
+            script = build_stage_script(
+                spec,
+                project_uuid=PROJECT_UUID,
+                phase="schematic_signals",
+                append_signals=start > 0,
+                signal_range=(start, end),
+            )
+            signal_batches.append(_invoke(script, timeout=900_000))
+        stages["schematic_signals"] = {
+            "batchCount": len(signal_batches),
+            "signalCount": signal_count,
+            "batches": signal_batches,
+        }
+        _write_json(board_dir / "schematic_signals.json", stages["schematic_signals"])
+        for phase in ("schematic_drc", "pcb"):
             script = build_stage_script(spec, project_uuid=PROJECT_UUID, phase=phase)
             stages[phase] = _invoke(script, timeout=900_000)
             _write_json(board_dir / f"{phase}.json", stages[phase])

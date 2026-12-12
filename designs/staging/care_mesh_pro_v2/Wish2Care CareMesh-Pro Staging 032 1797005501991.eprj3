@@ -1,0 +1,217 @@
+{
+  "name": "Wish2Care CareMesh-Pro Staging 032 1797005501991",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-12 00:11:42",
+  "updated_at": "2026-12-12 00:11:42",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "a19432ae03e9fe9b",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "daf777362231cdf3": {
+        "uuid": "daf777362231cdf3",
+        "title": "CareCore-Hub",
+        "zIndex": 1
+      },
+      "2d5c4ab101abbecb": {
+        "uuid": "2d5c4ab101abbecb",
+        "title": "CareSentinel-Wet",
+        "zIndex": 2
+      },
+      "8cc91b4bbe229827": {
+        "uuid": "8cc91b4bbe229827",
+        "title": "CarePager-Mate",
+        "zIndex": 3
+      }
+    },
+    "schematics": {
+      "25a990839a30f694": {
+        "uuid": "25a990839a30f694",
+        "name": "Schematic1",
+        "board": "daf777362231cdf3",
+        "source": "",
+        "version": "1797007267903",
+        "updateTime": 1797007267903
+      },
+      "12360c9d54dd2572": {
+        "uuid": "12360c9d54dd2572",
+        "name": "Schematic2",
+        "board": "2d5c4ab101abbecb",
+        "source": "",
+        "version": "1797007504433",
+        "updateTime": 1797007504433
+      },
+      "62a75931384aed0b": {
+        "uuid": "62a75931384aed0b",
+        "name": "Schematic3",
+        "board": "8cc91b4bbe229827",
+        "source": "",
+        "version": "1797007918538",
+        "updateTime": 1797007918538
+      }
+    },
+    "sheets": {
+      "2b40105fb25494b6": {
+        "uuid": "2b40105fb25494b6",
+        "title": "P1_Power_ZeroReset_UPS",
+        "schematic_uuid": "25a990839a30f694",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797007267903",
+        "updateTime": 1797007267903
+      },
+      "38f50b14eb744a75": {
+        "uuid": "38f50b14eb744a75",
+        "title": "P1_Battery_LDO_ESP32",
+        "schematic_uuid": "12360c9d54dd2572",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797007504433",
+        "updateTime": 1797007504433
+      },
+      "29a571b80ddccbba": {
+        "uuid": "29a571b80ddccbba",
+        "title": "P1_USB_UPS_LDO",
+        "schematic_uuid": "62a75931384aed0b",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797007918538",
+        "updateTime": 1797007918538
+      },
+      "f632444e928ea02e": {
+        "uuid": "f632444e928ea02e",
+        "title": "P2_ESP32_Core_Debug",
+        "schematic_uuid": "25a990839a30f694",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797005712795",
+        "updateTime": 1797005712795
+      },
+      "9d4af899d01d65d2": {
+        "uuid": "9d4af899d01d65d2",
+        "title": "P3_DualRange_CT_And_EOLR_AFE",
+        "schematic_uuid": "25a990839a30f694",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797005715184",
+        "updateTime": 1797005715184
+      },
+      "4a3471d8b51baa4b": {
+        "uuid": "4a3471d8b51baa4b",
+        "title": "P4_RS485_I2C_Actuators",
+        "schematic_uuid": "25a990839a30f694",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797005717324",
+        "updateTime": 1797005717324
+      },
+      "851e6eedaef8a067": {
+        "uuid": "851e6eedaef8a067",
+        "title": "P2_SHT30_Water_Door_Radar",
+        "schematic_uuid": "12360c9d54dd2572",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797005726339",
+        "updateTime": 1797005726339
+      },
+      "036721a9edfb3a1b": {
+        "uuid": "036721a9edfb3a1b",
+        "title": "P2_ESP32_RS485",
+        "schematic_uuid": "62a75931384aed0b",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797005736534",
+        "updateTime": 1797005736534
+      },
+      "ff9015bfd3d603b4": {
+        "uuid": "ff9015bfd3d603b4",
+        "title": "P3_Warble_Vib_QuadLED_ACK",
+        "schematic_uuid": "62a75931384aed0b",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797005739327",
+        "updateTime": 1797005739327
+      }
+    },
+    "pcbs": {
+      "df6327d80f884c52": {
+        "uuid": "df6327d80f884c52",
+        "title": "PCB1",
+        "board": "daf777362231cdf3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797007300616",
+        "updateTime": 1797007300616
+      },
+      "0c8d9d8651e9b603": {
+        "uuid": "0c8d9d8651e9b603",
+        "title": "PCB2",
+        "board": "2d5c4ab101abbecb",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797007532742",
+        "updateTime": 1797007532742
+      },
+      "734930b170259284": {
+        "uuid": "734930b170259284",
+        "title": "PCB3",
+        "board": "8cc91b4bbe229827",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797007956040",
+        "updateTime": 1797007956040
+      }
+    },
+    "panels": {
+      "99f723038c22956c": {
+        "uuid": "99f723038c22956c",
+        "title": "Panel1",
+        "zIndex": null
+      },
+      "1410ce48a7b6f2b6": {
+        "uuid": "1410ce48a7b6f2b6",
+        "title": "CareCore-Overlay",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "a19432ae03e9fe9b",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

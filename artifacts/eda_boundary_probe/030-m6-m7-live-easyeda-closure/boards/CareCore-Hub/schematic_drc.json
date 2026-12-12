@@ -1,703 +1,666 @@
 {
-  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+  "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
   "board": {
     "itemType": "Board",
     "name": "CareCore-Hub",
     "schematic": {
       "itemType": "Schematic",
-      "uuid": "1ae04e5ebdeb7ed1",
+      "uuid": "25a990839a30f694",
       "name": "Schematic1",
       "page": [
         {
           "itemType": "Schematic Page",
-          "uuid": "ff7e32f2126acf6b",
-          "name": "P1",
-          "parentSchematicUuid": "1ae04e5ebdeb7ed1",
+          "uuid": "2b40105fb25494b6",
+          "name": "P1_Power_ZeroReset_UPS",
+          "parentSchematicUuid": "25a990839a30f694",
           "showTitleBlock": true,
-          "titleBlockData": {}
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 1
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P1_Power_ZeroReset_UPS"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:12:25"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:41:07"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "f632444e928ea02e",
+          "name": "P2_ESP32_Core_Debug",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 2
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P2_ESP32_Core_Debug"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:01"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:12"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "9d4af899d01d65d2",
+          "name": "P3_DualRange_CT_And_EOLR_AFE",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 3
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P3_DualRange_CT_And_EOLR_AFE"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:03"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:15"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
+        },
+        {
+          "itemType": "Schematic Page",
+          "uuid": "4a3471d8b51baa4b",
+          "name": "P4_RS485_I2C_Actuators",
+          "parentSchematicUuid": "25a990839a30f694",
+          "showTitleBlock": true,
+          "titleBlockData": {
+            "Symbol": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Company": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "嘉立创EDA"
+            },
+            "Drawed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Reviewed": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Part Number": {
+              "showTitle": false,
+              "showValue": true,
+              "value": ""
+            },
+            "Version": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "V1.0"
+            },
+            "Page Size": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "A4"
+            },
+            "@Project Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+            },
+            "@Page Count": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Update Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Create Date": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "2026-12-12"
+            },
+            "@Schematic Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "Schematic1"
+            },
+            "@Page No": {
+              "showTitle": false,
+              "showValue": false,
+              "value": 4
+            },
+            "@Page Name": {
+              "showTitle": false,
+              "showValue": false,
+              "value": "P4_RS485_I2C_Actuators"
+            },
+            "Device": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "Drawing-Symbol_A4"
+            },
+            "Description": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "@Create Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:05"
+            },
+            "@Update Time": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "00:15:17"
+            },
+            "Border": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 1170
+            },
+            "Height": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 825
+            },
+            "Region Start": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "X Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 6
+            },
+            "Y Region Count": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 4
+            },
+            "Blade Width": {
+              "showTitle": null,
+              "showValue": null,
+              "value": 10
+            },
+            "Color": {
+              "showTitle": null,
+              "showValue": null,
+              "value": ""
+            },
+            "Title Block Position": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "3"
+            },
+            "Title Block": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "1"
+            },
+            "@Board Name": {
+              "showTitle": null,
+              "showValue": null,
+              "value": "CareCore-Hub"
+            },
+            "ID": {}
+          }
         }
       ],
-      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
+      "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
       "parentBoardName": "CareCore-Hub"
     },
     "pcb": {
       "itemType": "PCB",
       "name": "PCB1",
-      "uuid": "932229f1bd088f19",
+      "uuid": "df6327d80f884c52",
       "parentBoardName": "CareCore-Hub",
-      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+      "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
     },
-    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
   },
   "placed": [],
-  "schematicDrc": [
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "7ff2d96003714216",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N945"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "b2c82a37841e08f3",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N952"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "026f47718a98da05",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N955"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "bfc91903ae6ec5e6",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N986"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "473cb38d96e354b6",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N998"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "d972b9c6519a9ef8",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1006"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "8ce74d3892bfbed1",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1014"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "a35b4a2ba9e950ec",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1016"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "97b2d6eb888efab7",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1018"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "5cbe9d37fb17a3e5",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1034"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        {
-          "primitiveId": "f9a3b64db80d1a22",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1037"
-        }
-      ]
-    },
-    {
-      "type": "fatalError",
-      "rule": "NUMBERTOPIN",
-      "primitives": [
-        {
-          "primitiveId": "da5c31bfd5153469-e20",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "0(0)"
-        },
-        {
-          "primitiveId": "da5c31bfd5153469-e24",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "0(0)"
-        },
-        {
-          "primitiveId": "da5c31bfd5153469-e28",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "0(0)"
-        },
-        {
-          "primitiveId": "c8576c5d67e3776e",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1036(CT_SENSE)"
-        },
-        {
-          "primitiveId": "da5c31bfd5153469-e32",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "0(0)"
-        },
-        {
-          "primitiveId": "c8576c5d67e3776e",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1036(CT_SENSE)"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "ONENETNAME",
-      "net": "VBUS_PROT、VBAT",
-      "primitives": [
-        {
-          "primitiveId": "bbbea112ec9e944e",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N964"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "ONENETNAME",
-      "net": "RS485_A、RS485_B",
-      "primitives": [
-        {
-          "primitiveId": "c8ba045ba552d159",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1025"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "ONENETNAME",
-      "net": "CT_SENSE、GND、VREF_DIV、CT_FB、3V3、I2C_SCL、BUZZER_PWM、3V3、3V3、STATUS_LED_R、STATUS_LED_G、CT_LO_ADC、GND、VBAT、VSYS、VBUS_PROT、GND、NIGHT_LIGHT_PWM、RS485_TX、GND、GND、RS485_A、BAT_ADC_EN、BAT_ADC、EOLR1_ADC、CT_LO_ADC、3V3、CT_LO_ADC、CT_HI_ADC、EN、LOCAL_ACK_BTN、LOCAL_ACK_BTN、LOCAL_ACK_BTN、3V3、GND、CT_HI、GND、GND、GND、EOLR2_ADC、3V3、VBUS_SENSE_ADC、3V3、EN、CT_HI_ADC、CT_LO_ADC、EOLR1_ADC、EOLR2_ADC、BAT_ADC、GND、GND、BAT_ADC、BAT_ADC、I2C_SDA、BUZZER_PWM、I2C_SDA、3V3、I2C_SCL、I2C_SCL、EOLR2_ADC、I2C_SDA、EOLR2_ADC、EOLR1_ADC、GND、EOLR1_ADC、RS485_RX、GND、3V3、RXD0、RXD0、TXD0、STATUS_LED_R、GND、TXD0、GND、GND、GND、GND、GND、GND、GND、VREF_DIV、GND、RS485_B、CT_SENSE、CT_SENSE、GND、RS485_DE、RS485_DE、RS485_A、VREF_DIV、3V3、VREF_DIV、RS485_A、RS485_DE、RS485_B、GND、RS485_TX、BUZZER_PWM、PROG、VBUS_SENSE_ADC、VSYS、PROG、GND、GND、GND、GND、GND、OR_GATE、VBAT、GND、GND、GND、VSYS、CC2、VBUS_PROT、VBUS_PROT、VSYS、OR_GATE、VBUS_PROT、VBUS_PROT、CC2、GND、VBUS、VBUS、CC1、VBUS、CC1、OR_GATE、VSYS、3V3、GND、3V3、LOCAL_ACK_BTN、LOCAL_ACK_BTN、EN、3V3、EN、3V3、GND、EOLR1_ADC、3V3、RS485_RX、GND、GND、RS485_DE、STATUS_LED_G、STATUS_LED_R、TXD0、RXD0、STATUS_LED_G、GND、3V3、I2C_SDA、CT_FB、CT_LO、CT_LO、CT_LO、BUZZER_LOW、BUZZER_LOW、BUZZER_LOW、BUZZER_LOW、NIGHT_LIGHT_LOW、NIGHT_LIGHT_LOW、NIGHT_LIGHT_LOW、NIGHT_LIGHT_LOW、STATUS_LED_G_ANODE、STATUS_LED_G_ANODE、STATUS_LED_G_ANODE、STATUS_LED_R_ANODE、STATUS_LED_R_ANODE、STATUS_LED_R_ANODE",
-      "primitives": [
-        {
-          "primitiveId": "c8576c5d67e3776e",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1036"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "7ff2d96003714216",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N945"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "b2c82a37841e08f3",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N952"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "026f47718a98da05",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N955"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "0950ac8ce9d3348c",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N967"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "bfc91903ae6ec5e6",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N986"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "473cb38d96e354b6",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N998"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "573287250502eea0",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1003"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "d972b9c6519a9ef8",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1006"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "8ce74d3892bfbed1",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1014"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "a35b4a2ba9e950ec",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1016"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "97b2d6eb888efab7",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1018"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "c8ba045ba552d159",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "RS485_A"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "5cbe9d37fb17a3e5",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1034"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "c8576c5d67e3776e",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "CT_SENSE"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "NETOBJECTONGRID",
-      "primitives": [
-        {
-          "primitiveId": "f9a3b64db80d1a22",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "$1N1037"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "ATTRMATCHCODE",
-      "primitives": [
-        {
-          "primitiveId": "da5c31bfd5153469",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "J1($1I531)"
-        },
-        {
-          "primitiveId": "87265f319539efb2",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "D1($1I535)"
-        },
-        {
-          "primitiveId": "9bea7a1c4d70e867",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "D2($1I536)"
-        },
-        {
-          "primitiveId": "b1c0660fe669414b",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "Q1($1I537)"
-        },
-        {
-          "primitiveId": "7c5da036a0000133",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R3($1I538)"
-        },
-        {
-          "primitiveId": "c165e47ed868e8cc",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R5($1I540)"
-        },
-        {
-          "primitiveId": "5e362b284bbc56dc",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "U2($1I545)"
-        },
-        {
-          "primitiveId": "6fe9ae2370cbe694",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "SW1($1I553)"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "U3($1I554)"
-        },
-        {
-          "primitiveId": "20f42aacca9e9993",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "U4($1I559)"
-        },
-        {
-          "primitiveId": "f7dea0858675eb41",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R14($1I564)"
-        },
-        {
-          "primitiveId": "72fec003f082c015",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R16($1I567)"
-        },
-        {
-          "primitiveId": "195b1003dd9e94c7",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R18($1I571)"
-        },
-        {
-          "primitiveId": "28e9485b6865b71a",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R19($1I572)"
-        },
-        {
-          "primitiveId": "62065ea07a7f864f",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R20($1I574)"
-        },
-        {
-          "primitiveId": "609caa9b86bc758e",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R25($1I582)"
-        },
-        {
-          "primitiveId": "037a8805f5d0077d",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R26($1I583)"
-        },
-        {
-          "primitiveId": "9ac6c896162ddfb0",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "BZ1($1I584)"
-        },
-        {
-          "primitiveId": "68428d711551c937",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "Q2($1I585)"
-        },
-        {
-          "primitiveId": "17835e28ca1b0fe9",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "Q3($1I589)"
-        },
-        {
-          "primitiveId": "84a9a91b8640b505",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R29($1I592)"
-        },
-        {
-          "primitiveId": "f300174d50e09b44",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "LED1($1I593)"
-        },
-        {
-          "primitiveId": "a039e4bd23172928",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "R30($1I594)"
-        },
-        {
-          "primitiveId": "050b39f3dbde71cb",
-          "sheet": "ff7e32f2126acf6b",
-          "name": "LED2($1I595)"
-        }
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "CHECKFLOATPIN",
-      "primitives": [
-        {
-          "primitiveId": "da5c31bfd5153469-e4",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "B5"
-        },
-        {
-          "primitiveId": "da5c31bfd5153469-e20",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "0"
-        },
-        {
-          "primitiveId": "da5c31bfd5153469-e24",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "0"
-        },
-        {
-          "primitiveId": "da5c31bfd5153469-e64",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J1",
-          "name": "A12"
-        },
-        {
-          "primitiveId": "6c576ad2ffcdc5aa-e4",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "R4",
-          "name": "2"
-        },
-        {
-          "primitiveId": "6c576ad2ffcdc5aa-e8",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "R4",
-          "name": "1"
-        },
-        {
-          "primitiveId": "c165e47ed868e8cc-e4",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "R5",
-          "name": "2"
-        },
-        {
-          "primitiveId": "c165e47ed868e8cc-e8",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "R5",
-          "name": "1"
-        },
-        {
-          "primitiveId": "340518ecaa3ceac5-e4",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "R6",
-          "name": "2"
-        },
-        {
-          "primitiveId": "340518ecaa3ceac5-e8",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "R6",
-          "name": "1"
-        },
-        {
-          "primitiveId": "d109add5f3f8f55a-e12",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U1",
-          "name": "2"
-        },
-        {
-          "primitiveId": "d109add5f3f8f55a-e24",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U1",
-          "name": "8"
-        },
-        {
-          "primitiveId": "86fc23cb89bd0277-e8",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J2",
-          "name": "2"
-        },
-        {
-          "primitiveId": "5e362b284bbc56dc-e12",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U2",
-          "name": "3"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96-e52",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U3",
-          "name": "13"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96-e104",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U3",
-          "name": "26"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96-e108",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U3",
-          "name": "27"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96-e112",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U3",
-          "name": "28"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96-e120",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U3",
-          "name": "30"
-        },
-        {
-          "primitiveId": "1063a1221bac8e96-e124",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U3",
-          "name": "31"
-        },
-        {
-          "primitiveId": "728c9bb07052720d-e3",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "J5",
-          "name": "1"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e4",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "1"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e8",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "2"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e12",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "3"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e16",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "4"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e20",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "5"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e24",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "6"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e28",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "7"
-        },
-        {
-          "primitiveId": "9445feb6cc02dc69-e32",
-          "sheet": "ff7e32f2126acf6b",
-          "designator": "U5",
-          "name": "8"
-        }
-      ]
-    }
-  ]
+  "schematicDrc": []
 }

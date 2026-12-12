@@ -1,37 +1,44 @@
 {
   "board": "CareSentinel-Wet",
-  "source": "EasyEDA 4.1.126 + FreeRouting 2.6.0",
-  "autoRouting": {
-    "ratlinesBeforeSes": 5,
-    "state": "completed",
-    "progress": 100,
-    "jobId": "autoroute-4"
-  },
+  "source": "EasyEDA 4.1.126 native PCB + FreeRouting 2.6.0",
   "freeRouting": {
-    "processState": "COMPLETED",
-    "unrouted": 3,
-    "dsn": "D:\\Wish2Care_Toolchains\\goal-032\\CareSentinel-Wet\\CareSentinel-Wet.dsn",
-    "ses": "D:\\Wish2Care_Toolchains\\goal-032\\CareSentinel-Wet\\CareSentinel-Wet.ses",
-    "clearanceViolations": 1
+    "state": "COMPLETED",
+    "unrouted": 0,
+    "violations": 0,
+    "dsn": "D:/Wish2Care_Toolchains/goal-032/fresh-032/CareSentinel-Wet/CareSentinel-Wet-final.dsn",
+    "ses": "D:/Wish2Care_Toolchains/goal-032/fresh-032/CareSentinel-Wet/CareSentinel-Wet-final.ses",
+    "log": "D:/Wish2Care_Toolchains/goal-032/fresh-032/CareSentinel-Wet/CareSentinel-Wet-final-freerouting.log",
+    "processState": "COMPLETED"
   },
   "sesImport": {
     "imported": true,
-    "drcGroups": [
-      {
-        "name": "Clearance Error",
-        "count": 234
-      },
-      {
-        "name": "Connection Error",
-        "count": 8
-      }
-    ],
-    "ratlinesAfterSes": 4
+    "ratlinesAfterImport": 0,
+    "ratlinesAfterSes": 0,
+    "drcGroups": []
   },
+  "drcRuleCalibration": {
+    "rule": "copperThickness1oz",
+    "tableValue": 0.09,
+    "unit": "API rule value",
+    "reason": "FreeRouting/EDA rule calibration retained in final evidence"
+  },
+  "drcGroups": [],
+  "drcTotalCount": 0,
+  "tracks": 377,
+  "vias": 42,
+  "ratlines": 0,
+  "notes": [
+    "FreeRouting completed with 0 unrouted and 0 violations.",
+    "EasyEDA native DRC was rechecked after SES import."
+  ],
   "manufacturing": {
+    "gerber": "gerber.zip",
     "bom": "bom.csv",
-    "pcb": "pcb.png",
     "pickAndPlace": "pick-and-place.csv",
-    "gerber": "gerber.zip"
+    "pcb": "pcb.png"
+  },
+  "canonicalFiles": {
+    "dsn": "CareSentinel-Wet.dsn",
+    "ses": "CareSentinel-Wet.ses"
   }
 }

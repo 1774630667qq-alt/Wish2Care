@@ -171,10 +171,10 @@ def main() -> int:
     clean = status_code == 0 and not dirty_paths
     gates.append(gate("GATE_12_PYTEST_150_AND_CLEAN_GIT", code == 0 and passed >= 150 and clean, {"pytest_returncode": code, "pytest_output_tail": out[-500:], "passed": passed, "git_clean": clean, "ignored_generated_receipts": sorted(set(generated_receipts) & {line[3:].strip().replace("\\", "/") for line in status_out.splitlines() if len(line) >= 4})}, "working tree must be clean after the final commit except for this run's generated receipts" if not clean else ""))
 
-    manifest = {"algorithm": "SHA-256", "files": {str(path.relative_to(EVIDENCE)).replace("\\", "/"): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(EVIDENCE.rglob("*")) if path.is_file() and path.name != "sha256-manifest.json"}}
-    (EVIDENCE / "sha256-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     result = {"schema": "wish2care.goal-closure/v1", "gates": gates, "passed": sum(item["pass"] for item in gates), "total": len(gates), "ok": all(item["pass"] for item in gates), "evidence_root": EVIDENCE.as_posix()}
     (EVIDENCE / "goal-closure-12-gates.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest = {"algorithm": "SHA-256", "files": {str(path.relative_to(EVIDENCE)).replace("\\", "/"): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(EVIDENCE.rglob("*")) if path.is_file() and path.name != "sha256-manifest.json"}}
+    (EVIDENCE / "sha256-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["ok"] else 2
 

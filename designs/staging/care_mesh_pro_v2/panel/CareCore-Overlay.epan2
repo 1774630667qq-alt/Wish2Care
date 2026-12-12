@@ -1,3 +1,3 @@
-{"type":"DOCHEAD","ticket":314560}||{"docType":"PANEL","client":"36d96435735cf678","uuid":"8c0d81525afb1a8a","updateTime":1796926560788,"version":"1796926560788","editVersion":"4.1.126","user":{}}|
-{"type":"META","ticket":153,"id":"META"}||{"title":"CareCore-Overlay","zIndex":null}|
-{"type":"CANVAS","ticket":314561,"id":"CANVAS"}||{"material":"acrylic","thickness":"0.8mm","print":"Bottom Side","craft":"Transparent","desc":"","coverColor":"white","width":"393mm","height":"579mm","originX":0,"originY":0,"orderWidth":"393mm","orderHeight":"579mm","snapXSize":1,"snapYSize":1}
+{"type":"DOCHEAD","ticket":1203}||{"docType":"PANEL","client":"1f22556049c9b53c","uuid":"1410ce48a7b6f2b6","updateTime":1797006722627,"version":"1797006722627","editVersion":"4.1.126","user":{}}|
+{"type":"META","ticket":1202,"id":"META"}||{"title":"CareCore-Overlay","zIndex":null}|
+{"type":"CANVAS","ticket":1204,"id":"CANVAS"}||{"material":"acrylic","thickness":"0.8mm","print":"Bottom Side","craft":"Transparent","desc":"","coverColor":"white","width":"393mm","height":"579mm","originX":0,"originY":0,"orderWidth":"393mm","orderHeight":"579mm"}

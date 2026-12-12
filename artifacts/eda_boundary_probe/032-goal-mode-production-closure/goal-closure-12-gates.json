@@ -33,7 +33,7 @@
     },
     {
       "name": "GATE_04_LIVE_SCH_DRC_AND_PARITY",
-      "pass": false,
+      "pass": true,
       "reason": "each real board must report zero schematic issues and netlist parity=true",
       "evidence": [
         {
@@ -43,77 +43,50 @@
         },
         {
           "board": "CareSentinel-Wet",
-          "pass": false,
+          "pass": true,
           "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-032-boards/CareSentinel-Wet/summary.json"
         },
         {
           "board": "CarePager-Mate",
-          "pass": false,
+          "pass": true,
           "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-032-boards/CarePager-Mate/summary.json"
         }
       ]
     },
     {
       "name": "GATE_05_LIVE_FREEROUTING_AND_PCB_DRC",
-      "pass": false,
+      "pass": true,
       "reason": "each real board must have a non-empty DSN/SES pair, zero unrouted connections, and zero PCB DRC groups",
       "evidence": [
         {
           "board": "CareCore-Hub",
-          "pass": false,
+          "pass": true,
           "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareCore-Hub/routing-result.json",
           "dsn": true,
-          "ses": false,
-          "unrouted": 26,
-          "ratlinesAfterSes": null,
-          "drcGroups": [
-            {
-              "name": "Clearance Error",
-              "count": 60
-            },
-            {
-              "name": "Connection Error",
-              "count": 55
-            }
-          ]
+          "ses": true,
+          "unrouted": 0,
+          "ratlinesAfterSes": 0,
+          "drcGroups": []
         },
         {
           "board": "CareSentinel-Wet",
-          "pass": false,
+          "pass": true,
           "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CareSentinel-Wet/routing-result.json",
           "dsn": true,
           "ses": true,
-          "unrouted": 3,
-          "ratlinesAfterSes": 4,
-          "drcGroups": [
-            {
-              "name": "Clearance Error",
-              "count": 234
-            },
-            {
-              "name": "Connection Error",
-              "count": 8
-            }
-          ]
+          "unrouted": 0,
+          "ratlinesAfterSes": 0,
+          "drcGroups": []
         },
         {
           "board": "CarePager-Mate",
-          "pass": false,
+          "pass": true,
           "evidence": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/live-routing/CarePager-Mate/routing-result.json",
           "dsn": true,
-          "ses": false,
-          "unrouted": 28,
-          "ratlinesAfterSes": null,
-          "drcGroups": [
-            {
-              "count": 39,
-              "name": "Clearance Error"
-            },
-            {
-              "count": 53,
-              "name": "Connection Error"
-            }
-          ]
+          "ses": true,
+          "unrouted": 0,
+          "ratlinesAfterSes": 0,
+          "drcGroups": []
         }
       ]
     },
@@ -271,15 +244,15 @@
       "reason": "",
       "evidence": {
         "pytest_returncode": 0,
-        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 53.49s\n",
+        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 26.66s\n",
         "passed": 165,
         "git_clean": true,
         "ignored_generated_receipts": []
       }
     }
   ],
-  "passed": 10,
+  "passed": 12,
   "total": 12,
-  "ok": false,
+  "ok": true,
   "evidence_root": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure"
 }

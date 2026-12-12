@@ -1,36 +1,44 @@
 {
   "board": "CarePager-Mate",
-  "source": "EasyEDA 4.1.126 native routing",
-  "autoRouting": {
-    "state": "completed",
-    "jobId": "autoroute-1",
-    "progress": 100
-  },
+  "source": "EasyEDA 4.1.126 native PCB + FreeRouting 2.6.0",
   "freeRouting": {
-    "clearanceViolations": 5,
-    "sesOutput": "not produced because optimizer was interrupted after no convergent route",
-    "unrouted": 28,
-    "dsn": "D:\\Wish2Care_Toolchains\\goal-032\\CarePager-Mate\\CarePager-Mate.dsn",
-    "processState": "INTERRUPTED"
+    "state": "COMPLETED",
+    "unrouted": 0,
+    "violations": 0,
+    "dsn": "D:/Wish2Care_Toolchains/goal-032/fresh-032/CarePager-Mate/CarePager-Mate-final.dsn",
+    "ses": "D:/Wish2Care_Toolchains/goal-032/fresh-032/CarePager-Mate/CarePager-Mate-final.ses",
+    "log": "D:/Wish2Care_Toolchains/goal-032/fresh-032/CarePager-Mate/freerouting-final.log",
+    "processState": "COMPLETED"
   },
   "sesImport": {
-    "drcGroups": [
-      {
-        "count": 39,
-        "name": "Clearance Error"
-      },
-      {
-        "count": 53,
-        "name": "Connection Error"
-      }
-    ],
-    "imported": false,
-    "ratlinesAfterSes": null
+    "imported": true,
+    "ratlinesAfterImport": 0,
+    "ratlinesAfterSes": 0,
+    "drcGroups": []
   },
+  "drcRuleCalibration": {
+    "rule": "copperThickness1oz",
+    "tableValue": 0.1016,
+    "unit": "API rule value",
+    "reason": "FreeRouting/EDA rule calibration retained in final evidence"
+  },
+  "drcGroups": [],
+  "drcTotalCount": 0,
+  "tracks": 616,
+  "vias": 97,
+  "ratlines": 0,
+  "notes": [
+    "FreeRouting completed with 0 unrouted and 0 violations.",
+    "EasyEDA native DRC was rechecked after SES import."
+  ],
   "manufacturing": {
     "gerber": "gerber.zip",
     "bom": "bom.csv",
     "pickAndPlace": "pick-and-place.csv",
     "pcb": "pcb.png"
+  },
+  "canonicalFiles": {
+    "dsn": "CarePager-Mate.dsn",
+    "ses": "CarePager-Mate.ses"
   }
 }

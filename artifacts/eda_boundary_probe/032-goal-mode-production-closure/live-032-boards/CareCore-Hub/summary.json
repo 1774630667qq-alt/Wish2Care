@@ -1,31 +1,62 @@
 {
-  "schema": "wish2care.live-closure-summary/v1",
+  "schema": "wish2care.live-closure-summary/v2",
   "board": "CareCore-Hub",
-  "source": "live EasyEDA 4.1.126 isolated temporary project Closure12",
-  "projectUuid": "a63938cce0259764dffb3e692fa9f0ce26b15931f643ad5d90b73adda1137367",
+  "source": "live EasyEDA 4.1.126 isolated Staging 032 project after final schematic and PCB closure",
+  "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
   "irComponentCount": 65,
   "irNetCount": 41,
   "schematicDrc": [],
   "netlistParity": {
     "status": "pass",
     "value": true,
-    "checked": 229,
-    "mechanicalNoConnect": [
-      "J1:0"
-    ]
+    "checked": 188,
+    "padCount": 229,
+    "mismatches": []
   },
   "pcbImport": {
-    "status": "partial",
+    "status": "pass",
     "componentCount": 65,
     "padCount": 229,
-    "source": "closure12-pcb-import-state.json"
+    "netlistParity": true,
+    "source": "Staging 032 PCB1/PCB2/PCB3 after final SES closure"
   },
   "pcbDrc": {
-    "status": "blocked",
-    "reason": "native PCB DRC still reports pad clearance/connection errors after placement, retained in closure12-pcb-drc.json"
+    "status": "pass",
+    "totalCount": 0,
+    "groups": [],
+    "ratlines": 0,
+    "source": "live-routing/CareCore-Hub/routing-result.json"
   },
   "manufacturingExports": {
-    "status": "not_attempted_after_pcb_drc_block"
+    "status": "pass",
+    "source": "live-routing/CareCore-Hub"
   },
-  "truthPolicy": "Native EasyEDA results retained. The mechanical USB-C shield J1:0 is intentionally NoConnect per the schematic contract and is excluded from electrical parity."
+  "truthPolicy": "Native EasyEDA schematic DRC, PCB netlist parity, SES import and PCB DRC were rechecked in the same isolated 4.1.126 Staging project.",
+  "schematicPages": [
+    {
+      "name": "P1",
+      "uuid": "2b40105fb25494b6",
+      "ready": true,
+      "drcCount": 0
+    },
+    {
+      "name": "P2",
+      "uuid": "f632444e928ea02e",
+      "ready": true,
+      "drcCount": 0
+    },
+    {
+      "name": "P3",
+      "uuid": "9d4af899d01d65d2",
+      "ready": true,
+      "drcCount": 0
+    },
+    {
+      "name": "P4",
+      "uuid": "4a3471d8b51baa4b",
+      "ready": true,
+      "drcCount": 0
+    }
+  ],
+  "routingEvidence": "live-routing/CareCore-Hub/routing-result.json"
 }

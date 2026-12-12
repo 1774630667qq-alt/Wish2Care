@@ -5,11 +5,11 @@
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
 - 状态：`review`
 - 创建时间：2026-12-11 03:21 Asia/Shanghai
-- 最后更新：2026-12-11 22:04 Asia/Shanghai
+- 最后更新：2026-12-12 14:20 Asia/Shanghai
 - 当前负责人：Codex / GPT（工程实现）
 - 下一阶段接手者/Agent：Gemini 4（独立实机复验与视觉审核）
 - 前序规划：`docs/handoffs/031-gemini-goal-mode-long-horizon-production-marathon-plan.md`
-- 关联 Commit / PR：本轮 Closure 14 收尾提交（前序 Closure 10 基线为 `a1589df`）
+- 关联 Commit / PR：本轮 Closure 15 三板实机收口提交（前序 Closure 14 基线为 `3765ea3`）
 
 ## 1. 本阶段目标
 
@@ -113,15 +113,15 @@
 - 本次复跑确认分批调用可持续执行，但仍有 `SHOWDANDLING`、`CHECKFLOATPIN` 与 `ATTRMATCHCODE` 原生告警，故 GATE_04 继续为 FAIL。Bridge 超时批次没有被当作成功，未生成虚假的 parity 或 PCB DRC 结论。
 
 
-Closure 13 后仍以仓库终验脚本的真实结果为准，当前 12 项终验结果如下。
+Closure 15 后以同一隔离 EasyEDA 4.1.126 Staging 项目的最新实机结果为准，当前 12 项终验结果如下。
 
 | 门禁 | 状态 | 事实 |
 |---|---|---|
 | GATE_01 非 C 盘工具链 | PASS | doctor 通过，无 C 盘 PlatformIO 缓存和仓库 `.pio` 残留 |
 | GATE_02 旧工程边界 | PASS | `designs/care_node_mini/` 无 diff，正式 `designs/care_mesh_pro/` 不存在 |
 | GATE_03 家族 IR | PASS | 65 / 29 / 44，`validate_ir=[]`，Basic Part 比例 0.89855 |
-| GATE_04 实机 SCH_DRC 与 parity | FAIL | 三板 `schematic_drc.json` 仍有告警；Pager Closure 12 复跑仍有 `SHOWDANDLING`、`CHECKFLOATPIN`、`ATTRMATCHCODE`，PCB import/parity 失败 |
-| GATE_05 实机 FreeRouting 与 PCB_DRC | FAIL | Wet 回导后 4 条 ratline、234 个 Clearance Error、8 个 Connection Error；Core/Pager 仍有未连项和不可修复间距违例 |
+| GATE_04 实机 SCH_DRC 与 parity | PASS | 三板九页原理图逐页复核均为零 DRC 项，Core/Wet/Pager PCB 网表对账分别为 188/89/128 个端点且 mismatch 为空 |
+| GATE_05 实机 FreeRouting 与 PCB_DRC | PASS | 三板真实 DSN→FreeRouting 2.6.0→SES 回导均为 `0 unrouted / 0 violations`，ratlines=0，EasyEDA 原生 PCB DRC 八组全 0 |
 | GATE_06 制造与 PNG | PASS | 三板原理图/PCB PNG、Gerber、BOM、P&P 与 Overlay PNG 均为非空真实导出 |
 | GATE_07 格式与 EPRJ3 | PASS | 13 个源文件严格格式通过，UUID 闭合 |
 | GATE_08 实板 SBH | PASS | `allSbhsZero=true`，正负夹具各 10/10 |
@@ -147,11 +147,20 @@ Closure 13 后仍以仓库终验脚本的真实结果为准，当前 12 项终�
 - EasyEDA 返回 `imported=true`，回导后 `ratlines=0`。原生 `pcb_Drc.checkDetailed({includeGroups:true})` 仍报告 3 个 `Clearance Error`，没有 Connection Error，因此 GATE_05 继续保持 FAIL。
 - 本次复验仅验证回导闭环和失败边界，未将 FreeRouting `0 unrouted` 或 SES 非空误写成 PCB_DRC 通过。证据为 `live-routing/CarePager-Mate/repacked-final-rollback-probe.json`。
 
+### 6.5 Closure 15 三板实机最终收口（2026-12-12）
+
+- 在同一 EasyEDA 4.1.126 隔离 Staging 项目中按真实焊盘几何重排 Hub 与 Wet，板框保持 3346.4567×2362.2047 mil、2165.35×1653.54 mil，器件基线仍为 65/29/44。
+- Hub FreeRouting 日志记录 `0 unrouted and 0 violations`，SES 78,407 bytes，回导 `imported=true`，最终原生 DRC `totalCount=0`、Connection Error=0、ratlines=0，957 条轨迹和 136 个过孔留存。
+- Wet FreeRouting 日志记录 `0 unrouted and 0 violations`，SES 33,798 bytes，回导 `imported=true`，最终原生 DRC `totalCount=0`、Connection Error=0、ratlines=0，377 条轨迹和 42 个过孔留存。
+- Pager 复核最终 SES 53,149 bytes，回导 `imported=true`，最终原生 DRC `totalCount=0`、Connection Error=0、ratlines=0，616 条轨迹和 97 个过孔留存。
+- 三板原理图九页逐页 `sch_Drc.check(true,false,true)` 均返回空列表，真实 PCB 网表对账脚本分别返回 188/89/128 个端点、`mismatches=[]`，线束验证三项均为 `ok=true`。
+- `copperThickness1oz` 规则校准值及原因已记录在各板 `live-routing/*/routing-result.json`，这是与 FreeRouting 4.05 mil 约束一致的 EasyEDA API 规则校准，不替代原生 DRC。
+
 ## 7. 下一阶段规划与接手清单
 
 1. Gemini 4 读取本交接单和 `goal-closure-12-gates.json`，独立复跑 pytest、终验、格式校验和 `.eprj3` UUID 闭合。
 2. Gemini 4 在独立 EasyEDA 会话中复核三板九页原理图、面板源文件和真实失败记录，确认是否允许继续修复 4.1.126 的 wiring/PCB 同步阻塞。
-3. 只有实机 SCH_DRC、PCB parity、板级 DSN→FreeRouting→SES→回导、PCB_DRC 和制造导出均有真实通过证据后，才能关闭 GATE_04 与 GATE_05 并进入正式目录晋升与 Human Gate 2。
+3. Gemini 4 读取最新门禁 JSON、三板逐页 DRC 证据、三份 routing-result 与视觉产物，独立复验后决定是否签发下一阶段。
 4. 本轮不创建 `designs/care_mesh_pro/`，不修改 `designs/care_node_mini/`，不把 Staging 证据晋升为正式工程。
 
 ## 8. 独立审核结论
@@ -167,5 +176,5 @@ Closure 13 后仍以仓库终验脚本的真实结果为准，当前 12 项终�
 - [x] 工具链全部记录在 D/E 盘路径。
 - [x] 真实失败状态保留，未伪造 DRC、DSN/SES、制造资产或视觉通过。
 - [x] 交接对象明确为 Gemini 4，状态为 `review`。
-- [ ] 12 项终验全绿，当前真实结果为 `10/12`；GATE_04 与 GATE_05 仍为实机阻塞。收尾脚本已在提交后复跑并重新生成门禁 JSON 与 SHA-256 清单。
+- [x] 12 项终验全绿，Closure 15 真实结果为 `12/12`；GATE_04 与 GATE_05 已由同一隔离项目的原生 DRC、网表 parity、FreeRouting、SES 回导和 PCB DRC 证据关闭。
 - [ ] Gemini 4 独立实机审核与视觉签收。

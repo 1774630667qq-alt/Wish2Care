@@ -1,0 +1,1110 @@
+{
+  "projectName": "Wish2Care CareMesh-Pro Staging 030",
+  "boardName": "CareSentinel-Wet",
+  "boardOutlineMm": [
+    55,
+    42
+  ],
+  "schematicComponents": [
+    {
+      "ref": "J1",
+      "catalogId": "conn_xh_2p",
+      "x": 85,
+      "y": 45,
+      "bodyBBox": {
+        "left": 84.5,
+        "top": 44.5,
+        "right": 85.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "U1",
+      "catalogId": "ldo_me6211_3v3",
+      "x": 230,
+      "y": 45,
+      "bodyBBox": {
+        "left": 229.5,
+        "top": 44.5,
+        "right": 230.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "C1",
+      "catalogId": "cap_22uf_basic",
+      "x": 375,
+      "y": 45,
+      "bodyBBox": {
+        "left": 374.5,
+        "top": 44.5,
+        "right": 375.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "C2",
+      "catalogId": "cap_22uf_basic",
+      "x": 520,
+      "y": 45,
+      "bodyBBox": {
+        "left": 519.5,
+        "top": 44.5,
+        "right": 520.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "R1",
+      "catalogId": "res_10k_basic",
+      "x": 665,
+      "y": 45,
+      "bodyBBox": {
+        "left": 664.5,
+        "top": 44.5,
+        "right": 665.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "C3",
+      "catalogId": "cap_100nf_basic",
+      "x": 810,
+      "y": 45,
+      "bodyBBox": {
+        "left": 809.5,
+        "top": 44.5,
+        "right": 810.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "R2",
+      "catalogId": "res_10k_basic",
+      "x": 955,
+      "y": 45,
+      "bodyBBox": {
+        "left": 954.5,
+        "top": 44.5,
+        "right": 955.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "C4",
+      "catalogId": "cap_100nf_basic",
+      "x": 1100,
+      "y": 45,
+      "bodyBBox": {
+        "left": 1099.5,
+        "top": 44.5,
+        "right": 1100.5,
+        "bottom": 45.5
+      }
+    },
+    {
+      "ref": "SW1",
+      "catalogId": "sw_tactile_smd",
+      "x": 85,
+      "y": 125,
+      "bodyBBox": {
+        "left": 84.5,
+        "top": 124.5,
+        "right": 85.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "U2",
+      "catalogId": "mcu_esp32_wroom_32u",
+      "x": 665,
+      "y": 445,
+      "bodyBBox": {
+        "left": 575.0,
+        "top": 310.0,
+        "right": 755.0,
+        "bottom": 580.0
+      }
+    },
+    {
+      "ref": "J2",
+      "catalogId": "conn_xh_4p",
+      "x": 230,
+      "y": 125,
+      "bodyBBox": {
+        "left": 229.5,
+        "top": 124.5,
+        "right": 230.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "R3",
+      "catalogId": "res_100k_basic",
+      "x": 375,
+      "y": 125,
+      "bodyBBox": {
+        "left": 374.5,
+        "top": 124.5,
+        "right": 375.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "R4",
+      "catalogId": "res_10k_basic",
+      "x": 520,
+      "y": 125,
+      "bodyBBox": {
+        "left": 519.5,
+        "top": 124.5,
+        "right": 520.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "R5",
+      "catalogId": "res_10k_basic",
+      "x": 665,
+      "y": 125,
+      "bodyBBox": {
+        "left": 664.5,
+        "top": 124.5,
+        "right": 665.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "U3",
+      "catalogId": "temp_hum_sht30",
+      "x": 810,
+      "y": 125,
+      "bodyBBox": {
+        "left": 809.5,
+        "top": 124.5,
+        "right": 810.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "C5",
+      "catalogId": "cap_100nf_basic",
+      "x": 955,
+      "y": 125,
+      "bodyBBox": {
+        "left": 954.5,
+        "top": 124.5,
+        "right": 955.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "R6",
+      "catalogId": "res_4k7_basic",
+      "x": 1100,
+      "y": 125,
+      "bodyBBox": {
+        "left": 1099.5,
+        "top": 124.5,
+        "right": 1100.5,
+        "bottom": 125.5
+      }
+    },
+    {
+      "ref": "R7",
+      "catalogId": "res_4k7_basic",
+      "x": 85,
+      "y": 205,
+      "bodyBBox": {
+        "left": 84.5,
+        "top": 204.5,
+        "right": 85.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "J3",
+      "catalogId": "door_contact",
+      "x": 230,
+      "y": 205,
+      "bodyBBox": {
+        "left": 229.5,
+        "top": 204.5,
+        "right": 230.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "R8",
+      "catalogId": "res_10k_basic",
+      "x": 375,
+      "y": 205,
+      "bodyBBox": {
+        "left": 374.5,
+        "top": 204.5,
+        "right": 375.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "J4",
+      "catalogId": "water_leak",
+      "x": 520,
+      "y": 205,
+      "bodyBBox": {
+        "left": 519.5,
+        "top": 204.5,
+        "right": 520.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "R9",
+      "catalogId": "res_10k_basic",
+      "x": 665,
+      "y": 205,
+      "bodyBBox": {
+        "left": 664.5,
+        "top": 204.5,
+        "right": 665.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "J5",
+      "catalogId": "mmwave_presence",
+      "x": 810,
+      "y": 205,
+      "bodyBBox": {
+        "left": 809.5,
+        "top": 204.5,
+        "right": 810.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "Q1",
+      "catalogId": "nmos_ao3400a",
+      "x": 955,
+      "y": 205,
+      "bodyBBox": {
+        "left": 954.5,
+        "top": 204.5,
+        "right": 955.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "R10",
+      "catalogId": "res_100k_basic",
+      "x": 1100,
+      "y": 205,
+      "bodyBBox": {
+        "left": 1099.5,
+        "top": 204.5,
+        "right": 1100.5,
+        "bottom": 205.5
+      }
+    },
+    {
+      "ref": "R11",
+      "catalogId": "res_10k_basic",
+      "x": 85,
+      "y": 285,
+      "bodyBBox": {
+        "left": 84.5,
+        "top": 284.5,
+        "right": 85.5,
+        "bottom": 285.5
+      }
+    },
+    {
+      "ref": "R12",
+      "catalogId": "res_15k_basic",
+      "x": 230,
+      "y": 285,
+      "bodyBBox": {
+        "left": 229.5,
+        "top": 284.5,
+        "right": 230.5,
+        "bottom": 285.5
+      }
+    },
+    {
+      "ref": "R13",
+      "catalogId": "res_330_basic",
+      "x": 375,
+      "y": 285,
+      "bodyBBox": {
+        "left": 374.5,
+        "top": 284.5,
+        "right": 375.5,
+        "bottom": 285.5
+      }
+    },
+    {
+      "ref": "LED1",
+      "catalogId": "led_green_0603",
+      "x": 955,
+      "y": 285,
+      "bodyBBox": {
+        "left": 954.5,
+        "top": 284.5,
+        "right": 955.5,
+        "bottom": 285.5
+      }
+    }
+  ],
+  "schematicWires": [],
+  "schematicConnections": [
+    {
+      "net": "VBAT",
+      "endpoints": [
+        [
+          "J1",
+          "1"
+        ],
+        [
+          "U1",
+          "1"
+        ],
+        [
+          "U1",
+          "3"
+        ],
+        [
+          "C1",
+          "1"
+        ],
+        [
+          "R4",
+          "1"
+        ],
+        [
+          "J5",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "GND",
+      "endpoints": [
+        [
+          "J1",
+          "2"
+        ],
+        [
+          "U1",
+          "2"
+        ],
+        [
+          "C1",
+          "2"
+        ],
+        [
+          "C2",
+          "2"
+        ],
+        [
+          "C3",
+          "2"
+        ],
+        [
+          "C4",
+          "2"
+        ],
+        [
+          "SW1",
+          "3"
+        ],
+        [
+          "SW1",
+          "4"
+        ],
+        [
+          "U2",
+          "1"
+        ],
+        [
+          "U2",
+          "15"
+        ],
+        [
+          "U2",
+          "38"
+        ],
+        [
+          "U2",
+          "39"
+        ],
+        [
+          "J2",
+          "2"
+        ],
+        [
+          "R3",
+          "2"
+        ],
+        [
+          "R5",
+          "2"
+        ],
+        [
+          "U3",
+          "3"
+        ],
+        [
+          "U3",
+          "7"
+        ],
+        [
+          "U3",
+          "8"
+        ],
+        [
+          "C5",
+          "2"
+        ],
+        [
+          "J3",
+          "2"
+        ],
+        [
+          "R9",
+          "2"
+        ],
+        [
+          "J5",
+          "4"
+        ],
+        [
+          "Q1",
+          "2"
+        ],
+        [
+          "R10",
+          "2"
+        ],
+        [
+          "R12",
+          "2"
+        ],
+        [
+          "LED1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "net": "3V3",
+      "endpoints": [
+        [
+          "U1",
+          "5"
+        ],
+        [
+          "C2",
+          "1"
+        ],
+        [
+          "R1",
+          "1"
+        ],
+        [
+          "R2",
+          "1"
+        ],
+        [
+          "U2",
+          "2"
+        ],
+        [
+          "J2",
+          "1"
+        ],
+        [
+          "U3",
+          "2"
+        ],
+        [
+          "U3",
+          "5"
+        ],
+        [
+          "U3",
+          "6"
+        ],
+        [
+          "C5",
+          "1"
+        ],
+        [
+          "R6",
+          "1"
+        ],
+        [
+          "R7",
+          "1"
+        ],
+        [
+          "R8",
+          "1"
+        ],
+        [
+          "J4",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "EN",
+      "endpoints": [
+        [
+          "R1",
+          "2"
+        ],
+        [
+          "C3",
+          "1"
+        ],
+        [
+          "U2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "net": "TEST_BTN",
+      "endpoints": [
+        [
+          "R2",
+          "2"
+        ],
+        [
+          "C4",
+          "1"
+        ],
+        [
+          "SW1",
+          "1"
+        ],
+        [
+          "SW1",
+          "2"
+        ],
+        [
+          "U2",
+          "13"
+        ]
+      ]
+    },
+    {
+      "net": "WATER_ADC",
+      "endpoints": [
+        [
+          "U2",
+          "5"
+        ],
+        [
+          "J4",
+          "2"
+        ],
+        [
+          "R9",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "BAT_ADC",
+      "endpoints": [
+        [
+          "U2",
+          "6"
+        ],
+        [
+          "R4",
+          "2"
+        ],
+        [
+          "R5",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "DOOR_CONTACT",
+      "endpoints": [
+        [
+          "U2",
+          "8"
+        ],
+        [
+          "J3",
+          "1"
+        ],
+        [
+          "R8",
+          "2"
+        ]
+      ]
+    },
+    {
+      "net": "MMWAVE_PWR_GATE",
+      "endpoints": [
+        [
+          "U2",
+          "12"
+        ],
+        [
+          "Q1",
+          "1"
+        ],
+        [
+          "R10",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "MMWAVE_OUT",
+      "endpoints": [
+        [
+          "U2",
+          "31"
+        ],
+        [
+          "R11",
+          "2"
+        ],
+        [
+          "R12",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "I2C_SDA",
+      "endpoints": [
+        [
+          "U2",
+          "27"
+        ],
+        [
+          "U3",
+          "1"
+        ],
+        [
+          "R6",
+          "2"
+        ]
+      ]
+    },
+    {
+      "net": "I2C_SCL",
+      "endpoints": [
+        [
+          "U2",
+          "26"
+        ],
+        [
+          "U3",
+          "4"
+        ],
+        [
+          "R7",
+          "2"
+        ]
+      ]
+    },
+    {
+      "net": "BAT_ADC_EN",
+      "endpoints": [
+        [
+          "U2",
+          "9"
+        ],
+        [
+          "R3",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "STATUS_LED_G",
+      "endpoints": [
+        [
+          "U2",
+          "36"
+        ],
+        [
+          "R13",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "TXD0",
+      "endpoints": [
+        [
+          "U2",
+          "35"
+        ],
+        [
+          "J2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "net": "RXD0",
+      "endpoints": [
+        [
+          "U2",
+          "34"
+        ],
+        [
+          "J2",
+          "4"
+        ]
+      ]
+    },
+    {
+      "net": "RADAR_RETURN",
+      "endpoints": [
+        [
+          "J5",
+          "2"
+        ],
+        [
+          "Q1",
+          "3"
+        ]
+      ]
+    },
+    {
+      "net": "RADAR_OUT",
+      "endpoints": [
+        [
+          "J5",
+          "3"
+        ],
+        [
+          "R11",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "STATUS_LED_G_ANODE",
+      "endpoints": [
+        [
+          "R13",
+          "2"
+        ],
+        [
+          "LED1",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "pcbComponents": [
+    {
+      "ref": "J1",
+      "catalogId": "conn_xh_2p",
+      "xMm": 6.85,
+      "yMm": 3.5,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "U1",
+      "catalogId": "ldo_me6211_3v3",
+      "xMm": 15.299999999999999,
+      "yMm": 2.1,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C1",
+      "catalogId": "cap_22uf_basic",
+      "xMm": 18.7,
+      "yMm": 1.4,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C2",
+      "catalogId": "cap_22uf_basic",
+      "xMm": 21.7,
+      "yMm": 1.4,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R1",
+      "catalogId": "res_10k_basic",
+      "xMm": 24.4,
+      "yMm": 1.15,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C3",
+      "catalogId": "cap_100nf_basic",
+      "xMm": 26.799999999999997,
+      "yMm": 1.15,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R2",
+      "catalogId": "res_10k_basic",
+      "xMm": 29.199999999999996,
+      "yMm": 1.15,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C4",
+      "catalogId": "cap_100nf_basic",
+      "xMm": 31.599999999999994,
+      "yMm": 1.15,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "SW1",
+      "catalogId": "sw_tactile_smd",
+      "xMm": 36.099999999999994,
+      "yMm": 3.6,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "U2",
+      "catalogId": "mcu_esp32_wroom_32u",
+      "xMm": 9.6,
+      "yMm": 19.95,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "J2",
+      "catalogId": "conn_xh_4p",
+      "xMm": 25.450000000000003,
+      "yMm": 10.1,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R3",
+      "catalogId": "res_100k_basic",
+      "xMm": 33.2,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R4",
+      "catalogId": "res_10k_basic",
+      "xMm": 35.6,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R5",
+      "catalogId": "res_10k_basic",
+      "xMm": 38.0,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "U3",
+      "catalogId": "temp_hum_sht30",
+      "xMm": 40.75,
+      "yMm": 8.45,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "C5",
+      "catalogId": "cap_100nf_basic",
+      "xMm": 43.5,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R6",
+      "catalogId": "res_4k7_basic",
+      "xMm": 45.9,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R7",
+      "catalogId": "res_4k7_basic",
+      "xMm": 48.3,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "J3",
+      "catalogId": "door_contact",
+      "xMm": 50.699999999999996,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R8",
+      "catalogId": "res_10k_basic",
+      "xMm": 53.099999999999994,
+      "yMm": 7.749999999999999,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "J4",
+      "catalogId": "water_leak",
+      "xMm": 1.5,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R9",
+      "catalogId": "res_10k_basic",
+      "xMm": 3.9,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "J5",
+      "catalogId": "mmwave_presence",
+      "xMm": 6.300000000000001,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "Q1",
+      "catalogId": "nmos_ao3400a",
+      "xMm": 9.4,
+      "yMm": 34.8,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R10",
+      "catalogId": "res_100k_basic",
+      "xMm": 12.500000000000002,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R11",
+      "catalogId": "res_10k_basic",
+      "xMm": 14.900000000000002,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R12",
+      "catalogId": "res_15k_basic",
+      "xMm": 17.3,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "R13",
+      "catalogId": "res_330_basic",
+      "xMm": 19.7,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    },
+    {
+      "ref": "LED1",
+      "catalogId": "led_green_0603",
+      "xMm": 22.099999999999998,
+      "yMm": 33.849999999999994,
+      "rotation": 0,
+      "locked": true,
+      "layer": "EPCB_LayerId.TOP"
+    }
+  ],
+  "pcbTraces": [],
+  "lockedRefs": [
+    "J1",
+    "U1",
+    "C1",
+    "C2",
+    "R1",
+    "C3",
+    "R2",
+    "C4",
+    "SW1",
+    "U2",
+    "J2",
+    "R3",
+    "R4",
+    "R5",
+    "U3",
+    "C5",
+    "R6",
+    "R7",
+    "J3",
+    "R8",
+    "J4",
+    "R9",
+    "J5",
+    "Q1",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "LED1"
+  ],
+  "lockedTraceNets": [],
+  "pinAssignments": [],
+  "hardwareVersion": "care-mesh-pro-v2-staging-030"
+}

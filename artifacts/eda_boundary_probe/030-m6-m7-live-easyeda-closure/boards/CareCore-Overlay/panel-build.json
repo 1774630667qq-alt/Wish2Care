@@ -1,9 +1,9 @@
 {
   "panel": {
     "itemType": "Panel",
-    "uuid": "8c0d81525afb1a8a",
+    "uuid": "1410ce48a7b6f2b6",
     "name": "CareCore-Overlay",
-    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
+    "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
   },
   "saved": true,
   "capabilities": {

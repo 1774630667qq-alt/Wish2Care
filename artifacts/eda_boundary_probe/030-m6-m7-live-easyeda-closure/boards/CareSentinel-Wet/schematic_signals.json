@@ -1,151 +1,5562 @@
 {
-  "projectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
-  "board": {
-    "itemType": "Board",
-    "name": "CareSentinel-Wet",
-    "schematic": {
-      "itemType": "Schematic",
-      "uuid": "dbc07ac334039afd",
-      "name": "Schematic2",
-      "page": [
+  "batchCount": 12,
+  "signalCount": 89,
+  "batches": [
+    {
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:42:20"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
         {
-          "itemType": "Schematic Page",
-          "uuid": "b1bcfdd5e25a4b8d",
-          "name": "P1",
-          "parentSchematicUuid": "dbc07ac334039afd",
-          "showTitleBlock": true,
-          "titleBlockData": {}
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
         }
       ],
-      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339",
-      "parentBoardName": "CareSentinel-Wet"
-    },
-    "pcb": {
-      "itemType": "PCB",
-      "name": "PCB2",
-      "uuid": "3e4a195e4d105767",
-      "parentBoardName": "CareSentinel-Wet",
-      "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
-    },
-    "parentProjectUuid": "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339"
-  },
-  "placed": [
-    {
-      "ref": "J1",
-      "id": "09c41052f99ba73d"
+      "schematicDrc": null
     },
     {
-      "ref": "U1",
-      "id": "91aff378a76bb5f7"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:42:43"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "C1",
-      "id": "b9fe5ae4f867906a"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:42:55"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "C2",
-      "id": "03ae9eee3aec9cd8"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:43:07"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "R1",
-      "id": "c2eceda93148f553"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:43:21"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "C3",
-      "id": "c8038394676b04d9"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:43:33"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "R2",
-      "id": "6daea9bba580dfd4"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:43:47"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "C4",
-      "id": "73772b78de70d784"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:44:00"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "SW1",
-      "id": "4894c69ebbd9e5ae"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:44:14"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "U2",
-      "id": "7337e5898ea20b14"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:44:27"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "J2",
-      "id": "f2b5b9a74019d26a"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:44:41"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     },
     {
-      "ref": "R3",
-      "id": "2b3d4652ccb2f9b1"
-    },
-    {
-      "ref": "R4",
-      "id": "40a84901469ae887"
-    },
-    {
-      "ref": "R5",
-      "id": "2505d86d6af0625d"
-    },
-    {
-      "ref": "U3",
-      "id": "b22bfd7df4b752a8"
-    },
-    {
-      "ref": "C5",
-      "id": "ba918a0d86f7a3a0"
-    },
-    {
-      "ref": "R6",
-      "id": "ae0086b324603334"
-    },
-    {
-      "ref": "R7",
-      "id": "aca62a7dfb748128"
-    },
-    {
-      "ref": "J3",
-      "id": "b59812d7279be406"
-    },
-    {
-      "ref": "R8",
-      "id": "c3fbe5f536b9e284"
-    },
-    {
-      "ref": "J4",
-      "id": "466029ed344494a1"
-    },
-    {
-      "ref": "R9",
-      "id": "46cd039293a62e9f"
-    },
-    {
-      "ref": "J5",
-      "id": "62921834f0e82b27"
-    },
-    {
-      "ref": "Q1",
-      "id": "57e6fba9d452e86b"
-    },
-    {
-      "ref": "R10",
-      "id": "de5f33bee8ac1873"
-    },
-    {
-      "ref": "R11",
-      "id": "3893baf52d39833b"
-    },
-    {
-      "ref": "R12",
-      "id": "bf67aae5644dada5"
-    },
-    {
-      "ref": "R13",
-      "id": "27cd4b02615a763b"
-    },
-    {
-      "ref": "LED1",
-      "id": "b50b9bf35876084f"
+      "projectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+      "board": {
+        "itemType": "Board",
+        "name": "CareSentinel-Wet",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "12360c9d54dd2572",
+          "name": "Schematic2",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "38f50b14eb744a75",
+              "name": "P1_Battery_LDO_ESP32",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 1
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P1_Battery_LDO_ESP32"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:14:54"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:44:53"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            },
+            {
+              "itemType": "Schematic Page",
+              "uuid": "851e6eedaef8a067",
+              "name": "P2_SHT30_Water_Door_Radar",
+              "parentSchematicUuid": "12360c9d54dd2572",
+              "showTitleBlock": true,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Wish2Care CareMesh-Pro Staging 032 1797005501991"
+                },
+                "@Page Count": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-12"
+                },
+                "@Schematic Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Schematic2"
+                },
+                "@Page No": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": 2
+                },
+                "@Page Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "P2_SHT30_Water_Door_Radar"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:18"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "00:15:26"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "CareSentinel-Wet"
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043",
+          "parentBoardName": "CareSentinel-Wet"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB2",
+          "uuid": "0c8d9d8651e9b603",
+          "parentBoardName": "CareSentinel-Wet",
+          "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+        },
+        "parentProjectUuid": "2ec6be4f6aa29d59fa9d7806d1529b5236d3bb1a2713a1744f85d52515dc0043"
+      },
+      "placed": [
+        {
+          "ref": "J1",
+          "id": "b804d6ec303e10c3"
+        },
+        {
+          "ref": "U1",
+          "id": "ab47986ee559b19e"
+        },
+        {
+          "ref": "C1",
+          "id": "d096634eb2a5c745"
+        },
+        {
+          "ref": "C2",
+          "id": "53b5f3ed65c4ccd6"
+        },
+        {
+          "ref": "R1",
+          "id": "d3bbe46eb347524a"
+        },
+        {
+          "ref": "C3",
+          "id": "8de9864911af4fd2"
+        },
+        {
+          "ref": "R2",
+          "id": "e72bec9d0c89b4d9"
+        },
+        {
+          "ref": "C4",
+          "id": "4b48a826518f67db"
+        },
+        {
+          "ref": "SW1",
+          "id": "52e18c7d2cb14aa8"
+        },
+        {
+          "ref": "U2",
+          "id": "66ae20ad63949d0e"
+        },
+        {
+          "ref": "J2",
+          "id": "644f87baec8b7251"
+        },
+        {
+          "ref": "R3",
+          "id": "3b038e78c56dd4d9"
+        },
+        {
+          "ref": "R4",
+          "id": "c19e80a38b2ba0cf"
+        },
+        {
+          "ref": "R5",
+          "id": "c935af4724803fa4"
+        },
+        {
+          "ref": "U3",
+          "id": "825a9ff17aa42205"
+        },
+        {
+          "ref": "C5",
+          "id": "5291e30db22fb1f7"
+        },
+        {
+          "ref": "R6",
+          "id": "c8ff888350957d57"
+        },
+        {
+          "ref": "R7",
+          "id": "55218056365ac228"
+        },
+        {
+          "ref": "J3",
+          "id": "bc433fb60bdc00e7"
+        },
+        {
+          "ref": "R8",
+          "id": "9e1923f703bdd3ba"
+        },
+        {
+          "ref": "J4",
+          "id": "3d6466292f331ed9"
+        },
+        {
+          "ref": "R9",
+          "id": "cbd9ad2ecae38204"
+        },
+        {
+          "ref": "J5",
+          "id": "b083ad99e6af00a1"
+        },
+        {
+          "ref": "Q1",
+          "id": "7e6f4e8448a7e0f8"
+        },
+        {
+          "ref": "R10",
+          "id": "46062297aec1f546"
+        },
+        {
+          "ref": "R11",
+          "id": "4aa3c38b78bd8784"
+        },
+        {
+          "ref": "R12",
+          "id": "ec42e57b0581de58"
+        },
+        {
+          "ref": "R13",
+          "id": "eb11a6c6c80bd592"
+        },
+        {
+          "ref": "LED1",
+          "id": "f6dd6fd9c5fb3a3e"
+        }
+      ],
+      "schematicDrc": null
     }
-  ],
-  "schematicDrc": null
+  ]
 }
