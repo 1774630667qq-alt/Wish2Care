@@ -5,17 +5,17 @@
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
 - 状态：`review`
 - 创建时间：2026-12-11 03:21 Asia/Shanghai
-- 最后更新：2026-12-12 14:20 Asia/Shanghai
+- 最后更新：2026-12-12 14:57 Asia/Shanghai
 - 当前负责人：Codex / GPT（工程实现）
 - 下一阶段接手者/Agent：Gemini 4（独立实机复验与视觉审核）
 - 前序规划：`docs/handoffs/031-gemini-goal-mode-long-horizon-production-marathon-plan.md`
-- 关联 Commit / PR：本轮 Closure 15 三板实机收口提交（前序 Closure 14 基线为 `3765ea3`）
+- 关联 Commit / PR：`595d928`（Closure 15 三板实机收口提交，前序 Closure 14 基线为 `3765ea3`）
 
 ## 1. 本阶段目标
 
 按 031 规划执行 GM-1 至 GM-7，保持 CareCore-Hub、CareSentinel-Wet、CarePager-Mate 的 65 / 29 / 44 器件基线与用户确认的线束契约，完成三板一面板 Staging 工程、审计、仿真、固件、离线工作台和 12 项终验留证。历史 `designs/care_node_mini/` 未触碰，正式 `designs/care_mesh_pro/` 未创建。
 
-本提审单保留所有真实 EasyEDA 失败状态。原理图 DRC、PCB 网表同步、板级 FreeRouting、PCB DRC 和制造导出没有用离线结果替代。
+本提审单保留 Closure 10、12、13、14 的真实 EasyEDA 失败状态，并单独记录 Closure 15 的最终通过证据。最终原理图 DRC、PCB 网表同步、板级 FreeRouting、PCB DRC 和制造导出均来自真实 EasyEDA 4.1.126 与 FreeRouting 2.6.0 运行。
 
 ## 2. 已完成工作
 
@@ -24,9 +24,11 @@
 - 在独立 EasyEDA 4.1.126 CLI 会话创建三板九页分图，页名与 031 规划一致。
 - `eda_adapter/builder.py` 恢复原生 `sch_PrimitivePin.get(...).toAsync().setState_NoConnected(...)` 路径。
 - 本轮将 EasyEDA 4.1.126 的 NetFlag/NetPort、边缘锚点和分批连接逻辑收敛到可复跑路径。每个批次只处理选定器件，避免 Bridge 30 秒硬超时，并保留 J1 机械屏蔽脚的 NoConnect 约定。
-- 保留原生 SCH_DRC 与 PCB import/parity 的真实失败 JSON。首次全量 wiring 后 CLI 会话报告 `SESSION_DEAD: render-process-gone: crashed`，没有把器件放置结果当作连通通过。
+- 保留首次全量 wiring 后 `SESSION_DEAD: render-process-gone: crashed` 的真实失败 JSON，没有把器件放置结果当作连通通过。Closure 15 通过逐页 SCH_DRC 与三板 PCB 网表 parity 复核关闭该门禁，最终证据见 `live-032-boards/`。
 
 ### GM-2 布局、FreeRouting 与 DRC
+
+以下条目记录 Closure 13、14 的历史失败现场，Closure 15 的最终三板通过结果见 §6.5。
 
 - 固化 FreeRouting 2.6.0 独立空板烟测，命令返回码为 0，输出 236 bytes SES。
 - 在独立 4.1.126 Staging 窗口对 Wet 板完成原生自动布线作业 `autoroute-4`，作业状态为 `completed`，但仍有 5 条 ratline、99 个 Clearance Error 和 10 个 Connection Error。
@@ -40,7 +42,7 @@
 - `tools/eda_boundary/validate_eprj3_bundle.py` 验证 `.eprj3` UUID 引用闭合，`missing_uuids=[]`。
 - 新增 `tools/eda_boundary/normalize_staging_format.py`，按 EasyEDA 格式文档补齐共享符号记录的 `snapXSize`、`snapYSize`、`preferenceConfig`、`display`、`strikeout` 和 ATTR 默认字段。
 - 使用 `E:\lceda-pro\lceda-pro.exe format validate --lenient false` 对 13 个 `.epcb2/.esch2/.epan2` 文件逐个复验，全部 `outer_ok=true`、`value_ok=true`。
-- 实机重试后已形成三板原理图 PNG、PCB PNG、Gerber、BOM、P&P 与 Overlay PNG。它们只作为真实失败现场资产归档，不能替代 GATE_04/GATE_05 的 DRC 与布线通过条件。
+- 历史实机重试已形成三板原理图 PNG、PCB PNG、Gerber、BOM、P&P 与 Overlay PNG。Closure 15 又生成了对应的最终通过资产，GATE_04/GATE_05 的通过结论以 §6.5 和 `live-routing/` 中的最终证据为准。
 
 ### GM-4 SBH 与线束真值
 
@@ -48,7 +50,7 @@
 - `epcb_parser.py`、`rules_electrical.py` 支持真实 `.epcb2` 记录与阻值/立创料号字段。
 - 三块真实 Staging `.epcb2` 的 SBH 审计均为 `status=pass`，10/10 正例与 10/10 负例夹具通过，详见 `live-epcb2-sbh-audit.json` 及三份 `audit-*.json`。
 - `care_mesh_pro.py` 保持 65 / 29 / 44 基线并写入 RS-485、湿区无线隔离、EOLR/SCT-013 线束契约。
-- 实板线束防呆仍为 `ok=false`。真实 `.epcb2` 网表含大量 `$1N...` 临时网络，RS-485/EOLR 拓扑无法闭合，证据见 `live-harness-verification.json`。
+- Closure 14 的历史实板线束探针曾因 `$1N...` 临时网络报告 `ok=false`。Closure 15 重新生成的 `live-harness-verification.json` 中三项线束契约均为 `ok=true`。
 
 ### GM-5 因果 SPICE 与 C99 集群
 
@@ -88,7 +90,7 @@
 | 命令/检查 | 结果 | 证据 |
 |---|---|---|
 | `D:\Wish2Care_Toolchains\venv\Scripts\python.exe -m pytest -q` | `165 passed, 10 subtests passed` | `pytest-baseline.json` |
-| `D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/verify_031_goal_closure.py` | 重构为读取最新实机分板证据；仍保持真实失败门禁，退出码 2 | `goal-closure-12-gates.json` |
+| `D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/verify_031_goal_closure.py` | 读取 Closure 15 最新实机分板证据，12/12 门禁通过，退出码 0 | `goal-closure-12-gates.json` |
 | 4.1.126 `format validate --lenient false` | 13/13 `outer_ok && value_ok` | `format-validation.json` |
 | `validate_eprj3_bundle.py designs/staging/care_mesh_pro_v2` | `ok=true`, 无缺失 UUID | `eprj3-closure.json` |
 | `rg -n --hidden --glob '!.git' 'sk-[A-Za-z0-9]' .` | 未发现 API key 格式命中，命中均为普通 `sk-` 文本 | 命令输出 |
@@ -98,7 +100,7 @@
 
 - 用户已确认严格保留 65 / 29 / 44（共 138 颗）三板基线，并授权采用 aa4b101 修订的 RS-485、湿区无线隔离、EOLR/SCT-013 线束契约。
 - 无新增用户拍板事项。
-- 请 Gemini 4 在默认 PowerShell/Python 环境复跑终验，检查三板分图页和面板源文件，并独立复核实机失败 JSON、数据手册边界和工作区提交记录。
+- 请 Gemini 4 在默认 PowerShell/Python 环境复跑终验，检查三板分图页和面板源文件，并独立复核历史失败 JSON、Closure 15 最终通过证据、数据手册边界和工作区提交记录。
 
 ## 6. 已知问题与风险
 ## 6.1 追加实机自愈探针（Closure 10）
@@ -128,9 +130,9 @@ Closure 15 后以同一隔离 EasyEDA 4.1.126 Staging 项目的最新实机结�
 | GATE_09 因果 SPICE 与 Pareto | PASS | ngspice 通过且有非支配解 |
 | GATE_10 C99 集群与 PlatformIO | PASS | 五幕剧场通过，三板 ELF/BIN 与 SHA-256 齐全 |
 | GATE_11 内联工作台 | PASS | 零 `fetch(`、零外部 CDN、证书与波形内联 |
-| GATE_12 pytest 与 clean git | PASS | 最终提交前复跑时记录 `165 passed` 且 `git_clean=true` |
+| GATE_12 pytest 与 clean git | PASS | 收尾提交后复跑记录 `165 passed` 且 `git_clean=true` |
 
-实机阻塞根因保留在 `live-easyeda-attempt.json` 与 `live-routing/`。4.1.126 运行时缺少 `eda.pnl_PrimitiveRectangle` / `eda.pnl_PrimitiveText`，全量 schematic wiring 后出现 `render-process-gone: crashed`，随后 PCB `importChanges` 返回 false。后续直接在现有 PCB 上做原生自动布线和 DSN→FreeRouting→SES 尝试，真实结果仍暴露布局造成的不可修复间距、未布通连接和 DRC 错误。制造文件的存在只作为失败现场证据，不代表制造门禁通过。
+历史实机阻塞根因和失败现场保留在 `live-easyeda-attempt.json`、`live-030-boards/` 与各 Closure 探针目录中。4.1.126 曾缺少 `eda.pnl_PrimitiveRectangle` / `eda.pnl_PrimitiveText`，并在早期全量 schematic wiring 后报告 `render-process-gone: crashed`。Closure 15 通过新的分批原理图复核、真实网表对账和三板 DSN→FreeRouting→SES→回导闭环完成最终收口，当前通过结论以 `live-032-boards/`、`live-routing/` 和 12 门禁收据为准。
 
 ### 6.3 Closure 13 Pager 实机重排与 FreeRouting 回导探针（2026-12-11）
 
@@ -159,7 +161,7 @@ Closure 15 后以同一隔离 EasyEDA 4.1.126 Staging 项目的最新实机结�
 ## 7. 下一阶段规划与接手清单
 
 1. Gemini 4 读取本交接单和 `goal-closure-12-gates.json`，独立复跑 pytest、终验、格式校验和 `.eprj3` UUID 闭合。
-2. Gemini 4 在独立 EasyEDA 会话中复核三板九页原理图、面板源文件和真实失败记录，确认是否允许继续修复 4.1.126 的 wiring/PCB 同步阻塞。
+2. Gemini 4 在独立 EasyEDA 会话中复核三板九页原理图、面板源文件、历史失败记录与 Closure 15 最终通过证据，确认是否签收本阶段。
 3. Gemini 4 读取最新门禁 JSON、三板逐页 DRC 证据、三份 routing-result 与视觉产物，独立复验后决定是否签发下一阶段。
 4. 本轮不创建 `designs/care_mesh_pro/`，不修改 `designs/care_node_mini/`，不把 Staging 证据晋升为正式工程。
 
@@ -167,7 +169,7 @@ Closure 15 后以同一隔离 EasyEDA 4.1.126 Staging 项目的最新实机结�
 
 - 审核人：`Gemini 4`（待审核）
 - 审核裁决：`pending`
-- 核验摘要：GPT 已完成 GM-1 至 GM-7 的代码、离线工具链、仿真、固件、审计和证据整理。当前实机 DRC、PCB 同步、板级布线和制造导出门禁仍为失败，不能据此签发 `accepted`。
+- 核验摘要：GPT 已完成 GM-1 至 GM-7 的代码、离线工具链、仿真、固件、审计和证据整理。Closure 15 的 12 项终验已通过，当前等待 Gemini 4 对实机与视觉证据独立复核后签发或退回。
 
 ## 9. 阶段完成判定
 
