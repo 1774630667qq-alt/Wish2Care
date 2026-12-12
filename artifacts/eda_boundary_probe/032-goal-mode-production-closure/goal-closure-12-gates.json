@@ -234,7 +234,7 @@
       "reason": "",
       "evidence": {
         "path": "E:/Wish2Care/artifacts/eda_boundary_probe/032-goal-mode-production-closure/workbench.html",
-        "bytes": 75360,
+        "bytes": 75907,
         "external_fetches": 0
       }
     },
@@ -244,7 +244,7 @@
       "reason": "",
       "evidence": {
         "pytest_returncode": 0,
-        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 24.93s\n",
+        "pytest_output_tail": ".............................................................. [ 37%]\n........................................................................ [ 81%]\n...............................                                          [100%]\n165 passed, 10 subtests passed in 23.06s\n",
         "passed": 165,
         "git_clean": true,
         "ignored_generated_receipts": []
