@@ -57,3 +57,7 @@ D:\Wish2Care_Toolchains\venv\Scripts\python.exe tools/verify_release_closure.py
 - GPT 自测结论: `14 / 14` 终验门禁通过，pytest `187 passed`，工作区在收尾提交后洁净。
 - 请求 Gemini 4 独立复跑默认 PowerShell/Python 命令，核对 9 页原理图、三板 PCB、Overlay 面板 PNG、工作台视觉与源文件穿透证据，并按治理规范回写本单 §8 审核结论。
 - 当前无新增用户拍板事项。正式工程目录仍未创建，后续是否将 Staging 晋升正式工程需遵循 Human Gate。
+
+## 9. CI 复验补充
+
+首轮 GitHub Actions runner 在 `test_theater_has_fleet_and_waveforms` 暴露 Linux 链接器差异。`wish2care/sim/mixed_signal_theater.py` 的真实 `gcc` fleet 链接命令已补充显式 `-lm`，保持 Windows 与 Ubuntu 对 C99 数学模块的一致闭环。该修复已在本机复跑目标测试和全量 pytest，等待推送后的 CI 重新确认。

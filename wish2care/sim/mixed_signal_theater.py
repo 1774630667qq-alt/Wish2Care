@@ -29,7 +29,11 @@ def run_theater(output: str | Path | None = None) -> dict[str, Any]:
         template_root = fleet_source.parent
         sources = [str(fleet_source), str(template_root / "common" / "hal_sim_host.c")]
         sources += [str(path) for path in sorted(template_root.glob("care_*.c"))]
-        fleet_compile = subprocess.run([compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-I", str(template_root / "common"), "-I", str(template_root), *sources, "-o", str(fleet_output)], capture_output=True, text=True)
+        # Linux keeps libm separate from libc.  Explicitly link it so the
+        # same production modules used by the Windows host build also close
+        # on the GitHub runner (care_ct_appliance and care_elder_ux use the
+        # C99 math functions).
+        fleet_compile = subprocess.run([compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-I", str(template_root / "common"), "-I", str(template_root), *sources, "-lm", "-o", str(fleet_output)], capture_output=True, text=True)
         if fleet_compile.returncode == 0:
             fleet_run = subprocess.run([str(fleet_output)], capture_output=True, text=True)
             try:
