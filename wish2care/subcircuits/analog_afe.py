@@ -2,7 +2,7 @@ from .power_ups import SubcircuitIR
 from ..ir import ComponentInstanceIR, FunctionalZoneIR, NetIR
 
 
-def analog_afe() -> SubcircuitIR:
+def analog_afe(*, page_id: str = "P3", block_id: str = "ANALOG_AFE") -> SubcircuitIR:
     ids = [("J_CT", "jack_ct_3p5mm"), ("U_AFE", "opamp_mcp6002"),
            ("R_BURDEN", "res_100_basic"), ("R_GAIN", "res_100k_basic"),
            ("R_GAIN_REF", "res_3k3_basic"), ("R_REF_UP", "res_15k_basic"),
@@ -32,5 +32,5 @@ def analog_afe() -> SubcircuitIR:
     ]
     return SubcircuitIR("dual-range-ct-and-eolr-afe", components, nets,
                         [FunctionalZoneIR("ANALOG", 0, 0, 30, 10, "3V3")],
-                        {"vref_v": 1.32, "gain_low": 1.0, "gain_high": 7.67,
+                        {"page_id": page_id, "block_id": block_id, "block_title": "SCT-013 dual-range CT / EOLR", "vref_v": 1.32, "gain_low": 1.0, "gain_high": 7.67,
                          "anti_alias_hz": 338.6, "eolr_adc": "ADC1"})

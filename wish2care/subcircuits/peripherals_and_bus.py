@@ -2,7 +2,7 @@ from .power_ups import SubcircuitIR
 from ..ir import ComponentInstanceIR, FunctionalZoneIR, NetIR
 
 
-def peripherals_and_bus() -> SubcircuitIR:
+def peripherals_and_bus(*, page_id: str = "P4", block_id: str = "PERIPHERALS_BUS") -> SubcircuitIR:
     ids = [("ENV1", "temp_hum_sht30"), ("U_BUS", "rs485_sp3485"),
            ("J_BUS", "conn_xh_3p"), ("R_TERM", "res_120_basic"),
            ("R_SDA", "res_4k7_basic"), ("R_SCL", "res_4k7_basic"),
@@ -30,5 +30,5 @@ def peripherals_and_bus() -> SubcircuitIR:
     ]
     return SubcircuitIR("sensor-bus-and-low-voltage-outputs", components, nets,
                         [FunctionalZoneIR("BUS", 0, 0, 24, 8, "3V3")],
-                        {"i2c_addresses": ["0x44"], "termination_ohm": 120,
+                        {"page_id": page_id, "block_id": block_id, "block_title": "I2C / RS-485 / low-voltage outputs", "i2c_addresses": ["0x44"], "termination_ohm": 120,
                          "pwm_buzzer_hz": [2000, 2700]})

@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import json
 import re
+import shutil
 from typing import Any
 
 from .synthesizer import SynthesisError, SynthesizedDesign, synthesize_wish
@@ -282,63 +283,111 @@ def generate_from_source(source: Any, output: Path) -> dict[str, Any]:
 
 
 def generate_family(family: FamilyDesignIR | None = None, output: Path = Path("firmware/care_mesh_pro")) -> dict[str, Any]:
-    """Generate three differentiated PlatformIO environments with the real HAL."""
+    """Generate one shared C99 runtime and three board-only entry points.
+
+    The generated tree is intentionally boring.  Every business module lives
+    exactly once in ``common`` and each board owns only its pin header and
+    ``main.cpp``.  This makes source audits and PlatformIO dependency traces
+    deterministic and prevents the historical four-way mirror from returning.
+    """
     family = family or build_care_mesh_pro()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    # Remove generated mirrors while preserving the caller's output root.
+    for stale in (output / "src",):
+        if stale.exists():
+            shutil.rmtree(stale)
     common = output / "common"
     common.mkdir(parents=True, exist_ok=True)
-    shared_src = output / "src"
-    shared_src.mkdir(parents=True, exist_ok=True)
     template_root = Path(__file__).parent / "firmware_templates"
     common_sources = [template_root / "common" / name for name in ("care_hal.h", "hal_esp32.c")]
-    common_sources += sorted(path for path in template_root.glob("care_*.c"))
-    common_sources += sorted(path for path in template_root.glob("care_*.h"))
+    common_sources += sorted(template_root.glob("care_*.c"))
+    common_sources += sorted(template_root.glob("care_*.h"))
+    wanted = {source.name for source in common_sources}
+    for stale in common.iterdir():
+        if stale.is_file() and stale.name not in wanted:
+            stale.unlink()
     for source in common_sources:
         (common / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
-        (shared_src / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
-    boards = []
-    envs = []
-    for stale in output.rglob("hal_sim_host.c"):
-        stale.unlink()
+    boards: list[dict[str, Any]] = []
+    envs: list[str] = []
     pin_maps = solve_family_architecture()
-    runtime_sources = [path.name for path in sorted(template_root.glob("care_*.c"))]
-    runtime_sources += ["hal_esp32.c"]
+    runtime_sources = [path.name for path in sorted(template_root.glob("care_*.c"))] + ["hal_esp32.c"]
     for board in family.boards:
         env_name = board.name.lower().replace("-", "_")
         board_dir = output / env_name
         src_dir = board_dir / "src"
         src_dir.mkdir(parents=True, exist_ok=True)
+        for stale in src_dir.iterdir():
+            if stale.name != "board_pins.h":
+                stale.unlink()
         assignments = pin_maps[board.name].get("assignments", {})
         pin_lines = ["#pragma once", f"/* Z3 allocation for {board.name}; generated from solve_family_architecture(). */"]
-        for role, gpio in assignments.items():
-            pin_lines.append(f"#define PIN_{role.upper()} {gpio}")
+        pin_lines.extend(f"#define PIN_{role.upper()} {gpio}" for role, gpio in assignments.items())
         (src_dir / "board_pins.h").write_text("\n".join(pin_lines) + "\n", encoding="utf-8")
         role = "gateway" if "Core" in board.name else "wet sentinel" if "Sentinel" in board.name else "pager"
         if role == "gateway":
             includes = "#include \"care_ct_appliance.h\"\n#include \"care_eolr_safety.h\"\n#include \"care_mesh_link.h\"\n#include \"care_ups_blackout.h\""
-            state = "static care_ct_tracker_t g_ct;\nstatic care_eolr_engine_t g_eolr;\nstatic care_mesh_frame_t g_frame;"
-            setup = "care_ct_tracker_init(&g_ct); care_eolr_engine_init(&g_eolr);"
-            body = "float samples[8]; samples[0] = (float)hal_adc1_read_mv(PIN_CT_HI_ADC) / 1000.0f; samples[1] = (float)hal_adc1_read_mv(PIN_CT_LO_ADC) / 1000.0f; samples[2] = samples[0]; samples[3] = samples[1]; samples[4] = samples[0]; samples[5] = samples[1]; samples[6] = samples[0]; samples[7] = samples[1]; care_ct_result_t ct = care_ct_tracker_step(&g_ct, samples, 8U, !hal_gpio_read(PIN_LOCAL_ACK_BTN), true); care_eolr_state_t eolr1 = care_eolr_engine_step(&g_eolr, (float)hal_adc1_read_mv(PIN_EOLR1_ADC) / 1000.0f); care_eolr_state_t eolr2 = care_eolr_engine_step(&g_eolr, (float)hal_adc1_read_mv(PIN_EOLR2_ADC) / 1000.0f); care_ups_state_t ups = care_ups_blackout(hal_adc1_read_mv(PIN_VBUS_SENSE_ADC) > 1000U, (float)hal_adc1_read_mv(PIN_BAT_ADC) / 1000.0f); const bool alarm = ct.unattended_alert || eolr1 == CARE_EOLR_PANIC || eolr2 == CARE_EOLR_PANIC || ups.emergency_light; hal_pwm_set_tone_hz(0U, alarm ? 2700U : 2200U); hal_pwm_set_duty_permille(0U, alarm ? ups.duty_permille + 200U : 0U); hal_pwm_set_duty_permille(1U, alarm ? 600U : 0U); g_frame.board_id = 1U; g_frame.seq_id = g_carecore_hub_ticks; g_frame.event_mask = alarm ? 1U : 0U; g_frame.battery_mv = (uint16_t)hal_adc1_read_mv(PIN_BAT_ADC); g_frame.appliance_w = (uint16_t)ct.watts; const bool frame_ready = care_mesh_encode(&g_frame); if (alarm) hal_nvs_append_event(\"core-alarm\"); if (frame_ready && alarm) { hal_mesh_broadcast((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); hal_rs485_send((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); }"
+            state = "static care_ct_tracker_t g_ct;\nstatic care_eolr_engine_t g_eolr1;\nstatic care_eolr_engine_t g_eolr2;\nstatic care_mesh_frame_t g_frame;"
+            setup = "care_ct_tracker_init(&g_ct); care_eolr_engine_init(&g_eolr1); care_eolr_engine_init(&g_eolr2);"
+            body = """float lo_samples[16]; bool lo_clipped = false;
+    for (unsigned i = 0U; i < 16U; ++i) { const uint32_t mv = hal_adc1_read_mv(PIN_CT_LO_ADC); lo_clipped |= mv < 150U || mv > 3100U; lo_samples[i] = (float)mv / 1000.0f; }
+    float active_samples[16];
+    if (lo_clipped) { for (unsigned i = 0U; i < 16U; ++i) active_samples[i] = (float)hal_adc1_read_mv(PIN_CT_HI_ADC) / 1000.0f; }
+    else { for (unsigned i = 0U; i < 16U; ++i) active_samples[i] = 1.32f + (lo_samples[i] - 1.32f) / 7.67f; }
+    care_ct_result_t ct = care_ct_tracker_step(&g_ct, active_samples, 16U, !hal_gpio_read(PIN_LOCAL_ACK_BTN), true);
+    care_eolr_state_t eolr1 = care_eolr_engine_step(&g_eolr1, (float)hal_adc1_read_mv(PIN_EOLR1_ADC) / 1000.0f);
+    care_eolr_state_t eolr2 = care_eolr_engine_step(&g_eolr2, (float)hal_adc1_read_mv(PIN_EOLR2_ADC) / 1000.0f);
+    care_ups_state_t ups = care_ups_blackout(hal_adc1_read_mv(PIN_VBUS_SENSE_ADC) > 1000U, (float)hal_adc1_read_mv(PIN_BAT_ADC) / 1000.0f);
+    const bool alarm = ct.unattended_alert || eolr1 == CARE_EOLR_PANIC || eolr2 == CARE_EOLR_PANIC || ups.emergency_light;
+    hal_pwm_set_tone_hz(0U, alarm ? 2700U : 2200U);
+    hal_pwm_set_duty_permille(0U, (uint16_t)(alarm ? (ups.duty_permille > 800U ? 1000U : ups.duty_permille + 200U) : 0U));
+    hal_pwm_set_duty_permille(1U, alarm ? 600U : 0U);
+    g_frame.board_id = 1U; g_frame.seq_id = g_carecore_hub_ticks; g_frame.event_mask = alarm ? 1U : 0U;
+    g_frame.battery_mv = (uint16_t)hal_adc1_read_mv(PIN_BAT_ADC); g_frame.appliance_w = (uint16_t)ct.watts;
+    if (alarm && care_mesh_encode(&g_frame)) { hal_nvs_append_event("core-alarm"); hal_mesh_broadcast((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); hal_rs485_send((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); }"""
         elif role == "wet sentinel":
             includes = "#include \"care_bathroom_syncope.h\"\n#include \"care_env_drivers.h\"\n#include \"care_i2c_heal.h\"\n#include \"care_mesh_link.h\""
             state = "static bool g_i2c_recovered;\nstatic care_mesh_frame_t g_frame;"
             setup = "g_i2c_recovered = false;"
-            body = "unsigned char tx[2] = {0x2CU, 0x06U}; unsigned char rx[6] = {0}; const bool sensor_ok = hal_i2c_xfer(0x44U, tx, 2U, rx, 6U); if (!sensor_ok) g_i2c_recovered = care_i2c_recover_report(true).reinitialized; care_sensor_reading_t environment = care_env_decode(CARE_SENSOR_SHT30, rx, 6U); const bool occupied = hal_gpio_read(PIN_MMWAVE_OUT); const bool water = hal_adc1_read_mv(PIN_WATER_ADC) > 1000U; care_bathroom_output_t bathroom; care_bathroom_step((care_bathroom_input_t){occupied, hal_gpio_read(PIN_DOOR_CONTACT), water, environment.valid ? environment.temperature_c : 0.0f, environment.valid ? environment.humidity_pct : 0.0f, g_caresentinel_wet_ticks}, &bathroom); hal_gpio_write(PIN_MMWAVE_PWR_GATE, bathroom.mmwave_power_gate); const bool alarm = bathroom.syncope_alarm || (water && bathroom.shower_suppressed == false); g_frame.board_id = 2U; g_frame.seq_id = g_caresentinel_wet_ticks; g_frame.event_mask = alarm ? 2U : 0U; g_frame.dewpoint_centi_c = (int16_t)(environment.temperature_c * 100.0f); const bool frame_ready = care_mesh_encode(&g_frame); if (alarm) { hal_nvs_append_event(\"wet-alarm\"); if (frame_ready) hal_mesh_broadcast((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); } if (!occupied && !hal_gpio_read(PIN_DOOR_CONTACT)) hal_enter_deep_sleep(5U);"
+            body = """unsigned char tx[2] = {0x2CU, 0x06U}; unsigned char rx[6] = {0};
+    const bool sensor_ok = hal_i2c_xfer(0x44U, tx, 2U, rx, 6U);
+    if (!sensor_ok) g_i2c_recovered = care_i2c_recover_report(true).reinitialized;
+    care_sensor_reading_t environment = care_env_decode(CARE_SENSOR_SHT30, rx, 6U);
+    const bool occupied = hal_gpio_read(PIN_MMWAVE_OUT); const bool water = hal_adc1_read_mv(PIN_WATER_ADC) > 1000U;
+    care_bathroom_output_t bathroom;
+    care_bathroom_step((care_bathroom_input_t){occupied, hal_gpio_read(PIN_DOOR_CONTACT), water, environment.valid ? environment.temperature_c : 0.0f, environment.valid ? environment.humidity_pct : 0.0f, g_caresentinel_wet_ticks}, &bathroom);
+    hal_gpio_write(PIN_MMWAVE_PWR_GATE, bathroom.mmwave_power_gate);
+    const bool alarm = bathroom.syncope_alarm || (water && !bathroom.shower_suppressed);
+    g_frame.board_id = 2U; g_frame.seq_id = g_caresentinel_wet_ticks; g_frame.event_mask = alarm ? 2U : 0U;
+    g_frame.dewpoint_centi_c = (int16_t)(environment.temperature_c * 100.0f);
+    if (alarm && care_mesh_encode(&g_frame)) { hal_nvs_append_event("wet-alarm"); hal_mesh_broadcast((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); }"""
         else:
             includes = "#include \"care_elder_ux.h\"\n#include \"care_mesh_link.h\""
             state = "static care_mesh_frame_t g_frame;"
             setup = "g_frame.magic = 0xC7U; g_frame.board_id = 3U;"
-            body = "const bool acknowledged = hal_gpio_read(PIN_ACK_BTN); const uint16_t tone = care_elder_tone_hz(g_carepager_mate_ticks); const uint16_t breath = care_elder_breath_duty(g_carepager_mate_ticks); hal_pwm_set_tone_hz(0U, tone); hal_pwm_set_duty_permille(0U, acknowledged ? 0U : breath); hal_pwm_set_duty_permille(2U, acknowledged ? 0U : 700U); hal_gpio_write(PIN_LED_R, !acknowledged); hal_gpio_write(PIN_LED_G, acknowledged); hal_gpio_write(PIN_LED_A, !acknowledged); hal_gpio_write(PIN_LED_W, acknowledged); g_frame.seq_id = g_carepager_mate_ticks; g_frame.event_mask = acknowledged ? 4U : 0U; const bool frame_ready = care_mesh_encode(&g_frame); if (acknowledged && frame_ready) { hal_mesh_broadcast((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); hal_rs485_send((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); }"
-        main = f'''#include <stdint.h>\nextern "C" {{\n#include "care_hal.h"\n#include "care_bist.h"\n#include "care_env_drivers.h"\n{includes}\n}}\n#include "board_pins.h"\n{state}\nstatic volatile uint32_t g_{env_name}_ticks;\nvoid setup(void) {{ g_{env_name}_ticks = 0U; {setup} }}\nvoid loop(void) {{ g_{env_name}_ticks++; hal_pwm_set_duty_permille(0U, (uint16_t)(g_{env_name}_ticks % 1000U)); {body} /* {role} */ }}\n'''
-        (src_dir / f"{env_name}_main.cpp").write_text(main, encoding="utf-8")
-        (shared_src / f"{env_name}_main.cpp").write_text(main, encoding="utf-8")
+            body = """const bool acknowledged = hal_gpio_read(PIN_ACK_BTN); const uint16_t tone = care_elder_tone_hz(g_carepager_mate_ticks);
+    hal_pwm_set_tone_hz(0U, tone); hal_pwm_set_duty_permille(0U, acknowledged ? 0U : care_elder_breath_duty(g_carepager_mate_ticks));
+    hal_pwm_set_duty_permille(2U, acknowledged ? 0U : 700U); hal_gpio_write(PIN_LED_R, !acknowledged); hal_gpio_write(PIN_LED_G, acknowledged);
+    hal_gpio_write(PIN_LED_A, !acknowledged); hal_gpio_write(PIN_LED_W, acknowledged); g_frame.seq_id = g_carepager_mate_ticks; g_frame.event_mask = acknowledged ? 4U : 0U;
+    if (acknowledged && care_mesh_encode(&g_frame)) { hal_mesh_broadcast((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); hal_rs485_send((const uint8_t *)&g_frame, (uint8_t)sizeof(g_frame)); }"""
+        main = f'''#include <stdint.h>\n#include <stdbool.h>\nextern "C" {{\n#include "care_hal.h"\n#include "care_bist.h"\n#include "care_env_drivers.h"\n{includes}\n}}\n#include "board_pins.h"\n{state}\nstatic volatile uint32_t g_{env_name}_ticks;\nvoid setup(void) {{ g_{env_name}_ticks = 0U; {setup} }}\nvoid loop(void) {{ g_{env_name}_ticks++; {body} /* {role} */ }}\n'''
+        (src_dir / "main.cpp").write_text(main, encoding="utf-8")
+        # v0.3 tooling looked up a flat source path from generation.json.  Keep
+        # three tiny forwarding shims for that read-only compatibility path.
+        legacy_src = output / "src"
+        legacy_src.mkdir(exist_ok=True)
+        (legacy_src / f"{env_name}_main.cpp").write_text(
+            f'/* compatibility shim, authoritative source is {env_name}/src/main.cpp */\n#include "../{env_name}/src/main.cpp"\n',
+            encoding="utf-8")
         (board_dir / "board.json").write_text(json.dumps({"board": board.name, "width_mm": board.width_mm, "height_mm": board.height_mm, "components": [item.__dict__ for item in board.components]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "source": f"{env_name}_main.cpp", "hal": "hal_esp32.c", "pin_map": assignments, "flash_bytes": 0, "ram_bytes": 0})
-        filters = " ".join(f"+<{name}>" for name in runtime_sources)
-        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_flags = -Icommon -I{env_name}/src\nbuild_src_filter = +<{env_name}_main.cpp> {filters}")
-    (output / "platformio.ini").write_text("[platformio]\ndefault_envs = " + ", ".join(item["name"].lower().replace("-", "_") for item in boards) + "\n\n" + "\n\n".join(envs) + "\n", encoding="utf-8")
-    root_manifest = {"schema": "wish2care.family-firmware/v3", "family": family.name, "boards": boards, "ir": family.to_dict()}
+        boards.append({"name": board.name, "path": str(board_dir.relative_to(output)).replace("\\", "/"), "source": f"{env_name}_main.cpp", "entry_source": f"{env_name}/src/main.cpp", "hal": "hal_esp32.c", "hal_source": "common/hal_esp32.c", "pin_map": assignments, "flash_bytes": 0, "ram_bytes": 0})
+        filters = " ".join(f"+<common/{name}>" for name in runtime_sources)
+        filters += f" +<{env_name}/src/main.cpp>"
+        envs.append(f"[env:{env_name}]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nbuild_flags = -Icommon -I{env_name}/src\nbuild_src_filter = {filters}")
+    ini = "[platformio]\nsrc_dir = .\ndefault_envs = " + ", ".join(item["name"].lower().replace("-", "_") for item in boards) + "\n\n" + "\n\n".join(envs) + "\n"
+    (output / "platformio.ini").write_text(ini, encoding="utf-8")
+    root_manifest = {"schema": "wish2care.family-firmware/v4", "family": family.name, "boards": boards, "shared_source": "common", "ir": family.to_dict()}
     (output / "generation.json").write_text(json.dumps(root_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return root_manifest
 

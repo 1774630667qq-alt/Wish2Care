@@ -64,7 +64,9 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
     has_i2c = bool(addresses or re.search(r"Wire\.beginTransmission|hal_i2c_xfer|i2c_(?:write|read|transfer)", text))
     topology_known = any(item.get("pin_nets") for item in pullups)
     missing_pullups = has_i2c and bool(re.search(r"I2C_(?:SDA|SCL)", text)) and ((topology_known and not (set(pullup_nets) >= {"I2C_SDA", "I2C_SCL"})) or (not topology_known and not pullups)) and not any("PULLUP" in str(item).upper() for item in board.get("pads", []))
-    if len(addresses) > 1 and (len(addresses) != len(set(addresses)) or missing_pullups):
+    # A single I2C slave still needs both external pull-ups.  The previous
+    # ``len(addresses) > 1`` guard silently skipped the common one-sensor case.
+    if (len(addresses) != len(set(addresses))) or missing_pullups:
         violations.append({"code": "SBH-004", "message": "I2C address collision or missing external pull-up"})
     unsafe_ldo = any(str(item.get("catalog_id", "")) in {"reg_3v3", "C6186"} or "AMS1117" in str(item) or float(item.get("v_dropout_mv", 0) or 0) > 600 for item in board.get("components", []))
     if unsafe_ldo and ("VBAT" in nets or firmware.get("single_cell") or "BAT" in text.upper()):

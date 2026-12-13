@@ -16,6 +16,13 @@ ROLE_CANDIDATES = {
     "status_indicator": ("led_green_0603", "led_red_0603"),
 }
 
+ROLE_BASELINE = {
+    "regulator": "ldo_me6211_3v3",
+    "low_side_switch": "nmos_ao3400a",
+    "environment_sensor": "temp_hum_sht30",
+    "status_indicator": "led_green_0603",
+}
+
 
 def _cost(part: str) -> float:
     return float(CATALOG.get(part, {}).get("cost_rmb", 1.0))
@@ -36,13 +43,17 @@ def optimize_smt_boards(boards: Iterable[dict[str, Any]]) -> dict[str, Any]:
     if Optimize is not None:
         opt = Optimize()
         choices: dict[tuple[int, str], Any] = {}
+        # ``bom_cost`` already contains the baseline family.  Candidate terms
+        # are deltas from the part they replace, so a selected alternative is
+        # never charged in addition to the original component.
         terms = [int(round(bom_cost * 100))]
         for board_index in range(len(boards)):
             for role, candidates in ROLE_CANDIDATES.items():
                 choice = Int(f"board_{board_index}_{role}")
                 opt.add(choice >= 0, choice < len(candidates))
                 choices[(board_index, role)] = choice
-                terms.append(Sum([If(choice == candidate_index, int(round(_cost(candidate) * 100)), 0)
+                baseline = _cost(ROLE_BASELINE[role])
+                terms.append(Sum([If(choice == candidate_index, int(round((_cost(candidate) - baseline) * 100)), 0)
                                   for candidate_index, candidate in enumerate(candidates)]))
         # Each distinct Extended Part candidate costs one actual 2000-cent
         # changeover.  The indicator is linked to every role selection that
@@ -68,16 +79,16 @@ def optimize_smt_boards(boards: Iterable[dict[str, Any]]) -> dict[str, Any]:
             selected_extended = {part for part, indicator in indicators.items() if bool(model.eval(indicator))}
             objective = model.eval(total_cost_cents).as_long() / 100.0
     if not selected:
-        role_cost = 0.0
+        role_delta = 0.0
         for index, _board in enumerate(boards):
             selected[str(index)] = {}
             for role, candidates in ROLE_CANDIDATES.items():
                 choice = min(candidates, key=lambda part: (_cost(part), part))
                 selected[str(index)][role] = choice
-                role_cost += _cost(choice)
+                role_delta += _cost(choice) - _cost(ROLE_BASELINE[role])
                 if CATALOG.get(choice, {}).get("jlcpcb_class", CATALOG.get(choice, {}).get("library_class")) != "Basic Part":
                     selected_extended.add(choice)
-        objective = bom_cost + role_cost + 20.0 * len(selected_extended)
+        objective = bom_cost + role_delta + 20.0 * len(selected_extended)
     unique_extended = sorted(set(extended) | selected_extended)
     return {"schema": "wish2care.smt-economics/v2", "board_count": len(boards),
             "extended_parts": unique_extended, "selected_extended_parts": sorted(selected_extended), "unique_extended_count": len(unique_extended),

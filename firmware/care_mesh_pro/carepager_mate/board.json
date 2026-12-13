@@ -266,19 +266,19 @@
       "locked": false,
       "courtyard": [
         [
-          -6.25,
+          -3.75,
           -2.9
         ],
         [
-          6.25,
+          3.75,
           -2.9
         ],
         [
-          6.25,
+          3.75,
           2.9
         ],
         [
-          -6.25,
+          -3.75,
           2.9
         ]
       ]
@@ -592,8 +592,8 @@
       ]
     },
     {
-      "ref": "Q2",
-      "catalog_id": "nmos_2n7002",
+      "ref": "R9",
+      "catalog_id": "res_100k_basic",
       "x_mm": 15.0,
       "y_mm": 21,
       "rotation_deg": 0.0,
@@ -620,65 +620,9 @@
       ]
     },
     {
-      "ref": "R9",
-      "catalog_id": "res_100k_basic",
-      "x_mm": 25.0,
-      "y_mm": 21,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "Q3",
-      "catalog_id": "pmos_ao3401a",
-      "x_mm": 35.0,
-      "y_mm": 21,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          1.5
-        ],
-        [
-          -1.6,
-          1.5
-        ]
-      ]
-    },
-    {
       "ref": "R10",
       "catalog_id": "res_100k_basic",
-      "x_mm": 45.0,
+      "x_mm": 25.0,
       "y_mm": 21,
       "rotation_deg": 0.0,
       "side": "top",
@@ -705,37 +649,9 @@
     },
     {
       "ref": "R11",
-      "catalog_id": "res_10k_basic",
-      "x_mm": 5.0,
-      "y_mm": 25,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          -0.55
-        ],
-        [
-          0.9,
-          0.55
-        ],
-        [
-          -0.9,
-          0.55
-        ]
-      ]
-    },
-    {
-      "ref": "R12",
-      "catalog_id": "res_10k_basic",
-      "x_mm": 15.0,
-      "y_mm": 25,
+      "catalog_id": "res_100k_basic",
+      "x_mm": 35.0,
+      "y_mm": 21,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -762,8 +678,8 @@
     {
       "ref": "U3",
       "catalog_id": "rs485_sp3485",
-      "x_mm": 25.0,
-      "y_mm": 25,
+      "x_mm": 45.0,
+      "y_mm": 21,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -790,7 +706,7 @@
     {
       "ref": "C6",
       "catalog_id": "cap_100nf_basic",
-      "x_mm": 35.0,
+      "x_mm": 5.0,
       "y_mm": 25,
       "rotation_deg": 0.0,
       "side": "top",
@@ -818,7 +734,7 @@
     {
       "ref": "J4",
       "catalog_id": "conn_xh_3p",
-      "x_mm": 45.0,
+      "x_mm": 15.0,
       "y_mm": 25,
       "rotation_deg": 0.0,
       "side": "top",
@@ -826,28 +742,28 @@
       "locked": false,
       "courtyard": [
         [
-          -6.25,
+          -5.0,
           -2.9
         ],
         [
-          6.25,
+          5.0,
           -2.9
         ],
         [
-          6.25,
+          5.0,
           2.9
         ],
         [
-          -6.25,
+          -5.0,
           2.9
         ]
       ]
     },
     {
-      "ref": "R13",
+      "ref": "R12",
       "catalog_id": "res_120_basic",
-      "x_mm": 5.0,
-      "y_mm": 29,
+      "x_mm": 25.0,
+      "y_mm": 25,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -874,63 +790,63 @@
     {
       "ref": "BZ1",
       "catalog_id": "buzzer_2k7_smd",
-      "x_mm": 15.0,
-      "y_mm": 29,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -4.8,
-          -4.8
-        ],
-        [
-          4.8,
-          -4.8
-        ],
-        [
-          4.8,
-          4.8
-        ],
-        [
-          -4.8,
-          4.8
-        ]
-      ]
-    },
-    {
-      "ref": "Q4",
-      "catalog_id": "nmos_ao3400a",
-      "x_mm": 25.0,
-      "y_mm": 29,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          1.5
-        ],
-        [
-          -1.6,
-          1.5
-        ]
-      ]
-    },
-    {
-      "ref": "R14",
-      "catalog_id": "res_100k_basic",
       "x_mm": 35.0,
+      "y_mm": 25,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -4.8,
+          -4.8
+        ],
+        [
+          4.8,
+          -4.8
+        ],
+        [
+          4.8,
+          4.8
+        ],
+        [
+          -4.8,
+          4.8
+        ]
+      ]
+    },
+    {
+      "ref": "Q2",
+      "catalog_id": "nmos_ao3400a",
+      "x_mm": 45.0,
+      "y_mm": 25,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          -1.6,
+          1.5
+        ]
+      ]
+    },
+    {
+      "ref": "R13",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 5.0,
       "y_mm": 29,
       "rotation_deg": 0.0,
       "side": "top",
@@ -958,7 +874,7 @@
     {
       "ref": "D2",
       "catalog_id": "diode_1n4148w",
-      "x_mm": 45.0,
+      "x_mm": 15.0,
       "y_mm": 29,
       "rotation_deg": 0.0,
       "side": "top",
@@ -986,64 +902,64 @@
     {
       "ref": "J5",
       "catalog_id": "conn_xh_2p",
-      "x_mm": 5.0,
-      "y_mm": 33,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -6.25,
-          -2.9
-        ],
-        [
-          6.25,
-          -2.9
-        ],
-        [
-          6.25,
-          2.9
-        ],
-        [
-          -6.25,
-          2.9
-        ]
-      ]
-    },
-    {
-      "ref": "Q5",
-      "catalog_id": "nmos_ao3400a",
-      "x_mm": 15.0,
-      "y_mm": 33,
-      "rotation_deg": 0.0,
-      "side": "top",
-      "value": null,
-      "locked": false,
-      "courtyard": [
-        [
-          -1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          -1.5
-        ],
-        [
-          1.6,
-          1.5
-        ],
-        [
-          -1.6,
-          1.5
-        ]
-      ]
-    },
-    {
-      "ref": "R15",
-      "catalog_id": "res_100k_basic",
       "x_mm": 25.0,
-      "y_mm": 33,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -3.75,
+          -2.9
+        ],
+        [
+          3.75,
+          -2.9
+        ],
+        [
+          3.75,
+          2.9
+        ],
+        [
+          -3.75,
+          2.9
+        ]
+      ]
+    },
+    {
+      "ref": "Q3",
+      "catalog_id": "nmos_ao3400a",
+      "x_mm": 35.0,
+      "y_mm": 29,
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": null,
+      "locked": false,
+      "courtyard": [
+        [
+          -1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          -1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          -1.6,
+          1.5
+        ]
+      ]
+    },
+    {
+      "ref": "R14",
+      "catalog_id": "res_100k_basic",
+      "x_mm": 45.0,
+      "y_mm": 29,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -1070,7 +986,7 @@
     {
       "ref": "D3",
       "catalog_id": "diode_1n4148w",
-      "x_mm": 35.0,
+      "x_mm": 5.0,
       "y_mm": 33,
       "rotation_deg": 0.0,
       "side": "top",
@@ -1096,9 +1012,9 @@
       ]
     },
     {
-      "ref": "R16",
+      "ref": "R15",
       "catalog_id": "res_330_basic",
-      "x_mm": 45.0,
+      "x_mm": 15.0,
       "y_mm": 33,
       "rotation_deg": 0.0,
       "side": "top",
@@ -1126,8 +1042,8 @@
     {
       "ref": "LED1",
       "catalog_id": "led_red_0603",
-      "x_mm": 5.0,
-      "y_mm": 37,
+      "x_mm": 25.0,
+      "y_mm": 33,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -1152,10 +1068,10 @@
       ]
     },
     {
-      "ref": "R17",
+      "ref": "R16",
       "catalog_id": "res_330_basic",
-      "x_mm": 15.0,
-      "y_mm": 37,
+      "x_mm": 35.0,
+      "y_mm": 33,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -1182,8 +1098,8 @@
     {
       "ref": "LED2",
       "catalog_id": "led_green_0603",
-      "x_mm": 25.0,
-      "y_mm": 37,
+      "x_mm": 45.0,
+      "y_mm": 33,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -1208,9 +1124,9 @@
       ]
     },
     {
-      "ref": "R18",
+      "ref": "R17",
       "catalog_id": "res_330_basic",
-      "x_mm": 35.0,
+      "x_mm": 5.0,
       "y_mm": 37,
       "rotation_deg": 0.0,
       "side": "top",
@@ -1238,7 +1154,7 @@
     {
       "ref": "LED3",
       "catalog_id": "led_amber_0603",
-      "x_mm": 45.0,
+      "x_mm": 15.0,
       "y_mm": 37,
       "rotation_deg": 0.0,
       "side": "top",
@@ -1264,10 +1180,10 @@
       ]
     },
     {
-      "ref": "R19",
+      "ref": "R18",
       "catalog_id": "res_330_basic",
-      "x_mm": 5.0,
-      "y_mm": 41,
+      "x_mm": 25.0,
+      "y_mm": 37,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,
@@ -1294,8 +1210,8 @@
     {
       "ref": "LED4",
       "catalog_id": "led_white_0603",
-      "x_mm": 15.0,
-      "y_mm": 41,
+      "x_mm": 35.0,
+      "y_mm": 37,
       "rotation_deg": 0.0,
       "side": "top",
       "value": null,

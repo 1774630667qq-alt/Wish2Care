@@ -244,15 +244,31 @@ _PACKAGE_BODY_MM = {
     "ESOP-8": (5.2, 6.2), "SOIC-8": (5.2, 6.2), "SOT-23-5": (3.2, 3.0),
     "SOT-23-3L": (3.2, 3.0), "SOT-23-6": (3.2, 3.0), "SMA": (5.4, 2.9),
     "SOD-123F": (3.7, 1.8), "R0603": (1.8, 1.1), "C0603": (1.8, 1.1),
-    "C0805": (2.4, 1.6), "0603": (1.8, 1.1), "LGA-8": (2.5, 2.5),
+    "C0805": (2.4, 1.6), "0805": (2.4, 1.6), "0603": (1.8, 1.1), "L0603": (1.8, 1.1),
     "DFN-8_L2.5-W2.5-P0.50-BL-EP": (2.5, 2.5), "PWSON-6": (3.0, 3.0),
-    "SMD-2.54": (12.5, 5.8), "SMD-2.54": (12.5, 5.8),
+    "SMD-2.54": (12.5, 5.8), "XH-2P": (7.5, 5.8), "XH-3P": (10.0, 5.8), "XH-4P": (12.5, 5.8),
 }
 for _record in CATALOG.values():
     _package = _record.get("package", "")
     _dims = next((dims for key, dims in _PACKAGE_BODY_MM.items() if key in _package), (1.8, 1.1))
     _record.setdefault("body_width_mm", _dims[0])
     _record.setdefault("body_height_mm", _dims[1])
+
+# The connector family shares a library footprint family, but its physical
+# courtyard follows the pin count.  Keep this correction explicit and keyed by
+# the immutable LCSC anchors so a future package alias cannot silently fall
+# back to a 0603 body.
+_CONNECTOR_DIMENSIONS = {
+    "C146125": (7.5, 5.8),
+    "C146126": (10.0, 5.8),
+    "C146127": (12.5, 5.8),
+}
+for _record in CATALOG.values():
+    _dims = _CONNECTOR_DIMENSIONS.get(_record.get("lcsc_id"))
+    if _dims:
+        _record["body_width_mm"], _record["body_height_mm"] = _dims
+    if _record.get("lcsc_id") == "C207022":
+        _record["body_width_mm"], _record["body_height_mm"] = (2.4, 1.6)
 
 CATALOG.setdefault("temp_hum_sht30", CATALOG["temp_humidity"])
 CATALOG["temp_hum_sht30"].update({"pin_roles": {"1": "SDA", "2": "SCL", "3": "VDD", "4": "GND"}, "i2c_addr": "0x44", "body_width_mm": 2.5, "body_height_mm": 2.5})

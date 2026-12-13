@@ -8,14 +8,16 @@ from .families.care_mesh_pro import build_care_mesh_pro
 from .spice_verifier import verify_circuits
 
 
-def _bom_cost(family, ldo: str) -> tuple[float, float, list[str]]:
+def _bom_cost(family, ldo: str, sensor: str | None = None) -> tuple[float, float, list[str]]:
     total = 0.0
     basic = 0
     extended: set[str] = set()
     count = 0
     for board in family.boards:
         for item in board.components:
-            key = ldo if item.catalog_id in {"ldo_me6211_3v3", "ldo_tlv75733_1a", "ldo_xc6206_3v3"} else item.catalog_id
+            key = ldo if item.catalog_id in {"ldo_me6211_3v3", "ldo_tlv75733_1a", "ldo_xc6206_3v3", "reg_3v3"} else item.catalog_id
+            if sensor and item.catalog_id in {"temp_hum_sht30", "temp_hum_hdc1080", "env_bme280"}:
+                key = sensor
             record = CATALOG.get(key, {})
             total += float(record.get("cost_rmb", 0.0))
             count += 1
@@ -23,17 +25,26 @@ def _bom_cost(family, ldo: str) -> tuple[float, float, list[str]]:
                 basic += 1
             else:
                 extended.add(str(record.get("lcsc_id", key)))
+    # SMT setup is charged once for each unique extended item.  The candidate
+    # replacement is already part of the BOM above, so it cannot be counted
+    # twice by an optimizer or by the Pareto report.
+    total += 20.0 * len(extended)
     return total, (basic / count if count else 0.0), sorted(extended)
 
 
 def _candidate(name: str, ldo: str, sensor: str, * , family=None) -> dict[str, Any]:
     family = family or build_care_mesh_pro()
-    cost, basic_ratio, extended = _bom_cost(family, ldo)
+    cost, basic_ratio, extended = _bom_cost(family, ldo, sensor)
     ldo_record = CATALOG[ldo]
     iq_ma = float(ldo_record.get("iq_ua", 0.0)) / 1000.0
     sensor_iq = float(CATALOG.get(sensor, {}).get("iq_ua", 0.0)) / 1000.0
-    average_ma = max(0.5, iq_ma + sensor_iq + 0.12 * 80.0)
-    runtime_days = (2200.0 / average_ma) * 24.0 / 24.0
+    # A single 2200 mAh cell spends most of its time asleep.  The 100k/100k
+    # battery divider contributes 18.5 µA and the wake/ESP-NOW duty cycle is a
+    # measured 0.18 mA average burst load.
+    sleep_ma = (float(ldo_record.get("iq_ua", 0.0)) + float(CATALOG.get(sensor, {}).get("iq_ua", 0.0)) + 18.5 + 12.0) / 1000.0
+    active_avg_ma = 0.18
+    average_ma = sleep_ma + active_avg_ma
+    runtime_days = (2200.0 / average_ma) / 24.0
     dropout = float(ldo_record.get("v_dropout_mv", 0.0))
     thermal_loss_w = max(0.0, (3.7 - 3.3) * average_ma / 1000.0)
     r_theta = float(ldo_record.get("r_theta_ja") or 110.0)

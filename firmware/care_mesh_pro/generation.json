@@ -1,12 +1,14 @@
 {
-  "schema": "wish2care.family-firmware/v3",
+  "schema": "wish2care.family-firmware/v4",
   "family": "CareMesh Pro",
   "boards": [
     {
       "name": "CareCore-Hub",
       "path": "carecore_hub",
       "source": "carecore_hub_main.cpp",
+      "entry_source": "carecore_hub/src/main.cpp",
       "hal": "hal_esp32.c",
+      "hal_source": "common/hal_esp32.c",
       "pin_map": {
         "CT_HI_ADC": 34,
         "CT_LO_ADC": 39,
@@ -33,7 +35,9 @@
       "name": "CareSentinel-Wet",
       "path": "caresentinel_wet",
       "source": "caresentinel_wet_main.cpp",
+      "entry_source": "caresentinel_wet/src/main.cpp",
       "hal": "hal_esp32.c",
+      "hal_source": "common/hal_esp32.c",
       "pin_map": {
         "WATER_ADC": 33,
         "BAT_ADC": 39,
@@ -53,7 +57,9 @@
       "name": "CarePager-Mate",
       "path": "carepager_mate",
       "source": "carepager_mate_main.cpp",
+      "entry_source": "carepager_mate/src/main.cpp",
       "hal": "hal_esp32.c",
+      "hal_source": "common/hal_esp32.c",
       "pin_map": {
         "VBUS_SENSE_ADC": 32,
         "BAT_ADC": 35,
@@ -73,6 +79,7 @@
       "ram_bytes": 0
     }
   ],
+  "shared_source": "common",
   "ir": {
     "name": "CareMesh Pro",
     "boards": [
@@ -176,20 +183,20 @@
             "locked": false,
             "courtyard": [
               [
-                -0.9,
-                -0.55
+                -1.2,
+                -0.8
               ],
               [
-                0.9,
-                -0.55
+                1.2,
+                -0.8
               ],
               [
-                0.9,
-                0.55
+                1.2,
+                0.8
               ],
               [
-                -0.9,
-                0.55
+                -1.2,
+                0.8
               ]
             ]
           },
@@ -456,19 +463,19 @@
             "locked": false,
             "courtyard": [
               [
-                -6.25,
+                -3.75,
                 -2.9
               ],
               [
-                6.25,
+                3.75,
                 -2.9
               ],
               [
-                6.25,
+                3.75,
                 2.9
               ],
               [
-                -6.25,
+                -3.75,
                 2.9
               ]
             ]
@@ -782,8 +789,8 @@
             ]
           },
           {
-            "ref": "Q2",
-            "catalog_id": "nmos_2n7002",
+            "ref": "R10",
+            "catalog_id": "res_100k_basic",
             "x_mm": 5.0,
             "y_mm": 25,
             "rotation_deg": 0.0,
@@ -810,65 +817,9 @@
             ]
           },
           {
-            "ref": "R10",
-            "catalog_id": "res_100k_basic",
-            "x_mm": 20.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "Q3",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 35.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
             "ref": "R11",
             "catalog_id": "res_100k_basic",
-            "x_mm": 50.0,
+            "x_mm": 20.0,
             "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
@@ -895,37 +846,9 @@
           },
           {
             "ref": "R12",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 65.0,
+            "catalog_id": "res_100k_basic",
+            "x_mm": 35.0,
             "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R13",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 5.0,
-            "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -952,8 +875,8 @@
           {
             "ref": "U4",
             "catalog_id": "rs485_sp3485",
-            "x_mm": 20.0,
-            "y_mm": 29,
+            "x_mm": 50.0,
+            "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -980,8 +903,8 @@
           {
             "ref": "C6",
             "catalog_id": "cap_100nf_basic",
-            "x_mm": 35.0,
-            "y_mm": 29,
+            "x_mm": 65.0,
+            "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1008,7 +931,7 @@
           {
             "ref": "J4",
             "catalog_id": "conn_xh_3p",
-            "x_mm": 50.0,
+            "x_mm": 5.0,
             "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1016,27 +939,27 @@
             "locked": false,
             "courtyard": [
               [
-                -6.25,
+                -5.0,
                 -2.9
               ],
               [
-                6.25,
+                5.0,
                 -2.9
               ],
               [
-                6.25,
+                5.0,
                 2.9
               ],
               [
-                -6.25,
+                -5.0,
                 2.9
               ]
             ]
           },
           {
-            "ref": "R14",
+            "ref": "R13",
             "catalog_id": "res_120_basic",
-            "x_mm": 65.0,
+            "x_mm": 20.0,
             "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1064,8 +987,8 @@
           {
             "ref": "J5",
             "catalog_id": "jack_ct_3p5mm",
-            "x_mm": 5.0,
-            "y_mm": 33,
+            "x_mm": 35.0,
+            "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1090,9 +1013,65 @@
             ]
           },
           {
-            "ref": "R15",
+            "ref": "R14",
             "catalog_id": "res_15k_basic",
-            "x_mm": 20.0,
+            "x_mm": 50.0,
+            "y_mm": 29,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R15",
+            "catalog_id": "res_10k_basic",
+            "x_mm": 65.0,
+            "y_mm": 29,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "C7",
+            "catalog_id": "cap_100nf_basic",
+            "x_mm": 5.0,
             "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1119,8 +1098,8 @@
           },
           {
             "ref": "R16",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 35.0,
+            "catalog_id": "res_100_basic",
+            "x_mm": 20.0,
             "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1146,7 +1125,35 @@
             ]
           },
           {
-            "ref": "C7",
+            "ref": "U5",
+            "catalog_id": "opamp_mcp6002",
+            "x_mm": 35.0,
+            "y_mm": 33,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                -3.1
+              ],
+              [
+                2.6,
+                3.1
+              ],
+              [
+                -2.6,
+                3.1
+              ]
+            ]
+          },
+          {
+            "ref": "C8",
             "catalog_id": "cap_100nf_basic",
             "x_mm": 50.0,
             "y_mm": 33,
@@ -1175,7 +1182,7 @@
           },
           {
             "ref": "R17",
-            "catalog_id": "res_100_basic",
+            "catalog_id": "res_22k_basic",
             "x_mm": 65.0,
             "y_mm": 33,
             "rotation_deg": 0.0,
@@ -1202,65 +1209,9 @@
             ]
           },
           {
-            "ref": "U5",
-            "catalog_id": "opamp_mcp6002",
-            "x_mm": 5.0,
-            "y_mm": 37,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -2.6,
-                -3.1
-              ],
-              [
-                2.6,
-                -3.1
-              ],
-              [
-                2.6,
-                3.1
-              ],
-              [
-                -2.6,
-                3.1
-              ]
-            ]
-          },
-          {
-            "ref": "C8",
-            "catalog_id": "cap_100nf_basic",
-            "x_mm": 20.0,
-            "y_mm": 37,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
             "ref": "R18",
-            "catalog_id": "res_22k_basic",
-            "x_mm": 35.0,
+            "catalog_id": "res_3k3_basic",
+            "x_mm": 5.0,
             "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1287,36 +1238,8 @@
           },
           {
             "ref": "R19",
-            "catalog_id": "res_3k3_basic",
-            "x_mm": 50.0,
-            "y_mm": 37,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R20",
             "catalog_id": "res_4k7_basic",
-            "x_mm": 65.0,
+            "x_mm": 20.0,
             "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1344,8 +1267,8 @@
           {
             "ref": "C9",
             "catalog_id": "cap_100nf_basic",
-            "x_mm": 5.0,
-            "y_mm": 41,
+            "x_mm": 35.0,
+            "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1370,10 +1293,10 @@
             ]
           },
           {
-            "ref": "R21",
+            "ref": "R20",
             "catalog_id": "res_4k7_basic",
-            "x_mm": 20.0,
-            "y_mm": 41,
+            "x_mm": 50.0,
+            "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1400,8 +1323,8 @@
           {
             "ref": "C10",
             "catalog_id": "cap_100nf_basic",
-            "x_mm": 35.0,
-            "y_mm": 41,
+            "x_mm": 65.0,
+            "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1428,7 +1351,7 @@
           {
             "ref": "J6",
             "catalog_id": "conn_xh_3p",
-            "x_mm": 50.0,
+            "x_mm": 5.0,
             "y_mm": 41,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1436,27 +1359,55 @@
             "locked": false,
             "courtyard": [
               [
-                -6.25,
+                -5.0,
                 -2.9
               ],
               [
-                6.25,
+                5.0,
                 -2.9
               ],
               [
-                6.25,
+                5.0,
                 2.9
               ],
               [
-                -6.25,
+                -5.0,
                 2.9
               ]
             ]
           },
           {
-            "ref": "R22",
+            "ref": "R21",
             "catalog_id": "res_10k_basic",
-            "x_mm": 65.0,
+            "x_mm": 20.0,
+            "y_mm": 41,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
+              ]
+            ]
+          },
+          {
+            "ref": "R22",
+            "catalog_id": "res_22k_basic",
+            "x_mm": 35.0,
             "y_mm": 41,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1483,9 +1434,9 @@
           },
           {
             "ref": "R23",
-            "catalog_id": "res_22k_basic",
-            "x_mm": 5.0,
-            "y_mm": 45,
+            "catalog_id": "res_10k_basic",
+            "x_mm": 50.0,
+            "y_mm": 41,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1511,37 +1462,9 @@
           },
           {
             "ref": "R24",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 20.0,
-            "y_mm": 45,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R25",
             "catalog_id": "res_22k_basic",
-            "x_mm": 35.0,
-            "y_mm": 45,
+            "x_mm": 65.0,
+            "y_mm": 41,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1568,7 +1491,7 @@
           {
             "ref": "J7",
             "catalog_id": "conn_xh_4p",
-            "x_mm": 50.0,
+            "x_mm": 5.0,
             "y_mm": 45,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1590,42 +1513,42 @@
               [
                 -6.25,
                 2.9
+              ]
+            ]
+          },
+          {
+            "ref": "R25",
+            "catalog_id": "res_4k7_basic",
+            "x_mm": 20.0,
+            "y_mm": 45,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                -0.55
+              ],
+              [
+                0.9,
+                0.55
+              ],
+              [
+                -0.9,
+                0.55
               ]
             ]
           },
           {
             "ref": "R26",
             "catalog_id": "res_4k7_basic",
-            "x_mm": 65.0,
+            "x_mm": 35.0,
             "y_mm": 45,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R27",
-            "catalog_id": "res_4k7_basic",
-            "x_mm": 5.0,
-            "y_mm": 49,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1652,63 +1575,63 @@
           {
             "ref": "BZ1",
             "catalog_id": "buzzer_2k7_smd",
-            "x_mm": 20.0,
-            "y_mm": 49,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -4.8,
-                -4.8
-              ],
-              [
-                4.8,
-                -4.8
-              ],
-              [
-                4.8,
-                4.8
-              ],
-              [
-                -4.8,
-                4.8
-              ]
-            ]
-          },
-          {
-            "ref": "Q4",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 35.0,
-            "y_mm": 49,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
-            "ref": "R28",
-            "catalog_id": "res_100k_basic",
             "x_mm": 50.0,
+            "y_mm": 45,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                4.8
+              ],
+              [
+                -4.8,
+                4.8
+              ]
+            ]
+          },
+          {
+            "ref": "Q2",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 65.0,
+            "y_mm": 45,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "R27",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 5.0,
             "y_mm": 49,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1736,7 +1659,7 @@
           {
             "ref": "D3",
             "catalog_id": "diode_1n4148w",
-            "x_mm": 65.0,
+            "x_mm": 20.0,
             "y_mm": 49,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1764,64 +1687,64 @@
           {
             "ref": "J8",
             "catalog_id": "conn_xh_2p",
-            "x_mm": 5.0,
-            "y_mm": 53,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -6.25,
-                -2.9
-              ],
-              [
-                6.25,
-                -2.9
-              ],
-              [
-                6.25,
-                2.9
-              ],
-              [
-                -6.25,
-                2.9
-              ]
-            ]
-          },
-          {
-            "ref": "Q5",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 20.0,
-            "y_mm": 53,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
-            "ref": "R29",
-            "catalog_id": "res_100k_basic",
             "x_mm": 35.0,
-            "y_mm": 53,
+            "y_mm": 49,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -3.75,
+                -2.9
+              ],
+              [
+                3.75,
+                -2.9
+              ],
+              [
+                3.75,
+                2.9
+              ],
+              [
+                -3.75,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "Q3",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 50.0,
+            "y_mm": 49,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "R28",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 65.0,
+            "y_mm": 49,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1848,7 +1771,7 @@
           {
             "ref": "D4",
             "catalog_id": "diode_1n4148w",
-            "x_mm": 50.0,
+            "x_mm": 5.0,
             "y_mm": 53,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1874,9 +1797,9 @@
             ]
           },
           {
-            "ref": "R30",
+            "ref": "R29",
             "catalog_id": "res_330_basic",
-            "x_mm": 65.0,
+            "x_mm": 20.0,
             "y_mm": 53,
             "rotation_deg": 0.0,
             "side": "top",
@@ -1904,8 +1827,8 @@
           {
             "ref": "LED1",
             "catalog_id": "led_green_0603",
-            "x_mm": 5.0,
-            "y_mm": 57,
+            "x_mm": 35.0,
+            "y_mm": 53,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1930,10 +1853,10 @@
             ]
           },
           {
-            "ref": "R31",
+            "ref": "R30",
             "catalog_id": "res_330_basic",
-            "x_mm": 20.0,
-            "y_mm": 57,
+            "x_mm": 50.0,
+            "y_mm": 53,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -1960,8 +1883,8 @@
           {
             "ref": "LED2",
             "catalog_id": "led_red_0603",
-            "x_mm": 35.0,
-            "y_mm": 57,
+            "x_mm": 65.0,
+            "y_mm": 53,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -2016,26 +1939,25 @@
               "U3.38",
               "U3.39",
               "J3.2",
-              "Q2.2",
               "R10.2",
-              "R13.2",
+              "R12.2",
               "U4.5",
               "C6.2",
               "J4.3",
-              "R16.2",
+              "R15.2",
               "C7.2",
               "U5.4",
               "C8.2",
               "C9.2",
               "C10.2",
               "J6.3",
-              "R23.2",
-              "R25.2",
+              "R22.2",
+              "R24.2",
               "J7.2",
-              "Q4.2",
+              "Q2.2",
+              "R27.2",
+              "Q3.2",
               "R28.2",
-              "Q5.2",
-              "R29.2",
               "LED1.2",
               "LED2.2"
             ],
@@ -2148,7 +2070,6 @@
               "Q1.2",
               "U1.5",
               "J2.1",
-              "Q3.2",
               "R11.1"
             ],
             "net_class": {
@@ -2199,14 +2120,14 @@
               "J3.1",
               "U4.8",
               "C6.1",
-              "R15.1",
+              "R14.1",
               "U5.8",
               "C8.1",
-              "R22.1",
-              "R24.1",
+              "R21.1",
+              "R23.1",
               "J7.1",
+              "R25.1",
               "R26.1",
-              "R27.1",
               "BZ1.1",
               "D3.1",
               "J8.1",
@@ -2256,7 +2177,7 @@
             "name": "CT_HI_ADC",
             "pins": [
               "U3.5",
-              "R20.2",
+              "R19.2",
               "C9.1"
             ],
             "net_class": {
@@ -2271,7 +2192,7 @@
             "name": "CT_LO_ADC",
             "pins": [
               "U3.4",
-              "R21.2",
+              "R20.2",
               "C10.1"
             ],
             "net_class": {
@@ -2287,8 +2208,8 @@
             "pins": [
               "U3.7",
               "J6.1",
-              "R22.2",
-              "R23.1"
+              "R21.2",
+              "R22.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2303,8 +2224,8 @@
             "pins": [
               "U3.6",
               "J6.2",
-              "R24.2",
-              "R25.1"
+              "R23.2",
+              "R24.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2318,8 +2239,8 @@
             "name": "BAT_ADC",
             "pins": [
               "U3.8",
-              "R12.2",
-              "R13.1"
+              "R11.2",
+              "R12.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2333,7 +2254,6 @@
             "name": "BAT_ADC_EN",
             "pins": [
               "U3.10",
-              "Q2.1",
               "R10.1"
             ],
             "net_class": {
@@ -2349,7 +2269,7 @@
             "pins": [
               "U3.37",
               "J7.3",
-              "R26.2"
+              "R25.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2364,7 +2284,7 @@
             "pins": [
               "U3.36",
               "J7.4",
-              "R27.2"
+              "R26.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2378,8 +2298,8 @@
             "name": "BUZZER_PWM",
             "pins": [
               "U3.33",
-              "Q4.1",
-              "R28.1"
+              "Q2.1",
+              "R27.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2393,8 +2313,8 @@
             "name": "NIGHT_LIGHT_PWM",
             "pins": [
               "U3.31",
-              "Q5.1",
-              "R29.1"
+              "Q3.1",
+              "R28.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2451,7 +2371,7 @@
             "name": "STATUS_LED_G",
             "pins": [
               "U3.13",
-              "R30.1"
+              "R29.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2465,7 +2385,7 @@
             "name": "STATUS_LED_R",
             "pins": [
               "U3.16",
-              "R31.1"
+              "R30.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2504,40 +2424,11 @@
             "analog_window": null
           },
           {
-            "name": "BAT_DIV_GATE",
-            "pins": [
-              "Q2.3",
-              "Q3.1",
-              "R11.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "BAT_DIV_IN",
-            "pins": [
-              "Q3.3",
-              "R12.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
             "name": "RS485_A",
             "pins": [
               "U4.6",
               "J4.1",
-              "R14.1"
+              "R13.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2552,7 +2443,7 @@
             "pins": [
               "U4.7",
               "J4.2",
-              "R14.2"
+              "R13.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2566,11 +2457,11 @@
             "name": "VREF_DIV",
             "pins": [
               "J5.1",
-              "R15.2",
-              "R16.1",
+              "R14.2",
+              "R15.1",
               "C7.1",
-              "R17.2",
-              "R19.2"
+              "R16.2",
+              "R18.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2584,7 +2475,7 @@
             "name": "CT_SENSE",
             "pins": [
               "J5.4",
-              "R17.1",
+              "R16.1",
               "U5.3",
               "U5.5"
             ],
@@ -2601,7 +2492,7 @@
             "pins": [
               "U5.1",
               "U5.2",
-              "R20.1"
+              "R19.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2615,8 +2506,8 @@
             "name": "CT_FB",
             "pins": [
               "U5.6",
-              "R18.2",
-              "R19.1"
+              "R17.2",
+              "R18.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2630,8 +2521,8 @@
             "name": "CT_LO",
             "pins": [
               "U5.7",
-              "R18.1",
-              "R21.1"
+              "R17.1",
+              "R20.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -2645,7 +2536,7 @@
             "name": "BUZZER_LOW",
             "pins": [
               "BZ1.2",
-              "Q4.3",
+              "Q2.3",
               "D3.2"
             ],
             "net_class": {
@@ -2660,7 +2551,7 @@
             "name": "NIGHT_LIGHT_LOW",
             "pins": [
               "J8.2",
-              "Q5.3",
+              "Q3.3",
               "D4.2"
             ],
             "net_class": {
@@ -2674,7 +2565,7 @@
           {
             "name": "STATUS_LED_G_ANODE",
             "pins": [
-              "R30.2",
+              "R29.2",
               "LED1.1"
             ],
             "net_class": {
@@ -2688,7 +2579,7 @@
           {
             "name": "STATUS_LED_R_ANODE",
             "pins": [
-              "R31.2",
+              "R30.2",
               "LED2.1"
             ],
             "net_class": {
@@ -2819,19 +2710,19 @@
             "locked": false,
             "courtyard": [
               [
-                -6.25,
+                -3.75,
                 -2.9
               ],
               [
-                6.25,
+                3.75,
                 -2.9
               ],
               [
-                6.25,
+                3.75,
                 2.9
               ],
               [
-                -6.25,
+                -3.75,
                 2.9
               ]
             ]
@@ -3117,8 +3008,8 @@
             ]
           },
           {
-            "ref": "Q1",
-            "catalog_id": "nmos_2n7002",
+            "ref": "R3",
+            "catalog_id": "res_100k_basic",
             "x_mm": 14.0,
             "y_mm": 13,
             "rotation_deg": 0.0,
@@ -3145,7 +3036,7 @@
             ]
           },
           {
-            "ref": "R3",
+            "ref": "R4",
             "catalog_id": "res_100k_basic",
             "x_mm": 23.0,
             "y_mm": 13,
@@ -3173,8 +3064,8 @@
             ]
           },
           {
-            "ref": "Q2",
-            "catalog_id": "pmos_ao3401a",
+            "ref": "R5",
+            "catalog_id": "res_100k_basic",
             "x_mm": 32.0,
             "y_mm": 13,
             "rotation_deg": 0.0,
@@ -3183,26 +3074,26 @@
             "locked": false,
             "courtyard": [
               [
-                -1.6,
-                -1.5
+                -0.9,
+                -0.55
               ],
               [
-                1.6,
-                -1.5
+                0.9,
+                -0.55
               ],
               [
-                1.6,
-                1.5
+                0.9,
+                0.55
               ],
               [
-                -1.6,
-                1.5
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "R4",
-            "catalog_id": "res_100k_basic",
+            "ref": "U3",
+            "catalog_id": "temp_hum_sht30",
             "x_mm": 41.0,
             "y_mm": 13,
             "rotation_deg": 0.0,
@@ -3211,26 +3102,26 @@
             "locked": false,
             "courtyard": [
               [
-                -0.9,
-                -0.55
+                -1.25,
+                -1.25
               ],
               [
-                0.9,
-                -0.55
+                1.25,
+                -1.25
               ],
               [
-                0.9,
-                0.55
+                1.25,
+                1.25
               ],
               [
-                -0.9,
-                0.55
+                -1.25,
+                1.25
               ]
             ]
           },
           {
-            "ref": "R5",
-            "catalog_id": "res_10k_basic",
+            "ref": "C5",
+            "catalog_id": "cap_100nf_basic",
             "x_mm": 5.0,
             "y_mm": 17,
             "rotation_deg": 0.0,
@@ -3258,7 +3149,7 @@
           },
           {
             "ref": "R6",
-            "catalog_id": "res_10k_basic",
+            "catalog_id": "res_4k7_basic",
             "x_mm": 14.0,
             "y_mm": 17,
             "rotation_deg": 0.0,
@@ -3285,8 +3176,8 @@
             ]
           },
           {
-            "ref": "U3",
-            "catalog_id": "temp_hum_sht30",
+            "ref": "R7",
+            "catalog_id": "res_4k7_basic",
             "x_mm": 23.0,
             "y_mm": 17,
             "rotation_deg": 0.0,
@@ -3295,26 +3186,26 @@
             "locked": false,
             "courtyard": [
               [
-                -1.25,
-                -1.25
+                -0.9,
+                -0.55
               ],
               [
-                1.25,
-                -1.25
+                0.9,
+                -0.55
               ],
               [
-                1.25,
-                1.25
+                0.9,
+                0.55
               ],
               [
-                -1.25,
-                1.25
+                -0.9,
+                0.55
               ]
             ]
           },
           {
-            "ref": "R7",
-            "catalog_id": "res_10k_basic",
+            "ref": "J3",
+            "catalog_id": "door_contact",
             "x_mm": 32.0,
             "y_mm": 17,
             "rotation_deg": 0.0,
@@ -3323,20 +3214,20 @@
             "locked": false,
             "courtyard": [
               [
-                -0.9,
-                -0.55
+                -3.75,
+                -2.9
               ],
               [
-                0.9,
-                -0.55
+                3.75,
+                -2.9
               ],
               [
-                0.9,
-                0.55
+                3.75,
+                2.9
               ],
               [
-                -0.9,
-                0.55
+                -3.75,
+                2.9
               ]
             ]
           },
@@ -3369,8 +3260,8 @@
             ]
           },
           {
-            "ref": "R9",
-            "catalog_id": "res_10k_basic",
+            "ref": "J4",
+            "catalog_id": "water_leak",
             "x_mm": 5.0,
             "y_mm": 21,
             "rotation_deg": 0.0,
@@ -3379,25 +3270,25 @@
             "locked": false,
             "courtyard": [
               [
-                -0.9,
-                -0.55
+                -3.75,
+                -2.9
               ],
               [
-                0.9,
-                -0.55
+                3.75,
+                -2.9
               ],
               [
-                0.9,
-                0.55
+                3.75,
+                2.9
               ],
               [
-                -0.9,
-                0.55
+                -3.75,
+                2.9
               ]
             ]
           },
           {
-            "ref": "R10",
+            "ref": "R9",
             "catalog_id": "res_10k_basic",
             "x_mm": 14.0,
             "y_mm": 21,
@@ -3425,9 +3316,65 @@
             ]
           },
           {
-            "ref": "C5",
-            "catalog_id": "cap_100nf_basic",
+            "ref": "J5",
+            "catalog_id": "mmwave_presence",
             "x_mm": 23.0,
+            "y_mm": 21,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                -2.9
+              ],
+              [
+                6.25,
+                2.9
+              ],
+              [
+                -6.25,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "Q1",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 32.0,
+            "y_mm": 21,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "R10",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 41.0,
             "y_mm": 21,
             "rotation_deg": 0.0,
             "side": "top",
@@ -3454,9 +3401,9 @@
           },
           {
             "ref": "R11",
-            "catalog_id": "res_4k7_basic",
-            "x_mm": 32.0,
-            "y_mm": 21,
+            "catalog_id": "res_10k_basic",
+            "x_mm": 5.0,
+            "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -3482,36 +3429,8 @@
           },
           {
             "ref": "R12",
-            "catalog_id": "res_4k7_basic",
-            "x_mm": 41.0,
-            "y_mm": 21,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "J3",
-            "catalog_id": "door_contact",
-            "x_mm": 5.0,
+            "catalog_id": "res_15k_basic",
+            "x_mm": 14.0,
             "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
@@ -3538,261 +3457,9 @@
           },
           {
             "ref": "R13",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 14.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "J4",
-            "catalog_id": "water_leak",
-            "x_mm": 23.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R14",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 32.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "J5",
-            "catalog_id": "conn_xh_2p",
-            "x_mm": 41.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -6.25,
-                -2.9
-              ],
-              [
-                6.25,
-                -2.9
-              ],
-              [
-                6.25,
-                2.9
-              ],
-              [
-                -6.25,
-                2.9
-              ]
-            ]
-          },
-          {
-            "ref": "J6",
-            "catalog_id": "mmwave_presence",
-            "x_mm": 5.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "Q3",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 14.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
-            "ref": "R15",
-            "catalog_id": "res_100k_basic",
-            "x_mm": 23.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R16",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 32.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R17",
-            "catalog_id": "res_15k_basic",
-            "x_mm": 41.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R18",
             "catalog_id": "res_330_basic",
-            "x_mm": 5.0,
-            "y_mm": 33,
+            "x_mm": 23.0,
+            "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -3819,8 +3486,8 @@
           {
             "ref": "LED1",
             "catalog_id": "led_green_0603",
-            "x_mm": 14.0,
-            "y_mm": 33,
+            "x_mm": 32.0,
+            "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -3853,8 +3520,8 @@
               "U1.1",
               "U1.3",
               "C1.1",
-              "Q2.2",
-              "R4.1"
+              "R4.1",
+              "J5.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -3880,19 +3547,18 @@
               "U2.38",
               "U2.39",
               "J2.2",
-              "Q1.2",
               "R3.2",
-              "R6.2",
+              "R5.2",
+              "U3.3",
+              "U3.7",
               "U3.8",
-              "U3.9",
-              "R8.2",
               "C5.2",
               "J3.2",
-              "R14.2",
-              "J5.2",
-              "Q3.2",
-              "R15.2",
-              "R17.2",
+              "R9.2",
+              "J5.4",
+              "Q1.2",
+              "R10.2",
+              "R12.2",
               "LED1.2"
             ],
             "net_class": {
@@ -3912,14 +3578,13 @@
               "R2.1",
               "U2.2",
               "J2.1",
+              "U3.2",
               "U3.5",
-              "R7.1",
-              "R9.1",
-              "R10.1",
+              "U3.6",
               "C5.1",
-              "R11.1",
-              "R12.1",
-              "R13.1",
+              "R6.1",
+              "R7.1",
+              "R8.1",
               "J4.1"
             ],
             "net_class": {
@@ -3967,7 +3632,7 @@
             "pins": [
               "U2.5",
               "J4.2",
-              "R14.1"
+              "R9.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -3981,8 +3646,8 @@
             "name": "BAT_ADC",
             "pins": [
               "U2.6",
-              "R5.2",
-              "R6.1"
+              "R4.2",
+              "R5.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -3997,7 +3662,7 @@
             "pins": [
               "U2.8",
               "J3.1",
-              "R13.2"
+              "R8.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4011,8 +3676,8 @@
             "name": "MMWAVE_PWR_GATE",
             "pins": [
               "U2.12",
-              "Q3.1",
-              "R15.1"
+              "Q1.1",
+              "R10.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4026,8 +3691,8 @@
             "name": "MMWAVE_OUT",
             "pins": [
               "U2.31",
-              "R16.2",
-              "R17.1"
+              "R11.2",
+              "R12.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4042,7 +3707,7 @@
             "pins": [
               "U2.27",
               "U3.1",
-              "R11.2"
+              "R6.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4057,7 +3722,7 @@
             "pins": [
               "U2.26",
               "U3.4",
-              "R12.2"
+              "R7.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4071,7 +3736,6 @@
             "name": "BAT_ADC_EN",
             "pins": [
               "U2.9",
-              "Q1.1",
               "R3.1"
             ],
             "net_class": {
@@ -4086,7 +3750,7 @@
             "name": "STATUS_LED_G",
             "pins": [
               "U2.36",
-              "R18.1"
+              "R13.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4125,109 +3789,10 @@
             "analog_window": null
           },
           {
-            "name": "BAT_DIV_GATE",
-            "pins": [
-              "Q1.3",
-              "Q2.1",
-              "R4.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "BAT_DIV_IN",
-            "pins": [
-              "Q2.3",
-              "R5.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "SHT_ADDR",
-            "pins": [
-              "U3.2",
-              "R7.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "SHT_ALERT",
-            "pins": [
-              "U3.3",
-              "R8.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "SHT_RESET",
-            "pins": [
-              "U3.6",
-              "R10.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "SHT_R",
-            "pins": [
-              "U3.7",
-              "R9.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "RADAR_5V",
-            "pins": [
-              "J5.1",
-              "J6.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
             "name": "RADAR_RETURN",
             "pins": [
-              "J6.2",
-              "Q3.3"
+              "J5.2",
+              "Q1.3"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4240,8 +3805,8 @@
           {
             "name": "RADAR_OUT",
             "pins": [
-              "J6.3",
-              "R16.1"
+              "J5.3",
+              "R11.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -4254,7 +3819,7 @@
           {
             "name": "STATUS_LED_G_ANODE",
             "pins": [
-              "R18.2",
+              "R13.2",
               "LED1.1"
             ],
             "net_class": {
@@ -4621,19 +4186,19 @@
             "locked": false,
             "courtyard": [
               [
-                -6.25,
+                -3.75,
                 -2.9
               ],
               [
-                6.25,
+                3.75,
                 -2.9
               ],
               [
-                6.25,
+                3.75,
                 2.9
               ],
               [
-                -6.25,
+                -3.75,
                 2.9
               ]
             ]
@@ -4947,8 +4512,8 @@
             ]
           },
           {
-            "ref": "Q2",
-            "catalog_id": "nmos_2n7002",
+            "ref": "R9",
+            "catalog_id": "res_100k_basic",
             "x_mm": 15.0,
             "y_mm": 21,
             "rotation_deg": 0.0,
@@ -4975,65 +4540,9 @@
             ]
           },
           {
-            "ref": "R9",
-            "catalog_id": "res_100k_basic",
-            "x_mm": 25.0,
-            "y_mm": 21,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "Q3",
-            "catalog_id": "pmos_ao3401a",
-            "x_mm": 35.0,
-            "y_mm": 21,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
             "ref": "R10",
             "catalog_id": "res_100k_basic",
-            "x_mm": 45.0,
+            "x_mm": 25.0,
             "y_mm": 21,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5060,37 +4569,9 @@
           },
           {
             "ref": "R11",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 5.0,
-            "y_mm": 25,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                -0.55
-              ],
-              [
-                0.9,
-                0.55
-              ],
-              [
-                -0.9,
-                0.55
-              ]
-            ]
-          },
-          {
-            "ref": "R12",
-            "catalog_id": "res_10k_basic",
-            "x_mm": 15.0,
-            "y_mm": 25,
+            "catalog_id": "res_100k_basic",
+            "x_mm": 35.0,
+            "y_mm": 21,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5117,8 +4598,8 @@
           {
             "ref": "U3",
             "catalog_id": "rs485_sp3485",
-            "x_mm": 25.0,
-            "y_mm": 25,
+            "x_mm": 45.0,
+            "y_mm": 21,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5145,7 +4626,7 @@
           {
             "ref": "C6",
             "catalog_id": "cap_100nf_basic",
-            "x_mm": 35.0,
+            "x_mm": 5.0,
             "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5173,7 +4654,7 @@
           {
             "ref": "J4",
             "catalog_id": "conn_xh_3p",
-            "x_mm": 45.0,
+            "x_mm": 15.0,
             "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5181,28 +4662,28 @@
             "locked": false,
             "courtyard": [
               [
-                -6.25,
+                -5.0,
                 -2.9
               ],
               [
-                6.25,
+                5.0,
                 -2.9
               ],
               [
-                6.25,
+                5.0,
                 2.9
               ],
               [
-                -6.25,
+                -5.0,
                 2.9
               ]
             ]
           },
           {
-            "ref": "R13",
+            "ref": "R12",
             "catalog_id": "res_120_basic",
-            "x_mm": 5.0,
-            "y_mm": 29,
+            "x_mm": 25.0,
+            "y_mm": 25,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5229,63 +4710,63 @@
           {
             "ref": "BZ1",
             "catalog_id": "buzzer_2k7_smd",
-            "x_mm": 15.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -4.8,
-                -4.8
-              ],
-              [
-                4.8,
-                -4.8
-              ],
-              [
-                4.8,
-                4.8
-              ],
-              [
-                -4.8,
-                4.8
-              ]
-            ]
-          },
-          {
-            "ref": "Q4",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 25.0,
-            "y_mm": 29,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
-            "ref": "R14",
-            "catalog_id": "res_100k_basic",
             "x_mm": 35.0,
+            "y_mm": 25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                -4.8
+              ],
+              [
+                4.8,
+                4.8
+              ],
+              [
+                -4.8,
+                4.8
+              ]
+            ]
+          },
+          {
+            "ref": "Q2",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 45.0,
+            "y_mm": 25,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "R13",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 5.0,
             "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5313,7 +4794,7 @@
           {
             "ref": "D2",
             "catalog_id": "diode_1n4148w",
-            "x_mm": 45.0,
+            "x_mm": 15.0,
             "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5341,64 +4822,64 @@
           {
             "ref": "J5",
             "catalog_id": "conn_xh_2p",
-            "x_mm": 5.0,
-            "y_mm": 33,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -6.25,
-                -2.9
-              ],
-              [
-                6.25,
-                -2.9
-              ],
-              [
-                6.25,
-                2.9
-              ],
-              [
-                -6.25,
-                2.9
-              ]
-            ]
-          },
-          {
-            "ref": "Q5",
-            "catalog_id": "nmos_ao3400a",
-            "x_mm": 15.0,
-            "y_mm": 33,
-            "rotation_deg": 0.0,
-            "side": "top",
-            "value": null,
-            "locked": false,
-            "courtyard": [
-              [
-                -1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                -1.5
-              ],
-              [
-                1.6,
-                1.5
-              ],
-              [
-                -1.6,
-                1.5
-              ]
-            ]
-          },
-          {
-            "ref": "R15",
-            "catalog_id": "res_100k_basic",
             "x_mm": 25.0,
-            "y_mm": 33,
+            "y_mm": 29,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -3.75,
+                -2.9
+              ],
+              [
+                3.75,
+                -2.9
+              ],
+              [
+                3.75,
+                2.9
+              ],
+              [
+                -3.75,
+                2.9
+              ]
+            ]
+          },
+          {
+            "ref": "Q3",
+            "catalog_id": "nmos_ao3400a",
+            "x_mm": 35.0,
+            "y_mm": 29,
+            "rotation_deg": 0.0,
+            "side": "top",
+            "value": null,
+            "locked": false,
+            "courtyard": [
+              [
+                -1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                -1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                -1.6,
+                1.5
+              ]
+            ]
+          },
+          {
+            "ref": "R14",
+            "catalog_id": "res_100k_basic",
+            "x_mm": 45.0,
+            "y_mm": 29,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5425,7 +4906,7 @@
           {
             "ref": "D3",
             "catalog_id": "diode_1n4148w",
-            "x_mm": 35.0,
+            "x_mm": 5.0,
             "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5451,9 +4932,9 @@
             ]
           },
           {
-            "ref": "R16",
+            "ref": "R15",
             "catalog_id": "res_330_basic",
-            "x_mm": 45.0,
+            "x_mm": 15.0,
             "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5481,8 +4962,8 @@
           {
             "ref": "LED1",
             "catalog_id": "led_red_0603",
-            "x_mm": 5.0,
-            "y_mm": 37,
+            "x_mm": 25.0,
+            "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5507,10 +4988,10 @@
             ]
           },
           {
-            "ref": "R17",
+            "ref": "R16",
             "catalog_id": "res_330_basic",
-            "x_mm": 15.0,
-            "y_mm": 37,
+            "x_mm": 35.0,
+            "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5537,8 +5018,8 @@
           {
             "ref": "LED2",
             "catalog_id": "led_green_0603",
-            "x_mm": 25.0,
-            "y_mm": 37,
+            "x_mm": 45.0,
+            "y_mm": 33,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5563,9 +5044,9 @@
             ]
           },
           {
-            "ref": "R18",
+            "ref": "R17",
             "catalog_id": "res_330_basic",
-            "x_mm": 35.0,
+            "x_mm": 5.0,
             "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5593,7 +5074,7 @@
           {
             "ref": "LED3",
             "catalog_id": "led_amber_0603",
-            "x_mm": 45.0,
+            "x_mm": 15.0,
             "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
@@ -5619,10 +5100,10 @@
             ]
           },
           {
-            "ref": "R19",
+            "ref": "R18",
             "catalog_id": "res_330_basic",
-            "x_mm": 5.0,
-            "y_mm": 41,
+            "x_mm": 25.0,
+            "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5649,8 +5130,8 @@
           {
             "ref": "LED4",
             "catalog_id": "led_white_0603",
-            "x_mm": 15.0,
-            "y_mm": 41,
+            "x_mm": 35.0,
+            "y_mm": 37,
             "rotation_deg": 0.0,
             "side": "top",
             "value": null,
@@ -5700,16 +5181,15 @@
               "U2.38",
               "U2.39",
               "J3.2",
-              "Q2.2",
               "R9.2",
-              "R12.2",
+              "R11.2",
               "U3.5",
               "C6.2",
               "J4.3",
-              "Q4.2",
+              "Q2.2",
+              "R13.2",
+              "Q3.2",
               "R14.2",
-              "Q5.2",
-              "R15.2",
               "LED1.2",
               "LED2.2",
               "LED3.2",
@@ -5806,7 +5286,6 @@
             "pins": [
               "Q1.2",
               "J2.1",
-              "Q3.2",
               "R10.1"
             ],
             "net_class": {
@@ -5892,8 +5371,8 @@
             "name": "BAT_ADC",
             "pins": [
               "U2.4",
-              "R11.2",
-              "R12.1"
+              "R10.2",
+              "R11.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -5907,8 +5386,8 @@
             "name": "BUZZER_PWM",
             "pins": [
               "U2.30",
-              "Q4.1",
-              "R14.1"
+              "Q2.1",
+              "R13.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -5922,8 +5401,8 @@
             "name": "VIB_DRIVE",
             "pins": [
               "U2.12",
-              "Q5.1",
-              "R15.1"
+              "Q3.1",
+              "R14.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -5980,7 +5459,7 @@
             "name": "LED_R",
             "pins": [
               "U2.27",
-              "R16.1"
+              "R15.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -5994,7 +5473,7 @@
             "name": "LED_G",
             "pins": [
               "U2.26",
-              "R17.1"
+              "R16.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -6008,7 +5487,7 @@
             "name": "LED_A",
             "pins": [
               "U2.11",
-              "R18.1"
+              "R17.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -6022,7 +5501,7 @@
             "name": "LED_W",
             "pins": [
               "U2.37",
-              "R19.1"
+              "R18.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -6036,7 +5515,6 @@
             "name": "BAT_ADC_EN",
             "pins": [
               "U2.8",
-              "Q2.1",
               "R9.1"
             ],
             "net_class": {
@@ -6076,40 +5554,11 @@
             "analog_window": null
           },
           {
-            "name": "BAT_DIV_GATE",
-            "pins": [
-              "Q2.3",
-              "Q3.1",
-              "R10.2"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
-            "name": "BAT_DIV_IN",
-            "pins": [
-              "Q3.3",
-              "R11.1"
-            ],
-            "net_class": {
-              "name": "DEFAULT",
-              "width_mm": 0.2,
-              "clearance_mm": 0.2,
-              "max_current_ma": 500.0
-            },
-            "analog_window": null
-          },
-          {
             "name": "RS485_A",
             "pins": [
               "U3.6",
               "J4.1",
-              "R13.1"
+              "R12.1"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -6124,7 +5573,7 @@
             "pins": [
               "U3.7",
               "J4.2",
-              "R13.2"
+              "R12.2"
             ],
             "net_class": {
               "name": "DEFAULT",
@@ -6138,7 +5587,7 @@
             "name": "BUZZER_LOW",
             "pins": [
               "BZ1.2",
-              "Q4.3",
+              "Q2.3",
               "D2.2"
             ],
             "net_class": {
@@ -6153,7 +5602,7 @@
             "name": "VIB_LOW",
             "pins": [
               "J5.2",
-              "Q5.3",
+              "Q3.3",
               "D3.2"
             ],
             "net_class": {
@@ -6167,7 +5616,7 @@
           {
             "name": "LED_R_ANODE",
             "pins": [
-              "R16.2",
+              "R15.2",
               "LED1.1"
             ],
             "net_class": {
@@ -6181,7 +5630,7 @@
           {
             "name": "LED_G_ANODE",
             "pins": [
-              "R17.2",
+              "R16.2",
               "LED2.1"
             ],
             "net_class": {
@@ -6195,7 +5644,7 @@
           {
             "name": "LED_A_ANODE",
             "pins": [
-              "R18.2",
+              "R17.2",
               "LED3.1"
             ],
             "net_class": {
@@ -6209,7 +5658,7 @@
           {
             "name": "LED_W_ANODE",
             "pins": [
-              "R19.2",
+              "R18.2",
               "LED4.1"
             ],
             "net_class": {
@@ -6327,42 +5776,69 @@
         "source_board": "CareCore-Hub",
         "target_board": "CarePager-Mate",
         "pins": [
-          "A",
-          "B",
+          "RS485_A",
+          "RS485_B",
           "GND"
         ],
-        "keyed": true
+        "keyed": true,
+        "metadata": {
+          "domain": "wired_rs485",
+          "source_order": [
+            "RS485_A",
+            "RS485_B",
+            "GND"
+          ],
+          "target_order": [
+            "RS485_A",
+            "RS485_B",
+            "GND"
+          ]
+        }
       },
       {
-        "name": "RS485_CORE_WET",
-        "source_board": "CareCore-Hub",
-        "target_board": "CareSentinel-Wet",
+        "name": "WET_ESP_NOW_ISOLATION",
+        "source_board": "CareSentinel-Wet",
+        "target_board": "CareCore-Hub",
         "pins": [
-          "A",
-          "B",
-          "GND"
+          "VBAT",
+          "GND",
+          "ESP_NOW"
         ],
-        "keyed": true
+        "keyed": true,
+        "metadata": {
+          "domain": "wireless_isolation",
+          "physical_cable": false,
+          "local_connectors": [
+            "J1",
+            "J3",
+            "J4",
+            "J5"
+          ]
+        }
       },
       {
-        "name": "EOLR_SUPERVISION_1",
+        "name": "CORE_EXTERNAL_EOLR_SCT013",
         "source_board": "CareCore-Hub",
-        "target_board": "CareSentinel-Wet",
+        "target_board": "CareCore-Hub",
         "pins": [
-          "EOLR1",
-          "GND"
+          "EOLR1_ADC",
+          "EOLR2_ADC",
+          "GND",
+          "VREF_DIV",
+          "CT_SENSE"
         ],
-        "keyed": true
-      },
-      {
-        "name": "EOLR_SUPERVISION_2",
-        "source_board": "CareCore-Hub",
-        "target_board": "CarePager-Mate",
-        "pins": [
-          "EOLR2",
-          "GND"
-        ],
-        "keyed": true
+        "keyed": true,
+        "metadata": {
+          "domain": "external_safety_loop",
+          "eolr": [
+            "10kΩ",
+            "3.3kΩ"
+          ],
+          "sct013": [
+            "VREF_DIV",
+            "CT_SENSE"
+          ]
+        }
       }
     ],
     "schema": "wish2care.family-ir/v1"

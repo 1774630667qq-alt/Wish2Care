@@ -94,8 +94,10 @@ class _Circuit:
         # Battery sense has an explicit enable node and a real two-resistor
         # divider.  The switch gate is pulled down so it cannot float.
         self.resistor("100k", "BAT_ADC_EN", "GND")
-        self.resistor("10k", "VBAT", "BAT_ADC")
-        self.resistor("10k", "BAT_ADC", "GND")
+        # High impedance 100k/100k divider keeps the always-on battery sense
+        # leakage at approximately 18.5 µA while preserving the two BOM slots.
+        self.resistor("100k", "VBAT", "BAT_ADC")
+        self.resistor("100k", "BAT_ADC", "GND")
 
     def rs485(self):
         self.add("U", "rs485_sp3485", "RS485_RX", "RS485_DE", "RS485_DE", "RS485_TX",

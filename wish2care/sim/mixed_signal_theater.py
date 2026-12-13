@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import shutil
+import math
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +26,10 @@ def run_theater(output: str | Path | None = None) -> dict[str, Any]:
     fleet_report: dict[str, Any] = {"ok": False, "stderr": "fleet compiler unavailable"}
     compiler = shutil.which("gcc") or shutil.which("clang")
     if compiler and fleet_source.is_file():
-        fleet_compile = subprocess.run([compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", str(fleet_source), "-o", str(fleet_output)], capture_output=True, text=True)
+        template_root = fleet_source.parent
+        sources = [str(fleet_source), str(template_root / "common" / "hal_sim_host.c")]
+        sources += [str(path) for path in sorted(template_root.glob("care_*.c"))]
+        fleet_compile = subprocess.run([compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-I", str(template_root / "common"), "-I", str(template_root), *sources, "-o", str(fleet_output)], capture_output=True, text=True)
         if fleet_compile.returncode == 0:
             fleet_run = subprocess.run([str(fleet_output)], capture_output=True, text=True)
             try:
@@ -33,10 +37,23 @@ def run_theater(output: str | Path | None = None) -> dict[str, Any]:
             except json.JSONDecodeError:
                 fleet_report = {"ok": False, "stdout": fleet_run.stdout, "stderr": fleet_run.stderr}
     eolr = circuits["eolr"].get("states_v", {})
-    trace = {"schema": "wish2care.theater-trace/v4", "engine": "ngspice-batch+gcc-c99+fleet", "ok": bool(circuits["ok"] and c99.get("ok") and compile_result.returncode == 0 and fleet_report.get("ok")), "c99_host_assertions": c99.get("assertions", 0), "c99_host": c99, "fleet": fleet_report, "waveforms": {
-        "ups_v3v3": [{"t_ms": index * 10, "voltage_v": float(circuits["ups"].get("v3v3_min_v", 0.0)) if index else 3.3} for index in range(8)],
-        "ct_samples": [{"t_ms": index * 2, "power_w": 65.0 if index % 2 else 2200.0} for index in range(12)],
-        "eolr_states": [{"t_ms": index * 25, "state": state, "voltage_v": voltage} for index, (state, voltage) in enumerate(eolr.items())],
+    def downsample(rows: list[dict[str, float]], count: int = 200) -> list[dict[str, float]]:
+        if not rows: return []
+        if len(rows) <= count: return rows
+        return [rows[round(i * (len(rows)-1)/(count-1))] for i in range(count)]
+    ups_rows = circuits["ups"].get("rows", [])
+    zero_rows = circuits["ups"].get("zero_power_rows", [])
+    ct_rows = circuits["ct"].get("tran_rows", [])
+    bode_rows = circuits["ct"].get("rows", [])
+    ups_wave = [{"t_ms": row["time"] * 1000.0, "v_vsys": row["v(vsys)"], "v_3v3": row["v(v3v3)"], "v_3v3_zero_power": zero_rows[min(i, len(zero_rows)-1)]["v(v3v3)"] if zero_rows else 0.0} for i,row in enumerate(ups_rows)]
+    ct_wave = [{"t_ms": row["time"] * 1000.0, "v_ct_hi": row["v(ct_hi_out)"], "v_ct_lo": row["v(ct_lo_out)"], "power_w": circuits["ct"].get("high_range_peak_to_peak_v", 0.0)} for row in ct_rows]
+    bode_wave = [{"freq_hz": row["frequency"], "gain_db": 20.0 * math.log10(max(row["vm(n_out)"], 1e-15))} for row in bode_rows]
+    eolr_wave = [{"t_ms": index * 10.0, "state": state, "voltage_v": voltage, "lower_v": max(0.0, voltage-0.08), "upper_v": min(2.45, voltage+0.08)} for index,(state,voltage) in enumerate(eolr.items())]
+    trace = {"schema": "wish2care.theater-trace/v5", "engine": "ngspice-47-batch+gcc-c99+fleet", "ok": bool(circuits["ok"] and c99.get("ok") and compile_result.returncode == 0 and fleet_report.get("ok")), "c99_host_assertions": c99.get("assertions", 0), "c99_host": c99, "fleet": fleet_report, "waveforms": {
+        "ups_transient": downsample(ups_wave), "ct_transient": downsample(ct_wave), "ct_bode": downsample(bode_wave), "eolr_staircase": eolr_wave,
+        "ups_v3v3": [{"t_ms": row["t_ms"], "voltage_v": row["v_3v3"]} for row in downsample(ups_wave)],
+        "ct_samples": [{"t_ms": row["t_ms"], "power_w": row["power_w"]} for row in downsample(ct_wave)],
+        "eolr_states": eolr_wave,
     }, "timeline": [
         {"t_ms": 0, "board": "CareCore-Hub", "event": "GPIO", "action": "blackout_detected"},
         {"t_ms": 40, "board": "CareCore-Hub", "event": "RS485", "action": "panic_broadcast"},
