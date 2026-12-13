@@ -1,0 +1,17 @@
+{
+  "board": "PCB1",
+  "safe_spacing_mil": 6.0,
+  "dsn_rules": "(rule (clear 6.6) (clear 5.0 (type smd_smd)) (width 10.0))",
+  "unrouted": 0,
+  "violations": 0,
+  "pours": [
+    "GND_TOP",
+    "GND_BOTTOM"
+  ],
+  "rf_keepout": [
+    58.0,
+    52.0,
+    76.0,
+    59.5
+  ]
+}

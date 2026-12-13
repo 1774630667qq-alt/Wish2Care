@@ -1,0 +1,554 @@
+{
+  "schema": "wish2care.release-closure/v1",
+  "checks": [
+    {
+      "gate": "RG-01_NON_C_DRIVE",
+      "ok": true,
+      "detail": {
+        "pio": false,
+        "platformio": false
+      }
+    },
+    {
+      "gate": "RG-02_BOUNDARY_SAFETY",
+      "ok": true,
+      "detail": {
+        "formal_mesh_pro": false,
+        "care_node_mini": true
+      }
+    },
+    {
+      "gate": "RG-03_UNIFIED_IR_AND_CATALOG",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "CareCore-Hub": 65,
+          "CareSentinel-Wet": 29,
+          "CarePager-Mate": 44
+        },
+        "base_ratio": 1.0,
+        "ir_errors": []
+      }
+    },
+    {
+      "gate": "RG-04_NINE_REAL_SCH_PAGES",
+      "ok": true,
+      "detail": [
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P1_Power_ZeroReset_UPS.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C1",
+            "C2",
+            "C3",
+            "C?",
+            "CN?",
+            "D1",
+            "D2",
+            "D?",
+            "F1",
+            "J1",
+            "J2",
+            "LDO?",
+            "LED?",
+            "Q1",
+            "Q?",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R?",
+            "SW?",
+            "U1",
+            "U2",
+            "U?",
+            "USBC?"
+          ],
+          "count": 30,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P2_ESP32_Core_Debug.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C4",
+            "C5",
+            "C?",
+            "CN?",
+            "D?",
+            "J3",
+            "LDO?",
+            "LED?",
+            "Q?",
+            "R10",
+            "R11",
+            "R12",
+            "R8",
+            "R9",
+            "R?",
+            "SW1",
+            "SW?",
+            "U3",
+            "U?",
+            "USBC?"
+          ],
+          "count": 22,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P3_DualRange_CT_And_EOLR_AFE.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C10",
+            "C7",
+            "C8",
+            "C9",
+            "C?",
+            "CN?",
+            "D?",
+            "J5",
+            "J6",
+            "LDO?",
+            "LED?",
+            "Q?",
+            "R14",
+            "R15",
+            "R16",
+            "R17",
+            "R18",
+            "R19",
+            "R20",
+            "R21",
+            "R22",
+            "R23",
+            "R24",
+            "R?",
+            "SW?",
+            "U5",
+            "U?",
+            "USBC?"
+          ],
+          "count": 30,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic1\\P4_RS485_I2C_Actuators.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "BZ1",
+            "C6",
+            "C?",
+            "CN?",
+            "D3",
+            "D4",
+            "D?",
+            "J4",
+            "J7",
+            "J8",
+            "LDO?",
+            "LED1",
+            "LED2",
+            "LED?",
+            "Q2",
+            "Q3",
+            "Q?",
+            "R13",
+            "R25",
+            "R26",
+            "R27",
+            "R28",
+            "R29",
+            "R30",
+            "R?",
+            "SW?",
+            "U4",
+            "U?",
+            "USBC?"
+          ],
+          "count": 31,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic2\\P1_Battery_LDO_ESP32.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C?",
+            "CN?",
+            "D?",
+            "J1",
+            "J2",
+            "LDO?",
+            "LED1",
+            "LED?",
+            "Q?",
+            "R1",
+            "R13",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R?",
+            "SW1",
+            "SW?",
+            "U1",
+            "U2",
+            "U?",
+            "USBC?"
+          ],
+          "count": 28,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic2\\P2_SHT30_Water_Door_Radar.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C5",
+            "C?",
+            "CN?",
+            "D?",
+            "J3",
+            "J4",
+            "J5",
+            "LDO?",
+            "LED?",
+            "Q1",
+            "Q?",
+            "R10",
+            "R11",
+            "R12",
+            "R6",
+            "R7",
+            "R8",
+            "R9",
+            "R?",
+            "SW?",
+            "U3",
+            "U?",
+            "USBC?"
+          ],
+          "count": 25,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic3\\P1_USB_UPS_LDO.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C1",
+            "C2",
+            "C3",
+            "C?",
+            "CN?",
+            "D1",
+            "D?",
+            "J1",
+            "J2",
+            "LDO?",
+            "LED?",
+            "Q1",
+            "Q?",
+            "R1",
+            "R10",
+            "R11",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R9",
+            "R?",
+            "SW?",
+            "U1",
+            "U?",
+            "USBC?"
+          ],
+          "count": 29,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic3\\P2_ESP32_RS485.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "C4",
+            "C6",
+            "C?",
+            "CN?",
+            "D?",
+            "J3",
+            "J4",
+            "LDO?",
+            "LED?",
+            "Q?",
+            "R12",
+            "R7",
+            "R?",
+            "SW?",
+            "U2",
+            "U3",
+            "U?",
+            "USBC?"
+          ],
+          "count": 20,
+          "title_repair": false
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\sch\\Schematic3\\P3_Warble_Vib_QuadLED_ACK.esch2",
+          "refs": [
+            "AUDIO?",
+            "BUZZER?",
+            "BZ1",
+            "C5",
+            "C?",
+            "CN?",
+            "D2",
+            "D3",
+            "D?",
+            "J5",
+            "LDO?",
+            "LED1",
+            "LED2",
+            "LED3",
+            "LED4",
+            "LED?",
+            "Q2",
+            "Q3",
+            "Q?",
+            "R13",
+            "R14",
+            "R15",
+            "R16",
+            "R17",
+            "R18",
+            "R8",
+            "R?",
+            "SW1",
+            "SW?",
+            "U?",
+            "USBC?"
+          ],
+          "count": 31,
+          "title_repair": false
+        }
+      ]
+    },
+    {
+      "gate": "RG-05_TRUE_6MIL_DRC_AND_POURS",
+      "ok": true,
+      "detail": [
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\pcb\\PCB1.epcb2",
+          "min_spacing_mil": 999.0,
+          "gnd_layers": [
+            1,
+            2
+          ],
+          "rf_keepout": true
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\pcb\\PCB2.epcb2",
+          "min_spacing_mil": 999.0,
+          "gnd_layers": [
+            1,
+            2
+          ],
+          "rf_keepout": true
+        },
+        {
+          "path": "designs\\staging\\care_mesh_pro_v2\\pcb\\PCB3.epcb2",
+          "min_spacing_mil": 999.0,
+          "gnd_layers": [
+            1,
+            2
+          ],
+          "rf_keepout": true
+        }
+      ]
+    },
+    {
+      "gate": "RG-06_CONCENTRIC_ELDER_PANEL",
+      "ok": true,
+      "detail": {
+        "canvas": [
+          "85mm",
+          "60mm"
+        ],
+        "primitives": 32,
+        "layers": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "gate": "RG-07_FRESH_MANUFACTURING_ASSETS",
+      "ok": true,
+      "detail": {
+        "files": [
+          "CareCore-Hub-P1_Power_ZeroReset_UPS.png",
+          "CareCore-Hub-P2_ESP32_Core_Debug.png",
+          "CareCore-Hub-P3_DualRange_CT_And_EOLR_AFE.png",
+          "CareCore-Hub-P4_RS485_I2C_Actuators.png",
+          "CareCore-Hub-pcb.png",
+          "CareCore-Hub-schematic.png",
+          "CarePager-Mate-P1_USB_UPS_LDO.png",
+          "CarePager-Mate-P2_ESP32_RS485.png",
+          "CarePager-Mate-P3_Warble_Vib_QuadLED_ACK.png",
+          "CarePager-Mate-pcb.png",
+          "CarePager-Mate-schematic.png",
+          "CareSentinel-Wet-P1_Battery_LDO_ESP32.png",
+          "CareSentinel-Wet-P2_SHT30_Water_Door_Radar.png",
+          "CareSentinel-Wet-pcb.png",
+          "CareSentinel-Wet-schematic.png",
+          "panel.png",
+          "CareCore-Hub-gerber.zip",
+          "CarePager-Mate-gerber.zip",
+          "CareSentinel-Wet-gerber.zip",
+          "CareCore-Hub-bom.csv",
+          "CareCore-Hub-pick-and-place.csv",
+          "CarePager-Mate-bom.csv",
+          "CarePager-Mate-pick-and-place.csv",
+          "CareSentinel-Wet-bom.csv",
+          "CareSentinel-Wet-pick-and-place.csv"
+        ]
+      }
+    },
+    {
+      "gate": "RG-08_STRICT_FORMAT_AND_EPRJ3",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "gate": "RG-09_SBH_ZERO_WITH_SINGLE_I2C",
+      "ok": true,
+      "detail": {
+        "sbh": "10/10"
+      }
+    },
+    {
+      "gate": "RG-10_CAUSAL_SPICE_AND_TRUE_PARETO",
+      "ok": true,
+      "detail": {
+        "candidates": [
+          {
+            "name": "caremesh-me6211-sht30",
+            "ldo": "ldo_me6211_3v3",
+            "sensor": "temp_hum_sht30",
+            "boards": 3,
+            "cost_rmb": 301.8,
+            "basic_part_ratio": 0.8985507246376812,
+            "unique_extended_parts": [
+              "C113952",
+              "C128989",
+              "C167321",
+              "C207022",
+              "C255327",
+              "C328062",
+              "C77361",
+              "C82942"
+            ],
+            "runtime_days": 365.93479707252163,
+            "average_current_ma": 0.2505,
+            "thermal_margin_c": 99.988978,
+            "dropout_mv": 260.0,
+            "feasible": true,
+            "rejection_reason": null
+          },
+          {
+            "name": "caremesh-tlv75733-hdc1080",
+            "ldo": "ldo_tlv75733_1a",
+            "sensor": "temp_hum_hdc1080",
+            "boards": 3,
+            "cost_rmb": 291.8,
+            "basic_part_ratio": 0.8985507246376812,
+            "unique_extended_parts": [
+              "C113952",
+              "C128989",
+              "C167321",
+              "C207022",
+              "C255327",
+              "C328062",
+              "C485517",
+              "C82227"
+            ],
+            "runtime_days": 351.88739603326934,
+            "average_current_ma": 0.2605,
+            "thermal_margin_c": 99.988538,
+            "dropout_mv": 130.0,
+            "feasible": true,
+            "rejection_reason": null
+          },
+          {
+            "name": "caremesh-ams1117-bme280",
+            "ldo": "reg_3v3",
+            "sensor": "env_bme280",
+            "boards": 3,
+            "cost_rmb": 283.8,
+            "basic_part_ratio": 0.9202898550724637,
+            "unique_extended_parts": [
+              "C113952",
+              "C128989",
+              "C167321",
+              "C207022",
+              "C255327",
+              "C328062",
+              "C92489"
+            ],
+            "runtime_days": 17.59268144451908,
+            "average_current_ma": 5.2105,
+            "thermal_margin_c": 99.770738,
+            "dropout_mv": 1100.0,
+            "feasible": false,
+            "rejection_reason": "single-cell headroom lost to LDO dropout"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "RG-11_REAL_FLEET_AND_DEDUP_FIRMWARE",
+      "ok": true,
+      "detail": {
+        "shims_only": true
+      }
+    },
+    {
+      "gate": "RG-12_FLAGSHIP_WORKBENCH_V4",
+      "ok": true,
+      "detail": {
+        "bytes": 230033
+      }
+    },
+    {
+      "gate": "RG-13_DOCS_AND_ARTIFACT_HYGIENE",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "gate": "RG-14_PYTEST_180_CLEAN_GIT_AND_SECRETS",
+      "ok": true,
+      "detail": {
+        "pytest_passed": 187,
+        "pytest_returncode": 0
+      }
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "ok": true
+}

@@ -45,6 +45,23 @@ def normalize(path: Path) -> int:
             payload["display"] = True
         elif kind == "TEXT":
             payload.setdefault("strikeout", False)
+            payload.setdefault("underline", False)
+            payload.setdefault("italic", False)
+            payload.setdefault("locked", False)
+            payload.setdefault("fontWeight", False)
+            payload.setdefault("rotation", 0)
+            payload.setdefault("color", "#16324F")
+            payload.setdefault("fillColor", "#16324F")
+            payload.setdefault("fontFamily", "Microsoft YaHei")
+            payload.setdefault("fontSize", 12)
+            payload.setdefault("align", "LEFT_TOP")
+            payload.setdefault("zIndex", 1)
+        elif kind == "RECT":
+            payload.setdefault("locked", False)
+            payload.setdefault("strokeStyle", "SOLID")
+            payload.setdefault("fillStyle", "none")
+            payload.setdefault("rotation", 0)
+            payload.setdefault("yAxisDirection", "up")
         elif kind == "ATTR":
             defaults = {
                 "keyVisible": False,

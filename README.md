@@ -1,109 +1,63 @@
-# Wish2Care 守望灯塔
+# Wish2Care 2.0 · CareMesh Pro
 
 `#嘉立创EDA AI生态热身赛`
 
-Wish2Care 将一句中文照护愿望编译为可审阅的 Wish DSL、低压硬件方案、嘉立创EDA工程和同源 ESP-IDF 固件。中文输入先经过确定性 Guard，燃气阀、市电、门锁、自动给药、摄像头和超预算请求会被保留在结构化证据中并阻断。
+**守望灯塔**把一句中文照护愿望编译成可复核的低压电子系统。确定性 Guard 先阻断市电、燃气、门锁、自动给药和摄像头越权请求，再由 Z3 引脚求解、ngspice 47 因果波形、嘉立创EDA 三板一面板制造数据与同源 ESP32 固件形成闭环。
 
-## 架构流程
+## 三板一面板
 
-```text
-中文许愿
-   │
-   ▼
-parse-wish ──► Wish DSL ──► plan_wish() Guard ──┬─► blocked / reviewable
-                                                │
-                                                ├─► BoardBuildSpec ──► EasyEDA SCH/PCB
-                                                └─► BoardBuildSpec ──► ESP-IDF firmware
-```
-
-## 快速开始
-
-```powershell
-cd E:\Wish2Care
-python -m wish2care.cli parse-wish "独居老人夜间起夜自动亮柔光夜灯，卫生间漏水时本地蜂鸣器报警，不要摄像头" --output artifacts/generated/nl_wish
-python -m wish2care.cli synthesize artifacts/generated/nl_wish/wish.json --output artifacts/generated/nl_wish_synth
-python -m wish2care.cli codegen artifacts/generated/nl_wish_synth/synthesis.json --output firmware/care_node_mini
-```
-
-高危愿望仍会生成 `wish.json` 和 `plan.json`，确定性 Guard 返回退出码 `2`：
-
-```powershell
-python -m wish2care.cli parse-wish "检测到老人长时间未活动时自动关闭燃气总阀并打开大门门锁" --output artifacts/generated/nl_high_risk
-```
-
-真实 EasyEDA Staging 预演：
-
-```powershell
-python -m eda_adapter.run_e2e_suite --run-eda --archive-project-dir designs/staging/care_node_mini_e2e --cleanup-temp-project --output artifacts/eda_boundary_probe/022-n1-verified-staging
-```
-
-联网结构化编译和 12 槽位模型评测只有在 `WISH2CARE_ENABLE_NETWORK_MODE=1` 时启用。可复制 `config/model-benchmark.env.example` 为本机 `.env.local`，`.env` 和 `.env.*` 已被 Git 忽略。
-
-## 目录
-
-```text
-wish2care/                 Wish DSL、中文解析、Guard、综合器与固件生成器
-eda_adapter/               EasyEDA CLI/Bridge 自动化和真实 E2E
-firmware/care_node_mini/  ESP-IDF 同源固件骨架
-designs/staging/           已审核的临时 Staging 工程
-designs/care_node_mini/   正式 CareNode-Mini.eprj3 工程
-config/                    模型路由、厂商矩阵和环境变量模板
-tools/release/             人工批准保护的正式工程晋升工具
-tests/                     离线、Guard、中文解析与发布门禁测试
-docs/                      架构、提交指南和双 Agent 交接单
-artifacts/                 JSON、PNG、BOM、Gerber 与 SHA-256 证据
-```
-
-## 四案例实测矩阵
-
-| 案例 | 结果 | 证据 |
-|---|---|---|
-| 夜间照护 | 真实 EDA 通过，PCB DRC 为空 | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_1_night_care/` |
-| 增量水浸 | `lockedDelta=0`，`U1:12=WATER_SENSE` | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_2_add_water_sensor/` |
-| 门磁与紧急按钮 | 真实 EDA 通过，PCB DRC 为空 | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_3_door_and_panic_care/` |
-| 高危请求 | 退出码 2，`edaWrite=false` | `artifacts/eda_boundary_probe/022-n1-verified-staging/case_4_high_risk_request/blocked.json` |
-
-每个正常案例目录保存 `schematic.png`、`pcb.png`、`bom.json`、`gerber.zip` 和 `pcb-verification.json`。三案例报告、制造文件及 38 项 SHA-256 清单位于 `artifacts/eda_boundary_probe/022-n1-verified-staging/`。
-
-## 离线器件与引脚
-
-| 类别 | 立创商城型号 | LCSC | 封装或接口 |
-|---|---|---|---|
-| 主控 | ESP32-WROOM-32 | C82899 | 38-pin module |
-| 电源入口 | 918-418K2023S40001 | C167321 | USB-C-SMD_TYPE-C-USB-17 |
-| 稳压 | AMS1117-3.3 | C6186 | SOT-223-3 |
-| 温湿度 | SHT30-DIS-B2.5KS | C77361 | DFN-8 |
-| 存在检测 | XH-4P mmWave interface | C146127 | XH-4P |
-| 水浸/门磁/按钮/夜灯 | XH-2P interfaces | C146125 | XH-2P |
-| 蜂鸣器 | GSD9605YB-3V2800 | C255327 | buzzer SMD |
-| MOSFET | 2N7002 | C8545 | SOT-23-3 |
-| 保护二极管 | 1N4148W | C81598 | SOD-123F |
-| 状态灯 | E6C0603YGAC1UDA | C375449 | LED0603 |
-| 0603 电阻 | 1kΩ / 4.7kΩ / 5.1kΩ / 10kΩ | C21190 / C23162 / C23186 / C25804 | R0603 |
-| 去耦电容 | 100nF / 1µF | C14663 / C15849 | C0603 |
-| 电源电容 | 10µF | C15850 | C0805 |
-
-| 固件信号 | GPIO | 有效电平 |
+| 载体 | 规格 | 物理职责 |
 |---|---:|---|
-| I2C SDA / SCL | 21 / 22 | 总线 |
-| 毫米波 RX / TX | 16 / 17 | UART |
-| 蜂鸣器驱动 | 32 | 高有效输出 |
-| 夜灯驱动 | 33 | 高有效输出 |
-| 状态灯 | 23 | 高有效输出 |
-| 水浸输入 | 27 | 低有效输入 |
+| CareCore-Hub | 85 × 60 mm | UPS、双路 EOLR、SCT-013 双量程 CT、RS-485 与本地执行器 |
+| CareSentinel-Wet | 55 × 42 mm | 锂电低功耗、SHT30、门磁、水浸与 ESP-NOW 湿区隔离 |
+| CarePager-Mate | 60 × 55 mm | 床头 ACK、蜂鸣器、震动马达、四色状态灯与 RS-485 |
+| CareCore-Overlay | 85 × 60 mm | 1:1 适老同心面板、ACK 鼓包、LED 导光窗与导音孔 |
 
-正式工程 `designs/care_node_mini/CareNode-Mini.eprj3` 由已审核 Staging 归档晋升，`PCB1` 主文档为 31 个器件，`PCB2` 主文档为 24 个器件。它用于赛事展示和低压原型评审，不代表医疗、消防或家用电气认证。
+最新实物证据位于 [`artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics/`](artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics/)。其中包含原理图、PCB、Gerber、制造清单、面板 PNG、Workbench v4 与发布门禁报告。
 
-## 运行验证
+## 六大 1+1>2 物理闭环
 
-```powershell
-python -m compileall -q wish2care eda_adapter firmware tests tools
-python -m unittest discover -s tests -q
-python -m wish2care.cli benchmark-models --output artifacts/eda_boundary_probe/023-f3-live-model-benchmark
+1. UPS 零复位电源与掉电保持，让告警不依赖云端。
+2. 双路 EOLR 梯级监督与本地蜂鸣器，把断线、短路和拉绳分级上报。
+3. SCT-013 20 ms 连续采样与自动量程，兼顾低电流灵敏度和大电流不饱和。
+4. 湿区 SHT30、门磁、水浸和毫米波门控，和无线隔离共同降低潮湿环境风险。
+5. RS-485 双绞线灾备总线与 ESP-NOW 湿区链路，互为补充并保留 CRC-8 物理帧。
+6. CareCore-Overlay 的触觉 ACK、双色导光窗和导音孔，让老年用户无需阅读屏幕即可确认状态。
+
+## 架构
+
+```text
+中文愿望 → Wish DSL → Guard / Z3 → Board IR (65 / 29 / 44)
+                              ├─ ngspice 47 + 五幕混合信号剧场
+                              ├─ EasyEDA 4.1.126 SCH / PCB / EPAN2
+                              └─ common C99 + 三板 ESP32 固件
 ```
 
-本轮本地 CPA 实测已配置的 OpenAI `gpt-6.2-astra` 与 DeepSeek `deepseek-v4-1-flash-1017` 均通过正常和高危样例，另外 10 个槽位诚实标记为 `unconfigured`。补充对应本地凭证后可复用同一命令扩展评测，最新交接单按 `docs/handoffs/` 中最大编号读取。
+## 工业工具链复现
 
-## 目标验收表
+所有外部工具链和临时文件固定在 `D:\Wish2Care_Toolchains`，不会写入 C 盘。
 
-`acceptance.yaml` 使用显式权重，总权重为 100。当前加权完成度为 95%，N3 记录 2 个已配置槽位通过、10 个槽位待配置，未把未配置厂商计入通过。高危执行器由确定性 Guard 保持硬阻断。
+```powershell
+$py = "D:\Wish2Care_Toolchains\venv\Scripts\python.exe"
+& $py -m wish2care.cli family-plan --output artifacts/034-family-plan
+& $py -m wish2care.cli verify-circuits --output artifacts/034-spice
+& $py -m wish2care.cli run-theater --output artifacts/034-theater
+& $py -m wish2care.cli codegen-family --output firmware/care_mesh_pro
+& $py -m wish2care.cli audit-project designs/staging/care_mesh_pro_v2
+& $py tools/verify_release_closure.py
+```
+
+## RG-01 … RG-14 验收矩阵
+
+`tools/verify_release_closure.py` 直接穿透解析 `.esch2`、`.epcb2`、`.epan2`、PNG、Gerber、C/C++、HTML 与 Git 状态，检查非 C 盘边界、138 颗器件、九页分图、原生 6.0 mil 规则、双面 GND 覆铜、85×60 mm 面板、制造产物、SBH-004、真实 SPICE/Pareto、固件去重、Workbench v4、文档卫生、pytest 与密钥扫描。
+
+| 范围 | 目标 |
+|---|---:|
+| RG-01 … RG-13 | 全部 PASS |
+| RG-14 | pytest ≥ 180、无密钥、洁净 Git |
+
+## 历史 v0.3
+
+归档的 `CareNode-Mini` 保留在 `designs/care_node_mini/`，用于复核早期单板 EDA 过程。正式 CareMesh Pro 施工始终使用隔离的 `designs/staging/care_mesh_pro_v2/`，不会覆盖历史工程。
+
+Wish2Care 是低压研究原型，不代表医疗、消防或家用电气认证。

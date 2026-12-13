@@ -58,4 +58,4 @@ Wet 不连接跨房间 RS-485 或 EOLR 电缆。J1 为 VBAT/GND，J3 为门磁�
 
 ## 6. 证据与复核
 
-离线工作台、混合信号剧场、Family IR、格式校验、EPRJ3 闭合、SBH 和线束证据统一归档在 `artifacts/eda_boundary_probe/032-goal-mode-production-closure/`。真实 staging 网表当前仍保留 030 的损坏网络和 format schema 错误，必须由 EasyEDA 实机修复后再申请终局签收。
+离线工作台、混合信号剧场、Family IR、格式校验、EPRJ3 闭合、SBH 和线束证据统一归档在 `artifacts/eda_boundary_probe/032-goal-mode-production-closure/`。034 洁净室重构已将 staging 原理图、PCB、面板和制造证据重新生成，并由发布门禁穿透复核。

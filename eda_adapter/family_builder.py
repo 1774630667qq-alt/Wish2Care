@@ -33,10 +33,10 @@ from .builder import (
 from .pcb_placer import place_components
 
 CLI_PATH = Path(r"E:\lceda-pro\lceda-pro.exe")
-SESSION = os.environ.get("WISH2CARE_EDA_SESSION", "17329c9e-6293-444a-bf03-93bda8e998da")
-PROJECT_UUID = os.environ.get("WISH2CARE_PROJECT_UUID", "9dd7b02550ae131d717616133b8346ef87852b1bf0e39beb97235347cdca3339")
-PROJECT_ROOT = Path(os.environ.get("WISH2CARE_PROJECT_ROOT", r"C:\Users\17746\Documents\LCEDA-Pro\projects\Wish2Care CareMesh-Pro Staging 030"))
-EVIDENCE_ROOT = Path("artifacts/eda_boundary_probe/030-m6-m7-live-easyeda-closure")
+SESSION = os.environ.get("WISH2CARE_EDA_SESSION", "")
+PROJECT_UUID = os.environ.get("WISH2CARE_PROJECT_UUID", "")
+PROJECT_ROOT = Path(os.environ.get("WISH2CARE_PROJECT_ROOT", r"D:\Wish2Care_Toolchains\tmp\care_mesh_pro_staging_034"))
+EVIDENCE_ROOT = Path("artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics")
 
 
 def _invoke(code: str, *, timeout: int = 600_000) -> dict[str, Any]:
