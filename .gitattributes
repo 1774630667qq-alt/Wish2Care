@@ -13,3 +13,5 @@ tests/fixtures/r2/** -text
 tests/fixtures/r5/** -text
 tests/fixtures/034-r2-gates.json -text
 artifacts/eda_boundary_probe/035-gemini-audit-of-034/** -text
+artifacts/v3/** -text
+docs/handoffs/039-v3-m0-m1-foundation-and-multiboard-synthesis-review.md text eol=lf

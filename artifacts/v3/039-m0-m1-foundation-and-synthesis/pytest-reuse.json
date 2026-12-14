@@ -1,0 +1,46 @@
+{
+  "schema": "wish2care.pytest-reuse-benchmark/v1",
+  "ok": true,
+  "before_seconds": 39.40470609997283,
+  "after_seconds": 13.116534800006775,
+  "method": "time.perf_counter wall time for the same sequential workload; baseline calls production functions directly, optimized pass uses SHA-256 content-addressed session reuse and stores only successful results.",
+  "scope": "one Python process, same repository inputs and toolchain; two build_workbench outputs, two run_theater traces, and two verify_circuits reports. Output destinations are isolated per pass.",
+  "reproduce": "python -B tests/benchmark_pytest_reuse.py (TMP, TEMP, TMPDIR set to D:/Wish2Care_Toolchains/tmp)",
+  "workload_calls": {
+    "build_workbench": 2,
+    "run_theater": 2,
+    "verify_circuits": 2
+  },
+  "checks": {
+    "before": {
+      "build_workbench": 2,
+      "run_theater": 2,
+      "verify_circuits": 2
+    },
+    "after": {
+      "build_workbench": 2,
+      "run_theater": 2,
+      "verify_circuits": 2
+    }
+  },
+  "cache_hits": {
+    "build_workbench": 1,
+    "run_theater": 2,
+    "verify_circuits": 2
+  },
+  "cache_stats": {
+    "build_workbench": {
+      "hits": 1,
+      "misses": 1
+    },
+    "run_theater": {
+      "hits": 2,
+      "misses": 1
+    },
+    "verify_circuits": {
+      "hits": 2,
+      "misses": 1
+    }
+  },
+  "error": null
+}

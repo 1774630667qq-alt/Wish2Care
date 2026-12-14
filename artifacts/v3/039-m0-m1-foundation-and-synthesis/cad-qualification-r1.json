@@ -1,0 +1,3271 @@
+{
+  "version": "4.1.126.e878aa07",
+  "mode": "OFFLINE",
+  "app_sha256": "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4",
+  "sessions": [
+    {
+      "origin": "cli",
+      "headless": false,
+      "session_sha256": "52e3c24ab511446d353047effe88f3d21b25a7ea79109cb951ad69f75e33e3d9",
+      "status": "closed",
+      "remaining_cli": 0
+    },
+    {
+      "origin": "cli",
+      "headless": false,
+      "session_sha256": "0fc6e46edfb7cd375eb5fbf87f368b33ae7aaf3f19e8e1407fbe62da12000f97",
+      "status": "closed",
+      "remaining_cli": 0
+    },
+    {
+      "origin": "cli",
+      "headless": false,
+      "session_sha256": "baafbe180023be0fed959f5315c14f260c472a2aa32e950ce061b05a5a101aa8",
+      "status": "closed",
+      "remaining_cli": 0
+    }
+  ],
+  "import_params": [
+    "uuid",
+    "force"
+  ],
+  "library": {
+    "schema": "wish2care.elib-qualification/v3",
+    "library": "lceda-std.elib",
+    "read_only": true,
+    "tolerance_mm": 0.01,
+    "ok": true,
+    "parts": {
+      "C146125": {
+        "lcsc_id": "C146125",
+        "device_uuid": "578ccc1a3107443781f572447f72873a",
+        "manufacturer_part": "XH-2P立贴",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "905e88af8fca4263a95b1b3c5d1a5e08",
+        "footprint_uuid": "b3d4f5733b634ffbba75ad0929e2e976",
+        "supplier_footprint": "SMD,P=2.54mm",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20171115/C146125_15107294175511120602.pdf",
+        "attributes": {
+          "Reference Series": "XH",
+          "Pitch": "2.5mm",
+          "Number of PINs Per Row": "2"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "0.2371",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/157457.html",
+          "jsonld_sha256": "8b3f7b567e29c7244cca8d45e7ae986090591ec9c1ae77c06f2f97bef96bddd3",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C146125",
+          "jlcpcb_prices_sha256": "f5d1dbbc297e17e1e80412c3298bc6fb6d7d063e1a5aba30a8e676f4ed994e89",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              697
+            ],
+            [
+              190,
+              563
+            ],
+            [
+              570,
+              489
+            ],
+            [
+              1900,
+              432
+            ],
+            [
+              9500,
+              388
+            ],
+            [
+              19000,
+              365
+            ]
+          ]
+        },
+        "symbol_name": "XH2.54-2AB",
+        "footprint_name": "CONN-SMD_2P-P2.54_XH2.54-2AB",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "pads": {
+          "1": {
+            "primitive_id": "e9",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -49.975,
+            "y_mil": -105.315,
+            "x_mm": -1.269365,
+            "y_mm": -2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "2": {
+            "primitive_id": "e10",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 50.015,
+            "y_mil": -105.315,
+            "x_mm": 1.270381,
+            "y_mm": -2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "3": {
+            "primitive_id": "e11",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -175.985,
+            "y_mil": 105.315,
+            "x_mm": -4.470019,
+            "y_mm": 2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.866,
+              153.543
+            ]
+          },
+          "4": {
+            "primitive_id": "e12",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 175.985,
+            "y_mil": 105.315,
+            "x_mm": 4.470019,
+            "y_mm": 2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.866,
+              153.543
+            ]
+          }
+        },
+        "symbol_sha256": "983f392b7c370201c9b5fd40ff407ddd51808abff48d1095c963a62759094a4b",
+        "footprint_sha256": "3be1d006c179911a5e1e30f5a32cff68570663d665a17cd0782612fb2892e7ea",
+        "geometry": {
+          "conductor_pins": [
+            "1",
+            "2"
+          ],
+          "hold_down_pins": [
+            "3",
+            "4"
+          ],
+          "adjacent_mm": [
+            2.539746
+          ],
+          "span_mm": 2.539746,
+          "pitch_250_ok": false,
+          "pitch_254_ok": true
+        }
+      },
+      "C146126": {
+        "lcsc_id": "C146126",
+        "device_uuid": "2498fcb7fd0a4402ba3ec07dc8687921",
+        "manufacturer_part": "XH-3P立贴",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "ca1820104be941dda3228ca4cfb26d84",
+        "footprint_uuid": "ab4ed622762b41fbb62a862889a0b558",
+        "supplier_footprint": "SMD,P=2.54mm",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20171115/C146126_15107294177611120603.pdf",
+        "attributes": {
+          "Reference Series": "XH",
+          "Pitch": "2.5mm",
+          "Number of PINs Per Row": "3"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "0.2785",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/157458.html",
+          "jsonld_sha256": "4490349c9bd887d5638e369f31a4b8537a5d8bda4c76e3ce5d44101ef52ecc63",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C146126",
+          "jlcpcb_prices_sha256": "bcd72aeece2d8ada7331f6e21bb1137d70c291c3165f891317d781d132a3aebd",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              754
+            ],
+            [
+              230,
+              600
+            ],
+            [
+              690,
+              517
+            ],
+            [
+              2300,
+              456
+            ],
+            [
+              11500,
+              406
+            ],
+            [
+              23000,
+              381
+            ]
+          ]
+        },
+        "symbol_name": "XH2.54-3AB",
+        "footprint_name": "CONN-SMD_3P-P2.54_XH2.54-3AB",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        },
+        "pads": {
+          "3": {
+            "primitive_id": "e11",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 99.995,
+            "y_mil": -105.315,
+            "x_mm": 2.539873,
+            "y_mm": -2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "5": {
+            "primitive_id": "e12",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 226.005,
+            "y_mil": 105.315,
+            "x_mm": 5.740527,
+            "y_mm": 2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.866,
+              153.543
+            ]
+          },
+          "4": {
+            "primitive_id": "e13",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -226.005,
+            "y_mil": 105.315,
+            "x_mm": -5.740527,
+            "y_mm": 2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.866,
+              153.543
+            ]
+          },
+          "2": {
+            "primitive_id": "e14",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -0.005,
+            "y_mil": -105.315,
+            "x_mm": -0.000127,
+            "y_mm": -2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "1": {
+            "primitive_id": "e15",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -100.005,
+            "y_mil": -105.315,
+            "x_mm": -2.540127,
+            "y_mm": -2.675001,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          }
+        },
+        "symbol_sha256": "524f93395c7912e2ce450c33b69934a2407e971c3fd032c3166d6623869c2d30",
+        "footprint_sha256": "ad9c7589f120dbd9c3c89a34437c15bd1e37adc32efa072ad8824275cc27bf69",
+        "geometry": {
+          "conductor_pins": [
+            "1",
+            "2",
+            "3"
+          ],
+          "hold_down_pins": [
+            "4",
+            "5"
+          ],
+          "adjacent_mm": [
+            2.54,
+            2.54
+          ],
+          "span_mm": 5.08,
+          "pitch_250_ok": false,
+          "pitch_254_ok": true
+        }
+      },
+      "C146127": {
+        "lcsc_id": "C146127",
+        "device_uuid": "3349a6baddc94ff69819e1adb49e6379",
+        "manufacturer_part": "XH-4P立贴",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "863440bea6994125a7e2b68d6da59b74",
+        "footprint_uuid": "6566e3ce5f8b498c848818bf6b6e4716",
+        "supplier_footprint": "SMD,P=2.54mm",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20171115/C146127_15107294180091120604.pdf",
+        "attributes": {
+          "Reference Series": "XH",
+          "Pitch": "2.5mm",
+          "Number of PINs Per Row": "4"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "0.2719",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/157459.html",
+          "jsonld_sha256": "57327284a6e18c0c9cbd41ae9465082d8f04ab62ab2f9a9ce3968b3ffd4b41f8",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C146127",
+          "jlcpcb_prices_sha256": "d48ae350f522518f09ffd093778ed72dcfcb03e77ec258f48995d88dd06464bb",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              822
+            ],
+            [
+              50,
+              641
+            ],
+            [
+              150,
+              566
+            ],
+            [
+              500,
+              499
+            ],
+            [
+              2500,
+              445
+            ],
+            [
+              5000,
+              417
+            ]
+          ]
+        },
+        "symbol_name": "XH2.54-4AB",
+        "footprint_name": "CONN-SMD_4P-P2.54_XH2.54-4AB",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6"
+        },
+        "pads": {
+          "4": {
+            "primitive_id": "e12",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 150,
+            "y_mil": -105.3,
+            "x_mm": 3.81,
+            "y_mm": -2.67462,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          },
+          "3": {
+            "primitive_id": "e13",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 50,
+            "y_mil": -105.3,
+            "x_mm": 1.27,
+            "y_mm": -2.67462,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          },
+          "6": {
+            "primitive_id": "e14",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 276,
+            "y_mil": 105.3,
+            "x_mm": 7.0104,
+            "y_mm": 2.67462,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.9,
+              153.5
+            ]
+          },
+          "5": {
+            "primitive_id": "e15",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -276,
+            "y_mil": 105.3,
+            "x_mm": -7.0104,
+            "y_mm": 2.67462,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.9,
+              153.5
+            ]
+          },
+          "2": {
+            "primitive_id": "e16",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -50,
+            "y_mil": -105.3,
+            "x_mm": -1.27,
+            "y_mm": -2.67462,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          },
+          "1": {
+            "primitive_id": "e17",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -150,
+            "y_mil": -105.3,
+            "x_mm": -3.81,
+            "y_mm": -2.67462,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          }
+        },
+        "symbol_sha256": "d2612d05c00b79fd20feb5e81332382a210666dd88349d042ad12d018d93dd02",
+        "footprint_sha256": "c4bde8dad1199449d5f643fed89f99730bb6fa92ef38fec2371d08d60bf856ee",
+        "geometry": {
+          "conductor_pins": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "hold_down_pins": [
+            "5",
+            "6"
+          ],
+          "adjacent_mm": [
+            2.54,
+            2.54,
+            2.54
+          ],
+          "span_mm": 7.62,
+          "pitch_250_ok": false,
+          "pitch_254_ok": true
+        }
+      },
+      "C161860": {
+        "lcsc_id": "C161860",
+        "device_uuid": "3eba13ce4eec4f788bf239da4f8f23fd",
+        "manufacturer_part": "S3B-XH-SM4-TB(LF)(SN)",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "2450627a323f4dd3a4d29ee19258ceaf",
+        "footprint_uuid": "2728810693314cd087edc8c335864809",
+        "supplier_footprint": "SMD,P=2.5mm",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180319/8A32ECECE10032583887FE18A8091C8A.pdf",
+        "attributes": {
+          "Reference Series": "XH",
+          "Pitch": "2.5mm",
+          "Number of PINs Per Row": "3"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "1.243",
+          "min_buy": 10,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/173241.html",
+          "jsonld_sha256": "c8fe3946a08182bc5e4eb64ab183edd0d8e385daa130f000a63097b96b197e4f",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C161860",
+          "jlcpcb_prices_sha256": "93f7395ec4bcfa43e5e54dc454f8d5357bce298f5ebcd67dd5d4e65c296c2b25",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              4291
+            ],
+            [
+              50,
+              3477
+            ],
+            [
+              150,
+              3129
+            ],
+            [
+              500,
+              2438
+            ],
+            [
+              2500,
+              2245
+            ],
+            [
+              5000,
+              2129
+            ]
+          ]
+        },
+        "symbol_name": "S3B-XH-SM4-TB (LF)(SN)",
+        "footprint_name": "CONN-TH_S3B-XH-SM4-TB-LF-SN",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        },
+        "pads": {
+          "1": {
+            "primitive_id": "e27",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -98.4,
+            "y_mil": 134.2,
+            "x_mm": -2.49936,
+            "y_mm": 3.40868,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          },
+          "2": {
+            "primitive_id": "e28",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 0,
+            "y_mil": 134.2,
+            "x_mm": 0.0,
+            "y_mm": 3.40868,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          },
+          "3": {
+            "primitive_id": "e29",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 98.4,
+            "y_mil": 134.2,
+            "x_mm": 2.49936,
+            "y_mm": 3.40868,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.2,
+              177.2
+            ]
+          },
+          "4": {
+            "primitive_id": "e30",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -224.4,
+            "y_mil": -134.2,
+            "x_mm": -5.69976,
+            "y_mm": -3.40868,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.9,
+              153.5
+            ]
+          },
+          "5": {
+            "primitive_id": "e31",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 224.4,
+            "y_mil": -134.2,
+            "x_mm": 5.69976,
+            "y_mm": -3.40868,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.9,
+              153.5
+            ]
+          }
+        },
+        "symbol_sha256": "1932055c18bef20552ff6eb705b52e383f5fc15d7aad432bc426d045a32b3a44",
+        "footprint_sha256": "93b9003622e60171066f59151630a4353a47a1b0ffc57eb1f4d6ceabc758cbd7",
+        "geometry": {
+          "conductor_pins": [
+            "1",
+            "2",
+            "3"
+          ],
+          "hold_down_pins": [
+            "4",
+            "5"
+          ],
+          "adjacent_mm": [
+            2.49936,
+            2.49936
+          ],
+          "span_mm": 4.99872,
+          "pitch_250_ok": true,
+          "pitch_254_ok": false
+        }
+      },
+      "C161861": {
+        "lcsc_id": "C161861",
+        "device_uuid": "ab50bb176fc749c9926a1d83887063a4",
+        "manufacturer_part": "S4B-XH-SM4-TB(LF)(SN)",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "b4909ab2fbda46e0b7fac7181f036a3c",
+        "footprint_uuid": "e3fa9aa417f749e7811d3e182d83427a",
+        "supplier_footprint": "SMD,P=2.5mm",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180319/2CDF7DBC8ED0DA278715F3B75F2E61DB.pdf",
+        "attributes": {
+          "Reference Series": "XH",
+          "Pitch": "2.5mm",
+          "Number of PINs Per Row": "4"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "1.2",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/173242.html",
+          "jsonld_sha256": "754494c873485f6598e30a6ad6f08b29a96a25b3a2706f8a99868bdb046a2fea",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C161861",
+          "jlcpcb_prices_sha256": "27abd3151a376a3076cf16fe3e0c2d49a613548f9596b1814c31ec0ec1e8b7ec",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              4592
+            ],
+            [
+              10,
+              3660
+            ],
+            [
+              30,
+              3252
+            ],
+            [
+              100,
+              2762
+            ],
+            [
+              500,
+              2092
+            ],
+            [
+              800,
+              1961
+            ]
+          ]
+        },
+        "symbol_name": "S4B-XH-SM4-TB-(LF)(SN)",
+        "footprint_name": "CONN-SMD_S4B-XH-SM4-TB-LF-SN",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6"
+        },
+        "pads": {
+          "1": {
+            "primitive_id": "e12",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -147.638,
+            "y_mil": 137.795,
+            "x_mm": -3.7500052,
+            "y_mm": 3.499993,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "2": {
+            "primitive_id": "e13",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -49.213,
+            "y_mil": 137.795,
+            "x_mm": -1.2500102,
+            "y_mm": 3.499993,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "3": {
+            "primitive_id": "e14",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 49.213,
+            "y_mil": 137.795,
+            "x_mm": 1.2500102,
+            "y_mm": 3.499993,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "4": {
+            "primitive_id": "e15",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 147.638,
+            "y_mil": 137.795,
+            "x_mm": 3.7500052,
+            "y_mm": 3.499993,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              51.181,
+              177.165
+            ]
+          },
+          "5": {
+            "primitive_id": "e16",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 279.53,
+            "y_mil": -137.795,
+            "x_mm": 7.100062,
+            "y_mm": -3.499993,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              118.11,
+              177.165
+            ]
+          },
+          "6": {
+            "primitive_id": "e17",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -279.53,
+            "y_mil": -137.795,
+            "x_mm": -7.100062,
+            "y_mm": -3.499993,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              118.11,
+              177.165
+            ]
+          }
+        },
+        "symbol_sha256": "105af0d966a4863a9ceef5bbbc105f783d018874c02168433f250a08f3cc43bb",
+        "footprint_sha256": "46a63d62074ca8ad43b70e8d9678fbf8b5cf055b50cb288a3f92135a35140041",
+        "geometry": {
+          "conductor_pins": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "hold_down_pins": [
+            "5",
+            "6"
+          ],
+          "adjacent_mm": [
+            2.499995,
+            2.5000204,
+            2.499995
+          ],
+          "span_mm": 7.5000104,
+          "pitch_250_ok": true,
+          "pitch_254_ok": false
+        }
+      },
+      "C255316": {
+        "lcsc_id": "C255316",
+        "device_uuid": "0bb256a4f12446ac85e0ce5815f6f5d4",
+        "manufacturer_part": "GSC8530YA-16R2700",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "65ec10eabb9047d48c6850fa30096b39",
+        "footprint_uuid": "aee0a186001d4074a86a7563f803d886",
+        "supplier_footprint": "SMD",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180813/C255316_59C122BAF907E2DCC7B6EF947FAA7322.pdf",
+        "attributes": {
+          "Oscillator Circuit": "无源(外部驱动)",
+          "Technology Type": "电磁式",
+          "Rated Voltage": "3V",
+          "Operating Voltage": "2V~4.5V",
+          "Value": "2700Hz"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "1.557",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/249268.html",
+          "jsonld_sha256": "427b921e830465015ed630960f62fc1dac6e8ba32b6ecdcd1469bc75d7f96d3a",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C255316",
+          "jlcpcb_prices_sha256": "207f774cf8522d42b7d3e2afb23d8ba9138a09b2696fd92ad2470c48001649ef",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              4281
+            ],
+            [
+              50,
+              3541
+            ],
+            [
+              150,
+              3222
+            ],
+            [
+              1000,
+              2827
+            ],
+            [
+              2000,
+              2651
+            ],
+            [
+              5000,
+              2544
+            ]
+          ]
+        },
+        "symbol_name": "GSC8530YA-16R2700",
+        "footprint_name": "BUZ-SMD_GSC85XX",
+        "pins": {
+          "1": "+",
+          "2": "-",
+          "3": "3",
+          "4": "4"
+        },
+        "pads": {
+          "4": {
+            "primitive_id": "e8",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 151.575,
+            "y_mil": 151.575,
+            "x_mm": 3.850005,
+            "y_mm": 3.850005,
+            "rotation_deg": 0,
+            "shape": "POLY",
+            "shape_mil": [
+              [
+                190.945,
+                112.205,
+                "L",
+                112.205,
+                112.205,
+                112.205,
+                190.945,
+                157.479,
+                190.945,
+                190.945,
+                157.481,
+                190.945,
+                112.205
+              ]
+            ]
+          },
+          "3": {
+            "primitive_id": "e9",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 151.575,
+            "y_mil": -151.575,
+            "x_mm": 3.850005,
+            "y_mm": -3.850005,
+            "rotation_deg": 180,
+            "shape": "RECT",
+            "shape_mil": [
+              78.74,
+              78.74
+            ]
+          },
+          "2": {
+            "primitive_id": "e10",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -151.575,
+            "y_mil": -151.575,
+            "x_mm": -3.850005,
+            "y_mm": -3.850005,
+            "rotation_deg": 180,
+            "shape": "RECT",
+            "shape_mil": [
+              78.74,
+              78.74
+            ]
+          },
+          "1": {
+            "primitive_id": "e11",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -151.575,
+            "y_mil": 151.575,
+            "x_mm": -3.850005,
+            "y_mm": 3.850005,
+            "rotation_deg": 180,
+            "shape": "RECT",
+            "shape_mil": [
+              78.74,
+              78.74
+            ]
+          }
+        },
+        "symbol_sha256": "ac936dbc5490dc04bab313af6661924e73679146d90de979685d2003b39d2dae",
+        "footprint_sha256": "c9ff57ab79b1c130a116eebc7d80ac92eb5c3dbb53ea15064d35b771ef4de768",
+        "resonant_hz": 2700
+      },
+      "C255327": {
+        "lcsc_id": "C255327",
+        "device_uuid": "625fecf25bb44c89b763d706fec018cf",
+        "manufacturer_part": "GSD9605YB-3V2800",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "a1193594163348968d5fb1e3dcf0fd0e",
+        "footprint_uuid": "d518f45380d7451aa9040265b8e403ff",
+        "supplier_footprint": "SMD",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20190625/C255327_0A267CF12B43AEBE37984B7E83B5206B.pdf",
+        "attributes": {
+          "Oscillator Circuit": "有源(内含驱动线路)",
+          "Technology Type": "电磁式",
+          "Rated Voltage": "3.3V",
+          "Operating Voltage": "2V~5V",
+          "Value": "2700Hz"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "2.19",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/249279.html",
+          "jsonld_sha256": "bd96d90a43ab6b375b90c1e20d0dccd8eba7c7a360ffa09d09c20f641feccdf4",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C255327",
+          "jlcpcb_prices_sha256": "a2aa67fba8abfa061aaaf4cfbb818723f235fddf9a13df59e1235fea1671ca05",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              7059
+            ],
+            [
+              10,
+              5637
+            ],
+            [
+              30,
+              4935
+            ],
+            [
+              100,
+              4232
+            ],
+            [
+              600,
+              3791
+            ],
+            [
+              1200,
+              3579
+            ]
+          ]
+        },
+        "symbol_name": "GSD9605YB-3V2800",
+        "footprint_name": "BUZ-SMD_GSD9605YB-3V2800",
+        "pins": {
+          "2": "-",
+          "1": "+"
+        },
+        "pads": {
+          "2": {
+            "primitive_id": "e10",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 0,
+            "y_mil": 189,
+            "x_mm": 0.0,
+            "y_mm": 4.8006,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              78.7,
+              118.1
+            ]
+          },
+          "1": {
+            "primitive_id": "e11",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 0,
+            "y_mil": -189,
+            "x_mm": 0.0,
+            "y_mm": -4.8006,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              78.7,
+              118.1
+            ]
+          }
+        },
+        "symbol_sha256": "12937a4cde1799cd117b452d0b3421018948d0d19a2eb483639454847cb02e5d",
+        "footprint_sha256": "a72b8a7ec732584e671ea4e882ca2ac11fffb27df78b849bb0fd53e913495872"
+      },
+      "C485517": {
+        "lcsc_id": "C485517",
+        "device_uuid": "536ec92fc3224faaaf04a7535f8d0c3c",
+        "manufacturer_part": "TLV75733PDBVR",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "a768b8bd0e5c49d288901c2a47f3f6cb",
+        "footprint_uuid": "f6d6bc1ac1854bc4a8fd458b008fc967",
+        "supplier_footprint": "SOT-23-5",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200225/C485517_6B29D09EDAFD9A781E45EE8E3C6E09A4.pdf",
+        "attributes": {
+          "Output Voltage": "3.3V",
+          "Output Current": "1A",
+          "Dropout Voltage": "475mV@(1A)"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "0.64",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/493903.html",
+          "jsonld_sha256": "edd6a4626bd16ca270e4985d306e484c5556cf3a62b4a5870a9493ce6f125bc3",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C485517",
+          "jlcpcb_prices_sha256": "4c62c1ad84580c08a472f6c6677873b89af376a3b7400dcc804da7284272929a",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              2038
+            ],
+            [
+              50,
+              1569
+            ],
+            [
+              150,
+              1340
+            ],
+            [
+              500,
+              1136
+            ],
+            [
+              3000,
+              1080
+            ],
+            [
+              6000,
+              1046
+            ]
+          ]
+        },
+        "symbol_name": "TLV75733PDBVR",
+        "footprint_name": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+        "pins": {
+          "1": "IN",
+          "2": "GND",
+          "3": "EN",
+          "4": "NC",
+          "5": "OUT"
+        },
+        "pads": {
+          "5": {
+            "primitive_id": "e4",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -37.4,
+            "y_mil": 43.3,
+            "x_mm": -0.94996,
+            "y_mm": 1.09982,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              23.6,
+              39.4
+            ]
+          },
+          "4": {
+            "primitive_id": "e5",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 37.4,
+            "y_mil": 43.3,
+            "x_mm": 0.94996,
+            "y_mm": 1.09982,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              23.6,
+              39.4
+            ]
+          },
+          "1": {
+            "primitive_id": "e6",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -37.4,
+            "y_mil": -43.3,
+            "x_mm": -0.94996,
+            "y_mm": -1.09982,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              23.6,
+              39.4
+            ]
+          },
+          "3": {
+            "primitive_id": "e7",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 37.4,
+            "y_mil": -43.3,
+            "x_mm": 0.94996,
+            "y_mm": -1.09982,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              23.6,
+              39.4
+            ]
+          },
+          "2": {
+            "primitive_id": "e8",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 0,
+            "y_mil": -43.3,
+            "x_mm": 0.0,
+            "y_mm": -1.09982,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              23.6,
+              39.4
+            ]
+          }
+        },
+        "symbol_sha256": "dcce42c0ee2096d97271ff2ca610fa9b33e56645258a81edf0fa412bcbca9a8a",
+        "footprint_sha256": "30bfaab107e2f2ff515096595f4bf2ae164f306ab047f87b9f901da38f7b687c"
+      },
+      "C64520": {
+        "lcsc_id": "C64520",
+        "device_uuid": "68f9c60a227e494b8d4c7622f6ba95c9",
+        "manufacturer_part": "XH-2PWB",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "4b008009507040acac4b695d3c75ac3d",
+        "footprint_uuid": "ae93031d375a4634b758257466ff0d99",
+        "supplier_footprint": "SMD,P=2.5mm",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20151225/1457707655078.pdf",
+        "attributes": {
+          "Reference Series": "XH",
+          "Pitch": "2.5mm",
+          "Number of PINs Per Row": "2"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "0.2016",
+          "min_buy": 1,
+          "in_stock": false,
+          "url": "https://item.szlcsc.com/65587.html",
+          "jsonld_sha256": "273b0b84c72d465c26d541e5978968b1fb9fc7cbde65bf7eb6e50f6abc012945",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C64520",
+          "jlcpcb_prices_sha256": "38e7f3d3335ef3ad3509ef49a7c386d786dae078e8b686786e349007fd1fd8de",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              680
+            ],
+            [
+              290,
+              517
+            ],
+            [
+              870,
+              447
+            ],
+            [
+              2900,
+              394
+            ],
+            [
+              14500,
+              352
+            ],
+            [
+              29000,
+              331
+            ]
+          ]
+        },
+        "symbol_name": "XH-2PWB",
+        "footprint_name": "CONN-SMD_2P-P2.50_XH-2PWB",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "4": "4",
+          "3": "3"
+        },
+        "pads": {
+          "1": {
+            "primitive_id": "e13",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -49.2,
+            "y_mil": -131.9,
+            "x_mm": -1.24968,
+            "y_mm": -3.35026,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              55.1,
+              149.6
+            ]
+          },
+          "2": {
+            "primitive_id": "e14",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 49.2,
+            "y_mil": -131.9,
+            "x_mm": 1.24968,
+            "y_mm": -3.35026,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              55.1,
+              149.6
+            ]
+          },
+          "3": {
+            "primitive_id": "e15",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -165.3,
+            "y_mil": 131.9,
+            "x_mm": -4.19862,
+            "y_mm": 3.35026,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              63,
+              137.8
+            ]
+          },
+          "4": {
+            "primitive_id": "e16",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 165.4,
+            "y_mil": 131.9,
+            "x_mm": 4.20116,
+            "y_mm": 3.35026,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              63,
+              137.8
+            ]
+          }
+        },
+        "symbol_sha256": "1b0be59dd7d62bdc84280ec5bee8026add94a4abb827606b9c2b85a36672f508",
+        "footprint_sha256": "d3a7d623c8d2106bb15e63d473431e05366d12601e04286990c0c1d1c3e61c19",
+        "geometry": {
+          "conductor_pins": [
+            "1",
+            "2"
+          ],
+          "hold_down_pins": [
+            "3",
+            "4"
+          ],
+          "adjacent_mm": [
+            2.49936
+          ],
+          "span_mm": 2.49936,
+          "pitch_250_ok": true,
+          "pitch_254_ok": false
+        }
+      },
+      "C77361": {
+        "lcsc_id": "C77361",
+        "device_uuid": "4fd87cda56704e2085b05f4db0d27ab4",
+        "manufacturer_part": "SHT30-DIS-B2.5KS",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "9c7a485831714821b0e033d23f6f15d4",
+        "footprint_uuid": "cd5bd7d1bb3c4c42bd53c2e53a8981fb",
+        "supplier_footprint": "DFN-8",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20201211/C77361_018499A85E0276859515A560547DE544.pdf",
+        "attributes": {
+          "Voltage-Supply": "2.4 V ~ 5.5 V"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "10.14",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/78489.html",
+          "jsonld_sha256": "adb1816188d31bb673f4c440433b1e85fa6e1fc5254dd7f14c43b39bcf613361",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C77361",
+          "jlcpcb_prices_sha256": "0c8f88bd1899e0b72d6214d084286c741af030c14b152d6b6444460d4859857d",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              28038
+            ],
+            [
+              10,
+              23757
+            ],
+            [
+              30,
+              21094
+            ],
+            [
+              100,
+              18349
+            ],
+            [
+              500,
+              17107
+            ],
+            [
+              1000,
+              16568
+            ]
+          ]
+        },
+        "symbol_name": "SHT30-DIS-B",
+        "footprint_name": "DFN-8_L2.5-W2.5-P0.50-BL-EP",
+        "pins": {
+          "1": "SDA",
+          "2": "ADDR",
+          "3": "ALERT",
+          "4": "SCL",
+          "5": "VDD",
+          "6": "nRESET",
+          "7": "R",
+          "8": "VSS",
+          "9": "EPAD"
+        },
+        "pads": {
+          "9": {
+            "primitive_id": "e3",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 0,
+            "y_mil": 0,
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              70.9,
+              43.3
+            ]
+          },
+          "5": {
+            "primitive_id": "e4",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 29.5,
+            "y_mil": 47.2,
+            "x_mm": 0.7493,
+            "y_mm": 1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "6": {
+            "primitive_id": "e5",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 9.8,
+            "y_mil": 47.2,
+            "x_mm": 0.24892,
+            "y_mm": 1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "7": {
+            "primitive_id": "e6",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -9.8,
+            "y_mil": 47.2,
+            "x_mm": -0.24892,
+            "y_mm": 1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "8": {
+            "primitive_id": "e7",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -29.5,
+            "y_mil": 47.2,
+            "x_mm": -0.7493,
+            "y_mm": 1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "4": {
+            "primitive_id": "e8",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 29.5,
+            "y_mil": -47.2,
+            "x_mm": 0.7493,
+            "y_mm": -1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "3": {
+            "primitive_id": "e9",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 9.8,
+            "y_mil": -47.2,
+            "x_mm": 0.24892,
+            "y_mm": -1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "2": {
+            "primitive_id": "e10",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -9.8,
+            "y_mil": -47.2,
+            "x_mm": -0.24892,
+            "y_mm": -1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          },
+          "1": {
+            "primitive_id": "e11",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -29.5,
+            "y_mil": -47.2,
+            "x_mm": -0.7493,
+            "y_mm": -1.19888,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              9.8,
+              27.6
+            ]
+          }
+        },
+        "symbol_sha256": "2e9f3a60c34719468953f4a93dcb61438ad8ff11fe0d48fc3022fc6d3bfefe1d",
+        "footprint_sha256": "27c31ac8d638e408a4d73f2a4b461a86325895b9a26cca498afdab22c9f90b20"
+      },
+      "C82227": {
+        "lcsc_id": "C82227",
+        "device_uuid": "c24df2c032724e9fb517b243b4a15d7a",
+        "manufacturer_part": "HDC1080DMBR",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "74797be532144dca96c3c6a245040126",
+        "footprint_uuid": "06fe9e0b56784dd78428f00ead5f7fd6",
+        "supplier_footprint": "SMD",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20161217/1481939136970.pdf",
+        "attributes": {
+          "Voltage-Supply": "2.7 V ~ 5.5 V"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "12",
+          "min_buy": 1,
+          "in_stock": false,
+          "url": "https://item.szlcsc.com/83384.html",
+          "jsonld_sha256": "8a6ed6c16cb33a8c7ade6c110568f5a1f7724f8c76c115a94c4fa0ed1278787e",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C82227",
+          "jlcpcb_prices_sha256": "80f19adfc6a5eccee348c0dcaf07cdbc514bc5588b7887f63fe0426d7be567c9",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              29361
+            ],
+            [
+              10,
+              25832
+            ],
+            [
+              30,
+              23348
+            ],
+            [
+              100,
+              21077
+            ],
+            [
+              500,
+              20032
+            ],
+            [
+              1000,
+              19607
+            ]
+          ]
+        },
+        "symbol_name": "HDC1080DMBR",
+        "footprint_name": "SENSOR-SMD_HDC1080DMBR",
+        "pins": {
+          "1": "SDA",
+          "2": "GND",
+          "3": "NC",
+          "4": "NC",
+          "5": "VDD",
+          "6": "SCL",
+          "7": "EP"
+        },
+        "pads": {
+          "1": {
+            "primitive_id": "e3",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -60.9,
+            "y_mil": 39.4,
+            "x_mm": -1.54686,
+            "y_mm": 1.00076,
+            "rotation_deg": 0,
+            "shape": "OVAL",
+            "shape_mil": [
+              37.4,
+              22
+            ]
+          },
+          "2": {
+            "primitive_id": "e4",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -60.9,
+            "y_mil": 0,
+            "x_mm": -1.54686,
+            "y_mm": 0.0,
+            "rotation_deg": 0,
+            "shape": "OVAL",
+            "shape_mil": [
+              37.4,
+              22
+            ]
+          },
+          "3": {
+            "primitive_id": "e5",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -60.9,
+            "y_mil": -39.4,
+            "x_mm": -1.54686,
+            "y_mm": -1.00076,
+            "rotation_deg": 0,
+            "shape": "OVAL",
+            "shape_mil": [
+              37.4,
+              22
+            ]
+          },
+          "4": {
+            "primitive_id": "e6",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 60.9,
+            "y_mil": -39.4,
+            "x_mm": 1.54686,
+            "y_mm": -1.00076,
+            "rotation_deg": 0,
+            "shape": "OVAL",
+            "shape_mil": [
+              37.4,
+              22
+            ]
+          },
+          "5": {
+            "primitive_id": "e7",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 60.9,
+            "y_mil": 0,
+            "x_mm": 1.54686,
+            "y_mm": 0.0,
+            "rotation_deg": 0,
+            "shape": "OVAL",
+            "shape_mil": [
+              37.4,
+              22
+            ]
+          },
+          "6": {
+            "primitive_id": "e8",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 60.9,
+            "y_mil": 39.4,
+            "x_mm": 1.54686,
+            "y_mm": 1.00076,
+            "rotation_deg": 0,
+            "shape": "OVAL",
+            "shape_mil": [
+              37.4,
+              22
+            ]
+          },
+          "7": {
+            "primitive_id": "e9",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 0,
+            "y_mil": 0,
+            "x_mm": 0.0,
+            "y_mm": 0.0,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              59.1,
+              94.5
+            ]
+          }
+        },
+        "symbol_sha256": "617778c3dbf130610d50d1b18b5ba2dd6029b3db2fade0b71721d2731d0811c4",
+        "footprint_sha256": "6fb164d021f986f33b529df77ae7ca95c4214792d3c48333cb1302e4d77cf740",
+        "exposed_pad": {
+          "number": "7",
+          "name": "EP",
+          "datasheet_name": "DAP",
+          "connection": "floating",
+          "source": "https://atta.szlcsc.com/upload/public/pdf/source/20161217/1481939136970.pdf#page=3"
+        }
+      },
+      "C82942": {
+        "lcsc_id": "C82942",
+        "device_uuid": "8cc8873679704d30867fa271a1ce3933",
+        "manufacturer_part": "ME6211C33M5G-N",
+        "jlcpcb_class": "Extended Part",
+        "symbol_uuid": "38bf8e5da42e471d898f49106cc1efc1",
+        "footprint_uuid": "124f07aad233471aaaadd3ad027839dc",
+        "supplier_footprint": "SOT-23-5",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170918/C82942_1505727073070976520.pdf",
+        "attributes": {
+          "Output Voltage": "3.3V",
+          "Output Current": "500mA",
+          "Dropout Voltage": "260mV@(200mA)"
+        },
+        "offer": {
+          "observed_on": "2026-12-14",
+          "price_rmb": "0.1723",
+          "min_buy": 1,
+          "in_stock": true,
+          "url": "https://item.szlcsc.com/84106.html",
+          "jsonld_sha256": "f4a0656c38f84a3adb1fb8120fac09966bd2aa840de5da5a33c0751f7c24209a",
+          "jlcpcb_url": "https://jlcpcb.com/partdetail/C82942",
+          "jlcpcb_prices_sha256": "02ad13e537b1f52630160064fdb5e61c2bce899c9b1048bf96119dfced96a3f2",
+          "jlcpcb_tiers_usd_1e4": [
+            [
+              1,
+              540
+            ],
+            [
+              100,
+              422
+            ],
+            [
+              300,
+              362
+            ],
+            [
+              3000,
+              311
+            ],
+            [
+              6000,
+              295
+            ],
+            [
+              9000,
+              282
+            ]
+          ]
+        },
+        "symbol_name": "ME6211C33M5G-N",
+        "footprint_name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+        "pins": {
+          "1": "VIN",
+          "2": "VSS",
+          "3": "CE",
+          "4": "NC",
+          "5": "VOUT"
+        },
+        "pads": {
+          "5": {
+            "primitive_id": "e4",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -51.185,
+            "y_mil": -37.4,
+            "x_mm": -1.300099,
+            "y_mm": -0.94996,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              39.37,
+              23.622
+            ]
+          },
+          "4": {
+            "primitive_id": "e5",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": -51.185,
+            "y_mil": 37.4,
+            "x_mm": -1.300099,
+            "y_mm": 0.94996,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              39.37,
+              23.622
+            ]
+          },
+          "3": {
+            "primitive_id": "e6",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 51.185,
+            "y_mil": 37.4,
+            "x_mm": 1.300099,
+            "y_mm": 0.94996,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              39.37,
+              23.622
+            ]
+          },
+          "2": {
+            "primitive_id": "e7",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 51.185,
+            "y_mil": 0,
+            "x_mm": 1.300099,
+            "y_mm": 0.0,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              39.37,
+              23.622
+            ]
+          },
+          "1": {
+            "primitive_id": "e8",
+            "layer_id": 1,
+            "hole": null,
+            "x_mil": 51.185,
+            "y_mil": -37.4,
+            "x_mm": 1.300099,
+            "y_mm": -0.94996,
+            "rotation_deg": 0,
+            "shape": "RECT",
+            "shape_mil": [
+              39.37,
+              23.622
+            ]
+          }
+        },
+        "symbol_sha256": "c639bd938e1290a029b16c3db221df96893468fbdc88f6c58670297c6da164d8",
+        "footprint_sha256": "59180d723c7a6a6abbbd64b52aa898b53c88d168f3f04d2cca6fd9de0109aa25"
+      }
+    },
+    "sha256": "61b9c9b73e3d6f613fa15f618c710137b711c7dcef21c253114b2e342f5d84b8"
+  },
+  "ids": {
+    "C161860": [
+      "3eba13ce4eec4f788bf239da4f8f23fd",
+      "2728810693314cd087edc8c335864809"
+    ],
+    "C161861": [
+      "ab50bb176fc749c9926a1d83887063a4",
+      "e3fa9aa417f749e7811d3e182d83427a"
+    ],
+    "C23162": [
+      "0f0661658cdd4f45888ea39caf7e9650",
+      "50b4943912284dab97752312e589e9e2"
+    ],
+    "C25804": [
+      "b948db94476e4027ac8953235755ec96",
+      "50b4943912284dab97752312e589e9e2"
+    ],
+    "C64520": [
+      "68f9c60a227e494b8d4c7622f6ba95c9",
+      "ae93031d375a4634b758257466ff0d99"
+    ],
+    "C82227": [
+      "c24df2c032724e9fb517b243b4a15d7a",
+      "06fe9e0b56784dd78428f00ead5f7fd6"
+    ]
+  },
+  "timestamp": "2026-12-14T15:40:07.319300+00:00",
+  "directory": "D:\\Wish2Care_Toolchains\\tmp\\v3cad-qeeg2s3l",
+  "bootstrap": {
+    "roots": [
+      "C:",
+      "C:"
+    ],
+    "saved": true
+  },
+  "blank_sha256": "d256465cb713e0e5b6b601b298288a789da0e2ce583206bd541e8f898a89a355",
+  "board_created": "Board2",
+  "tree": {
+    "uuid": "a68dad44276a9768af5a123d6d87ab92bf5359c7242c5bcb391ed0cdaecce287",
+    "boards": [
+      {
+        "name": "Board1",
+        "board": "d6e0bd6c3df5982f",
+        "sch": "a3ee06b65ab3d0cd",
+        "page": "e792fcd144c2503f",
+        "pcb": "7f94a2db687ba08a"
+      },
+      {
+        "name": "Board2",
+        "board": "9a8046077ee9b655",
+        "sch": "60b2a0b72ab67bd7",
+        "page": "eeb24143999db8fd",
+        "pcb": "da0f34a91b7675b4"
+      }
+    ]
+  },
+  "created": {
+    "Q1": {
+      "placed": {
+        "R1": {
+          "sku": "C25804",
+          "device": "b948db94476e4027ac8953235755ec96",
+          "footprint": "50b4943912284dab97752312e589e9e2",
+          "id": "60c7ca6644da8401"
+        },
+        "R2": {
+          "sku": "C23162",
+          "device": "0f0661658cdd4f45888ea39caf7e9650",
+          "footprint": "50b4943912284dab97752312e589e9e2",
+          "id": "cb39a12f4905f01e"
+        }
+      },
+      "drc": {
+        "stable": true,
+        "strict": true,
+        "findings": []
+      },
+      "sch": {
+        "R1": {
+          "id": "60c7ca6644da8401",
+          "uid": "60c7ca6644da8401",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 380,
+              "y": 400,
+              "nc": false
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 420,
+              "y": 400,
+              "nc": false
+            }
+          ]
+        },
+        "R2": {
+          "id": "cb39a12f4905f01e",
+          "uid": "cb39a12f4905f01e",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 580,
+              "y": 400,
+              "nc": false
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 620,
+              "y": 400,
+              "nc": false
+            }
+          ]
+        }
+      },
+      "import": {
+        "imported": true,
+        "saved": true,
+        "persist": {
+          "ok": true,
+          "value": {
+            "waitedMs": 0,
+            "pendingDocs": []
+          }
+        },
+        "count": 2
+      },
+      "pcb": {
+        "R1": {
+          "id": "e3c6dbabf997822a",
+          "uid": "60c7ca6644da8401",
+          "pads": [
+            {
+              "n": "1",
+              "x": 27.9,
+              "y": -225.9,
+              "net": "3V3"
+            },
+            {
+              "n": "2",
+              "x": 87.2,
+              "y": -225.9,
+              "net": "GND"
+            }
+          ]
+        },
+        "R2": {
+          "id": "f815c92a3738bc9a",
+          "uid": "cb39a12f4905f01e",
+          "pads": [
+            {
+              "n": "1",
+              "x": 162.6,
+              "y": -225.9,
+              "net": "3V3"
+            },
+            {
+              "n": "2",
+              "x": 221.9,
+              "y": -225.9,
+              "net": "GND"
+            }
+          ]
+        }
+      }
+    },
+    "Q2": {
+      "placed": {
+        "U1": {
+          "sku": "C82227",
+          "device": "c24df2c032724e9fb517b243b4a15d7a",
+          "footprint": "06fe9e0b56784dd78428f00ead5f7fd6",
+          "id": "7ba4b086b4414dd9"
+        },
+        "J1": {
+          "sku": "C64520",
+          "device": "68f9c60a227e494b8d4c7622f6ba95c9",
+          "footprint": "ae93031d375a4634b758257466ff0d99",
+          "id": "81124d869a8b9dc0"
+        },
+        "J2": {
+          "sku": "C161860",
+          "device": "3eba13ce4eec4f788bf239da4f8f23fd",
+          "footprint": "2728810693314cd087edc8c335864809",
+          "id": "c018020c08beddf8"
+        },
+        "J3": {
+          "sku": "C161861",
+          "device": "ab50bb176fc749c9926a1d83887063a4",
+          "footprint": "e3fa9aa417f749e7811d3e182d83427a",
+          "id": "23229e87b630eb39"
+        }
+      },
+      "drc": {
+        "stable": true,
+        "strict": true,
+        "findings": []
+      },
+      "sch": {
+        "U1": {
+          "id": "7ba4b086b4414dd9",
+          "uid": "7ba4b086b4414dd9",
+          "pins": [
+            {
+              "n": "1",
+              "name": "SDA",
+              "x": 260,
+              "y": 510,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "GND",
+              "x": 260,
+              "y": 500,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "NC",
+              "x": 260,
+              "y": 490,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "NC",
+              "x": 340,
+              "y": 485,
+              "nc": true
+            },
+            {
+              "n": "5",
+              "name": "VDD",
+              "x": 340,
+              "y": 495,
+              "nc": true
+            },
+            {
+              "n": "6",
+              "name": "SCL",
+              "x": 340,
+              "y": 505,
+              "nc": true
+            },
+            {
+              "n": "7",
+              "name": "EP",
+              "x": 340,
+              "y": 515,
+              "nc": true
+            }
+          ]
+        },
+        "J1": {
+          "id": "81124d869a8b9dc0",
+          "uid": "81124d869a8b9dc0",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 570,
+              "y": 505,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 570,
+              "y": 495,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "3",
+              "x": 540,
+              "y": 485,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "4",
+              "x": 530,
+              "y": 485,
+              "nc": true
+            }
+          ]
+        },
+        "J2": {
+          "id": "c018020c08beddf8",
+          "uid": "c018020c08beddf8",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 765,
+              "y": 510,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 765,
+              "y": 500,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "3",
+              "x": 765,
+              "y": 490,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "4",
+              "x": 805,
+              "y": 460,
+              "nc": true
+            },
+            {
+              "n": "5",
+              "name": "5",
+              "x": 805,
+              "y": 540,
+              "nc": true
+            }
+          ]
+        },
+        "J3": {
+          "id": "23229e87b630eb39",
+          "uid": "23229e87b630eb39",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 530,
+              "y": 265,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 530,
+              "y": 255,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "3",
+              "x": 530,
+              "y": 245,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "4",
+              "x": 530,
+              "y": 235,
+              "nc": true
+            },
+            {
+              "n": "5",
+              "name": "5",
+              "x": 560,
+              "y": 215,
+              "nc": true
+            },
+            {
+              "n": "6",
+              "name": "6",
+              "x": 560,
+              "y": 285,
+              "nc": true
+            }
+          ]
+        }
+      },
+      "import": {
+        "imported": true,
+        "saved": true,
+        "persist": {
+          "ok": true,
+          "value": {
+            "waitedMs": 0,
+            "pendingDocs": []
+          }
+        },
+        "count": 4
+      },
+      "pcb": {
+        "J1": {
+          "id": "2d2da63755cd048c",
+          "uid": "81124d869a8b9dc0",
+          "pads": [
+            {
+              "n": "1",
+              "x": 487.8,
+              "y": -551.6,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 586.2,
+              "y": -551.6,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 371.7,
+              "y": -287.8,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 702.4,
+              "y": -287.8,
+              "net": ""
+            }
+          ]
+        },
+        "J2": {
+          "id": "86a0d077ec5969cb",
+          "uid": "c018020c08beddf8",
+          "pads": [
+            {
+              "n": "1",
+              "x": 916.1,
+              "y": -285.5,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 1014.5,
+              "y": -285.5,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 1112.9,
+              "y": -285.5,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 790.1,
+              "y": -553.9,
+              "net": ""
+            },
+            {
+              "n": "5",
+              "x": 1238.9,
+              "y": -553.9,
+              "net": ""
+            }
+          ]
+        },
+        "J3": {
+          "id": "087e16487999728d",
+          "uid": "23229e87b630eb39",
+          "pads": [
+            {
+              "n": "1",
+              "x": 389.4,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 487.8,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 586.2,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 684.7,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "5",
+              "x": 816.6,
+              "y": -1027.9,
+              "net": ""
+            },
+            {
+              "n": "6",
+              "x": 257.5,
+              "y": -1027.9,
+              "net": ""
+            }
+          ]
+        },
+        "U1": {
+          "id": "99db60373967b60c",
+          "uid": "7ba4b086b4414dd9",
+          "pads": [
+            {
+              "n": "1",
+              "x": 38.2,
+              "y": -380.3,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 38.2,
+              "y": -419.7,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 38.2,
+              "y": -459.1,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 160,
+              "y": -459.1,
+              "net": ""
+            },
+            {
+              "n": "5",
+              "x": 160,
+              "y": -419.7,
+              "net": ""
+            },
+            {
+              "n": "6",
+              "x": 160,
+              "y": -380.3,
+              "net": ""
+            },
+            {
+              "n": "7",
+              "x": 99.1,
+              "y": -419.7,
+              "net": ""
+            }
+          ]
+        }
+      }
+    }
+  },
+  "format": {
+    "panel/Panel1.epan2": {
+      "raw_sha256": "672c59a4af825778be72566a6b66459a0e5c3e5c5725c2a14f1cc4406fc9efed",
+      "raw": {
+        "error": 0,
+        "warning": 1,
+        "info": 0,
+        "byCode": {
+          "COMPANION_MISSING": 1
+        }
+      },
+      "defaults": 1,
+      "sha256": "b83dd550dc655d929508a75c6701d98f21dad77e021376c6b678ae73bc40fe91",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "byCode": {}
+      }
+    },
+    "pcb/PCB1.epcb2": {
+      "raw_sha256": "3ee633d91470f998539d7f024083d0df490ead67a0b58fc5e5d52d99d5e9ce85",
+      "raw": {
+        "error": 12,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "SCHEMA_REQUIRED": 12,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "defaults": 28,
+      "sha256": "03d1ba99b9c27128de7a245f6171b56dd7ad3d97e7a1dae29e12bb29f48940ed",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "pcb/PCB2.epcb2": {
+      "raw_sha256": "184e0e3ce5569886b68b8ae8c6f42e4f66bb013f290ee68aa183595289a5498a",
+      "raw": {
+        "error": 4,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "SCHEMA_REQUIRED": 4,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "defaults": 14,
+      "sha256": "7b3e8410b46ae36235776239c2b42fa6d939dfeacb95ad8d3b4a9f6b81934c37",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "sch/Schematic1/P1.esch2": {
+      "raw_sha256": "cb5c348abd73494187943f48680e754c8add8a428b7066bc4247f8c3745840c0",
+      "raw": {
+        "error": 250,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "SCHEMA_REQUIRED": 250,
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "defaults": 202,
+      "sha256": "369bac53822fa7b3b1d7078171f5df5097904a1a9d8acdbe6569a32dcab9b9c6",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "sch/Schematic1/Schematic1.ecfg": {
+      "raw_sha256": "3d3da8fd0d48c86a4cbc07c0825a095a92f3edafa50c68c4379e7328d833202d",
+      "raw": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "defaults": 0,
+      "sha256": "3d3da8fd0d48c86a4cbc07c0825a095a92f3edafa50c68c4379e7328d833202d",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "sch/Schematic2/P1.esch2": {
+      "raw_sha256": "f9c72c3646ee46bc4e6033f866c8b1ac54ffc3214c921edd0585d81078573d70",
+      "raw": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "defaults": 121,
+      "sha256": "72259fd80ca50d0da516568d8dd7a39c8ddbe9177a2f84d87c60ac2428293029",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "sch/Schematic2/Schematic2.ecfg": {
+      "raw_sha256": "9dcdc87ef7c4f17fb2c16259516bf0e39ea6ce15c0e48508dcf2b12fb2f874b0",
+      "raw": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "defaults": 0,
+      "sha256": "9dcdc87ef7c4f17fb2c16259516bf0e39ea6ce15c0e48508dcf2b12fb2f874b0",
+      "ok": true,
+      "strict": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    }
+  },
+  "project_sha256": "5aa3c2ba18254454ceb47c52ac71cb8c534db8cc8957a1bf7e9b9a60d5439769",
+  "bundle": {
+    "schema": "wish2care.eprj3-closure/v2",
+    "ok": true,
+    "project": "v3cad-qeeg2s3l.eprj3",
+    "referenced_uuid_count": 7,
+    "present_uuid_count": 7,
+    "missing_uuids": [],
+    "duplicate_uuids": {},
+    "errors": [],
+    "files": [
+      {
+        "path": "panel/Panel1.epan2",
+        "docType": "PANEL",
+        "uuid": "2b4ddfc442aa131a",
+        "title": "Panel1",
+        "has_canvas": true
+      },
+      {
+        "path": "pcb/PCB1.epcb2",
+        "docType": "PCB",
+        "uuid": "7f94a2db687ba08a",
+        "title": "PCB1",
+        "has_canvas": true
+      },
+      {
+        "path": "pcb/PCB2.epcb2",
+        "docType": "PCB",
+        "uuid": "da0f34a91b7675b4",
+        "title": "PCB2",
+        "has_canvas": true
+      },
+      {
+        "path": "sch/Schematic1/P1.esch2",
+        "docType": "SCH_PAGE",
+        "uuid": "e792fcd144c2503f",
+        "title": "P1",
+        "has_canvas": true
+      },
+      {
+        "path": "sch/Schematic1/Schematic1.ecfg",
+        "docType": "SCH",
+        "uuid": "a3ee06b65ab3d0cd",
+        "title": "Schematic1",
+        "has_canvas": false
+      },
+      {
+        "path": "sch/Schematic2/P1.esch2",
+        "docType": "SCH_PAGE",
+        "uuid": "eeb24143999db8fd",
+        "title": "P1",
+        "has_canvas": true
+      },
+      {
+        "path": "sch/Schematic2/Schematic2.ecfg",
+        "docType": "SCH",
+        "uuid": "60b2a0b72ab67bd7",
+        "title": "Schematic2",
+        "has_canvas": false
+      }
+    ]
+  },
+  "physical": {
+    "Q2": {
+      "parts": {
+        "J1": {
+          "uid": "81124d869a8b9dc0",
+          "sku": "C64520",
+          "device": "58a56eecb862d2c3",
+          "footprint": "f88cb56d73cbce4d",
+          "pads": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": ""
+          }
+        },
+        "J2": {
+          "uid": "c018020c08beddf8",
+          "sku": "C161860",
+          "device": "692894b03b893a18",
+          "footprint": "c7c7f2acf6431fca",
+          "pads": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": ""
+          }
+        },
+        "J3": {
+          "uid": "23229e87b630eb39",
+          "sku": "C161861",
+          "device": "58b70934659cca68",
+          "footprint": "eeaac80b6d9aea68",
+          "pads": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            "6": ""
+          }
+        },
+        "U1": {
+          "uid": "7ba4b086b4414dd9",
+          "sku": "C82227",
+          "device": "bccd9dcffc76cac2",
+          "footprint": "63f28bb5c5048566",
+          "pads": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            "6": "",
+            "7": ""
+          }
+        }
+      },
+      "lines": []
+    },
+    "Q1": {
+      "parts": {
+        "R1": {
+          "uid": "60c7ca6644da8401",
+          "sku": "C25804",
+          "device": "fb28596a8be498eb",
+          "footprint": "436888f2e5454ce2",
+          "pads": {
+            "2": "GND",
+            "1": "3V3"
+          }
+        },
+        "R2": {
+          "uid": "cb39a12f4905f01e",
+          "sku": "C23162",
+          "device": "cca3cf6795623aea",
+          "footprint": "436888f2e5454ce2",
+          "pads": {
+            "2": "GND",
+            "1": "3V3"
+          }
+        }
+      },
+      "lines": [
+        [
+          380,
+          460,
+          380,
+          400
+        ],
+        [
+          580,
+          460,
+          380,
+          460
+        ],
+        [
+          580,
+          400,
+          580,
+          460
+        ],
+        [
+          420,
+          340,
+          420,
+          400
+        ],
+        [
+          620,
+          340,
+          420,
+          340
+        ],
+        [
+          620,
+          400,
+          620,
+          340
+        ]
+      ]
+    }
+  },
+  "reopened": {
+    "Q1": {
+      "drc": {
+        "stable": true,
+        "strict": true,
+        "findings": []
+      },
+      "sch": {
+        "R1": {
+          "id": "60c7ca6644da8401",
+          "uid": "60c7ca6644da8401",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 380,
+              "y": 400,
+              "nc": false
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 420,
+              "y": 400,
+              "nc": false
+            }
+          ]
+        },
+        "R2": {
+          "id": "cb39a12f4905f01e",
+          "uid": "cb39a12f4905f01e",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 580,
+              "y": 400,
+              "nc": false
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 620,
+              "y": 400,
+              "nc": false
+            }
+          ]
+        }
+      },
+      "cad-Q1-sch.png": "d23ab0fccaf4cbf734104ae01b999ae135089727b464c245b0275267366ff3c4",
+      "pcb": {
+        "R1": {
+          "id": "e3c6dbabf997822a",
+          "uid": "60c7ca6644da8401",
+          "pads": [
+            {
+              "n": "1",
+              "x": 27.9,
+              "y": -225.9,
+              "net": "3V3"
+            },
+            {
+              "n": "2",
+              "x": 87.2,
+              "y": -225.9,
+              "net": "GND"
+            }
+          ]
+        },
+        "R2": {
+          "id": "f815c92a3738bc9a",
+          "uid": "cb39a12f4905f01e",
+          "pads": [
+            {
+              "n": "1",
+              "x": 162.6,
+              "y": -225.9,
+              "net": "3V3"
+            },
+            {
+              "n": "2",
+              "x": 221.9,
+              "y": -225.9,
+              "net": "GND"
+            }
+          ]
+        }
+      },
+      "cad-Q1-pcb.png": "0133bf3561e73e0645099bf517d056a82a16c767942449acee0c3f694d0d48e7"
+    },
+    "Q2": {
+      "drc": {
+        "stable": true,
+        "strict": true,
+        "findings": []
+      },
+      "sch": {
+        "U1": {
+          "id": "7ba4b086b4414dd9",
+          "uid": "7ba4b086b4414dd9",
+          "pins": [
+            {
+              "n": "1",
+              "name": "SDA",
+              "x": 260,
+              "y": 510,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "GND",
+              "x": 260,
+              "y": 500,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "NC",
+              "x": 260,
+              "y": 490,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "NC",
+              "x": 340,
+              "y": 485,
+              "nc": true
+            },
+            {
+              "n": "5",
+              "name": "VDD",
+              "x": 340,
+              "y": 495,
+              "nc": true
+            },
+            {
+              "n": "6",
+              "name": "SCL",
+              "x": 340,
+              "y": 505,
+              "nc": true
+            },
+            {
+              "n": "7",
+              "name": "EP",
+              "x": 340,
+              "y": 515,
+              "nc": true
+            }
+          ]
+        },
+        "J1": {
+          "id": "81124d869a8b9dc0",
+          "uid": "81124d869a8b9dc0",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 570,
+              "y": 505,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 570,
+              "y": 495,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "3",
+              "x": 540,
+              "y": 485,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "4",
+              "x": 530,
+              "y": 485,
+              "nc": true
+            }
+          ]
+        },
+        "J2": {
+          "id": "c018020c08beddf8",
+          "uid": "c018020c08beddf8",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 765,
+              "y": 510,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 765,
+              "y": 500,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "3",
+              "x": 765,
+              "y": 490,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "4",
+              "x": 805,
+              "y": 460,
+              "nc": true
+            },
+            {
+              "n": "5",
+              "name": "5",
+              "x": 805,
+              "y": 540,
+              "nc": true
+            }
+          ]
+        },
+        "J3": {
+          "id": "23229e87b630eb39",
+          "uid": "23229e87b630eb39",
+          "pins": [
+            {
+              "n": "1",
+              "name": "1",
+              "x": 530,
+              "y": 265,
+              "nc": true
+            },
+            {
+              "n": "2",
+              "name": "2",
+              "x": 530,
+              "y": 255,
+              "nc": true
+            },
+            {
+              "n": "3",
+              "name": "3",
+              "x": 530,
+              "y": 245,
+              "nc": true
+            },
+            {
+              "n": "4",
+              "name": "4",
+              "x": 530,
+              "y": 235,
+              "nc": true
+            },
+            {
+              "n": "5",
+              "name": "5",
+              "x": 560,
+              "y": 215,
+              "nc": true
+            },
+            {
+              "n": "6",
+              "name": "6",
+              "x": 560,
+              "y": 285,
+              "nc": true
+            }
+          ]
+        }
+      },
+      "cad-Q2-sch.png": "43f41fc02bc422d5baad317d849395d06fa7298e9f211460d6d1fc47cdce4576",
+      "pcb": {
+        "J1": {
+          "id": "2d2da63755cd048c",
+          "uid": "81124d869a8b9dc0",
+          "pads": [
+            {
+              "n": "1",
+              "x": 487.8,
+              "y": -551.6,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 586.2,
+              "y": -551.6,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 371.7,
+              "y": -287.8,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 702.4,
+              "y": -287.8,
+              "net": ""
+            }
+          ]
+        },
+        "J2": {
+          "id": "86a0d077ec5969cb",
+          "uid": "c018020c08beddf8",
+          "pads": [
+            {
+              "n": "1",
+              "x": 916.1,
+              "y": -285.5,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 1014.5,
+              "y": -285.5,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 1112.9,
+              "y": -285.5,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 790.1,
+              "y": -553.9,
+              "net": ""
+            },
+            {
+              "n": "5",
+              "x": 1238.9,
+              "y": -553.9,
+              "net": ""
+            }
+          ]
+        },
+        "J3": {
+          "id": "087e16487999728d",
+          "uid": "23229e87b630eb39",
+          "pads": [
+            {
+              "n": "1",
+              "x": 389.4,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 487.8,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 586.2,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 684.7,
+              "y": -752.3,
+              "net": ""
+            },
+            {
+              "n": "5",
+              "x": 816.6,
+              "y": -1027.9,
+              "net": ""
+            },
+            {
+              "n": "6",
+              "x": 257.5,
+              "y": -1027.9,
+              "net": ""
+            }
+          ]
+        },
+        "U1": {
+          "id": "99db60373967b60c",
+          "uid": "7ba4b086b4414dd9",
+          "pads": [
+            {
+              "n": "1",
+              "x": 38.3,
+              "y": -380.3,
+              "net": ""
+            },
+            {
+              "n": "2",
+              "x": 38.3,
+              "y": -419.7,
+              "net": ""
+            },
+            {
+              "n": "3",
+              "x": 38.3,
+              "y": -459.1,
+              "net": ""
+            },
+            {
+              "n": "4",
+              "x": 160.1,
+              "y": -459.1,
+              "net": ""
+            },
+            {
+              "n": "5",
+              "x": 160.1,
+              "y": -419.7,
+              "net": ""
+            },
+            {
+              "n": "6",
+              "x": 160.1,
+              "y": -380.3,
+              "net": ""
+            },
+            {
+              "n": "7",
+              "x": 99.2,
+              "y": -419.7,
+              "net": ""
+            }
+          ]
+        }
+      },
+      "cad-Q2-pcb.png": "1ccfac41e798a2c1a8183f92b5ce9ba9ad8e7aef5ce00f98ad966065a9844c67"
+    }
+  },
+  "remaining_cli": 0,
+  "geometry": {
+    "C82227": {
+      "number": "7",
+      "name": "EP",
+      "datasheet_name": "DAP",
+      "connection": "floating",
+      "source": "https://atta.szlcsc.com/upload/public/pdf/source/20161217/1481939136970.pdf#page=3"
+    },
+    "C64520": {
+      "conductor_pins": [
+        "1",
+        "2"
+      ],
+      "hold_down_pins": [
+        "3",
+        "4"
+      ],
+      "adjacent_mm": [
+        2.49936
+      ],
+      "span_mm": 2.49936,
+      "pitch_250_ok": true,
+      "pitch_254_ok": false
+    },
+    "C161860": {
+      "conductor_pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "hold_down_pins": [
+        "4",
+        "5"
+      ],
+      "adjacent_mm": [
+        2.49936,
+        2.49936
+      ],
+      "span_mm": 4.99872,
+      "pitch_250_ok": true,
+      "pitch_254_ok": false
+    },
+    "C161861": {
+      "conductor_pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "hold_down_pins": [
+        "5",
+        "6"
+      ],
+      "adjacent_mm": [
+        2.49936,
+        2.49936,
+        2.5019
+      ],
+      "span_mm": 7.50062,
+      "pitch_250_ok": true,
+      "pitch_254_ok": false
+    }
+  }
+}
