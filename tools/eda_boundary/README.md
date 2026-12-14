@@ -137,3 +137,17 @@ PowerShell 直接捕获该 GUI 子系统程序的标准输出会得到空结果�
 ## 下一阶段前置条件
 
 正式 EDA 工程开始前要完成用户审核，并新建 `docs/handoffs/004-eda-design-contract.md`。首个正式目标应限制为低风险的电源/传感器子板，继续保留当前临时工程作为回归夹具。
+
+## 4.1.126 离线副本的调用边界与返回值
+
+不要在正式工程验证。文件夹工程的 `open --path` 会双向同步；仅允许在新建、已记录源 SHA 的 D 盘副本工作。只查看会话数量与自建记录。发现活跃用户会话、可见编辑窗口、权限异常或无法证明独占时停止。不能使用默认会话、以标题猜测窗口、切换他人工程或结束后台进程。
+
+1. 先对照本机 `--help`、`format validate --help`、`open --help`、`invoke --help`、`session close --help`。固定可执行文件版本、工作目录和输入摘要。严格检查为 `format validate --file <单份绝对文件路径> --lenient false`；退出 0 且外层 `ok`、内层 `value.ok` 均真，`value.summary.error == 0` 且输入未改变才成立。格式成功与原生 DRC 无关。
+2. `mode query` 必须已为 OFFLINE，`session list --json` 先确认空闲。获准后只打开副本：`open --headless true --path <D盘副本.eprj3>`。必须将响应中的新 ID、规范路径、headless 与注册表唯一活动记录逐项绑定，后者还须 `origin=cli`。`open` 成功不代表画布或焦点就绪。
+3. 如另行获准探针，每次 `invoke --session <已核ID> --code <单项只读代码> --timeout 8000`。静态 `return 42;` 只证明渲染器执行。`getCurrentProjectInfo()` 指向最后获得焦点的文档所关联工程，可能取不到。不能假定新 headless 工程已经有活动图页。`openDocument(pageUuid)` 必须返回非空 tabId；若没有，不得继续。新文档要等 `waitForDocumentReady(tabId, timeoutMs)`，验证聚焦文档 UUID、tabId 与所属工程，才允许画布核验。读取范围保持最小。
+4. 树结构变更后才用 `dmt_Project.waitForReady`；需要原理图全页画布一致时用 `sch_Document.waitForAllDocsConsistent`；需要确认落盘时另用 `sch_SourceDocument.waitForPersistReady`。各屏障不相互替代。`REQUEST_TIMEOUT` 不保证渲染器代码已经取消，不要重复提交。只按已核 ID 常规关闭自建临时会话 `session close --session <已核ID> --destroy true`，再核对活动数。
+5. 005 的非空探针使用 Bridge 与已定位的临时工程，不证明全新 headless 编辑器能直接取得焦点。此次 1d39b20 副本的静态值为 42，当前工程 UUID 布尔值为 false；另一次已核页 UUID 的打开没有取得有效 tabId。不存在可据此认证的已贯通图纸导出路径。R2 原先复合索引调用超时，未记录中间步骤，不应推断卡在哪一行。
+
+原始参考包括仓内 `artifacts/eda_boundary_probe/DMT_Project_getCurrentProjectInfo.json`、`DMT_Editor_openDocument.json`、`DMT_Editor_waitDocument.json`、`DMT_Select_current.json`，以及 [厂商 CLI 指南](https://prodocs.lceda.cn/cn/api/guide/cli.html) 和 [当前工程语义](https://prodocs.lceda.cn/cn/api/reference/pro-api.dmt_project.getcurrentprojectinfo.html)。前述失败记录属历史探针。R2、R5 反例保留在 `tests/fixtures/`。
+
+R6 使用 [原生采集索引](../../artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics/r6-captures/readback.json)、[会话清理回执](../../artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics/r6-captures/postflight.json)及 [22 项导出清单](../../artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics/native-exports.json)。`native_r6_review.py` 离线复核源文件、会话来源、文档焦点、原生严格 DRC 及导出摘要。主仓门禁只用固定版本 CLI 查询会话列表，原生工程保持关闭。

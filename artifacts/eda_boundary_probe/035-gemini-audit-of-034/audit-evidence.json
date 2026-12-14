@@ -1,0 +1,157 @@
+{
+  "schema": "wish2care.gemini-independent-audit/v1",
+  "audit_id": "035-gemini-audit-of-034",
+  "audited_handoff": "docs/handoffs/034-cleanroom-architecture-and-industrial-aesthetics-review.md",
+  "audited_snapshot_root": "D:/Wish2Care_Toolchains/tmp/wish2care-034-resume-6b1e/r3-text-zgc8d5cy/R5-FULL-2",
+  "git_base_commit": "560f4180cfdd6c9bcf8c5e57befb8799206c0b4c",
+  "audited_at_local": "2026-12-14T11:52:00+08:00",
+  "auditor": "Gemini 4 (Independent Auditor & Stage Planner)",
+  "verdict": "changes_requested",
+  "summary": {
+    "reported_gates_pass": 6,
+    "reported_gates_total": 14,
+    "verified_gates_pass": [
+      "RG-01",
+      "RG-08",
+      "RG-09",
+      "RG-10",
+      "RG-12",
+      "RG-13"
+    ],
+    "remaining_gates_to_converge": [
+      "RG-02",
+      "RG-03",
+      "RG-04",
+      "RG-05",
+      "RG-06",
+      "RG-07",
+      "RG-11",
+      "RG-14"
+    ],
+    "sha256_manifest_verified": "23/23",
+    "sealed_readback_sha256_before": "c11abe92416f518d6d4f49d507b20881af0b3cace6e99e85be0e53b1cb4bc7f4",
+    "sealed_readback_sha256_after": "c11abe92416f518d6d4f49d507b20881af0b3cace6e99e85be0e53b1cb4bc7f4",
+    "live_format_validate_strict_13_files": "13/13 ok (errors=0, warnings=0)",
+    "eprj3_uuid_closure": "16/16 referenced UUIDs present, 0 missing, 0 duplicate",
+    "c_drive_platformio_exists": false,
+    "tracked_secret_hits": 0,
+    "preserved_cli_session_untouched": "acb109f9-d06b-45c7-91ad-78060c8a4380"
+  },
+  "empirical_checks": {
+    "pcb_native_strict_drc": {
+      "CareCore-Hub": {
+        "strict": true,
+        "findings": 0,
+        "ratlines": 0,
+        "parts": 65,
+        "pads": 229,
+        "endpoints": 188,
+        "routed_segments": 664,
+        "vias": 80,
+        "max_supply_pin_decoupling_mm": 2.3745
+      },
+      "CareSentinel-Wet": {
+        "strict": true,
+        "findings": 0,
+        "ratlines": 0,
+        "parts": 29,
+        "pads": 122,
+        "endpoints": 87,
+        "routed_segments": 305,
+        "vias": 30,
+        "max_supply_pin_decoupling_mm": 2.2756
+      },
+      "CarePager-Mate": {
+        "strict": true,
+        "findings": 0,
+        "ratlines": 0,
+        "parts": 44,
+        "pads": 164,
+        "endpoints": 128,
+        "routed_segments": 428,
+        "vias": 49,
+        "max_supply_pin_decoupling_mm": 2.4188
+      },
+      "active_spacing_rule_mil": 6.0,
+      "measured_min_heterogeneous_pour_clearance_mil": 6.036975
+    },
+    "schematic_native_review": {
+      "sheet_count": 9,
+      "resolution_px": [
+        2400,
+        1711
+      ],
+      "parts_per_sheet": {
+        "CareCore-Hub": [
+          18,
+          10,
+          18,
+          19
+        ],
+        "CareSentinel-Wet": [
+          16,
+          13
+        ],
+        "CarePager-Mate": [
+          17,
+          8,
+          19
+        ]
+      },
+      "netlist_endpoint_parity": "403/403 (188/87/128), 0 PCB delta",
+      "strict_drc_ok": false,
+      "unique_attrmatchcode_findings": 53,
+      "visual_findings": [
+        "Title blocks updated to Wish2Care · CareMesh Pro v2.0 with zero component overlap into title block.",
+        "Redundant upward *_ANODE NetPort stubs and blue net-label collisions remain on point-to-point wired LED branches (Hub P4 LED1/LED2, Wet P1 LED1, Pager P3 LED1..LED4).",
+        "Rotated vertical blue wire net labels collide with junctions on several vertical nets (e.g., VBUS_SENSE_ADC, LOCAL_ACK_BTN).",
+        "Long sheet titles (P3_DualRange_CT_And_EOLR_AFE, P2_SHT30_Water_Door_Radar, P3_Warble_Vib_QuadLED_ACK) clip the top/bottom border of the title-block cell."
+      ]
+    },
+    "panel_native_review": {
+      "canvas_carrier_mm": [
+        200.0,
+        300.0
+      ],
+      "finished_contour_layer3_mm": [
+        85.0,
+        60.0
+      ],
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "poly_and_string_records": 37,
+      "pcb1_hole_and_ui_concentric": true,
+      "render_resolution_px": [
+        718,
+        564
+      ]
+    },
+    "pytest_isolated_verification": {
+      "r5_isolated_without_v1_fixtures": "524 passed, 10 subtests passed, 4 failed, 0 errors",
+      "r5_clone_with_readonly_care_node_mini_fixtures_restored": "16/16 passed across test_silent_bug_hunter.py and test_release.py (all 4 legacy fixture failures resolved to 0 failures)"
+    },
+    "firmware_and_analog_verification": {
+      "platformio_builds": "3/3 roles built with 0 warnings",
+      "gpio_parity": "40/40 verified against PCB1..3.epcb2",
+      "sht30_address_contract": "0x44 (U3.2 ADDR -> GND, U3.3 ALERT & U3.6 nRESET floating, 87 endpoints)",
+      "link_crc_contract": "20-byte LE care_mesh_frame_t with CRC-16-CCITT (0xFFFF, 0x1021) unified across firmware and 5-Act theater",
+      "c99_host_assertions": 52,
+      "ngspice_47_verification": "UPS zero-reset, 0V control, dual-range CT transient/Bode, and 4-state EOLR verified",
+      "remaining_firmware_blocker": "CareCore-Hub main.cpp line 29 still passes battery voltage into care_ups_blackout lux parameter (pending 035 fail-safe ambient_known=false authorization)"
+    }
+  },
+  "formal_architectural_rulings_for_035": {
+    "RULING-01_RG03_XH_CLASSIFICATION": "Approve truthful lceda-std.elib / JLCPCB Extended Part classification for C146125/C146126/C146127 (conn_xh_2p/3p/4p). Remove stale Basic Part override in wish2care/catalog.py:231-236, align smt_optimizer.py changeover accounting, and revise RG-03 threshold to >= 77% Basic Parts (>= 107/138) and <= 9 unique Extended SKUs.",
+    "RULING-02_RG04_SCHEMATIC_DRC_AND_LABELS": "Do not waive sch_Drc(strict=true). Fix all 53 ATTRMATCHCODE warnings by aligning instance Name/Value/Manufacturer Part attributes with lceda-std.elib DEVICE expectations, remove redundant *_ANODE NetPort stubs on wired LED branches, clean vertical net-label collisions and title-cell clipping, re-export 9 >=2400px PNGs, and bind RG-04 to live R6 capture receipts.",
+    "RULING-03_RG05_ANCHORS_32U_RF_AND_ROUTING": "Approve footprint-origin coordinate poses and ESP32-WROOM-32U (C328062, 18.0x19.2 mm IPEX body) dimensions in pcb_layout_engine.py and catalog.py. Add explicit non-pad-overlapping KEEPOUT primitives for the RF/IPEX clearance zone in PCB1..3.epcb2, promote the deterministic 0.1 mil grid pre-compensation DSN transform into freerouting_pipeline.py, and bind RG-05 to live R6 DRC receipts.",
+    "RULING-04_RG06_PANEL_CARRIER_SEMANTICS": "Approve CANVAS = 200mm x 300mm carrier sheet with Layer 3 (BOARD_LAYER) = 85.0 x 60.0 mm finished laser-cut contour avoiding clamp keep-out zones. Update panel_report() in release_assets.py to validate Layer 3 finished contour == 85.0 x 60.0 mm, zero clamp-zone intrusion, concentricity with PCB1, and high-res >= 1600px render export.",
+    "RULING-05_RG07_CONNECTOR_OVERHANG_AND_HIRES": "Approve datasheet mating-lip GTO overhang outside GKO exclusively for perimeter edge-mount connectors J1 (C167321 USB-C) and J5 (C128989 PJ-327F-5A) within <= 2.0 mm overhang envelope while enforcing 0 overhang for all internal parts/text. Re-export PCB and panel native PNGs at >= 1600px long edge and bind RG-07 to live R6 receipts.",
+    "RULING-06_RG11_FAILSAFE_BLACKOUT_LIGHTING": "Authorize adding care_ups_blackout_with_ambient(bool vbus_present, bool ambient_known, float ambient_lux) so CareCore-Hub (which has no ALS) passes ambient_known=false, ambient_lux=-1.0f to enter fail-safe 12% low-brightness emergency guide lighting on power loss without passing PIN_BAT_ADC voltage as fake lux.",
+    "RULING-07_RG02_RG14_WORKSPACE_INTEGRATION": "Integrate converged R6 tree back into E:/Wish2Care while preserving .git, .env.local (untracked), protected v1 care_node_mini directories (resolving all 4 legacy pytest fixture failures to 528+/528+ PASS), historical 001..033 records, 034, 035, and 035-gemini-audit-of-034; refresh README.md and Workbench v4 visual details; run full 14-gate verifier in Git repo to 14/14 PASS; commit, push, and pass remote CI."
+  }
+}
