@@ -3,3 +3,13 @@ artifacts/eda_boundary_probe/022-n1-verified-staging/** -text whitespace=cr-at-e
 designs/staging/care_node_mini_e2e/*.eprj3 -text
 designs/staging/care_node_mini_e2e/**/*.epcb2 -text
 designs/staging/care_node_mini_e2e/**/*.esch2 -text
+
+# 034: preserve exactly the staged CAD bytes and the hashed evidence on checkout.
+designs/staging/care_mesh_pro_v2/** -text
+artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics/** -text
+# Native netlist proofs cover the three generated GPIO headers byte for byte.
+firmware/care_mesh_pro/*/src/board_pins.h text eol=crlf
+tests/fixtures/r2/** -text
+tests/fixtures/r5/** -text
+tests/fixtures/034-r2-gates.json -text
+artifacts/eda_boundary_probe/035-gemini-audit-of-034/** -text

@@ -1,5 +1,5 @@
 {
-  "name": "Wish2Care CareMesh-Pro Staging 032 1797005501991",
+  "name": "Wish2Care · CareMesh Pro v2.0",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "created_at": "2026-12-12 00:11:42",
@@ -71,24 +71,6 @@
         "version": "1797007267903",
         "updateTime": 1797007267903
       },
-      "38f50b14eb744a75": {
-        "uuid": "38f50b14eb744a75",
-        "title": "P1_Battery_LDO_ESP32",
-        "schematic_uuid": "12360c9d54dd2572",
-        "zIndex": 1,
-        "source": "",
-        "version": "1797007504433",
-        "updateTime": 1797007504433
-      },
-      "29a571b80ddccbba": {
-        "uuid": "29a571b80ddccbba",
-        "title": "P1_USB_UPS_LDO",
-        "schematic_uuid": "62a75931384aed0b",
-        "zIndex": 1,
-        "source": "",
-        "version": "1797007918538",
-        "updateTime": 1797007918538
-      },
       "f632444e928ea02e": {
         "uuid": "f632444e928ea02e",
         "title": "P2_ESP32_Core_Debug",
@@ -116,6 +98,15 @@
         "version": "1797005717324",
         "updateTime": 1797005717324
       },
+      "38f50b14eb744a75": {
+        "uuid": "38f50b14eb744a75",
+        "title": "P1_Battery_LDO_ESP32",
+        "schematic_uuid": "12360c9d54dd2572",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797007504433",
+        "updateTime": 1797007504433
+      },
       "851e6eedaef8a067": {
         "uuid": "851e6eedaef8a067",
         "title": "P2_SHT30_Water_Door_Radar",
@@ -124,6 +115,15 @@
         "source": "",
         "version": "1797005726339",
         "updateTime": 1797005726339
+      },
+      "29a571b80ddccbba": {
+        "uuid": "29a571b80ddccbba",
+        "title": "P1_USB_UPS_LDO",
+        "schematic_uuid": "62a75931384aed0b",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797007918538",
+        "updateTime": 1797007918538
       },
       "036721a9edfb3a1b": {
         "uuid": "036721a9edfb3a1b",
@@ -151,8 +151,8 @@
         "board": "daf777362231cdf3",
         "parent_uuid": "",
         "source": "",
-        "version": "1797007300616",
-        "updateTime": 1797007300616
+        "version": "1797201053171",
+        "updateTime": 1797201053171
       },
       "0c8d9d8651e9b603": {
         "uuid": "0c8d9d8651e9b603",
@@ -160,8 +160,8 @@
         "board": "2d5c4ab101abbecb",
         "parent_uuid": "",
         "source": "",
-        "version": "1797007532742",
-        "updateTime": 1797007532742
+        "version": "1797200297055",
+        "updateTime": 1797200297055
       },
       "734930b170259284": {
         "uuid": "734930b170259284",
@@ -169,16 +169,11 @@
         "board": "8cc91b4bbe229827",
         "parent_uuid": "",
         "source": "",
-        "version": "1797007956040",
-        "updateTime": 1797007956040
+        "version": "1797201680216",
+        "updateTime": 1797201680216
       }
     },
     "panels": {
-      "99f723038c22956c": {
-        "uuid": "99f723038c22956c",
-        "title": "Panel1",
-        "zIndex": null
-      },
       "1410ce48a7b6f2b6": {
         "uuid": "1410ce48a7b6f2b6",
         "title": "CareCore-Overlay",
@@ -199,7 +194,7 @@
         "dataType": "UNIVERSAL",
         "data": {
           "allowLibRename": true,
-          "defaultNetName": true,
+          "defaultNetName": false,
           "wireMultipleNet": true,
           "netFlagCrossLayerConnection": true,
           "netLabelCrossPageConnection": true,

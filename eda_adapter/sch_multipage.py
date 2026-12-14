@@ -1,20 +1,8 @@
-"""Deterministic nine-page schematic synthesizer for CareMesh Pro.
-
-The live EasyEDA project remains the authoring source.  This module turns the
-audited page allocation into LF-terminated ``.esch2`` records that can be
-opened by the 4.1.126 editor and regenerated without hand edits.  A checked-in
-template supplies the native title-block and symbol records, while the
-allocation, safe coordinates, zone cards, and orthogonal nets are generated
-from data below.
-"""
+"""Nine-page allocation and one explicit native-source compiler for CareMesh Pro."""
 from __future__ import annotations
 
-import json
-import re
-import uuid
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 
 PAGE_ALLOCATION: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
@@ -47,165 +35,78 @@ def pages() -> tuple[SchematicPage, ...]:
     return tuple(SchematicPage(board, name, refs) for board, entries in PAGE_ALLOCATION.items() for name, refs in entries)
 
 
-def _record(kind: str, ticket: int, payload: dict, *, ident: str | None = None) -> str:
-    ident = ident or f"cw{ticket:08x}"
-    return json.dumps({"type": kind, "ticket": ticket, "id": ident}, ensure_ascii=False, separators=(",", ":")) + "||" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "|"
+
+# Internal EasyEDA sheet units, 0.01 inch. All component anchors stay above
+# the expanded A4 caption. Coordinates are board-local, not copied from Hub.
+_GRID = {
+    "P1_Power_ZeroReset_UPS": (
+        (195,590),(355,660),(355,535),(500,660),(650,660),(800,660),(985,610),
+        (815,535),(985,490),(175,405),(175,300),(405,365),(600,315),(615,440),
+        (800,370),(940,425),(1030,425),(975,300)),
+    "P2_ESP32_Core_Debug": (
+        (555,500),(225,630),(225,480),(885,650),(885,510),(1010,510),
+        (960,325),(195,325),(365,415),(365,305)),
+    "P3_DualRange_CT_And_EOLR_AFE": (
+        (155,610),(325,660),(325,550),(435,550),(565,615),(745,610),
+        (900,630),(985,630),(985,520),(720,430),(850,430),(720,300),(850,300),
+        (155,360),(315,420),(315,300),(480,420),(480,300)),
+    "P4_RS485_I2C_Actuators": (
+        (160,625),(315,630),(470,625),(590,620),(800,625),(965,650),(965,535),
+        (150,445),(310,435),(185,315),(440,445),(355,315),(540,320),(640,325),
+        (540,445),(755,435),(955,440),(755,315),(955,320)),
+    "P1_Battery_LDO_ESP32": (
+        (160,625),(330,630),(480,635),(580,635),(785,635),(950,635),
+        (165,450),(165,315),(320,355),(590,415),(955,345),(370,505),
+        (800,460),(800,320),(840,555),(985,560)),
+    "P2_SHT30_Water_Door_Radar": (
+        (260,605),(445,640),(555,640),(665,640),(905,620),(1020,620),
+        (935,360),(785,360),(175,365),(350,370),(475,365),(620,425),(620,305)),
+    "P1_USB_UPS_LDO": (
+        (190,590),(355,660),(355,535),(530,635),(735,630),(555,520),(725,510),
+        (905,650),(905,535),(170,365),(370,365),(510,415),(620,415),(515,300),
+        (705,325),(935,420),(935,305)),
+    "P2_ESP32_RS485": (
+        (540,500),(185,650),(185,480),(960,625),(830,375),(990,370),
+        (190,330),(680,330)),
+    "P3_Warble_Vib_QuadLED_ACK": (
+        (180,610),(340,660),(340,525),(535,630),(660,635),(565,515),(785,630),
+        (965,640),(955,495),(805,500),(680,510),
+        (185,435),(355,440),(185,315),(355,320),
+        (630,435),(805,430),(630,315),(805,310)),
+}
+_VERTICAL = {
+    "P1_Power_ZeroReset_UPS": {"R3", "R4", "R5", "R6"},
+    "P2_ESP32_Core_Debug": {"R8", "R9", "R11", "R12"},
+    "P3_DualRange_CT_And_EOLR_AFE": {"R14", "R15", "R21", "R22", "R23", "R24"},
+    "P4_RS485_I2C_Actuators": {"R25", "R26", "R27", "R28"},
+    "P1_Battery_LDO_ESP32": {"R1", "R2", "R4", "R5"},
+    "P2_SHT30_Water_Door_Radar": {"R6", "R7", "R11", "R12"},
+    "P1_USB_UPS_LDO": {"R3", "R4", "R5", "R6", "R10", "R11"},
+    "P2_ESP32_RS485": {"R7"},
+    "P3_Warble_Vib_QuadLED_ACK": {"R8", "R13", "R14"},
+}
 
 
-def _load_template(template: Path) -> tuple[list[str], list[list[str]]]:
-    lines = template.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines()
-    # The first native component is the title-block PART.  Everything after
-    # the first generated symbol is copied as a reusable, valid EasyEDA block.
-    first = next(i for i, line in enumerate(lines) if '"type":"COMPONENT"' in line and i > 1000)
-    prefix = lines[:first]
-    starts = [i for i, line in enumerate(lines) if '"type":"COMPONENT"' in line and i >= first]
-    blocks: list[list[str]] = []
-    for index, start in enumerate(starts):
-        stop = starts[index + 1] if index + 1 < len(starts) else len(lines)
-        block = lines[start:stop]
-        # The first 65 blocks are real symbols with a Designator.  Later
-        # blocks are generated net helpers and are intentionally excluded.
-        if any('"key":"Designator"' in line and '"value":"?"' not in line for line in block):
-            blocks.append(block)
-    if len(blocks) < 65:
-        raise ValueError(f"template contains only {len(blocks)} symbol blocks")
-    return prefix, blocks[:65]
-
-
-def _json_payload(line: str) -> dict:
-    return json.loads(line.split("||", 1)[1][:-1])
-
-
-def _patch_block(block: Iterable[str], ref: str, x: float, y: float, unique_tag: str) -> list[str]:
-    source = list(block)
-    id_map: dict[str, str] = {}
-    for line in source:
-        if '"type":"' in line and '||' in line:
-            try:
-                header = json.loads(line.split("||", 1)[0])
-                old = header.get("id")
-                if old:
-                    id_map[old] = f"{unique_tag}-{old}"
-            except json.JSONDecodeError:
-                pass
-    out: list[str] = []
-    for line in source:
-        if '"type":"ATTR"' in line and '||' in line:
-            try:
-                left, right = line.split("||", 1); header = json.loads(left); payload = json.loads(right[:-1])
-                if isinstance(payload.get("parentId"), str) and payload["parentId"] in id_map:
-                    payload["parentId"] = id_map[payload["parentId"]]
-                header["id"] = id_map.get(header.get("id"), header.get("id"))
-                line = json.dumps(header, ensure_ascii=False, separators=(",", ":")) + "||" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "|"
-            except (ValueError, json.JSONDecodeError):
-                pass
-        if '"type":"COMPONENT"' in line:
-            left, right = line.split("||", 1)
-            payload = json.loads(right[:-1])
-            header = json.loads(left); header["id"] = id_map.get(header.get("id"), header.get("id")); left = json.dumps(header, ensure_ascii=False, separators=(",", ":"))
-            payload["x"], payload["y"] = x, y
-            out.append(left + "||" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "|")
-        elif '"key":"Designator"' in line:
-            left, right = line.split("||", 1)
-            payload = json.loads(right[:-1])
-            payload["value"], payload["x"], payload["y"] = ref, x - 18, y + 18
-            out.append(left + "||" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "|")
-        elif '"key":"Name"' in line:
-            # Keep names short enough to remain visually legible on A4.
-            left, right = line.split("||", 1)
-            payload = json.loads(right[:-1])
-            payload["value"] = "CareMesh Pro"
-            out.append(left + "||" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "|")
-        else:
-            out.append(line)
-    return out
-
-
-def _safe_positions(refs: tuple[str, ...]) -> dict[str, tuple[float, float]]:
-    # All symbols stay above the title-block exclusion zone.  The 150-unit
-    # grid leaves room for the native symbol envelopes and orthogonal nets.
-    xs = (100, 250, 400, 550, 700, 850, 1000)
-    ys = (300, 400, 500, 600, 700)
-    return {ref: (xs[i % len(xs)], ys[i // len(xs)]) for i, ref in enumerate(refs)}
-
-
-def _append_design_tokens(lines: list[str], page: SchematicPage, positions: dict[str, tuple[float, float]], ticket: int) -> int:
-    # Four rounded functional-island cards per page, plus a concise subtitle.
-    zone_count = max(3, min(4, (len(page.refs) + 3) // 4))
-    for zone in range(zone_count):
-        x = 70 + (zone % 2) * 520
-        y = 240 + (zone // 2) * 250
-        lines.append(_record("RECT", ticket, {"radiusX": 10, "radiusY": 10, "dotX1": x, "dotY1": y, "dotX2": x + 470, "dotY2": y + 190, "strokeColor": "#2B5B84", "strokeWidth": 1.5, "fillColor": "none", "rotation": 0, "zIndex": 100 + zone}, ident=f"zone-{page.name}-{zone}")); ticket += 1
-        lines.append(_record("TEXT", ticket, {"x": x + 25, "y": y + 30, "rotation": 0, "color": "#16324F", "fontFamily": "Microsoft YaHei", "fontSize": 13, "fontWeight": True, "align": "LEFT_TOP", "value": f"{page.name} · 功能岛 {zone + 1}", "fillColor": "#16324F", "zIndex": 110 + zone})); ticket += 1
-    # True orthogonal wire records connect consecutive symbols and expose the
-    # six standard local topology labels to both the editor and audit tools.
-    refs = list(page.refs)
-    for index, (left, right) in enumerate(zip(refs, refs[1:])):
-        x1, y1 = positions[left]; x2, y2 = positions[right]
-        mid = x1 + 25 if x1 < x2 else x1 - 25
-        group = f"wire-{page.name}-{index}"
-        lines.append(_record("WIRE", ticket, {"zIndex": 300 + index}, ident=group)); ticket += 1
-        lines.append(_record("LINE", ticket, {"fillColor": None, "fillStyle": None, "strokeColor": "#38BDF8", "strokeStyle": "SOLID", "strokeWidth": 2, "startX": x1, "startY": y1, "endX": mid, "endY": y1, "lineGroup": group}, ident=f"{group}-a")); ticket += 1
-        lines.append(_record("LINE", ticket, {"fillColor": None, "fillStyle": None, "strokeColor": "#38BDF8", "strokeStyle": "SOLID", "strokeWidth": 2, "startX": mid, "startY": y1, "endX": mid, "endY": y2, "lineGroup": group}, ident=f"{group}-b")); ticket += 1
-        lines.append(_record("LINE", ticket, {"fillColor": None, "fillStyle": None, "strokeColor": "#38BDF8", "strokeStyle": "SOLID", "strokeWidth": 2, "startX": mid, "startY": y2, "endX": x2, "endY": y2, "lineGroup": group}, ident=f"{group}-c")); ticket += 1
-        lines.append(_record("ATTR", ticket, {"x": mid + 5, "y": y1 - 5, "rotation": 0, "value": ("3V3" if index % 3 == 0 else "GND" if index % 3 == 1 else "BUS"), "key": "NET", "parentId": group, "keyVisible": False, "valueVisible": True, "groupId": "", "locked": False, "zIndex": 320 + index, "color": "#38BDF8", "fillColor": None, "fontFamily": "Microsoft YaHei", "fontSize": 10, "strikeout": False, "underline": False, "italic": False, "fontWeight": False, "align": "LEFT_BOTTOM", "version": "2.0", "yAxisDirection": "up"}, ident=f"{group}-net")); ticket += 1
-    return ticket
+def _safe_positions(refs: tuple[str, ...]) -> dict[str, tuple[int, int]]:
+    page = next(p for p in pages() if p.refs == refs)
+    return dict(zip(refs, _GRID[page.name], strict=True))
 
 
 def synthesize_pages(template: Path, destination: Path) -> list[Path]:
-    prefix, blocks = _load_template(template)
-    by_ref: dict[str, list[str]] = {}
-    for block in blocks:
-        for line in block:
-            if '"key":"Designator"' in line:
-                by_ref[_json_payload(line).get("value", "")] = block
-                break
-    if len(by_ref) != 65:
-        raise ValueError(f"expected 65 template references, found {len(by_ref)}")
-    out_paths: list[Path] = []
-    for page in pages():
-        # Some board-local designators intentionally reuse J1/R1 etc.  The
-        # template contains the Hub namespace, so clone the matching role block
-        # by prefix and patch the visible reference for each page.
-        source_blocks = list(by_ref.values())
-        lines = list(prefix)
-        # Clean stale title metadata from the native title block.
-        lines = [re.sub(r'"value":"Label Repair[^"]*"', '"value":"Wish2Care · CareMesh Pro v2.0"', line) for line in lines]
-        positions = _safe_positions(page.refs)
-        # Match by designator when possible, otherwise use a deterministic
-        # role-compatible template block.  Native symbol geometry remains real.
-        used: set[int] = set()
-        for index, ref in enumerate(page.refs):
-            candidates = [i for i, block in enumerate(source_blocks) if i not in used and any('"key":"Designator"' in line and f'"value":"{ref}"' in line for line in block)]
-            source_index = candidates[0] if candidates else index % len(source_blocks)
-            used.add(source_index)
-            lines.extend(_patch_block(source_blocks[source_index], ref, *positions[ref], unique_tag=f"{page.name}-{index:02d}"))
-        ticket = 20000
-        ticket = _append_design_tokens(lines, page, positions, ticket)
-        # Ensure every generated file has a terminal LF and no CR characters.
-        target = destination / page.board / f"{page.name}.esch2"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        cleaned: list[str] = []
-        for line in lines:
-            if '"type":"ATTR"' in line and '"parentId":"' in line and re.search(r'"parentId":"[0-9a-f]+-e\d+"', line):
-                try:
-                    payload = json.loads(line.split("||", 1)[1][:-1])
-                    if payload.get("key") not in {"Designator", "Name"}:
-                        continue
-                except (ValueError, json.JSONDecodeError):
-                    continue
-            cleaned.append(line)
-        target.write_text("\n".join(cleaned) + "\n", encoding="utf-8", newline="\n")
-        out_paths.append(target)
-    return out_paths
-
+    """Compile from complete, board-specific native sources, never a Hub-only clone."""
+    from .native_schematic import compile_family
+    source = template if template.is_dir() else template.parents[2]
+    return compile_family(source, destination, pages(), _safe_positions, _VERTICAL)
 
 def allocation_manifest() -> dict[str, object]:
     return {board: {name: list(refs) for name, refs in entries} for board, entries in PAGE_ALLOCATION.items()}
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
-    template = root / "designs/staging/care_mesh_pro_v2/sch/Schematic1/P1_Power_ZeroReset_UPS.esch2"
-    paths = synthesize_pages(template, root / "designs/staging/care_mesh_pro_v2/sch_generated")
-    print(json.dumps({"pages": [str(p) for p in paths], "allocation": allocation_manifest()}, ensure_ascii=False, indent=2))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--native", type=Path, required=True, help="complete native multi-board project")
+    parser.add_argument("--output", type=Path, required=True, help="empty staging tree, never the input project")
+    args = parser.parse_args()
+    for output in synthesize_pages(args.native, args.output):
+        print(output)
