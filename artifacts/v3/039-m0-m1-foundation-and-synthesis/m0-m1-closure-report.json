@@ -1,0 +1,60 @@
+{
+  "schema": "wish2care.m0-m1-closure/v3",
+  "git_commit": "c2a83146ba2d25555a5f41dfbf7c1a5a97678567",
+  "ok": true,
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "gate": "V3G-01_FROZEN_BASELINES_INTACT",
+      "status": "PASS",
+      "evidence": "r6-14-gates.json"
+    },
+    {
+      "gate": "V3G-02_ACOUSTIC_AND_TIMER_CONTRACT",
+      "status": "PASS",
+      "evidence": "acoustic-ledc.json"
+    },
+    {
+      "gate": "V3G-03_NATIVE_MUTATION_SBH_011",
+      "status": "PASS",
+      "evidence": "native-mutation.json"
+    },
+    {
+      "gate": "V3G-04_OCCUPANCY_AND_SHARED_C99_CORE",
+      "status": "PASS",
+      "evidence": "core-scenarios.json"
+    },
+    {
+      "gate": "V3G-05_NGSPICE_RELAY_QUALIFICATION",
+      "status": "PASS",
+      "evidence": "ngspice-q1.json"
+    },
+    {
+      "gate": "V3G-06_NATIVE_CAD_GREENFIELD_QUALIFICATION",
+      "status": "PASS",
+      "evidence": "cad-qualification-r1.json"
+    },
+    {
+      "gate": "V3G-07_UNIFIED_Z3_MULTIBOARD_SYNTHESIS",
+      "status": "PASS",
+      "evidence": "synthesis.json"
+    },
+    {
+      "gate": "V3G-08_THREE_TIER_QUOTE_INTEGRITY",
+      "status": "PASS",
+      "evidence": "quote-integrity.json"
+    },
+    {
+      "gate": "V3G-09_MULTI_TOPOLOGY_ESP32_AND_HOST_BUILDS",
+      "status": "PASS",
+      "evidence": "image-verification.json"
+    },
+    {
+      "gate": "V3G-10_PYTEST_SPEED_GIT_AND_CI_CLOSURE",
+      "status": "PASS",
+      "evidence": "delivery.json"
+    }
+  ],
+  "utc": "2026-12-14T17:32:42.676733+00:00"
+}

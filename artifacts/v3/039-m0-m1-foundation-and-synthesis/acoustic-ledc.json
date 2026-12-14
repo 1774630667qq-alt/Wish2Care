@@ -1,0 +1,266 @@
+{
+  "ok": true,
+  "status": "PASS",
+  "active_buzzer": {
+    "lcsc_id": "C255327",
+    "catalog_id": "buzzer_2k7_smd",
+    "part_number": "GSD9605YB-3V2800",
+    "transducer_kind": "active_dc_cadence",
+    "rated_voltage_v": [
+      2.5,
+      3.5
+    ],
+    "startup_current_ma": 45.0,
+    "steady_current_ma": 30.0,
+    "requires_flyback_diode": true,
+    "requires_ac_carrier": false,
+    "on_ms": 120,
+    "off_ms": 80,
+    "minimum_on_ms": 30,
+    "datasheet_url": "https://atta.szlcsc.com/upload/public/pdf/source/20190625/C255327_0A267CF12B43AEBE37984B7E83B5206B.pdf",
+    "resource_contract": {
+      "gpio": null,
+      "ledc_timer": null,
+      "ledc_channel": null,
+      "ledc_timer_exclusive": false,
+      "resource_kind": "GPIO_ENVELOPE",
+      "frequency_hz": null
+    }
+  },
+  "passive_transducer": {
+    "lcsc_id": "C255316",
+    "catalog_id": "passive_transducer_gsc8530ya_16r2700",
+    "part_number": "GSC8530YA-16R2700",
+    "transducer_kind": "passive_ac_pwm",
+    "rated_voltage_v": [
+      2.0,
+      4.5
+    ],
+    "carrier_freq_hz_range": [
+      2000,
+      4000
+    ],
+    "nominal_carrier_freq_hz": 2700,
+    "requires_ac_carrier": true,
+    "requires_exclusive_ledc_timer": true,
+    "requires_flyback_diode": true,
+    "datasheet_url": "https://atta.szlcsc.com/upload/public/pdf/source/20180813/C255316_59C122BAF907E2DCC7B6EF947FAA7322.pdf",
+    "rated_current_max_ma": 90,
+    "resource_contract": {
+      "gpio": null,
+      "ledc_timer": null,
+      "ledc_channel": null,
+      "ledc_timer_exclusive": true,
+      "resource_kind": "LEDC_TIMER",
+      "frequency_hz": 2700
+    }
+  },
+  "checks": {
+    "active_contract": {
+      "ok": true,
+      "status": "PASS",
+      "transducer_kind": "active_dc_cadence",
+      "violations": []
+    },
+    "passive_contract": {
+      "ok": true,
+      "status": "PASS",
+      "transducer_kind": "passive_ac_pwm",
+      "violations": []
+    },
+    "ledc_isolation": {
+      "ok": true,
+      "status": "PASS",
+      "solver": "z3",
+      "solver_status": "sat",
+      "requests": [
+        {
+          "name": "NIGHT_LIGHT_PWM",
+          "timer": "LEDC_TIMER_0",
+          "frequency_hz": 1000,
+          "exclusive": false,
+          "sweep": false,
+          "requires_carrier": true,
+          "transducer_kind": null,
+          "source": null
+        },
+        {
+          "name": "PASSIVE_ALERT_PWM",
+          "timer": null,
+          "frequency_hz": 2700,
+          "exclusive": true,
+          "sweep": false,
+          "requires_carrier": true,
+          "transducer_kind": "passive_ac_pwm",
+          "source": null
+        }
+      ],
+      "assignment": {
+        "NIGHT_LIGHT_PWM": "LEDC_TIMER_0",
+        "PASSIVE_ALERT_PWM": "LEDC_TIMER_1"
+      },
+      "violations": []
+    },
+    "native_v03": {
+      "ok": true,
+      "status": "PASS",
+      "detected": false,
+      "code": null,
+      "violations": [],
+      "evidence": {
+        "native_lcsc_id": "C255327",
+        "drive_path": "GPIO32/U1.8 → R10 → Q1 → BZ1.2",
+        "historical_lcsc_id": "C255327",
+        "static_gpio": "gpio_set_level(PIN_BUZZER_DRV, outputs->buzzer ? 1 : 0)",
+        "carrier_call": null,
+        "identity_matches": true
+      }
+    },
+    "historical_v03_trigger": {
+      "ok": false,
+      "status": "FAIL",
+      "detected": true,
+      "code": "SBH-001A",
+      "violations": [
+        {
+          "code": "SBH-001A",
+          "message": "Passive transducer requires an AC carrier"
+        }
+      ],
+      "evidence": {
+        "native_lcsc_id": "C255327",
+        "archive_sha256": "bead3e81ac6f36a89620a22faccbd7dbe45b486d654bcb4d8ee3516362c1d404",
+        "archive": "audit-evidence.json",
+        "capture": "SBH-001 (Passive buzzer BZ1 C96488 lacking PWM tone call)",
+        "mode": "archived_passive_contract_replay",
+        "drive_path": "GPIO32/U1.8 → R10 → Q1 → BZ1.2",
+        "historical_lcsc_id": "C96488",
+        "static_gpio": "gpio_set_level(PIN_BUZZER_DRV, outputs->buzzer ? 1 : 0)",
+        "carrier_call": null,
+        "identity_matches": false
+      }
+    }
+  },
+  "negative_cases": {
+    "active_sweep": {
+      "ok": false,
+      "status": "FAIL",
+      "transducer_kind": "active_dc_cadence",
+      "violations": [
+        {
+          "code": "SBH-001B",
+          "message": "Active buzzer cannot use a frequency sweep"
+        }
+      ]
+    },
+    "active_short_pulse": {
+      "ok": false,
+      "status": "FAIL",
+      "transducer_kind": "active_dc_cadence",
+      "violations": [
+        {
+          "code": "SBH-001B",
+          "message": "Active buzzer needs at least 30 ms ON"
+        }
+      ]
+    },
+    "passive_static": {
+      "ok": false,
+      "status": "FAIL",
+      "transducer_kind": "passive_ac_pwm",
+      "violations": [
+        {
+          "code": "SBH-001A",
+          "message": "Passive transducer requires an AC carrier"
+        }
+      ]
+    },
+    "active_shared_timer": {
+      "ok": false,
+      "status": "FAIL",
+      "solver": "z3",
+      "solver_status": "unsat",
+      "requests": [
+        {
+          "name": "NIGHT_LIGHT_PWM",
+          "timer": "LEDC_TIMER_0",
+          "frequency_hz": 1000,
+          "exclusive": false,
+          "sweep": false,
+          "requires_carrier": true,
+          "transducer_kind": null,
+          "source": null
+        },
+        {
+          "name": "ACTIVE_ALERT_PWM",
+          "timer": "LEDC_TIMER_0",
+          "frequency_hz": 2000,
+          "exclusive": false,
+          "sweep": false,
+          "requires_carrier": true,
+          "transducer_kind": "active_dc_cadence",
+          "source": null
+        }
+      ],
+      "assignment": {
+        "NIGHT_LIGHT_PWM": "LEDC_TIMER_0",
+        "ACTIVE_ALERT_PWM": "LEDC_TIMER_0"
+      },
+      "violations": [
+        {
+          "code": "SBH-001B",
+          "requests": [
+            "NIGHT_LIGHT_PWM",
+            "ACTIVE_ALERT_PWM"
+          ],
+          "message": "No legal LEDC timer assignment for these carriers and reservations"
+        }
+      ]
+    },
+    "passive_shared_timer": {
+      "ok": false,
+      "status": "FAIL",
+      "solver": "z3",
+      "solver_status": "unsat",
+      "requests": [
+        {
+          "name": "NIGHT_LIGHT_PWM",
+          "timer": "LEDC_TIMER_0",
+          "frequency_hz": 2700,
+          "exclusive": false,
+          "sweep": false,
+          "requires_carrier": true,
+          "transducer_kind": null,
+          "source": null
+        },
+        {
+          "name": "PASSIVE_ALERT_PWM",
+          "timer": "LEDC_TIMER_0",
+          "frequency_hz": 2700,
+          "exclusive": true,
+          "sweep": false,
+          "requires_carrier": true,
+          "transducer_kind": "passive_ac_pwm",
+          "source": null
+        }
+      ],
+      "assignment": {
+        "NIGHT_LIGHT_PWM": "LEDC_TIMER_0",
+        "PASSIVE_ALERT_PWM": "LEDC_TIMER_0"
+      },
+      "violations": [
+        {
+          "code": "SBH-001B",
+          "requests": [
+            "NIGHT_LIGHT_PWM",
+            "PASSIVE_ALERT_PWM"
+          ],
+          "message": "No legal LEDC timer assignment for these carriers and reservations"
+        }
+      ]
+    }
+  },
+  "pcb": "designs/care_node_mini/pcb/PCB1.epcb2",
+  "firmware": "firmware/care_node_mini/main/main.c",
+  "archive": "artifacts/eda_boundary_probe/023-gemini-audit-of-022/audit-evidence.json"
+}

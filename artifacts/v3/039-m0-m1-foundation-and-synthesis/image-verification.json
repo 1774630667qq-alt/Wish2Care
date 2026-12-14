@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "topologies": {
+    "T1": {
+      "boards": [
+        "bedside"
+      ],
+      "counts": {
+        "nodes": 1,
+        "cases": 1,
+        "checks": 9,
+        "heartbeats": 0,
+        "events": 0,
+        "acks": 0
+      },
+      "warnings": 0,
+      "image_pairs": 1
+    },
+    "T2": {
+      "boards": [
+        "bathroom",
+        "bedside"
+      ],
+      "counts": {
+        "nodes": 2,
+        "cases": 1,
+        "checks": 141,
+        "heartbeats": 14,
+        "events": 5,
+        "acks": 1
+      },
+      "warnings": 0,
+      "image_pairs": 2
+    },
+    "T3": {
+      "boards": [
+        "bathroom",
+        "bedside",
+        "whole_home"
+      ],
+      "counts": {
+        "nodes": 3,
+        "cases": 3,
+        "checks": 227,
+        "heartbeats": 42,
+        "events": 24,
+        "acks": 6
+      },
+      "warnings": 0,
+      "image_pairs": 3
+    },
+    "T4": {
+      "boards": [
+        "bathroom",
+        "bedside",
+        "kitchen",
+        "whole_home"
+      ],
+      "counts": {
+        "nodes": 4,
+        "cases": 4,
+        "checks": 279,
+        "heartbeats": 70,
+        "events": 37,
+        "acks": 12
+      },
+      "warnings": 0,
+      "image_pairs": 4
+    }
+  }
+}

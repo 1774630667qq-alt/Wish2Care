@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "pytest": {
+    "ok": true,
+    "pytest": "JUnit XML",
+    "minimum_passed": 528,
+    "git_exit": 0,
+    "head": "c2a83146ba2d25555a5f41dfbf7c1a5a97678567",
+    "clean": true,
+    "status_records": 0,
+    "tracked_files": 1312,
+    "untracked_files": 0,
+    "deleted_files": 0,
+    "zip_members": 333,
+    "files_matching_key_pattern": 0,
+    "files_matching_privacy_pattern": 0,
+    "expanded_bytes": 18628378,
+    "files_scanned": 1312,
+    "deliverables_sha256": "71553083b50f53ff4954aee3558d99ae3cad440284e948afe758262a2fe82a60",
+    "input_count": 361,
+    "source_sha256": "014448c133feef50f4cc32487d4d9a4ce632cc167e83beba79514e75f79df9ea",
+    "returncode": 0,
+    "passed": 739,
+    "subtests_passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "7b8e21c10cb98b6ff55bd4c4dc0ff710b2a22e990001c48d556e5610a97163ce",
+    "stdout_sha256": "9738a9e3cafc028c2df7d342d60133200630ecc3955ef5eb3b362e49f803cc56",
+    "inputs_stable": true,
+    "deliverables_stable": true,
+    "git_unchanged": true
+  },
+  "reuse": {
+    "schema": "wish2care.pytest-reuse-benchmark/v1",
+    "ok": true,
+    "before_seconds": 39.40470609997283,
+    "after_seconds": 13.116534800006775,
+    "method": "time.perf_counter wall time for the same sequential workload; baseline calls production functions directly, optimized pass uses SHA-256 content-addressed session reuse and stores only successful results.",
+    "scope": "one Python process, same repository inputs and toolchain; two build_workbench outputs, two run_theater traces, and two verify_circuits reports. Output destinations are isolated per pass.",
+    "reproduce": "python -B tests/benchmark_pytest_reuse.py (TMP, TEMP, TMPDIR set to D:/Wish2Care_Toolchains/tmp)",
+    "workload_calls": {
+      "build_workbench": 2,
+      "run_theater": 2,
+      "verify_circuits": 2
+    },
+    "checks": {
+      "before": {
+        "build_workbench": 2,
+        "run_theater": 2,
+        "verify_circuits": 2
+      },
+      "after": {
+        "build_workbench": 2,
+        "run_theater": 2,
+        "verify_circuits": 2
+      }
+    },
+    "cache_hits": {
+      "build_workbench": 1,
+      "run_theater": 2,
+      "verify_circuits": 2
+    },
+    "cache_stats": {
+      "build_workbench": {
+        "hits": 1,
+        "misses": 1
+      },
+      "run_theater": {
+        "hits": 2,
+        "misses": 1
+      },
+      "verify_circuits": {
+        "hits": 2,
+        "misses": 1
+      }
+    },
+    "error": null
+  },
+  "commits": 5,
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 49341883485,
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "c2a83146ba2d25555a5f41dfbf7c1a5a97678567",
+    "status": "completed",
+    "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49341883485",
+    "workflowName": "CI"
+  },
+  "handoff": "docs/handoffs/039-v3-m0-m1-foundation-and-multiboard-synthesis-review.md",
+  "handoff_sha256": "1a2d0a45d7662ff1d145b58b7fbfe30ce4c82ae63985f0666cf11f627584f174",
+  "qualification_scope": "published code and review draft"
+}

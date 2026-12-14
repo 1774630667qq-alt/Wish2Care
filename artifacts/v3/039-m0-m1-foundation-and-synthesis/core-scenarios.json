@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "compiler": "C:\\MinGW\\bin\\gcc.EXE",
+  "scenarios": [
+    {
+      "name": "standalone_minimal_hal",
+      "ok": true
+    },
+    {
+      "name": "frame_crc_and_wire_roundtrip",
+      "ok": true
+    },
+    {
+      "name": "bathroom_vacancy_never_means_away",
+      "ok": true
+    },
+    {
+      "name": "explicit_two_step_away",
+      "ok": true
+    },
+    {
+      "name": "alarm_blocks_away",
+      "ok": true
+    },
+    {
+      "name": "entryway_sequence",
+      "ok": true
+    },
+    {
+      "name": "sensor_warmup_and_power_loss",
+      "ok": true
+    },
+    {
+      "name": "lease_stale_and_two_heartbeat_recovery",
+      "ok": true
+    },
+    {
+      "name": "boot_generation_blocks_replay",
+      "ok": true
+    },
+    {
+      "name": "queued_recovery_requires_new_departure",
+      "ok": true
+    },
+    {
+      "name": "multiple_pull_loops_and_cadence",
+      "ok": true
+    },
+    {
+      "name": "multiple_ct_ranges_and_crest_factor",
+      "ok": true
+    },
+    {
+      "name": "broadcast_ack_targets_current_event",
+      "ok": true
+    },
+    {
+      "name": "away_broadcast_and_presence_exit",
+      "ok": true
+    },
+    {
+      "name": "six_instances_and_real_board_pin_contracts",
+      "ok": true
+    }
+  ],
+  "sha256": {
+    "firmware/v3_core/care_v3.c": "ba8a82c12dd9df7f6e0d4880a1068d7633d1e634b5427357d04f128ce303d09d",
+    "firmware/v3_core/qualification/hub.c": "c7126a7daa417ec33d2cbe26f38ad7b7a3fcf021ad0079185a485ab7823baba9",
+    "firmware/v3_core/qualification/pager.c": "794f591a8e87565c540d8d28b62b26e37117e159708e24bd0a09750eb619ed8b",
+    "firmware/v3_core/qualification/scenarios.c": "e22ad8a62c0b37f8e2ed741b45adea64bc161149152491c7a64ef05747cb0477",
+    "firmware/v3_core/qualification/wet.c": "43928f386e9f2269a2413896ff0afe56091c0a1f7c4ad76dc3a2620319429b73",
+    "firmware/v3_core/care_v3.h": "b213034db4ab2b896238a62c29742ba0d090fe17b3719d452a3f065afab5d725",
+    "firmware/care_mesh_pro/carecore_hub/src/board_pins.h": "5a65b60edaac21dd2ad322dcd57788e088ed9bf9e67bbb835ac896ab5c8dca2a",
+    "firmware/care_mesh_pro/carepager_mate/src/board_pins.h": "59849770357369d61af49c7091be272255baedfc298102eeb661fa6c8cf56071",
+    "firmware/care_mesh_pro/caresentinel_wet/src/board_pins.h": "1b0bc284f187de75680b5e17365d5679eebc04886eead817c890927af08f03a8"
+  },
+  "command": [
+    "C:\\MinGW\\bin\\gcc.EXE",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-I",
+    "E:\\Wish2Care\\firmware\\v3_core",
+    "-I",
+    "E:\\Wish2Care\\firmware\\care_mesh_pro",
+    "E:\\Wish2Care\\firmware\\v3_core\\care_v3.c",
+    "E:\\Wish2Care\\firmware\\v3_core\\qualification\\hub.c",
+    "E:\\Wish2Care\\firmware\\v3_core\\qualification\\pager.c",
+    "E:\\Wish2Care\\firmware\\v3_core\\qualification\\scenarios.c",
+    "E:\\Wish2Care\\firmware\\v3_core\\qualification\\wet.c",
+    "-lm",
+    "-o",
+    "<build>\\qualification.exe"
+  ],
+  "gcc_version": "15.2.0",
+  "compile_returncode": 0,
+  "runtime_returncode": 0
+}

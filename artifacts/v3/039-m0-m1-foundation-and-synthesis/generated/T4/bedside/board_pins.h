@@ -1,0 +1,16 @@
+#pragma once
+#define NODE_ID 2
+#define PIN_ACK_BTN 34
+#define PIN_BAT_ADC 36
+#define PIN_BUZZER_PWM 4
+#define PIN_NIGHT_LIGHT_PWM 18
+#define PIN_RS485_DE 22
+#define PIN_RS485_RX 19
+#define PIN_RS485_TX 21
+#define PIN_STATUS_LED_R 16
+#define PIN_VBUS_SENSE_ADC 39
+#define PIN_VIB_DRIVE 17
+#define RADIO_PEERS 13U
+#define SERIAL_PEERS 8U
+#define TIMER_NIGHT_LIGHT_PWM 1
+#define HZ_NIGHT_LIGHT_PWM 5000U
