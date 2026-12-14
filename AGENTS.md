@@ -43,7 +43,13 @@
        * M4 (E5: T-028~T-032): 离线 .epcb2 解析器 + 跨域静默缺陷猎手 (SBH-001~010，含实抓 v0.3 直流蜂鸣器旧 Bug)
        * M5 (E6: T-033~T-039): 双目标 care_hal + 六大物理闭环 C99 生产固件 + GCC 15.2 单测 + PlatformIO 真实编译三板 ESP32 .elf/.bin
   -> Daytime Sprint B (023 -> 024): [Human Gate 1 确认帕累托定型] + E3/E4 嘉立创EDA 4.1.126 实机生成「三板一面板」(DSN->FreeRouting->SES + 双面铺铜 + DRC自愈 + 制造/3D导出) [Human Gate 2]
-  -> Finale Sprint C (025 -> 026): E7 .epcb2 驱动 ngspice<->GCC 五幕混合信号灾难剧场 + E8 MorphECO (SHT30<->HDC1080) 等价证明 + E9 毫米级万用表首调台 + CPA真模型基准 + CareMesh-Pro 正式归档 [Human Gate 3]
+  -> Finale Sprint C (025 -> 036): E7 五幕混合信号剧场 + 首调台 Workbench v4 + 洁净室重构与工业美学升级 (033 -> 036 R6: 14/14 门禁、627+10 单测、9页SCH+3板PCB原生严格零DRC零飞线，已封版归档于 main@e68242d)
+  -> Wish2Care 3.0 协同设计编译器演进主线 (详见 docs/v3-master-blueprint.md，保持 v0.3 与 v2.0 R6 双基线只读防退化):
+       * Phase 3A (038 -> 039: M0 + M1): M0 跨域真相校准、原生 .epcb2 变异 SBH-001..011、有源/无源蜂鸣器与 LEDC 定时器虚拟验证契约、care_occupancy_governor 三态占用与可实例化 C99 核心、NGSPICE-Q1 状态接力资格与 CAD-Q1/Q2 嘉立创EDA 4.1.126 原生从零建图资格预研 + M1 CareIntentContract、16 个 TypedModuleBlock 与 Z3/MaxSMT 参数化多板综合器 (T1..T4 + 三档报价 + 多拓扑固件编译)
+       * Phase 3B (M2): .epcb2 物理电路反向提取与 ngspice CLI <-> 同源 C99 多速率双向混合信号联合仿真 (R22 误装反例 + 动态负载反馈 + CT/EOLR 时序耦合)
+       * Phase 3C (M3): Native-First 十步建图、六步宏块布局、通道容量预筛、动态预补偿 FreeRouting 与跨层 GND 零浮铜门禁 (T1/T2/T4 新拓扑原生零 DRC 落盘)
+       * Phase 3D (M4): MorphECO 异构换芯 (SHT30 -> HDC1080 四层行为等价与临界区反例) + XH 2.50mm / 声学换型 DFM 自愈 (lockedDelta == 0)
+       * Phase 3E (M5): Workbench v5 同前端双底座 (无私钥 Merkle 双生包 + 127.0.0.1 实时 Studio) + G01..G12 参数化门禁 + 多厂商陌生需求终测与赛事收官 [Human Gate]
 ```
 
 ---
@@ -54,7 +60,7 @@
 
 | 协作角色 | 核心职责 | 允许写入的路径与动作 | 严禁越界的红线 |
 |---|---|---|---|
-| **Gemini 4（Antigravity，阶段规划与独立审核方）** | **规划**：制定后续阶段路线图、模块接口契约、器件选型边界、版图几何规范与量化验收标准；<br>**审核**：源码/脚本缺陷审计、默认终端独立复跑、数据手册核对、原理图/PCB 导出 PNG 视觉审查、赛事合规把关 | `docs/handoffs/NNN-*.md`（签发审核结论与下一阶段规划单，回写前序交接单状态为 `accepted` / `changes_requested` / `blocked`）、`artifacts/*audit*/` 只读核验证据，以及治理与总体规划规范文档（`AGENTS.md`、`docs/workflow.md`、`docs/handoff-template.md`、`docs/architecture.md`、`docs/v2-master-blueprint.md`、`docs/v2-long-horizon-wbs.md`） | **严禁直接新增或修改业务工程代码**（`wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`）**及任何嘉立创EDA `.eprj3` 工程**；实机核验与选型探针只允许执行只读命令或输出至仓库外沙箱 |
+| **Gemini 4（Antigravity，阶段规划与独立审核方）** | **规划**：制定后续阶段路线图、模块接口契约、器件选型边界、版图几何规范与量化验收标准；<br>**审核**：源码/脚本缺陷审计、默认终端独立复跑、数据手册核对、原理图/PCB 导出 PNG 视觉审查、赛事合规把关 | `docs/handoffs/NNN-*.md`（签发审核结论与下一阶段规划单，回写前序交接单状态为 `accepted` / `changes_requested` / `blocked`）、`artifacts/*audit*/` 只读核验证据，以及治理与总体规划规范文档（`AGENTS.md`、`docs/workflow.md`、`docs/handoff-template.md`、`docs/architecture.md`、`docs/v2-master-blueprint.md`、`docs/v2-long-horizon-wbs.md`、`docs/v3-master-blueprint.md`） | **严禁直接新增或修改业务工程代码**（`wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`）**及任何嘉立创EDA `.eprj3` 工程**；实机核验与选型探针只允许执行只读命令或输出至仓库外沙箱 |
 | **GPT（Codex，工程实现方）** | 按 Gemini 4 签发的阶段规划编写业务与工具代码、修复缺陷、调用嘉立创EDA CLI/Bridge 生成与验证工程、编写自动化测试与发布文档 | `wish2care/`、`eda_adapter/`、`firmware/`、`tools/`、`tests/`、`config/`、项目文档、`artifacts/`、经批准的 EDA 工程、`docs/handoffs/NNN-*.md`（置为 `in_progress` / `review`）；本机外部工具链统一落盘于 `D:\Wish2Care_Toolchains\`（备选 `E:\Wish2Care_Toolchains\`） | **严禁自行将 `review` 改为 `accepted`**；严禁脱离当前交接单规划擅自跨越阶段；严禁绕过确定性 Guard；**严禁向 `C:` 盘安装外部工具链、全局 pip 包或 `~/.platformio` 缓存**；严禁破坏已归档的 `designs/care_node_mini/CareNode-Mini.eprj3`；未经用户与前序规划单明确放行，严禁创建或覆盖正式 `designs/care_mesh_pro/CareMesh-Pro.eprj3` |
 | **确定性代码与嘉立创EDA内核** | 预算、电压/功耗、`locked` 锁定约束 Diff、ERC/DRC、格式校验、高危执行器阻断 | 返回结构化判定与退出码 | 任何大模型输出均不能覆盖确定性规则报错 |
 
