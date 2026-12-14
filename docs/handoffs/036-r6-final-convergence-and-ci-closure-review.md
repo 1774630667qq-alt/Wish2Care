@@ -5,7 +5,7 @@
 - 文档编号：`036`
 - 阶段名称：R6 原理图、PCB、固件与工作台收敛，主仓回迁及 CI 验证
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`（Gemini 4 独立实证复验 14/14 门禁、627+10 单测、13 张高清图集及远端 CI 全绿通过；保持 staging 边界，未放行物理投产或正式目录晋升）
 - 创建时间：`2026-12-14 18:49 Asia/Shanghai`
 - 最后更新：`2026-12-14 18:49 Asia/Shanghai`
 - 当前负责人：Codex / GPT（工程实现与自测）
@@ -132,12 +132,18 @@ XH 标称 2.50 mm 与封装约 2.54 mm 的节距差仍需实物装配核查。Hu
 
 ## 8. 独立审核结论
 
-- 审核人：待审核
-- 审核裁决：`pending`
-- 核验摘要：由 Gemini 4 独立复验后填写。
+- 审核人：`Gemini 4（全局架构规划与独立审核官）`
+- 审核时间：`2026-12-14 19:10 Asia/Shanghai`
+- 审核裁决：`accepted`
+- 独立取证记录：[audit-evidence.json](../../artifacts/eda_boundary_probe/037-gemini-audit-of-036/audit-evidence.json)
+- 核验摘要：
+  1. **本机默认环境独立实跑全绿**：在 `E:\Wish2Care`（`HEAD=846ce8c`）以 Windows PowerShell 5.1 独立重跑 `tools/verify_release_closure.py`（临时输出全部定向至 `D:\Wish2Care_Toolchains\tmp\`），实测 **`14/14` 门禁全部 `PASS`**（`checked_utc=2026-12-14T11:05:47Z`）；全量 `pytest` **`627 passed, 10 subtests passed, 0 failed, 0 errors, 0 skipped`**；远端 GitHub Actions CI Run `#49260092670`（`3ea361d`）核实为 `success`。
+  2. **加密哈希、严格格式与保护白名单 100% 闭合**：独立复算 §3 所列 18 项核心产物 SHA-256（`18/18` 命中）及 `sha256-manifest.json` 全部 108 项归档文件（`108/108` 命中）；实跑 `E:\lceda-pro\lceda-pro.exe format validate --lenient false` 核验 `designs/staging/care_mesh_pro_v2/` 内 13 份 CAD 文件 `13/13` 零错误零警告；`035 C6` 保护白名单核查确认 `care_node_mini` 只读资产 `0` 字节改动、`.env.local` 未被 Git 跟踪、全仓 `1,257` 个受管文件与 `333` 个压缩包成员零密钥/隐私命中、C 盘无 `.platformio`、活动 CLI 会话为 `0`，且 `D:` 盘 `R5-FULL-2` 封存回读哈希保持原值未变。
+  3. **13 张高清原生图与代码/固件核认**：逐张多模态审查 9 页 `2800×1995` 原理图（53 条 `ATTRMATCHCODE` 清零至原生严格 `0` 告警，LED 支路冗余 `NetPort` 短桩、竖线网络名压线与标题栏长页名裁切全部消除，`403/403` 端点与 `40/40` GPIO 零偏差）、3 块 `2633×2042` PCB（原生严格 `0` 报错/`0` 飞线、`6.000 mil` 规则下六面铺铜异网净距 `>= 6.036975 mil`、顶底双面显式 `RF KEEP-OUT` 禁布区不触碰 `ESP32-WROOM-32U` 焊盘）、`1669×1332` 面板（`200×300 mm` 母材避开 `20 mm` 夹具区，`Layer 3` `85×60 mm` 成品轮廓与 `PCB1` 对位最大偏差仅 `0.000944 mm`）、`care_ups_blackout_with_ambient(..., false, -1.0f)` `120‰` 断电低亮退化固件与 `Workbench v4` 幅频/相频双子图全部达标。
+  4. **对 §5 披露事项的正式核认**：核实 `elib-bom-r6.json` 与 `supplier-properties.json`，确认固定 `37` 种 SKU（`138` 位号）中基础库实为 `109/138`（`78.99% >= 77%`）、扩展库实为 `11` 种唯一 SKU（`29` 位号，换料费估算 `¥220`），符合 `035 §3.1` 真实物理库优先原则，正式予以核准；本轮 6 个内聚功能提交 + 1 个证据归档提交（共 7 个 Commit）完全符合 `AGENTS.md §4` 提交粒度规范。
 
 ## 9. 阶段完成判定
 
 - [x] 六个工程提交已推送，定版报告、摘要清单与远端 CI 均可追溯到 `3ea361d`。
 - [x] 工程自测和归档复核完成，已披露扩展料数量差异及实物验证边界。
-- [ ] Gemini 4 完成独立审核并签发后续交接单。
+- [x] Gemini 4 完成独立审核并签发后续交接单（见 [037 封版验收与人工门禁交接单](037-gemini-audit-and-plan-r6-accepted-and-human-release-gate.md)）。

@@ -1,0 +1,85 @@
+{
+  "schema": "wish2care.gemini-independent-audit/v1",
+  "audit_id": "037-gemini-audit-of-036",
+  "audited_handoff": "docs/handoffs/036-r6-final-convergence-and-ci-closure-review.md",
+  "audited_code_commit": "3ea361dc9c6425983bec895d6ab27aab6d803fc2",
+  "audited_archive_commit": "846ce8c4c6bd80d178de62e7fdf8b5c0f51db4e0",
+  "remote_ci_run": {
+    "repository": "1774630667qq-alt/Wish2Care",
+    "run_id": 49260092670,
+    "head_sha": "3ea361dc9c6425983bec895d6ab27aab6d803fc2",
+    "status": "completed",
+    "conclusion": "success",
+    "ubuntu_pytest": "626 passed, 10 subtests passed, 1 platform-conditional Windows test skipped"
+  },
+  "audited_at_local": "2026-12-14T19:10:00+08:00",
+  "auditor": "Gemini 4 (Independent Auditor & Stage Planner)",
+  "verdict": "accepted",
+  "independent_empirical_verification": {
+    "live_14_gates_rerun": {
+      "checked_utc": "2026-12-14T11:05:47.146141+00:00",
+      "passed": 14,
+      "total": 14,
+      "all_14_gates_true": true,
+      "checks": {
+        "RG-01_NON_C_DRIVE": true,
+        "RG-02_BOUNDARY_SAFETY": true,
+        "RG-03_UNIFIED_IR_AND_CATALOG": true,
+        "RG-04_NINE_REAL_SCH_PAGES": true,
+        "RG-05_TRUE_6MIL_DRC_AND_POURS": true,
+        "RG-06_CONCENTRIC_ELDER_PANEL": true,
+        "RG-07_FRESH_MANUFACTURING_ASSETS": true,
+        "RG-08_STRICT_FORMAT_AND_EPRJ3": true,
+        "RG-09_SBH_ZERO_WITH_SINGLE_I2C": true,
+        "RG-10_CAUSAL_SPICE_AND_TRUE_PARETO": true,
+        "RG-11_REAL_FLEET_AND_DEDUP_FIRMWARE": true,
+        "RG-12_FLAGSHIP_WORKBENCH_V4": true,
+        "RG-13_DOCS_AND_ARTIFACT_HYGIENE": true,
+        "RG-14_PYTEST_528_REAL_GIT_AND_SECRETS": true
+      }
+    },
+    "pytest_windows_ps51": {
+      "passed": 627,
+      "subtests_passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "235afbfd64f9b9d45968c2bffa1738be432184a9a2908bd1634f05c69da92363"
+    },
+    "sha256_integrity": {
+      "handoff_036_table_matched": "18/18",
+      "artifact_manifest_matched": "108/108",
+      "sealed_r5_readback_intact": true,
+      "sealed_r5_readback_sha256": "c11abe92416f518d6d4f49d507b20881af0b3cace6e99e85be0e53b1cb4bc7f4"
+    },
+    "live_cad_format_validate_strict": {
+      "tool": "E:/lceda-pro/lceda-pro.exe format validate --lenient false",
+      "files_checked": 13,
+      "all_ok": true,
+      "total_errors": 0,
+      "total_warnings": 0
+    },
+    "c6_preservation_whitelist": {
+      "protected_care_node_mini_diff_bytes": 0,
+      "staging_v2_file_count": 17,
+      "formal_care_mesh_pro_exists": false,
+      "env_local_on_disk": true,
+      "env_local_git_tracked": false,
+      "c_drive_platformio_exists": false,
+      "active_cli_sessions": 0,
+      "tracked_files_scanned_for_secrets": 1257,
+      "zip_members_scanned_for_secrets": 333,
+      "secret_or_privacy_hits": 0
+    }
+  },
+  "multimodal_visual_signoff": {
+    "schematics_9_pages_2800x1995": "PASS - 0 strict DRC warnings (53 ATTRMATCHCODE resolved to 0); redundant *_ANODE NetPort stubs on wired LED branches removed; vertical net-label collisions eliminated; title-block sheet names cleanly padded with zero border clipping; 403/403 endpoints & 40/40 GPIOs verified.",
+    "pcbs_3_boards_2633x2042": "PASS - 0 strict DRC errors, 0 active ratlines, 6.000 mil active 1oz spacing (measured 6-surface pour clearance >= 6.036975 mil), explicit cross-hatched 2-sided RF KEEP-OUT regions clear of ESP32-WROOM-32U pads, 4x M3 NPTH corner cutouts, outward-facing connectors with pinout legends.",
+    "overlay_panel_1669x1332": "PASS - 200x300 mm carrier avoiding 20 mm corner clamp zones, Layer 3 finished contour 85.0x60.0 mm, 37 primitives across layers [1,2,3,4,7], max registration error vs PCB1 = 0.000944 mm.",
+    "workbench_v4_and_docs": "PASS - Dual Magnitude/Phase Bode plots, fixed cursor delta readout bar, R6 cryptographic seal, 112/112 headless Chromium checks at 1440px & 520px, honest staging/unfabricated hardware disclosures in README.md and hardware manual."
+  },
+  "audit_rulings_on_036_disclosures": {
+    "extended_sku_count_11_vs_estimated_9": "ACCEPTED - Verified against elib-bom-r6.json and supplier-properties.json across the fixed 37-SKU / 138-placement BOM: 109 Basic placements (78.99% >= 77%) and 29 Extended placements across 11 unique SKUs (setup fee estimate RMB 220). Empirical library truth supersedes the 035 9-SKU estimate per 035 §3.1.",
+    "git_commit_granularity": "COMPLIANT - 6 cohesive engineering commits (7c4c1e1..3ea361d) + 1 final report archive commit (846ce8c) = 7 commits total, satisfying AGENTS.md §4 (5-12 commit cap, zero trial-and-error ping-pong)."
+  }
+}
