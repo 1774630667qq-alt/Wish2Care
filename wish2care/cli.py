@@ -106,7 +106,30 @@ def main() -> int:
     family_plan_parser = sub.add_parser("family-plan", help="Compile a Chinese care wish into the deterministic CareMesh Pro family plan")
     family_plan_parser.add_argument("text")
     family_plan_parser.add_argument("--output", "-o", type=Path)
+    system = sub.add_parser("compile-system", help="Compile a care intent to a solved V3 family and per-board firmware")
+    system.add_argument("text", help="Chinese care requirements, or a JSON file in structured mode")
+    system.add_argument("--mode", choices=("offline", "structured", "llm"), default="offline")
+    system.add_argument("--output", "-o", type=Path, help="New directory for family.json and firmware/")
     args = parser.parse_args()
+    if args.command == "compile-system":
+        from .v3.firmware_gen_v3 import generate_family_firmware
+        from .v3.intent import compile_intent
+        from .v3.synthesizer import synthesize_family
+
+        try:
+            source = _load(Path(args.text)) if args.mode == "structured" else args.text
+            intent = compile_intent(source, mode=args.mode)
+            result = synthesize_family(intent)
+            if args.output and result["status"] == "sat":
+                args.output.mkdir(parents=True, exist_ok=False)
+                generate_family_firmware(result, args.output / "firmware")
+                (args.output / "family.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+                                                         encoding="utf-8")
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(json.dumps({"status": "blocked", "reason": str(exc)}, ensure_ascii=False))
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return result["exit_code"]
     if args.command == "plan":
         plan = plan_wish(_load(args.input))
         _write_plan(plan, args.output)
