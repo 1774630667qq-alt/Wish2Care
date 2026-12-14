@@ -1,6 +1,9 @@
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>
+uint32_t hal_time_us(void);
+uint32_t hal_time_ms(void);
+void hal_wait_until_us(uint32_t deadline);
 uint16_t hal_adc1_read_mv(uint8_t channel);
 void hal_pwm_set_tone_hz(uint8_t channel, uint16_t hz);
 void hal_pwm_set_duty_permille(uint8_t channel, uint16_t duty);

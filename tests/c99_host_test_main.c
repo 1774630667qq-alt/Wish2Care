@@ -11,6 +11,7 @@
 #include "care_spatial_transit.h"
 #include "care_ups_blackout.h"
 #include "care_elder_ux.h"
+#include "hal_sim_host.h"
 
 static unsigned checks;
 static unsigned failures;
@@ -28,6 +29,33 @@ int main(void) {
     CHECK(care_eolr_engine_step(&eolr, 0.1f) == CARE_EOLR_OPEN);
     care_eolr_engine_step(&eolr, 0.1f); care_eolr_engine_step(&eolr, 0.1f);
     CHECK(care_eolr_engine_step(&eolr, 0.1f) == CARE_EOLR_SHORT);
+    care_eolr_engine_t second;
+    care_eolr_engine_init(&second);
+    CHECK(care_eolr_events(&second, 1U) == 0U);
+    for (unsigned i = 0; i < 8U; ++i) care_eolr_engine_step(&second, (i % 2U) ? 0.6f : 1.44f);
+    CHECK(!second.confirmed); /* different consecutive candidates are not stable */
+    for (unsigned i = 0; i < 3U; ++i) care_eolr_engine_step(&second, 0.6f);
+    CHECK(care_eolr_events(&eolr, 0U) == 16U && care_eolr_events(&second, 1U) == 64U);
+    for (unsigned i = 0; i < 3U; ++i) care_eolr_engine_step(&second, 2.27f);
+    CHECK(care_eolr_events(&second, 1U) == 256U && eolr.state == CARE_EOLR_SHORT);
+    float window[CARE_CT_SAMPLES];
+    bool high_range;
+    sim_set_adc(36U, 2087); sim_set_adc(39U, 1400);
+    const uint32_t start = hal_time_us();
+    CHECK(care_ct_capture(36U, 39U, window, &high_range) && !high_range);
+    CHECK(hal_time_us() - start == 20000U && sim_adc_reads(36U) == 16U && !sim_adc_reads(39U));
+    CHECK(fabsf(window[0] - 1.42f) < 0.0001f && window[0] == window[15]);
+    sim_set_adc(36U, 3101);
+    CHECK(care_ct_capture(36U, 39U, window, &high_range) && high_range);
+    CHECK(hal_time_us() - start == 60000U && sim_adc_reads(36U) == 16U && sim_adc_reads(39U) == 16U);
+    CHECK(fabsf(window[15] - 1.4f) < 0.0001f);
+    sim_set_adc(39U, 80U);
+    CHECK(!care_ct_capture(36U, 39U, window, &high_range));
+    hal_pwm_set_duty_permille(0U, 1200U);
+    CHECK(sim_duty(0U) == 1000U);
+    hal_pwm_set_duty_permille(0U, 0U);
+    hal_pwm_set_tone_hz(0U, 2700U);
+    CHECK(sim_duty(0U) == 0U);
     float samples[8] = {0.9f, -0.9f, 0.9f, -0.9f, 0.9f, -0.9f, 0.9f, -0.9f};
     care_ct_result_t ct = care_ct_analyze(samples, 8, true, false);
     CHECK(ct.rms > 0.89f && ct.rms < 0.91f);
@@ -53,8 +81,24 @@ int main(void) {
     CHECK(care_env_decode(CARE_SENSOR_HDC1080, hdc, sizeof(hdc)).valid);
     CHECK(care_ups_blackout(false, 2.0f).emergency_light);
     CHECK(care_ups_blackout(true, 2.0f).duty_permille == 0U);
+    const care_ups_state_t unknown_ambient = care_ups_blackout_with_ambient(false, false, -1.0f);
+    CHECK(!unknown_ambient.ambient_known && unknown_ambient.emergency_light);
+    CHECK(unknown_ambient.duty_permille == 120U && unknown_ambient.peripherals_shed);
+    const care_ups_state_t dim_ambient = care_ups_blackout_with_ambient(false, true, 7.99f);
+    CHECK(dim_ambient.ambient_known && dim_ambient.emergency_light && dim_ambient.duty_permille == 120U);
+    const care_ups_state_t bright_ambient = care_ups_blackout_with_ambient(false, true, 8.0f);
+    CHECK(bright_ambient.ambient_known && !bright_ambient.emergency_light && bright_ambient.duty_permille == 0U);
+    const care_ups_state_t mains = care_ups_blackout_with_ambient(true, false, -1.0f);
+    CHECK(!mains.emergency_light && mains.duty_permille == 0U && !mains.peripherals_shed);
     care_mesh_frame_t frame = {0}; uint32_t last = 0U;
     frame.seq_id = 1U; CHECK(care_mesh_encode(&frame)); CHECK(care_mesh_accept(&frame, &last)); CHECK(!care_mesh_accept(&frame, &last));
+    CHECK(care_crc16_ccitt((const uint8_t *)"123456789", 9U) == 0x29B1U);
+    frame.seq_id = 2U;
+    CHECK(care_mesh_encode(&frame));
+    frame.event_mask ^= 1U;
+    CHECK(!care_mesh_accept(&frame, &last) && last == 1U);
+    frame.event_mask ^= 1U;
+    CHECK(care_mesh_accept(&frame, &last) && last == 2U);
     CHECK(care_spatial_transit_alert(180000U, false));
     CHECK(!care_spatial_transit_alert(1000U, false));
     CHECK(care_elder_tone_hz(0U) == 2000U);

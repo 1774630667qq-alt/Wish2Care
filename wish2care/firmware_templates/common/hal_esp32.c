@@ -16,6 +16,7 @@
 #include "esp_now.h"
 #include "esp_wifi.h"
 #include "esp_sleep.h"
+#include "esp_timer.h"
 #include "rom/ets_sys.h"
 #include "nvs.h"
 #include "nvs_flash.h"
@@ -31,7 +32,12 @@ static uint64_t hal_input_ready;
 static uint64_t hal_output_ready;
 static uint32_t hal_adc_channels_ready;
 
-static int hal_pin_or_default(int configured, int fallback) { return configured >= 0 ? configured : fallback; }
+uint32_t hal_time_us(void) { return (uint32_t)esp_timer_get_time(); }
+uint32_t hal_time_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
+void hal_wait_until_us(uint32_t deadline) {
+    const int32_t remaining = (int32_t)(deadline - hal_time_us());
+    if (remaining > 0) ets_delay_us((uint32_t)remaining);
+}
 static int hal_sda_pin(void) {
 #ifdef PIN_I2C_SDA
     return PIN_I2C_SDA;
@@ -161,8 +167,19 @@ static void hal_pwm_init(uint8_t channel, uint16_t hz) {
         hal_pwm_channels_ready |= (1UL << channel);
     }
 }
-void hal_pwm_set_tone_hz(uint8_t channel, uint16_t hz) { if (channel >= 8U) return; hal_pwm_init(channel, hz); ledc_set_freq(LEDC_LOW_SPEED_MODE, LEDC_TIMER_0, hz ? hz : 1U); ledc_set_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t)channel, 512U); ledc_update_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t)channel); }
-void hal_pwm_set_duty_permille(uint8_t channel, uint16_t duty) { if (channel >= 8U) return; hal_pwm_init(channel, 2000U); ledc_set_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t)channel, duty > 1000U ? 1023U : ((uint32_t)duty * 1023U) / 1000U); ledc_update_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t)channel); }
+void hal_pwm_set_tone_hz(uint8_t channel, uint16_t hz) {
+    if (channel >= 8U) return;
+    hal_pwm_init(channel, hz);
+    /* Frequency must not pulse an otherwise muted buzzer. */
+    ledc_set_freq(LEDC_LOW_SPEED_MODE, LEDC_TIMER_0, hz ? hz : 1U);
+}
+void hal_pwm_set_duty_permille(uint8_t channel, uint16_t duty) {
+    if (channel >= 8U) return;
+    hal_pwm_init(channel, 2000U);
+    duty = duty > 1000U ? 1000U : duty;
+    ledc_set_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t)channel, ((uint32_t)duty * 1023U) / 1000U);
+    ledc_update_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t)channel);
+}
 bool hal_gpio_read(uint8_t pin) { hal_gpio_input_init(pin); return hal_gpio_valid(pin) && gpio_get_level((gpio_num_t)pin) != 0; }
 void hal_gpio_write(uint8_t pin, bool level) { hal_gpio_output_init(pin); if (hal_gpio_valid(pin)) gpio_set_level((gpio_num_t)pin, level ? 1 : 0); }
 
@@ -191,6 +208,9 @@ void hal_enter_deep_sleep(uint32_t seconds) { esp_sleep_enable_ext0_wakeup((gpio
 #endif
 
 #ifdef WISH2CARE_HAL_STUB
+uint32_t hal_time_us(void) { return 0U; }
+uint32_t hal_time_ms(void) { return 0U; }
+void hal_wait_until_us(uint32_t deadline) { (void)deadline; }
 uint16_t hal_adc1_read_mv(uint8_t channel) { (void)channel; return 0U; }
 void hal_pwm_set_tone_hz(uint8_t channel, uint16_t hz) { (void)channel; (void)hz; }
 void hal_pwm_set_duty_permille(uint8_t channel, uint16_t duty) { (void)channel; (void)duty; }

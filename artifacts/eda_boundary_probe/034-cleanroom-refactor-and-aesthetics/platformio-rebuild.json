@@ -1,0 +1,78 @@
+{
+  "schema": "wish2care.pio-local/v2",
+  "command": "python -B -m platformio run -d firmware/care_mesh_pro -j 3",
+  "returncode": 0,
+  "warnings": 0,
+  "build_log_sha256": "ba1350a22bff4e61cd39c81621a3c81fb65a37524add61630e5c4f4fa50662d0",
+  "sources_sha256_lf": {
+    "firmware/care_mesh_pro/carecore_hub/src/board_pins.h": "5a65b60edaac21dd2ad322dcd57788e088ed9bf9e67bbb835ac896ab5c8dca2a",
+    "firmware/care_mesh_pro/carecore_hub/src/main.cpp": "6095baec23eab14673423de6c3f1507394d11e4f153d08610bc653ccec5b0b22",
+    "firmware/care_mesh_pro/carepager_mate/src/board_pins.h": "59849770357369d61af49c7091be272255baedfc298102eeb661fa6c8cf56071",
+    "firmware/care_mesh_pro/carepager_mate/src/main.cpp": "a044551ff3e5174f72f63e63819f180985c021243be8755b4e076ce865a2c732",
+    "firmware/care_mesh_pro/caresentinel_wet/src/board_pins.h": "1b0bc284f187de75680b5e17365d5679eebc04886eead817c890927af08f03a8",
+    "firmware/care_mesh_pro/caresentinel_wet/src/main.cpp": "92940c7efcf09c93c64a8863cd5a7a575fe9cf5b7415dfdd54d8adef29b235a6",
+    "firmware/care_mesh_pro/common/care_bathroom_syncope.c": "553ed3112ba1f3beae62e18f5aae6a0b27d1cd7a6ebf0e6513a6238a0cb8c0b7",
+    "firmware/care_mesh_pro/common/care_bathroom_syncope.h": "f7c45c676ad0a8efc6b06d6c59636c77030d35ea985ce9f25713caabe8cb7c45",
+    "firmware/care_mesh_pro/common/care_bist.c": "8eb990969f2c5fa826bbdf31aae22de8cceb6e400c67edc209176c6e61987cdd",
+    "firmware/care_mesh_pro/common/care_bist.h": "3eae6e0d68654443dd08c4c203f8161ac715229dbe8aa33840d9e521a082b41b",
+    "firmware/care_mesh_pro/common/care_ct_appliance.c": "0e6d1a4adaabe783a69cd748c79840b54a548e7ccb82460e743eb9131610383f",
+    "firmware/care_mesh_pro/common/care_ct_appliance.h": "2fd0b752892b2e0e8f267b2d3aee49682923905e4c903d4826ace29d57ca476b",
+    "firmware/care_mesh_pro/common/care_elder_ux.c": "6af29ecb4c07b8d5438aeb7cefb3d6b5d0c9e6d3d6b8603f4cabeb3df454af90",
+    "firmware/care_mesh_pro/common/care_elder_ux.h": "9cf1d201265f4dae60b6e062e617be49c0f19684fb1e33c019a370d4a83b8042",
+    "firmware/care_mesh_pro/common/care_env_drivers.c": "a5aa8832429b937b5b425d2179743b1dc22a55041fbaadb879c2d8016be2eb97",
+    "firmware/care_mesh_pro/common/care_env_drivers.h": "357e809c317fb74b4bcfcb4888142651c745d193638cb901bb0d20404b5e26de",
+    "firmware/care_mesh_pro/common/care_eolr_safety.c": "f3ed8a3eb2e642a0ec77950c3e35b5db6c2129605fe96e66b3e96c470b6b1176",
+    "firmware/care_mesh_pro/common/care_eolr_safety.h": "6abe5f0d5ccb4f67d44ffd93ab23b9a864246ea7134d69ca2bcac1cd0ba603fd",
+    "firmware/care_mesh_pro/common/care_hal.h": "f2b3426507a973170ec0f281bf9a54bac007e78c1450f3347e60154b25b6a76b",
+    "firmware/care_mesh_pro/common/care_i2c_heal.c": "30547a9aafdd5c9991c44dcf5db997d352a1371c416728ed1bf471593fdb26c4",
+    "firmware/care_mesh_pro/common/care_i2c_heal.h": "80c58060b3347336d56f0479e835fb29871ee123966a10feb03740dedc55f461",
+    "firmware/care_mesh_pro/common/care_mesh_link.c": "bfcd3f1d6eb0eae892b7c0dd4fd5df5f811653e70cc8a693a1b1b4556d5b99be",
+    "firmware/care_mesh_pro/common/care_mesh_link.h": "a5caca77726a02a347fdd684fb4ac2ac3435d7cb82534c04c5f5e51794e656d8",
+    "firmware/care_mesh_pro/common/care_spatial_transit.c": "f7a8f33c2393a21800d8369f8b030e22eddab6178e57bcdbfd2ca5943c67f8e8",
+    "firmware/care_mesh_pro/common/care_spatial_transit.h": "7fa3d2a3b3bd25d82d7bcb40bdaa6caa991977131b4d8795ba5538e2c6ea2afc",
+    "firmware/care_mesh_pro/common/care_ups_blackout.c": "eae04de9fcba5a1a67543f8be30d9998efa42428a4956a8d3e6568029d5d1b5a",
+    "firmware/care_mesh_pro/common/care_ups_blackout.h": "599beff39abfa142e926ebd1a273d923f5009ee79fe752ab5df46cb5931dfc39",
+    "firmware/care_mesh_pro/common/hal_esp32.c": "2943ef2978c1df0202ca04295e0abc7acf746938c9d75059a7679f24ecf8a3cf",
+    "firmware/care_mesh_pro/platformio.ini": "9aec90fd70d2ee7a7cd1bfaf9554f61f1eb2346f1ef9fc3033e370e28dc88f3f"
+  },
+  "outputs": [
+    {
+      "board": "carecore_hub",
+      "format": "elf",
+      "bytes": 5781316,
+      "sha256": "0cf4a9cdb5349818115a1392ffced08ef70d354f997cffa9b8e6909f20f8c7de"
+    },
+    {
+      "board": "carecore_hub",
+      "format": "bin",
+      "bytes": 262608,
+      "sha256": "5a96cf46452514e84f7a420f91ed45af3ee26decfcd450e10eaeb78cef574050"
+    },
+    {
+      "board": "caresentinel_wet",
+      "format": "elf",
+      "bytes": 5781860,
+      "sha256": "6bf46fa4779d57ff782911ae74280473987d605b123a5369e8f42ceee1c5463d"
+    },
+    {
+      "board": "caresentinel_wet",
+      "format": "bin",
+      "bytes": 262992,
+      "sha256": "0a14a31cf84c09c849062b2507d5560581a22de564664398f4d4fe6cacd0822d"
+    },
+    {
+      "board": "carepager_mate",
+      "format": "elf",
+      "bytes": 5787020,
+      "sha256": "99aa06d8b943f3b4da9d17d88605b024719c7a1ce6b698fc2583891aa35fe61b"
+    },
+    {
+      "board": "carepager_mate",
+      "format": "bin",
+      "bytes": 263488,
+      "sha256": "fe6a47882c7ebc2d3b8af278c1a4a3fbedf0f80a546c37623e3f1d645c2f74e5"
+    }
+  ],
+  "ok": true,
+  "upload": false
+}

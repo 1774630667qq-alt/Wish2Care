@@ -5,28 +5,28 @@
     {
       "name": "CareCore-Hub",
       "path": "carecore_hub",
-      "source": "carecore_hub_main.cpp",
+      "source": "carecore_hub/src/main.cpp",
       "entry_source": "carecore_hub/src/main.cpp",
       "hal": "hal_esp32.c",
       "hal_source": "common/hal_esp32.c",
       "pin_map": {
-        "CT_HI_ADC": 34,
-        "CT_LO_ADC": 39,
-        "EOLR1_ADC": 36,
-        "EOLR2_ADC": 33,
-        "VBUS_SENSE_ADC": 35,
+        "CT_HI_ADC": 39,
+        "CT_LO_ADC": 36,
+        "EOLR1_ADC": 35,
+        "EOLR2_ADC": 34,
+        "VBUS_SENSE_ADC": 33,
         "BAT_ADC": 32,
-        "BAT_ADC_EN": 26,
+        "BAT_ADC_EN": 25,
         "I2C_SDA": 23,
-        "I2C_SCL": 18,
-        "BUZZER_PWM": 17,
-        "NIGHT_LIGHT_PWM": 14,
-        "RS485_TX": 21,
-        "RS485_RX": 16,
-        "RS485_DE": 25,
-        "STATUS_LED_G": 13,
-        "STATUS_LED_R": 4,
-        "LOCAL_ACK_BTN": 22
+        "I2C_SCL": 22,
+        "BUZZER_PWM": 21,
+        "NIGHT_LIGHT_PWM": 19,
+        "RS485_TX": 18,
+        "RS485_RX": 17,
+        "RS485_DE": 16,
+        "STATUS_LED_G": 14,
+        "STATUS_LED_R": 13,
+        "LOCAL_ACK_BTN": 4
       },
       "flash_bytes": 0,
       "ram_bytes": 0
@@ -34,21 +34,21 @@
     {
       "name": "CareSentinel-Wet",
       "path": "caresentinel_wet",
-      "source": "caresentinel_wet_main.cpp",
+      "source": "caresentinel_wet/src/main.cpp",
       "entry_source": "caresentinel_wet/src/main.cpp",
       "hal": "hal_esp32.c",
       "hal_source": "common/hal_esp32.c",
       "pin_map": {
-        "WATER_ADC": 33,
-        "BAT_ADC": 39,
-        "DOOR_CONTACT": 26,
-        "MMWAVE_PWR_GATE": 18,
-        "MMWAVE_OUT": 36,
-        "I2C_SDA": 23,
-        "I2C_SCL": 25,
-        "BAT_ADC_EN": 32,
-        "STATUS_LED_G": 21,
-        "TEST_BTN": 13
+        "WATER_ADC": 39,
+        "BAT_ADC": 34,
+        "DOOR_CONTACT": 32,
+        "MMWAVE_PWR_GATE": 27,
+        "MMWAVE_OUT": 19,
+        "I2C_SDA": 16,
+        "I2C_SCL": 4,
+        "BAT_ADC_EN": 33,
+        "STATUS_LED_G": 22,
+        "TEST_BTN": 14
       },
       "flash_bytes": 0,
       "ram_bytes": 0
@@ -56,24 +56,24 @@
     {
       "name": "CarePager-Mate",
       "path": "carepager_mate",
-      "source": "carepager_mate_main.cpp",
+      "source": "carepager_mate/src/main.cpp",
       "entry_source": "carepager_mate/src/main.cpp",
       "hal": "hal_esp32.c",
       "hal_source": "common/hal_esp32.c",
       "pin_map": {
-        "VBUS_SENSE_ADC": 32,
-        "BAT_ADC": 35,
-        "BUZZER_PWM": 16,
-        "VIB_DRIVE": 21,
-        "RS485_TX": 13,
-        "RS485_RX": 26,
-        "RS485_DE": 14,
-        "ACK_BTN": 34,
-        "LED_R": 19,
-        "LED_G": 18,
-        "LED_A": 33,
-        "LED_W": 17,
-        "BAT_ADC_EN": 25
+        "VBUS_SENSE_ADC": 35,
+        "BAT_ADC": 36,
+        "BUZZER_PWM": 18,
+        "VIB_DRIVE": 27,
+        "RS485_TX": 21,
+        "RS485_RX": 17,
+        "RS485_DE": 13,
+        "ACK_BTN": 14,
+        "LED_R": 16,
+        "LED_G": 4,
+        "LED_A": 26,
+        "LED_W": 23,
+        "BAT_ADC_EN": 32
       },
       "flash_bytes": 0,
       "ram_bytes": 0
@@ -744,19 +744,19 @@
             "courtyard": [
               [
                 -9.0,
-                -12.75
+                -9.6
               ],
               [
                 9.0,
-                -12.75
+                -9.6
               ],
               [
                 9.0,
-                12.75
+                9.6
               ],
               [
                 -9.0,
-                12.75
+                9.6
               ]
             ]
           },
@@ -2621,17 +2621,25 @@
           {
             "name": "TP_CORE_3V3",
             "net": "3V3",
-            "x_mm": 10,
-            "y_mm": 5,
-            "expected_voltage": "3.3V",
+            "x_mm": 54.4459,
+            "y_mm": 16.1011,
+            "expected_voltage": "3.30 V",
             "tolerance": "±5%"
+          },
+          {
+            "name": "TP_CORE_VSYS",
+            "net": "VSYS",
+            "x_mm": 15.3498,
+            "y_mm": 28.001,
+            "expected_voltage": "取决于 USB / 电池状态",
+            "tolerance": ""
           },
           {
             "name": "TP_CORE_VREF",
             "net": "VREF_DIV",
-            "x_mm": 20,
-            "y_mm": 5,
-            "expected_voltage": "1.32V",
+            "x_mm": 32.9529,
+            "y_mm": 12.7,
+            "expected_voltage": "1.32 V",
             "tolerance": "±5%"
           }
         ],
@@ -2670,20 +2678,20 @@
             "name": "RF_ANTENNA_KEEP_OUT",
             "polygon": [
               [
-                67,
+                58,
                 52
               ],
               [
-                84,
+                76,
                 52
               ],
               [
-                84,
-                59
+                76,
+                59.5
               ],
               [
-                67,
-                59
+                58,
+                59.5
               ]
             ],
             "layers": [
@@ -2963,19 +2971,19 @@
             "courtyard": [
               [
                 -9.0,
-                -12.75
+                -9.6
               ],
               [
                 9.0,
-                -12.75
+                -9.6
               ],
               [
                 9.0,
-                12.75
+                9.6
               ],
               [
                 -9.0,
-                12.75
+                9.6
               ]
             ]
           },
@@ -3549,7 +3557,7 @@
               "J2.2",
               "R3.2",
               "R5.2",
-              "U3.3",
+              "U3.2",
               "U3.7",
               "U3.8",
               "C5.2",
@@ -3578,9 +3586,7 @@
               "R2.1",
               "U2.2",
               "J2.1",
-              "U3.2",
               "U3.5",
-              "U3.6",
               "C5.1",
               "R6.1",
               "R7.1",
@@ -3853,9 +3859,9 @@
           {
             "name": "TP_WET_3V3",
             "net": "3V3",
-            "x_mm": 8,
-            "y_mm": 5,
-            "expected_voltage": "3.3V",
+            "x_mm": 12.9997,
+            "y_mm": 23.2471,
+            "expected_voltage": "3.30 V",
             "tolerance": "±5%"
           }
         ],
@@ -3894,20 +3900,20 @@
             "name": "RF_ANTENNA_KEEP_OUT",
             "polygon": [
               [
-                37,
+                28,
                 34
               ],
               [
-                54,
+                46,
                 34
               ],
               [
-                54,
-                41
+                46,
+                41.5
               ],
               [
-                37,
-                41
+                28,
+                41.5
               ]
             ],
             "layers": [
@@ -4467,19 +4473,19 @@
             "courtyard": [
               [
                 -9.0,
-                -12.75
+                -9.6
               ],
               [
                 9.0,
-                -12.75
+                -9.6
               ],
               [
                 9.0,
-                12.75
+                9.6
               ],
               [
                 -9.0,
-                12.75
+                9.6
               ]
             ]
           },
@@ -5692,9 +5698,9 @@
           {
             "name": "TP_PAGER_3V3",
             "net": "3V3",
-            "x_mm": 8,
-            "y_mm": 5,
-            "expected_voltage": "3.3V",
+            "x_mm": 54.6989,
+            "y_mm": 38.5455,
+            "expected_voltage": "3.30 V",
             "tolerance": "±5%"
           }
         ],
@@ -5733,20 +5739,20 @@
             "name": "RF_ANTENNA_KEEP_OUT",
             "polygon": [
               [
-                42,
+                33,
                 47
               ],
               [
-                59,
+                51,
                 47
               ],
               [
-                59,
-                54
+                51,
+                54.5
               ],
               [
-                42,
-                54
+                33,
+                54.5
               ]
             ],
             "layers": [
