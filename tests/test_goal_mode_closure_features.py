@@ -11,8 +11,6 @@ from wish2care.audit.sbh_fixtures import family_board_dict
 from wish2care.families.care_mesh_pro import build_care_mesh_pro
 from wish2care.harness_verifier import verify_harness, verify_live_harness
 from wish2care.ir import validate_ir
-from wish2care.sim.mixed_signal_theater import run_theater
-from wish2care.workbench import build_workbench
 from tools.eda_boundary.validate_eprj3_bundle import validate_bundle
 
 
@@ -82,8 +80,8 @@ def test_family_board_projection_has_pin_edges():
     assert projected["pads"]
 
 
-def test_workbench_is_single_file(tmp_path):
-    result = build_workbench(tmp_path / "workbench.html")
+def test_workbench_is_single_file(tmp_path, pytest_reuse):
+    result = pytest_reuse.build_workbench(tmp_path / "workbench.html")
     html = (tmp_path / "workbench.html").read_text(encoding="utf-8")
     assert result["schema"].endswith("/v3")
     assert result["external_fetches"] == 0
@@ -92,8 +90,8 @@ def test_workbench_is_single_file(tmp_path):
     assert "CareCore-Hub" in html
 
 
-def test_theater_has_fleet_and_waveforms(tmp_path):
-    result = run_theater(tmp_path / "trace.json")
+def test_theater_has_fleet_and_waveforms(tmp_path, pytest_reuse):
+    result = pytest_reuse.run_theater(tmp_path / "trace.json")
     assert result["ok"]
     assert result["fleet"]["ok"]
     assert len(result["fleet"]["frames"]) == 3

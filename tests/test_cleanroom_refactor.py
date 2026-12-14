@@ -5,7 +5,7 @@ from eda_adapter.sch_multipage import PAGE_ALLOCATION, allocation_manifest, page
 from eda_adapter.pcb_layout_engine import BOARD_GEOMETRY, board_layout
 from eda_adapter.panel_synthesizer import build_panel_records
 from eda_adapter.freerouting_pipeline import dsn_rule_block
-from wish2care.workbench import _parse_epcb2, build_workbench
+from wish2care.workbench import _parse_epcb2
 
 
 def test_page_count_is_nine(): assert len(pages()) == 9
@@ -32,9 +32,11 @@ def test_epcb_parser_reads_real_lines():
     parsed = _parse_epcb2(Path("designs/staging/care_mesh_pro_v2/pcb/PCB1.epcb2")); assert len(parsed["lines"]) > 100 and len(parsed["vias"]) > 10
 def test_epcb_parser_reads_copper_fills():
     parsed = _parse_epcb2(Path("designs/staging/care_mesh_pro_v2/pcb/PCB1.epcb2")); assert any(x["net"] == "GND" for x in parsed["fills"])
-def test_workbench_has_v4_artifact(tmp_path):
-    result = build_workbench(tmp_path / "workbench.html"); text = (tmp_path / "workbench.html").read_text(encoding="utf-8"); assert result["artifact_schema"].endswith("/v4") and "CareMesh Pro Engineering Workbench v4" in text
-def test_workbench_is_offline(tmp_path):
-    build_workbench(tmp_path / "workbench.html"); text = (tmp_path / "workbench.html").read_text(encoding="utf-8"); assert "fetch(" not in text and "https://" not in text
-def test_workbench_includes_real_waveform_names(tmp_path):
-    build_workbench(tmp_path / "workbench.html"); text = (tmp_path / "workbench.html").read_text(encoding="utf-8"); assert "ups_transient" in text and "ct_bode" in text and "eolr_staircase" in text
+def test_workbench_has_v4_artifact(tmp_path, pytest_reuse):
+    result = pytest_reuse.build_workbench(tmp_path / "workbench.html"); text = (tmp_path / "workbench.html").read_text(encoding="utf-8"); assert result["artifact_schema"].endswith("/v4") and "CareMesh Pro Engineering Workbench v4" in text
+
+def test_workbench_is_offline(tmp_path, pytest_reuse):
+    pytest_reuse.build_workbench(tmp_path / "workbench.html"); text = (tmp_path / "workbench.html").read_text(encoding="utf-8"); assert "fetch(" not in text and "https://" not in text
+
+def test_workbench_includes_real_waveform_names(tmp_path, pytest_reuse):
+    pytest_reuse.build_workbench(tmp_path / "workbench.html"); text = (tmp_path / "workbench.html").read_text(encoding="utf-8"); assert "ups_transient" in text and "ct_bode" in text and "eolr_staircase" in text

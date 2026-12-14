@@ -5,7 +5,6 @@ from wish2care.families.care_mesh_pro import build_care_mesh_pro
 from wish2care.ir import validate_ir
 from wish2care.audit.sbh_fixtures import family_board_dict
 from wish2care.smt_optimizer import optimize_smt_boards
-from wish2care.spice_verifier import verify_ups_transient
 
 
 def _pin_assignments(board):
@@ -38,8 +37,8 @@ def test_each_3v3_board_has_real_ldo():
                    for ldo in ldos for net in board.nets)
 
 
-def test_ups_zero_power_causal_counterfactual():
-    result = verify_ups_transient(output_dir="D:/Wish2Care_Toolchains/tmp/tests-028")
+def test_ups_zero_power_causal_counterfactual(pytest_reuse, tmp_path):
+    result = pytest_reuse.verify_circuits(output_dir=tmp_path)["ups"]
     assert result["ok"]
     assert 3.15 <= result["v3v3_min_v"] <= result["v3v3_max_v"] <= 3.35
     assert result["zero_power_v3v3_max_v"] < 0.05

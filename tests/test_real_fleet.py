@@ -7,10 +7,10 @@ from wish2care.sim import mixed_signal_theater as theater
 from tools import compile_c99_host
 
 
-@pytest.fixture(scope="module")
-def trace(tmp_path_factory):
-    out = tmp_path_factory.mktemp("fleet") / "record.json"
-    run = theater.run_theater(out)
+@pytest.fixture
+def trace(tmp_path, pytest_reuse):
+    out = tmp_path / "record.json"
+    run = pytest_reuse.run_theater(out)
     assert run["ok"], run.get("error", run.get("fleet"))
     assert json.loads(out.read_text(encoding="utf-8")) == run
     return run
