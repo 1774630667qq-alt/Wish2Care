@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-13T13:36:55.216857+00:00",
+  "timeout_ms": 35000,
+  "action": "CareSentinel-Wet-pcb-strict",
+  "code_sha256": "dfdccbe2febc13ba2dad141e1ebd16c908f0b2cba425f6533e26cf2c778680c4",
+  "elapsed_ms": 3297,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "strict": false,
+    "focusRetained": true
+  },
+  "end": "2026-12-13T13:36:58.518827+00:00"
+}

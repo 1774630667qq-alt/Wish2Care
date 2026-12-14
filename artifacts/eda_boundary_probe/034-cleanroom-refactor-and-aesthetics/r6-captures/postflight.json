@@ -1,0 +1,42 @@
+{
+  "readback_sha256": "138e62c07be4f59f15cf5dae9bae77c162226c101272a03323473d3a148edad0",
+  "closed": [
+    {
+      "session_sha256": "3a82e39f8285cc6fc2cf65dd8288bf09d5b66f758835ac94901a59d1201c3aa5",
+      "origin": "cli",
+      "render_id": 24,
+      "listed_sha256": "6a22dcb572875a3fe2f4fb3f2ee2c3ebd18b416708c8a83cd7b4f10008b7f416",
+      "close": {
+        "start": "2026-12-14T09:07:49.209253+00:00",
+        "end": "2026-12-14T09:07:51.901561+00:00",
+        "exit": 0,
+        "outer_ok": true,
+        "stdout_sha256": "2b719a428df2009ecf8612e17bf62817ca63e907a4fd424aa00b4eca098247b4",
+        "duration_ms": 19
+      }
+    },
+    {
+      "session_sha256": "4d1d90972efaaedcbe35abc545969753ac502108d12e9b3d6d083d349760b595",
+      "origin": "cli",
+      "render_id": 12,
+      "listed_sha256": "29671afa5e297107daec5e48aa5e2f7709488bd7451c906cfa4dcc70d506770c",
+      "close": {
+        "start": "2026-12-14T09:07:55.529496+00:00",
+        "end": "2026-12-14T09:08:02.210192+00:00",
+        "exit": 0,
+        "outer_ok": true,
+        "stdout_sha256": "a7e3590c2d2a663b9105b6c55151dabc57c67f4edb7d088f7dbbc3dada850ef7",
+        "duration_ms": 11
+      }
+    }
+  ],
+  "remaining_cli": 0,
+  "registry": {
+    "start": "2026-12-14T09:08:02.210192+00:00",
+    "end": "2026-12-14T09:08:04.779459+00:00",
+    "exit": 0,
+    "outer_ok": true,
+    "stdout_sha256": "e96e470c6ebcfa1367eb7696321622d056de2b3cf3638bd55be77c0715483d20",
+    "duration_ms": 0
+  }
+}

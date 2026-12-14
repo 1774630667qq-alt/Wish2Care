@@ -1,0 +1,21 @@
+{
+  "start": "2026-12-13T13:44:13.135056+00:00",
+  "timeout_ms": 20000,
+  "action": "CareCore-Hub-ratlines",
+  "code_sha256": "573214f2f7572ee5483936f49df4b5a61dd2dcc77e677a429b39957d43c75fcc",
+  "elapsed_ms": 4062,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "doc": "df6327d80f884c52",
+    "focusRetained": true,
+    "valid": true,
+    "pages": 1,
+    "expected": 0,
+    "status": "active",
+    "total": 0,
+    "data": []
+  },
+  "end": "2026-12-13T13:44:17.193120+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "start": "2026-12-14T01:57:21.544245+00:00",
+  "timeout_ms": 35000,
+  "action": "r5m-b1-s1-fresh-strict",
+  "code_sha256": "407951ca64144b197a3736bf7f3d756235989eca38add24874fa214a524fa6f0",
+  "elapsed_ms": 2688,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "focusRetained": true,
+    "doc": "2b40105fb25494b6",
+    "data": false
+  },
+  "end": "2026-12-14T01:57:28.088085+00:00"
+}

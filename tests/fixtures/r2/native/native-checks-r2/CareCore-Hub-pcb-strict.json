@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-13T13:36:31.734935+00:00",
+  "timeout_ms": 35000,
+  "action": "CareCore-Hub-pcb-strict",
+  "code_sha256": "8c51036805d086787bfeb5855200c001cf1ea4bbdd47181566fb257af04f0d29",
+  "elapsed_ms": 4078,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "strict": false,
+    "focusRetained": true
+  },
+  "end": "2026-12-13T13:36:35.803886+00:00"
+}

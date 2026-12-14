@@ -1,0 +1,16 @@
+{
+  "start": "2026-12-13T13:28:53.652731+00:00",
+  "timeout_ms": 8000,
+  "action": "focused-page",
+  "code_sha256": "f02245c49fb2671d31cb79a4668ae231aab72d6f83a93e0df74dceb780aa8895",
+  "elapsed_ms": 3204,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "documentPresent": true,
+    "pageMatches": true,
+    "hasTab": true,
+    "hasParent": true
+  },
+  "end": "2026-12-13T13:28:56.861281+00:00"
+}

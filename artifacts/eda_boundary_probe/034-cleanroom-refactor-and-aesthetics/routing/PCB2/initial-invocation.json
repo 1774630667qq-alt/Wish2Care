@@ -1,0 +1,143 @@
+{
+  "argv": [
+    "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
+    "--user_data_path=D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P2-M3-1\\home",
+    "--usage_and_diagnostic_data.disable_analytics=true",
+    "--api_server.enabled=false",
+    "--gui.enabled=false",
+    "--logging.file.enabled=false",
+    "-de",
+    "D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P2-M3-1\\PCB2.dsn",
+    "-do",
+    "D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P2-M3-1\\PCB2.ses",
+    "--router.autorouter.max_passes=5",
+    "--router.max_threads=1",
+    "--router.optimizer.enabled=false",
+    "--router.autorouter.via_touching_pad=false",
+    "--router.autorouter.priority_net_classes=3V3,VBAT"
+  ],
+  "board": 2,
+  "cli_sha256": "a5ab740d1bde66baf66221ca3ad2e4bcf816c57b9e0f1f7688eef22528ee2d5f",
+  "duration_s": 3.453,
+  "exit": 0,
+  "finished": "2026-12-13T19:44:16.594981+00:00",
+  "release": false,
+  "scope": "Native DSN-derived standalone candidate. Not returned to native CAD by this script; no manufacturing.",
+  "ses_sha256": "4f5a3fa954f11274f75d9c55df34c19af1ab1318e4d1dc645b545dcb5e356b4c",
+  "source": {
+    "M3_checked": {
+      "board": 2,
+      "drill_receipt": "5ae4cfb654069086dfe9772ac68feee5fa0c640ffd0750c3f6a26610e509f946",
+      "electrical_change": false,
+      "mechanical_aliases": {
+        "47621711c4c3da5": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            2047.24,
+            1535.43
+          ],
+          "electrical_terminal": false,
+          "fill_id": "476e21711c4c3da5",
+          "m3_mm": [
+            52.0,
+            39.0
+          ],
+          "unconnected": true
+        },
+        "7131b55526c7b2f": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            118.11,
+            118.11
+          ],
+          "electrical_terminal": false,
+          "fill_id": "7131b55526ce7b2f",
+          "m3_mm": [
+            3,
+            3
+          ],
+          "unconnected": true
+        },
+        "c4b5619ce9bced6": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            2047.24,
+            118.11
+          ],
+          "electrical_terminal": false,
+          "fill_id": "c4b561e9ce9bced6",
+          "m3_mm": [
+            52.0,
+            3
+          ],
+          "unconnected": true
+        },
+        "d2b3b0c0dbd1e3b": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            118.11,
+            1535.43
+          ],
+          "electrical_terminal": false,
+          "fill_id": "d2b3b0c0debd1e3b",
+          "m3_mm": [
+            3,
+            39.0
+          ],
+          "unconnected": true
+        }
+      },
+      "mechanical_delta": 4,
+      "original_terminals": 122,
+      "prior_mechanical_locators": 0,
+      "retained_wire_nodes": 122,
+      "source_digest": "5e59393b0ad46645e2d37ab7bc62f38614030d8ee7bce860ead4707b5ec4d9e7"
+    },
+    "assigned_templates": "3a9fce02220f37e5736d6454beaf3b6507c8e04f27b056927f35644c0a6aa0f5",
+    "base_native_dsn": "5e59393b0ad46645e2d37ab7bc62f38614030d8ee7bce860ead4707b5ec4d9e7",
+    "board": 2,
+    "guard_count": 18,
+    "native_preserved_id_stack_net": [
+      126,
+      25,
+      19
+    ],
+    "native_shell_version": "f40b14e949b194892c7cb153886904748587ca1c9ae373a77f9031130db5ff08",
+    "new_input": "025cbe11022a610c34fc7909d324016f91a97e95d89d699e4ba36bed4118d4f8",
+    "release": false,
+    "seed": [
+      {
+        "length_mm": 0.6045199999999988,
+        "mount_guard_margin_mil": 567.476219350461,
+        "native_DSN_pin_gap_mil": 6.799999999999956,
+        "pin": "6fadfc716943f2965",
+        "rf_margin_mil": 479.9237508161018,
+        "signal": "3V3",
+        "width_mil": 16.0
+      },
+      {
+        "length_mm": 1.3153973858181107,
+        "mount_guard_margin_mil": 520.6575120152514,
+        "native_DSN_pin_gap_mil": 7.536248173426344,
+        "pin": "6fadfc716943f2965",
+        "rf_margin_mil": 477.9237508161018,
+        "signal": "3V3",
+        "width_mil": 20.0
+      },
+      {
+        "length_mm": 4.237973687487416,
+        "mount_guard_margin_mil": 565.476219350461,
+        "native_DSN_pin_gap_mil": 7.861690849412849,
+        "pin": "6fadfc716943f2965",
+        "rf_margin_mil": 460.3274933702071,
+        "signal": "3V3",
+        "width_mil": 20.0
+      }
+    ]
+  },
+  "source_unchanged": true,
+  "started": "2026-12-13T19:44:13.122910+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d3ad459d57cde051dfd0228628fecb1d011926d428f539aceb8cb15fb5430328",
+  "timeout_s": 190
+}

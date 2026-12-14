@@ -1,0 +1,21 @@
+{
+  "start": "2026-12-13T13:44:00.319860+00:00",
+  "timeout_ms": 20000,
+  "action": "CareSentinel-Wet-ratlines",
+  "code_sha256": "366e8111ee626dcc4f9dc86e85b7af6b724e4478088d9ffe458ea8a5f6da6952",
+  "elapsed_ms": 3578,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "doc": "0c8d9d8651e9b603",
+    "focusRetained": true,
+    "valid": true,
+    "pages": 1,
+    "expected": 0,
+    "status": "active",
+    "total": 0,
+    "data": []
+  },
+  "end": "2026-12-13T13:44:03.903699+00:00"
+}

@@ -1,0 +1,143 @@
+{
+  "start": "2026-12-14T01:58:51.997079+00:00",
+  "timeout_ms": 35000,
+  "action": "r5m-b1-s3-fresh-drc",
+  "code_sha256": "382bd1ec55ec87c873080acced37cce723f043ade6c517707562e4444efd0e8e",
+  "elapsed_ms": 3281,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "focusRetained": true,
+    "doc": "9d4af899d01d65d2",
+    "data": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "881bace904b27f6a",
+            "sheet": "2b40105fb25494b6",
+            "name": "J1($1I2)"
+          },
+          {
+            "primitiveId": "de5959d04a23324d",
+            "sheet": "2b40105fb25494b6",
+            "name": "D1($1I6)"
+          },
+          {
+            "primitiveId": "8f7f11322722ce5c",
+            "sheet": "2b40105fb25494b6",
+            "name": "D2($1I7)"
+          },
+          {
+            "primitiveId": "971bb1076db47659",
+            "sheet": "2b40105fb25494b6",
+            "name": "Q1($1I8)"
+          },
+          {
+            "primitiveId": "6cc090ea5adc69c5",
+            "sheet": "2b40105fb25494b6",
+            "name": "R3($1I9)"
+          },
+          {
+            "primitiveId": "ade6b4b5e4f035aa",
+            "sheet": "2b40105fb25494b6",
+            "name": "R5($1I11)"
+          },
+          {
+            "primitiveId": "9a291a060e98e89c",
+            "sheet": "2b40105fb25494b6",
+            "name": "U2($1I16)"
+          },
+          {
+            "primitiveId": "818166b968c6868c",
+            "sheet": "f632444e928ea02e",
+            "name": "U3($2I2)"
+          },
+          {
+            "primitiveId": "64f112d832d383c3",
+            "sheet": "f632444e928ea02e",
+            "name": "SW1($2I7)"
+          },
+          {
+            "primitiveId": "d5c6cb95b29c519b",
+            "sheet": "9d4af899d01d65d2",
+            "name": "R14($3I3)"
+          },
+          {
+            "primitiveId": "79912f541a4df957",
+            "sheet": "9d4af899d01d65d2",
+            "name": "R16($3I6)"
+          },
+          {
+            "primitiveId": "54a2126656345a88",
+            "sheet": "9d4af899d01d65d2",
+            "name": "R18($3I10)"
+          },
+          {
+            "primitiveId": "f3db8fa2df1eedbc",
+            "sheet": "9d4af899d01d65d2",
+            "name": "R19($3I11)"
+          },
+          {
+            "primitiveId": "568345bea1f15173",
+            "sheet": "9d4af899d01d65d2",
+            "name": "R20($3I13)"
+          },
+          {
+            "primitiveId": "4f77835474e6e0ef",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "U4($4I2)"
+          },
+          {
+            "primitiveId": "bb6dd6635cbd864a",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "R25($4I7)"
+          },
+          {
+            "primitiveId": "9692768f3f8571e6",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "R26($4I8)"
+          },
+          {
+            "primitiveId": "2966b0b83c0f097f",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "BZ1($4I9)"
+          },
+          {
+            "primitiveId": "bd400b0d27c2ab27",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "Q2($4I10)"
+          },
+          {
+            "primitiveId": "d980cdfa9c9d2084",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "Q3($4I14)"
+          },
+          {
+            "primitiveId": "6f161096f8a76e92",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "R29($4I17)"
+          },
+          {
+            "primitiveId": "cb9015dcd0a9d6d3",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "LED1($4I18)"
+          },
+          {
+            "primitiveId": "6799905e06f0d85e",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "R30($4I19)"
+          },
+          {
+            "primitiveId": "f44f74babf5e6783",
+            "sheet": "4a3471d8b51baa4b",
+            "name": "LED2($4I20)"
+          }
+        ]
+      }
+    ]
+  },
+  "end": "2026-12-14T01:58:59.712222+00:00"
+}

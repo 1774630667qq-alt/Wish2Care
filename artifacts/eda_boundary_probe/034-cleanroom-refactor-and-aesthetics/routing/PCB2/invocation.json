@@ -1,0 +1,961 @@
+{
+  "argv": [
+    "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
+    "--user_data_path=D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P2-ORIGIN-2\\home",
+    "--usage_and_diagnostic_data.disable_analytics=true",
+    "--api_server.enabled=false",
+    "--gui.enabled=false",
+    "--logging.file.enabled=false",
+    "-de",
+    "D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P2-ORIGIN-2\\PCB2.dsn",
+    "-do",
+    "D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P2-ORIGIN-2\\PCB2.ses",
+    "--router.autorouter.max_passes=5",
+    "--router.max_threads=1",
+    "--router.optimizer.enabled=false",
+    "--router.autorouter.via_touching_pad=false",
+    "--router.autorouter.priority_net_classes=3V3,VBAT"
+  ],
+  "board": 2,
+  "cli_sha256": "a5ab740d1bde66baf66221ca3ad2e4bcf816c57b9e0f1f7688eef22528ee2d5f",
+  "duration_s": 0.844,
+  "exit": 0,
+  "finished": "2026-12-13T20:11:34.839719+00:00",
+  "release": false,
+  "scope": "Native DSN-derived standalone candidate. Not returned to native CAD by this script; no manufacturing.",
+  "ses_sha256": "968ad6bc66b98d801e31744c1b54ed871b4c2e05218765ef399c1c151d6b2e32",
+  "source": {
+    "board": 2,
+    "contract": "fe5593ff69d93e09af91affc5b6f274f47cce5ce338e9eaf63913313ecd2e966",
+    "equivalent_world_after": "b6f06677c6649503b074043d44bf13c4fae13de77b59ecb84cc19bc9e54eb44b",
+    "layout_rebased_from": "d3e24f877e3393cf2012a031948795774bfaa1ac90faa36c12bd0db6d2f64e7e",
+    "native_preserved_id_stack_net": [
+      126,
+      25,
+      19
+    ],
+    "native_shapes_before": "b6f06677c6649503b074043d44bf13c4fae13de77b59ecb84cc19bc9e54eb44b",
+    "new_input": "a60f89bfbd6ed9c91dff08e5980c484e95edcfb7892e826ff601f7357a4bfe2c",
+    "prior_ses": "4f5a3fa954f11274f75d9c55df34c19af1ab1318e4d1dc645b545dcb5e356b4c",
+    "rebase_count": 70,
+    "rebased_only": {
+      "0592dcb1833a733a4": {
+        "from": [
+          "578.72",
+          "561"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_0592dcb1833a733a4",
+        "stack": "p0592dcb1833a733a4",
+        "to": [
+          "578.7",
+          "561"
+        ]
+      },
+      "0592dcb1833a733a6": {
+        "from": [
+          "681.09",
+          "635.8"
+        ],
+        "net": "VBAT",
+        "projection": "W4grid_0592dcb1833a733a6",
+        "stack": "p0592dcb1833a733a4",
+        "to": [
+          "681.1",
+          "635.8"
+        ]
+      },
+      "0592dcb1833a733a7": {
+        "from": [
+          "681.09",
+          "598.4"
+        ],
+        "net": "GND",
+        "projection": "W4grid_0592dcb1833a733a7",
+        "stack": "p0592dcb1833a733a4",
+        "to": [
+          "681.1",
+          "598.4"
+        ]
+      },
+      "0592dcb1833a733a8": {
+        "from": [
+          "681.09",
+          "561"
+        ],
+        "net": "VBAT",
+        "projection": "W4grid_0592dcb1833a733a8",
+        "stack": "p0592dcb1833a733a4",
+        "to": [
+          "681.1",
+          "561"
+        ]
+      },
+      "0faf46bfa3b8bfee14": {
+        "from": [
+          "688.96",
+          "1175.2"
+        ],
+        "net": "GND",
+        "projection": "W4grid_0faf46bfa3b8bfee14",
+        "stack": "p0faf46bfa3b8bfee14",
+        "to": [
+          "689",
+          "1175.2"
+        ]
+      },
+      "0faf46bfa3b8bfee15": {
+        "from": [
+          "633.84",
+          "1175.2"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_0faf46bfa3b8bfee15",
+        "stack": "p0faf46bfa3b8bfee14",
+        "to": [
+          "633.8",
+          "1175.2"
+        ]
+      },
+      "19807db4848d8f6512": {
+        "from": [
+          "2025.6",
+          "1285.56"
+        ],
+        "net": "GND",
+        "projection": "W4grid_19807db4848d8f6512",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "2025.6",
+          "1285.6"
+        ]
+      },
+      "19807db4848d8f6513": {
+        "from": [
+          "2025.6",
+          "1226.24"
+        ],
+        "net": "BAT_ADC",
+        "projection": "W4grid_19807db4848d8f6513",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "2025.6",
+          "1226.2"
+        ]
+      },
+      "1a82669a551d26de12": {
+        "from": [
+          "1183.16",
+          "472.4"
+        ],
+        "net": "MMWAVE_OUT",
+        "projection": "W4grid_1a82669a551d26de12",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "1183.2",
+          "472.4"
+        ]
+      },
+      "1a82669a551d26de13": {
+        "from": [
+          "1123.84",
+          "472.4"
+        ],
+        "net": "RADAR_OUT",
+        "projection": "W4grid_1a82669a551d26de13",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "1123.8",
+          "472.4"
+        ]
+      },
+      "2a51d376facd75be14": {
+        "from": [
+          "1909.4",
+          "1216.56"
+        ],
+        "net": "GND",
+        "projection": "W4grid_2a51d376facd75be14",
+        "stack": "p2a51d376facd75be14",
+        "to": [
+          "1909.4",
+          "1216.6"
+        ]
+      },
+      "2a51d376facd75be15": {
+        "from": [
+          "1909.4",
+          "1161.44"
+        ],
+        "net": "EN",
+        "projection": "W4grid_2a51d376facd75be15",
+        "stack": "p2a51d376facd75be14",
+        "to": [
+          "1909.4",
+          "1161.4"
+        ]
+      },
+      "2c5cd2ab5387d85616": {
+        "from": [
+          "511.8",
+          "629.97"
+        ],
+        "net": "GND",
+        "projection": "W4grid_2c5cd2ab5387d85616",
+        "stack": "p2c5cd2ab5387d85616",
+        "to": [
+          "511.8",
+          "630"
+        ]
+      },
+      "2c5cd2ab5387d85617": {
+        "from": [
+          "511.8",
+          "551.23"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_2c5cd2ab5387d85617",
+        "stack": "p2c5cd2ab5387d85616",
+        "to": [
+          "511.8",
+          "551.2"
+        ]
+      },
+      "3198f0365228d1fe12": {
+        "from": [
+          "1356.46",
+          "472.4"
+        ],
+        "net": "GND",
+        "projection": "W4grid_3198f0365228d1fe12",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "1356.5",
+          "472.4"
+        ]
+      },
+      "3198f0365228d1fe13": {
+        "from": [
+          "1297.14",
+          "472.4"
+        ],
+        "net": "MMWAVE_OUT",
+        "projection": "W4grid_3198f0365228d1fe13",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "1297.1",
+          "472.4"
+        ]
+      },
+      "36d85fccdf64727e12": {
+        "from": [
+          "917.3",
+          "360.36"
+        ],
+        "net": "GND",
+        "projection": "W4grid_36d85fccdf64727e12",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "917.3",
+          "360.4"
+        ]
+      },
+      "36d85fccdf64727e13": {
+        "from": [
+          "917.3",
+          "301.04"
+        ],
+        "net": "WATER_ADC",
+        "projection": "W4grid_36d85fccdf64727e13",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "917.3",
+          "301"
+        ]
+      },
+      "4f9937cbbda7852e10": {
+        "from": [
+          "693.72",
+          "124.99"
+        ],
+        "net": "WATER_ADC",
+        "projection": "W4grid_4f9937cbbda7852e10",
+        "stack": "p4f9937cbbda7852e9",
+        "to": [
+          "693.7",
+          "125"
+        ]
+      },
+      "4f9937cbbda7852e9": {
+        "from": [
+          "593.73",
+          "124.99"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_4f9937cbbda7852e9",
+        "stack": "p4f9937cbbda7852e9",
+        "to": [
+          "593.7",
+          "125"
+        ]
+      },
+      "5bd8587d623439ee12": {
+        "from": [
+          "496.1",
+          "1151.66"
+        ],
+        "net": "DOOR_CONTACT",
+        "projection": "W4grid_5bd8587d623439ee12",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "496.1",
+          "1151.7"
+        ]
+      },
+      "5bd8587d623439ee13": {
+        "from": [
+          "496.1",
+          "1092.34"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_5bd8587d623439ee13",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "496.1",
+          "1092.3"
+        ]
+      },
+      "6727b59cc91d82ae12": {
+        "from": [
+          "511.8",
+          "974.56"
+        ],
+        "net": "I2C_SDA",
+        "projection": "W4grid_6727b59cc91d82ae12",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "511.8",
+          "974.6"
+        ]
+      },
+      "6727b59cc91d82ae13": {
+        "from": [
+          "511.8",
+          "915.24"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_6727b59cc91d82ae13",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "511.8",
+          "915.2"
+        ]
+      },
+      "6b36babd2cf04e7e10": {
+        "from": [
+          "323.82",
+          "1073.62"
+        ],
+        "net": "GND",
+        "projection": "W4grid_6b36babd2cf04e7e10",
+        "stack": "p6d8b11898481494e9",
+        "to": [
+          "323.8",
+          "1073.6"
+        ]
+      },
+      "6b36babd2cf04e7e9": {
+        "from": [
+          "323.82",
+          "973.63"
+        ],
+        "net": "DOOR_CONTACT",
+        "projection": "W4grid_6b36babd2cf04e7e9",
+        "stack": "p6d8b11898481494e9",
+        "to": [
+          "323.8",
+          "973.6"
+        ]
+      },
+      "6d8b11898481494e10": {
+        "from": [
+          "323.82",
+          "561.82"
+        ],
+        "net": "GND",
+        "projection": "W4grid_6d8b11898481494e10",
+        "stack": "p6d8b11898481494e9",
+        "to": [
+          "323.8",
+          "561.8"
+        ]
+      },
+      "6d8b11898481494e9": {
+        "from": [
+          "323.82",
+          "461.83"
+        ],
+        "net": "VBAT",
+        "projection": "W4grid_6d8b11898481494e9",
+        "stack": "p6d8b11898481494e9",
+        "to": [
+          "323.8",
+          "461.8"
+        ]
+      },
+      "6f259d76dcaf980d12": {
+        "from": [
+          "1939.06",
+          "1303.1"
+        ],
+        "net": "EN",
+        "projection": "W4grid_6f259d76dcaf980d12",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "1939.1",
+          "1303.1"
+        ]
+      },
+      "6f259d76dcaf980d13": {
+        "from": [
+          "1879.74",
+          "1303.1"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_6f259d76dcaf980d13",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "1879.7",
+          "1303.1"
+        ]
+      },
+      "7b816282483d56be12": {
+        "from": [
+          "974.56",
+          "1492.1"
+        ],
+        "net": "STATUS_LED_G_ANODE",
+        "projection": "W4grid_7b816282483d56be12",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "974.6",
+          "1492.1"
+        ]
+      },
+      "7b816282483d56be13": {
+        "from": [
+          "915.24",
+          "1492.1"
+        ],
+        "net": "STATUS_LED_G",
+        "projection": "W4grid_7b816282483d56be13",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "915.2",
+          "1492.1"
+        ]
+      },
+      "7dd9846fd3ed6eee17": {
+        "from": [
+          "539.38",
+          "1470.44"
+        ],
+        "net": "TEST_BTN",
+        "projection": "W4grid_7dd9846fd3ed6eee17",
+        "stack": "p7dd9846fd3ed6eee17",
+        "to": [
+          "539.4",
+          "1470.4"
+        ]
+      },
+      "7dd9846fd3ed6eee18": {
+        "from": [
+          "799.22",
+          "1470.44"
+        ],
+        "net": "TEST_BTN",
+        "projection": "W4grid_7dd9846fd3ed6eee18",
+        "stack": "p7dd9846fd3ed6eee17",
+        "to": [
+          "799.2",
+          "1470.4"
+        ]
+      },
+      "7dd9846fd3ed6eee19": {
+        "from": [
+          "539.38",
+          "1324.76"
+        ],
+        "net": "GND",
+        "projection": "W4grid_7dd9846fd3ed6eee19",
+        "stack": "p7dd9846fd3ed6eee17",
+        "to": [
+          "539.4",
+          "1324.8"
+        ]
+      },
+      "7dd9846fd3ed6eee20": {
+        "from": [
+          "799.22",
+          "1324.76"
+        ],
+        "net": "GND",
+        "projection": "W4grid_7dd9846fd3ed6eee20",
+        "stack": "p7dd9846fd3ed6eee17",
+        "to": [
+          "799.2",
+          "1324.8"
+        ]
+      },
+      "8157ea044b41f1fe16": {
+        "from": [
+          "690.97",
+          "476.4"
+        ],
+        "net": "GND",
+        "projection": "W4grid_8157ea044b41f1fe16",
+        "stack": "p8157ea044b41f1fe16",
+        "to": [
+          "691",
+          "476.4"
+        ]
+      },
+      "8157ea044b41f1fe17": {
+        "from": [
+          "612.23",
+          "476.4"
+        ],
+        "net": "VBAT",
+        "projection": "W4grid_8157ea044b41f1fe17",
+        "stack": "p8157ea044b41f1fe16",
+        "to": [
+          "612.2",
+          "476.4"
+        ]
+      },
+      "8425cf003059f79e12": {
+        "from": [
+          "1787.4",
+          "1226.56"
+        ],
+        "net": "GND",
+        "projection": "W4grid_8425cf003059f79e12",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "1787.4",
+          "1226.6"
+        ]
+      },
+      "8425cf003059f79e13": {
+        "from": [
+          "1787.4",
+          "1167.24"
+        ],
+        "net": "BAT_ADC_EN",
+        "projection": "W4grid_8425cf003059f79e13",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "1787.4",
+          "1167.2"
+        ]
+      },
+      "8dcd2db7d8902a2e12": {
+        "from": [
+          "836.76",
+          "657.5"
+        ],
+        "net": "GND",
+        "projection": "W4grid_8dcd2db7d8902a2e12",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "836.8",
+          "657.5"
+        ]
+      },
+      "8dcd2db7d8902a2e13": {
+        "from": [
+          "777.44",
+          "657.5"
+        ],
+        "net": "MMWAVE_PWR_GATE",
+        "projection": "W4grid_8dcd2db7d8902a2e13",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "777.4",
+          "657.5"
+        ]
+      },
+      "a3cfc776f6a9073e10": {
+        "from": [
+          "1565.2",
+          "1257.83"
+        ],
+        "net": "EN",
+        "projection": "W4grid_a3cfc776f6a9073e10",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1565.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e11": {
+        "from": [
+          "1615.2",
+          "1257.83"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_a3cfc776f6a9073e11",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1615.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e12": {
+        "from": [
+          "1665.2",
+          "1257.83"
+        ],
+        "net": "GND",
+        "projection": "W4grid_a3cfc776f6a9073e12",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1665.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e16": {
+        "from": [
+          "1065.2",
+          "1257.83"
+        ],
+        "net": "TEST_BTN",
+        "projection": "W4grid_a3cfc776f6a9073e16",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1065.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e17": {
+        "from": [
+          "1115.2",
+          "1257.83"
+        ],
+        "net": "MMWAVE_PWR_GATE",
+        "projection": "W4grid_a3cfc776f6a9073e17",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1115.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e27": {
+        "from": [
+          "1065.2",
+          "549.18"
+        ],
+        "net": "I2C_SCL",
+        "projection": "W4grid_a3cfc776f6a9073e27",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1065.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e28": {
+        "from": [
+          "1115.2",
+          "549.18"
+        ],
+        "net": "I2C_SDA",
+        "projection": "W4grid_a3cfc776f6a9073e28",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1115.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e32": {
+        "from": [
+          "1315.2",
+          "549.18"
+        ],
+        "net": "MMWAVE_OUT",
+        "projection": "W4grid_a3cfc776f6a9073e32",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1315.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e35": {
+        "from": [
+          "1465.2",
+          "549.18"
+        ],
+        "net": "RXD0",
+        "projection": "W4grid_a3cfc776f6a9073e35",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1465.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e36": {
+        "from": [
+          "1515.2",
+          "549.18"
+        ],
+        "net": "TXD0",
+        "projection": "W4grid_a3cfc776f6a9073e36",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1515.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e37": {
+        "from": [
+          "1565.2",
+          "549.18"
+        ],
+        "net": "STATUS_LED_G",
+        "projection": "W4grid_a3cfc776f6a9073e37",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1565.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e39": {
+        "from": [
+          "1665.2",
+          "549.18"
+        ],
+        "net": "GND",
+        "projection": "W4grid_a3cfc776f6a9073e39",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1665.2",
+          "549.2"
+        ]
+      },
+      "a3cfc776f6a9073e4": {
+        "from": [
+          "1265.2",
+          "1257.83"
+        ],
+        "net": "BAT_ADC_EN",
+        "projection": "W4grid_a3cfc776f6a9073e4",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1265.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e40": {
+        "from": [
+          "1361.08",
+          "962.95"
+        ],
+        "net": "GND",
+        "projection": "W4grid_a3cfc776f6a9073e40",
+        "stack": "pa3cfc776f6a9073e40",
+        "to": [
+          "1361.1",
+          "963"
+        ]
+      },
+      "a3cfc776f6a9073e5": {
+        "from": [
+          "1315.2",
+          "1257.83"
+        ],
+        "net": "DOOR_CONTACT",
+        "projection": "W4grid_a3cfc776f6a9073e5",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1315.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e7": {
+        "from": [
+          "1415.2",
+          "1257.83"
+        ],
+        "net": "BAT_ADC",
+        "projection": "W4grid_a3cfc776f6a9073e7",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1415.2",
+          "1257.8"
+        ]
+      },
+      "a3cfc776f6a9073e8": {
+        "from": [
+          "1465.2",
+          "1257.83"
+        ],
+        "net": "WATER_ADC",
+        "projection": "W4grid_a3cfc776f6a9073e8",
+        "stack": "pa3cfc776f6a9073e2",
+        "to": [
+          "1465.2",
+          "1257.8"
+        ]
+      },
+      "a4fe71e72030043e12": {
+        "from": [
+          "1996.1",
+          "1143.86"
+        ],
+        "net": "BAT_ADC",
+        "projection": "W4grid_a4fe71e72030043e12",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "1996.1",
+          "1143.9"
+        ]
+      },
+      "a4fe71e72030043e13": {
+        "from": [
+          "1996.1",
+          "1084.54"
+        ],
+        "net": "VBAT",
+        "projection": "W4grid_a4fe71e72030043e13",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "1996.1",
+          "1084.5"
+        ]
+      },
+      "a64d48558e39bcee6": {
+        "from": [
+          "869.53",
+          "494.1"
+        ],
+        "net": "MMWAVE_PWR_GATE",
+        "projection": "W4grid_a64d48558e39bcee6",
+        "stack": "pa64d48558e39bcee6",
+        "to": [
+          "869.5",
+          "494.1"
+        ]
+      },
+      "a64d48558e39bcee7": {
+        "from": [
+          "869.53",
+          "568.9"
+        ],
+        "net": "GND",
+        "projection": "W4grid_a64d48558e39bcee7",
+        "stack": "pa64d48558e39bcee6",
+        "to": [
+          "869.5",
+          "568.9"
+        ]
+      },
+      "a64d48558e39bcee8": {
+        "from": [
+          "772.28",
+          "531.5"
+        ],
+        "net": "RADAR_RETURN",
+        "projection": "W4grid_a64d48558e39bcee8",
+        "stack": "pa64d48558e39bcee6",
+        "to": [
+          "772.3",
+          "531.5"
+        ]
+      },
+      "c00460c1e83e1d3e14": {
+        "from": [
+          "444.9",
+          "1433.06"
+        ],
+        "net": "GND",
+        "projection": "W4grid_c00460c1e83e1d3e14",
+        "stack": "p2a51d376facd75be14",
+        "to": [
+          "444.9",
+          "1433.1"
+        ]
+      },
+      "c00460c1e83e1d3e15": {
+        "from": [
+          "444.9",
+          "1377.94"
+        ],
+        "net": "TEST_BTN",
+        "projection": "W4grid_c00460c1e83e1d3e15",
+        "stack": "p2a51d376facd75be14",
+        "to": [
+          "444.9",
+          "1377.9"
+        ]
+      },
+      "f4ffbc57cfbabdde12": {
+        "from": [
+          "714.66",
+          "1246.1"
+        ],
+        "net": "TEST_BTN",
+        "projection": "W4grid_f4ffbc57cfbabdde12",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "714.7",
+          "1246.1"
+        ]
+      },
+      "f4ffbc57cfbabdde13": {
+        "from": [
+          "655.34",
+          "1246.1"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_f4ffbc57cfbabdde13",
+        "stack": "p6f259d76dcaf980d12",
+        "to": [
+          "655.3",
+          "1246.1"
+        ]
+      },
+      "f517add715dac59e12": {
+        "from": [
+          "746.1",
+          "1084.76"
+        ],
+        "net": "I2C_SCL",
+        "projection": "W4grid_f517add715dac59e12",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "746.1",
+          "1084.8"
+        ]
+      },
+      "f517add715dac59e13": {
+        "from": [
+          "746.1",
+          "1025.44"
+        ],
+        "net": "3V3",
+        "projection": "W4grid_f517add715dac59e13",
+        "stack": "p8425cf003059f79e12",
+        "to": [
+          "746.1",
+          "1025.4"
+        ]
+      }
+    },
+    "release": false,
+    "scope": "FreeRouting computational origin only. Each changed origin is cancelled exactly at every local polygon vertex. Mechanical, unrelated pads, vias, net wiring, board, rules and real library definitions unchanged. No replacement of native library or CAD."
+  },
+  "source_unchanged": true,
+  "started": "2026-12-13T20:11:33.979972+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ce40bfd25e9bc48c24e6a9067655898a03f15f68ec89a2779e7a57e363479feb",
+  "timeout_s": 125
+}

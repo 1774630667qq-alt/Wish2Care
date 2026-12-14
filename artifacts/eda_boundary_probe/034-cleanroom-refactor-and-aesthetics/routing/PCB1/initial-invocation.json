@@ -1,0 +1,437 @@
+{
+  "argv": [
+    "D:\\Wish2Care_Toolchains\\freerouting\\freerouting-cli.exe",
+    "--user_data_path=D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P1-M3-1\\home",
+    "--usage_and_diagnostic_data.disable_analytics=true",
+    "--api_server.enabled=false",
+    "--gui.enabled=false",
+    "--logging.file.enabled=false",
+    "-de",
+    "D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P1-M3-1\\PCB1.dsn",
+    "-do",
+    "D:\\Wish2Care_Toolchains\\tmp\\wish2care-034-resume-6b1e\\r3-text-zgc8d5cy\\R4E-FR-P1-M3-1\\PCB1.ses",
+    "--router.autorouter.max_passes=6",
+    "--router.max_threads=1",
+    "--router.optimizer.enabled=false",
+    "--router.autorouter.via_touching_pad=false",
+    "--router.autorouter.priority_net_classes=3V3,VBAT,VBUS,VBUS_PROT,VSYS"
+  ],
+  "board": 1,
+  "cli_sha256": "a5ab740d1bde66baf66221ca3ad2e4bcf816c57b9e0f1f7688eef22528ee2d5f",
+  "duration_s": 14.375,
+  "exit": 0,
+  "finished": "2026-12-13T19:49:44.638402+00:00",
+  "release": false,
+  "scope": "Native DSN-derived standalone candidate. Not returned to native CAD by this script; no manufacturing.",
+  "ses_sha256": "fccb52d81fb4a979684c012d721c637d0f6541282b73f0d655121846b597e300",
+  "source": {
+    "M3_checked": {
+      "board": 1,
+      "drill_receipt": "22c0b1ea076dbdb52cb53ade879bb0d3a3f2eceee74ce5c93df1d55cf9a98a51",
+      "electrical_change": false,
+      "mechanical_aliases": {
+        "5db2aff0706bc5f5": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            3228.35,
+            118.11
+          ],
+          "electrical_terminal": false,
+          "fill_id": "5db2aff0706bc5f5",
+          "m3_mm": [
+            82.0,
+            3
+          ],
+          "unconnected": true
+        },
+        "74ff5df525a8d24f": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            3228.35,
+            2244.09
+          ],
+          "electrical_terminal": false,
+          "fill_id": "74ff5df525a8d24f",
+          "m3_mm": [
+            82.0,
+            57.0
+          ],
+          "unconnected": true
+        },
+        "998684450971c8d": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            118.11,
+            2244.09
+          ],
+          "electrical_terminal": false,
+          "fill_id": "e998684450971c8d",
+          "m3_mm": [
+            3,
+            57.0
+          ],
+          "unconnected": true
+        },
+        "df6fb3cf487e16d": {
+          "diameter_mil_as_exported": 125.98,
+          "dsn_center_mil": [
+            118.11,
+            118.11
+          ],
+          "electrical_terminal": false,
+          "fill_id": "def6fb3cf487e16d",
+          "m3_mm": [
+            3,
+            3
+          ],
+          "unconnected": true
+        }
+      },
+      "mechanical_delta": 4,
+      "original_terminals": 229,
+      "prior_mechanical_locators": 4,
+      "retained_wire_nodes": 233,
+      "source_digest": "25a373a32dfb975e08fe4b342d43955576e67648ca688e12ce714914250911d3"
+    },
+    "assigned_templates": "f8376455e2a01595dbe9a11bfa2ef0f6edd0cd5d40b45e92e8d7a188ad61de04",
+    "base_native_dsn": "25a373a32dfb975e08fe4b342d43955576e67648ca688e12ce714914250911d3",
+    "board": 1,
+    "grid_bound_pair": {
+      "RS485_A": {
+        "after_len_mil": 540.9584103796644,
+        "before": [
+          [
+            323.815,
+            1592.895
+          ],
+          [
+            423.228,
+            1592.895
+          ],
+          [
+            505.373,
+            1675.04
+          ],
+          [
+            547.2,
+            1675.04
+          ],
+          [
+            673.228,
+            1675.04
+          ],
+          [
+            753.3,
+            1755.112
+          ],
+          [
+            753.3,
+            1799.4
+          ]
+        ],
+        "before_len_mil": 540.9654814474763,
+        "changed_x_y_plan": [
+          [
+            323.82,
+            1592.9
+          ],
+          [
+            423.233,
+            1592.9
+          ]
+        ],
+        "expected_after": [
+          [
+            323.82,
+            1592.9
+          ],
+          [
+            423.233,
+            1592.9
+          ],
+          [
+            505.373,
+            1675.04
+          ],
+          [
+            547.2,
+            1675.04
+          ],
+          [
+            673.228,
+            1675.04
+          ],
+          [
+            753.3,
+            1755.112
+          ],
+          [
+            753.3,
+            1799.4
+          ]
+        ],
+        "nearest_foreign_top_land_mil": [
+          31.251950457872034,
+          "bcc19babf9118a5e25"
+        ],
+        "pad_lookup": [
+          [
+            0,
+            "277b27042e44bf26e15",
+            "277b2704244bf26e15",
+            [
+              323.82,
+              1592.9
+            ],
+            [
+              323.815,
+              1592.895
+            ],
+            "J4",
+            "1"
+          ],
+          [
+            3,
+            "82f8f1582dd4a4a0e13",
+            "82f8f1582dd4a4a013",
+            [
+              547.2,
+              1675.04
+            ],
+            [
+              547.2,
+              1675.0400000000002
+            ],
+            "R13",
+            "1"
+          ],
+          [
+            6,
+            "bcec19babf9118a5e26",
+            "bcc19babf9118a5e26",
+            [
+              753.3,
+              1799.4
+            ],
+            [
+              753.3000000000001,
+              1799.4
+            ],
+            "U4",
+            "6"
+          ]
+        ],
+        "scope": "precompensated actual native 0.01 mil DSN connector centers only; 10mil centerline. Not an impedance test."
+      },
+      "RS485_B": {
+        "after_len_mil": 449.105329537824,
+        "before": [
+          [
+            323.815,
+            1692.895
+          ],
+          [
+            446.85,
+            1692.895
+          ],
+          [
+            488.315,
+            1734.36
+          ],
+          [
+            547.2,
+            1734.36
+          ],
+          [
+            681.811,
+            1734.36
+          ],
+          [
+            703.3,
+            1755.849
+          ],
+          [
+            703.3,
+            1799.4
+          ]
+        ],
+        "before_len_mil": 449.1124006056359,
+        "changed_x_y_plan": [
+          [
+            323.82,
+            1692.9
+          ],
+          [
+            446.855,
+            1692.9
+          ]
+        ],
+        "expected_after": [
+          [
+            323.82,
+            1692.9
+          ],
+          [
+            446.855,
+            1692.9
+          ],
+          [
+            488.315,
+            1734.36
+          ],
+          [
+            547.2,
+            1734.36
+          ],
+          [
+            681.811,
+            1734.36
+          ],
+          [
+            703.3,
+            1755.849
+          ],
+          [
+            703.3,
+            1799.4
+          ]
+        ],
+        "nearest_foreign_top_land_mil": [
+          21.65000000000009,
+          "bcc19babf9118a5e24"
+        ],
+        "pad_lookup": [
+          [
+            0,
+            "277b27042e44bf26e14",
+            "277b2704244bf26e14",
+            [
+              323.82,
+              1692.9
+            ],
+            [
+              323.815,
+              1692.895
+            ],
+            "J4",
+            "2"
+          ],
+          [
+            3,
+            "82f8f1582dd4a4a0e12",
+            "82f8f1582dd4a4a012",
+            [
+              547.2,
+              1734.36
+            ],
+            [
+              547.2,
+              1734.36
+            ],
+            "R13",
+            "2"
+          ],
+          [
+            6,
+            "bcec19babf9118a5e25",
+            "bcc19babf9118a5e25",
+            [
+              703.3,
+              1799.4
+            ],
+            [
+              703.3000000000001,
+              1799.4
+            ],
+            "U4",
+            "7"
+          ]
+        ],
+        "scope": "precompensated actual native 0.01 mil DSN connector centers only; 10mil centerline. Not an impedance test."
+      }
+    },
+    "guard_count": 19,
+    "native_preserved_id_stack_net": [
+      237,
+      43,
+      41
+    ],
+    "native_shell_version": "f40b14e949b194892c7cb153886904748587ca1c9ae373a77f9031130db5ff08",
+    "new_input": "741c7a96d2f43ec9b3ee668e6b412bda3a7ecee39ff1c71cc550ca1958580115",
+    "pair_length_difference_mm": 2.333068253382747,
+    "release": false,
+    "return_polygon_mil": [
+      [
+        306.09746,
+        1575.17746
+      ],
+      [
+        306.09746,
+        1700.23384
+      ],
+      [
+        306.09846,
+        1706.3238
+      ],
+      [
+        314.56957,
+        1708.70595
+      ],
+      [
+        700.86093,
+        1817.11754
+      ],
+      [
+        771.01754,
+        1817.11754
+      ],
+      [
+        771.01754,
+        1747.77316
+      ],
+      [
+        682.77034,
+        1659.52596
+      ],
+      [
+        426.06422,
+        1575.17746
+      ]
+    ],
+    "seed": [
+      {
+        "length_mm": 13.740523228765898,
+        "mount_guard_margin_mil": 579.491506166289,
+        "native_DSN_pin_gap_mil": 31.251950457872034,
+        "pin": "bcc19babf9118a5e25",
+        "rf_margin_mil": 1545.1065437762963,
+        "signal": "RS485_A",
+        "width_mil": 10.0
+      },
+      {
+        "length_mm": 11.407454975383152,
+        "mount_guard_margin_mil": 484.9074689275493,
+        "native_DSN_pin_gap_mil": 21.65000000000009,
+        "pin": "bcc19babf9118a5e24",
+        "rf_margin_mil": 1594.4832771088943,
+        "signal": "RS485_B",
+        "width_mil": 10.0
+      },
+      {
+        "length_mm": 7.744802580737813,
+        "mount_guard_margin_mil": 990.1607058635865,
+        "native_DSN_pin_gap_mil": 7.085869104040542,
+        "pin": "355b132dc23013be17",
+        "rf_margin_mil": 1474.1157983945873,
+        "signal": "GND",
+        "width_mil": 10.0
+      }
+    ],
+    "supersedes_input": "bba73d5a9378d4510d1c6ddad4c2a0d8d7369ec18111aaa17f166bddb02de09d"
+  },
+  "source_unchanged": true,
+  "started": "2026-12-13T19:49:30.242073+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "3cd9c6ce3e603cca088ccc1302471899a5ed377c221255868daa5b8faa81c6c2",
+  "timeout_s": 190
+}

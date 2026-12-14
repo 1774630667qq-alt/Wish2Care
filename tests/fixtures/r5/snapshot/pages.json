@@ -1,0 +1,2551 @@
+{
+  "counts": {
+    "BI": 75,
+    "IN": 40,
+    "OUT": 40
+  },
+  "differences": {
+    "different_Name": 3,
+    "empty_both_LCSC Part Name": 2,
+    "empty_both_Name": 2,
+    "empty_both_Value": 30,
+    "missing_device_Manufacturer": 2,
+    "missing_device_Manufacturer Part": 2,
+    "missing_device_Supplier": 2,
+    "missing_device_Value": 20
+  },
+  "direction_matches": 155,
+  "documents": {
+    "P1_Battery_LDO_ESP32": {
+      "alpha_delta": 0,
+      "board": "CareSentinel-Wet",
+      "change_bbox": null,
+      "changed_pixels": 0,
+      "directions": [
+        {
+          "matches": true,
+          "net": "STATUS_LED_G_ANODE",
+          "primitive": "056b3887e9e89c96",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_G",
+          "primitive": "28c0336d657d8778",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "TEST_BTN",
+          "primitive": "312175d7310ae5ca",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC",
+          "primitive": "41ee028928a84d79",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "EN",
+          "primitive": "48443e03cab6e61e",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_G",
+          "primitive": "4c962b160b3c49cb",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RXD0",
+          "primitive": "56dd4ccf73f97ba6",
+          "score": 1.0,
+          "second": 0.787879,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "DOOR_CONTACT",
+          "primitive": "646b316e04d58b67",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RXD0",
+          "primitive": "69840693234993a9",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SDA",
+          "primitive": "6ae17a3fe5c765b7",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "MMWAVE_OUT",
+          "primitive": "7bb865569f51a4ed",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "TXD0",
+          "primitive": "92b7129f2c8d4e63",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC_EN",
+          "primitive": "953c2d82435e9910",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "WATER_ADC",
+          "primitive": "a2223e73506d0b16",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "TXD0",
+          "primitive": "ad5a90fd65573ed5",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "TEST_BTN",
+          "primitive": "bbe8389ae8d0e8b7",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC_EN",
+          "primitive": "c6c2f5b903654fef",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC",
+          "primitive": "cfd2e2f55d99f9e6",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SCL",
+          "primitive": "d684b9c5db4561d4",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "MMWAVE_PWR_GATE",
+          "primitive": "d974ba4cd7e23ead",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "EN",
+          "primitive": "ead4e1c26b692541",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        }
+      ],
+      "doc": "38f50b14eb744a75",
+      "file": "CareSentinel-Wet-P1_Battery_LDO_ESP32.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "adfab4bd2fac06a181b4c8ec84e8e33a37c522c9c9688b1a8892e4c1dd68c576",
+      "png": "adfab4bd2fac06a181b4c8ec84e8e33a37c522c9c9688b1a8892e4c1dd68c576",
+      "previous_observation": [
+        "POWER / MCU",
+        "Wet R4/R5 read 100k/100k. Sensor inputs and TX/RX are legible at the controller.",
+        "Blue STATUS_LED_G_ANODE over LED1, TEST_BTN stacked over button junctions; repeated GND at U2.",
+        "single line"
+      ],
+      "receipt": "c248a7285c855ec624a21c9d757abaa7277135795c6d4dd35ad7f65e189ffba6",
+      "red_mask_delta": 0,
+      "same_file": true,
+      "strict": false,
+      "warning_count": 5
+    },
+    "P1_Power_ZeroReset_UPS": {
+      "alpha_delta": 0,
+      "board": "CareCore-Hub",
+      "change_bbox": null,
+      "changed_pixels": 0,
+      "directions": [
+        {
+          "matches": true,
+          "net": "PROG",
+          "primitive": "12022e5c48aefee6",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CC1",
+          "primitive": "24053036e40d9e61",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "OR_GATE",
+          "primitive": "36d549db552f9ff5",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CC2",
+          "primitive": "4a5a904fbf702990",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "VBUS_SENSE_ADC",
+          "primitive": "8a71d5f794a9bbf5",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "CC1",
+          "primitive": "a1aa917765e8929b",
+          "score": 1.0,
+          "second": 0.691781,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CC2",
+          "primitive": "c4bb8c1cfe723e32",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        }
+      ],
+      "doc": "2b40105fb25494b6",
+      "file": "CareCore-Hub-P1_Power_ZeroReset_UPS.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "f5b01d768c6c177cc6171bf68e501203e1db06bf959f9a0b79e307aab2a81b3e",
+      "png": "f5b01d768c6c177cc6171bf68e501203e1db06bf959f9a0b79e307aab2a81b3e",
+      "previous_observation": [
+        "USB-C / UPS",
+        "J1 shell pins, CC1/2, OR path, U1/U2 and 15k:10k branch visible. OUT arrow on VBUS_SENSE_ADC.",
+        "Blue OR_GATE overlaps Q1 gate/R3. Multiple blue VBUS_SENSE_ADC strings overlap the R5/R6 branch.",
+        "single line"
+      ],
+      "receipt": "4354c955bde777c1376641bb275897dc59c6261e24f837a5befe51dcee42c0ce",
+      "red_mask_delta": 0,
+      "same_file": true,
+      "strict": false,
+      "warning_count": 7
+    },
+    "P1_USB_UPS_LDO": {
+      "alpha_delta": 0,
+      "board": "CarePager-Mate",
+      "change_bbox": null,
+      "changed_pixels": 0,
+      "directions": [
+        {
+          "matches": true,
+          "net": "CC1",
+          "primitive": "17172e4c96851834",
+          "score": 1.0,
+          "second": 0.691781,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CC2",
+          "primitive": "2da8a19f45101f2f",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC_EN",
+          "primitive": "2f04670a4412726d",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "VBUS_SENSE_ADC",
+          "primitive": "3deab927d6e58b1c",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "CC2",
+          "primitive": "6fae5a819cf0e2c2",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CC1",
+          "primitive": "7ed1ba3e60d9907e",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC",
+          "primitive": "7fa6f317b1504c2d",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "OR_GATE",
+          "primitive": "ce9575dcadee517e",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        }
+      ],
+      "doc": "29a571b80ddccbba",
+      "file": "CarePager-Mate-P1_USB_UPS_LDO.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "378c284cb08af9725176ad0c31494ef27d17bf0cbd0ab688d8ae472ec42ce198",
+      "png": "378c284cb08af9725176ad0c31494ef27d17bf0cbd0ab688d8ae472ec42ce198",
+      "previous_observation": [
+        "USB / UPS",
+        "J1 CC branches, VSYS/GND, BAT_ADC 100k/100k and two distinct voltage output ports visible.",
+        "Repeated vertical VBUS_SENSE_ADC over R5, blue OR_GATE overlays Q1/R3. Lower J1 shell has stacked GND text.",
+        "single line"
+      ],
+      "receipt": "6bc7fa474f35ec45b5d48e4adcb2198f7417fc753f7ff06daafdf031f0982aec",
+      "red_mask_delta": 0,
+      "same_file": true,
+      "strict": false,
+      "warning_count": 6
+    },
+    "P2_ESP32_Core_Debug": {
+      "alpha_delta": 0,
+      "board": "CareCore-Hub",
+      "change_bbox": [
+        0,
+        0,
+        2399,
+        1710
+      ],
+      "changed_pixels": 731066,
+      "directions": [
+        {
+          "matches": true,
+          "net": "TXD0",
+          "primitive": "01d4175a3ebd468b",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "NIGHT_LIGHT_PWM",
+          "primitive": "06184dfa09ecbfbe",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC",
+          "primitive": "1396df48e8369dd7",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_RX",
+          "primitive": "1c210bcd1e773ef9",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_R",
+          "primitive": "1e8c61c951fea8c2",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_TX",
+          "primitive": "2051115f83170872",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC",
+          "primitive": "231e97d99597accf",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "EOLR2_ADC",
+          "primitive": "2f47f95f745f05b9",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "EOLR1_ADC",
+          "primitive": "4c857f0c9e16f9ca",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC_EN",
+          "primitive": "527929a6fe52ac25",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "LOCAL_ACK_BTN",
+          "primitive": "574e5cea6ad37891",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RXD0",
+          "primitive": "66eb27d23845259b",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_PWM",
+          "primitive": "767d939bb2c8d5dc",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_DE",
+          "primitive": "81803d87b6a7e565",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "EN",
+          "primitive": "865bce9f498ba7fc",
+          "score": 1.0,
+          "second": 0.719178,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_LO_ADC",
+          "primitive": "919be2124dc51efb",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "EN",
+          "primitive": "91ec46fd002e3ed6",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SDA",
+          "primitive": "9f1f53825690aaae",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_HI_ADC",
+          "primitive": "a567af5d1d2cd7eb",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC_EN",
+          "primitive": "a99959295ec6e054",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "TXD0",
+          "primitive": "cb753cddb1c877d4",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "VBUS_SENSE_ADC",
+          "primitive": "d19c00fbb1ff083a",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LOCAL_ACK_BTN",
+          "primitive": "da87b84b4259acac",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RXD0",
+          "primitive": "e69b6793138677fa",
+          "score": 1.0,
+          "second": 0.787879,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_G",
+          "primitive": "ea41c0db7e0cc389",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SCL",
+          "primitive": "eb024bf78dc74ae7",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        }
+      ],
+      "doc": "f632444e928ea02e",
+      "file": "CareCore-Hub-P2_ESP32_Core_Debug.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "d9a9f7d5c1824fdd3e44eb1910ac4e37e71aab3e051e97623bf5f74b857943d7",
+      "png": "ab2ec76e23871c7f404bfdd4da0a66a791a7463f6c52274b4c8443dec1ff48a2",
+      "previous_observation": [
+        "MCU / DEBUG",
+        "U3 centered; CT, EOLR, BAT and voltage inputs visible, TXD0 and RXD0 point oppositely. R11/R12 read 100k/100k.",
+        "Blue LOCAL_ACK_BTN crosses R9 and switch junctions. BAT_ADC blue label sits over IC-side horizontal wire.",
+        "single line"
+      ],
+      "receipt": "4354c955bde777c1376641bb275897dc59c6261e24f837a5befe51dcee42c0ce",
+      "red_mask_delta": 6,
+      "same_file": false,
+      "strict": false,
+      "warning_count": 2
+    },
+    "P2_ESP32_RS485": {
+      "alpha_delta": 0,
+      "board": "CarePager-Mate",
+      "change_bbox": null,
+      "changed_pixels": 0,
+      "directions": [
+        {
+          "matches": true,
+          "net": "ACK_BTN",
+          "primitive": "03133b8f418d5f4c",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RS485_A",
+          "primitive": "135e1da61b5b5f94",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC",
+          "primitive": "241181fcc1d4fdf5",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BAT_ADC_EN",
+          "primitive": "24ea57304f589099",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "TXD0",
+          "primitive": "2db009333062d0db",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RS485_B",
+          "primitive": "314c20da5e814cb7",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RXD0",
+          "primitive": "3a5c396568349fde",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_TX",
+          "primitive": "4ec505fbcebc2a41",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_A",
+          "primitive": "5057efcf9914010e",
+          "score": 1.0,
+          "second": 0.684932,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "EN",
+          "primitive": "56d8fd2fe83c32e1",
+          "score": 1.0,
+          "second": 0.719178,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_DE",
+          "primitive": "75996bc4fcbfe602",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RS485_TX",
+          "primitive": "7e50d0eea56f1fc4",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RS485_RX",
+          "primitive": "9e794f6e53fc761d",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "TXD0",
+          "primitive": "a04980480d90b6a4",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_A",
+          "primitive": "a54ba59125cd401a",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_DE",
+          "primitive": "a6dafcd2191b8353",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_PWM",
+          "primitive": "a91d416bcd3d6917",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_B",
+          "primitive": "a937ace9437343ac",
+          "score": 1.0,
+          "second": 0.691781,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "VBUS_SENSE_ADC",
+          "primitive": "aff050bd5f0c28f7",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LED_R",
+          "primitive": "ba3fa87cf3f2a6b3",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RXD0",
+          "primitive": "bc594dc97c826777",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LED_G",
+          "primitive": "c4b0ff2a280117fd",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "EN",
+          "primitive": "c7ae5056b140a1da",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_B",
+          "primitive": "d1f1d84b71f5ef7f",
+          "score": 1.0,
+          "second": 0.691781,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "LED_A",
+          "primitive": "d61a7212b502409d",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "LED_W",
+          "primitive": "d6b468bb713db3b2",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "VIB_DRIVE",
+          "primitive": "e5357f46d18c0266",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        }
+      ],
+      "doc": "036721a9edfb3a1b",
+      "file": "CarePager-Mate-P2_ESP32_RS485.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "8307e2a3dd6db1bc59ac1320ba535b116f0d39fcf7048c7854ae21700c612792",
+      "png": "8307e2a3dd6db1bc59ac1320ba535b116f0d39fcf7048c7854ae21700c612792",
+      "previous_observation": [
+        "MCU / WIRED LINK",
+        "TX and RX arrows differ and open-drain bus remains BI. J4 and R12 branch present.",
+        "Blue RS485_DE overlays U3 pins 2/3. RS485_RX denotes two adjacent wire sections.",
+        "single line"
+      ],
+      "receipt": "6bc7fa474f35ec45b5d48e4adcb2198f7417fc753f7ff06daafdf031f0982aec",
+      "red_mask_delta": 0,
+      "same_file": true,
+      "strict": false,
+      "warning_count": 2
+    },
+    "P2_SHT30_Water_Door_Radar": {
+      "alpha_delta": 0,
+      "board": "CareSentinel-Wet",
+      "change_bbox": [
+        0,
+        0,
+        2399,
+        1710
+      ],
+      "changed_pixels": 734193,
+      "directions": [
+        {
+          "matches": true,
+          "net": "I2C_SDA",
+          "primitive": "14d4289dc09c5741",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SCL",
+          "primitive": "30b9fb9c15bb2e26",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RADAR_OUT",
+          "primitive": "400ee0fb850b8d82",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RADAR_RETURN",
+          "primitive": "41fb6ab3b2115f0c",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "MMWAVE_OUT",
+          "primitive": "68dea62ff0a75404",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RADAR_OUT",
+          "primitive": "a696f242e677159b",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "DOOR_CONTACT",
+          "primitive": "ad0f77ce1f89fe06",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "WATER_ADC",
+          "primitive": "b148db990eeca2fb",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "MMWAVE_PWR_GATE",
+          "primitive": "ba400c9de53fac1c",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RADAR_RETURN",
+          "primitive": "c03328cae54c5ca7",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SCL",
+          "primitive": "ca1e31ccdff9888f",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SDA",
+          "primitive": "da621ec318f38a91",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        }
+      ],
+      "doc": "851e6eedaef8a067",
+      "file": "CareSentinel-Wet-P2_SHT30_Water_Door_Radar.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "2c8e8daeb5ea9f7bbf95e9098d97246e5616af4968eb05f1ba1572a4d0520a3f",
+      "png": "1dacf87429db5e6464a797e4805d5d9552c9516872db6d5cc1a34c8016170022",
+      "previous_observation": [
+        "WET SENSORS",
+        "Top subtitle reads SHT30 0x44, ADDR=GND, ALERT/nRESET NC. U3 pin 2 tied to ground, 3 and 6 crossed; exposed pad marked NC without any assumption of internal isolation.",
+        "Repeated blue MMWAVE_OUT and MMWAVE_PWR_GATE over R11/Q1/R10. WATER_ADC crosses R9 and J4.",
+        "long identifier wraps beyond cell boundaries"
+      ],
+      "receipt": "c248a7285c855ec624a21c9d757abaa7277135795c6d4dd35ad7f65e189ffba6",
+      "red_mask_delta": 5,
+      "same_file": false,
+      "strict": false,
+      "warning_count": 4
+    },
+    "P3_DualRange_CT_And_EOLR_AFE": {
+      "alpha_delta": 0,
+      "board": "CareCore-Hub",
+      "change_bbox": [
+        0,
+        0,
+        2399,
+        1710
+      ],
+      "changed_pixels": 732130,
+      "directions": [
+        {
+          "matches": true,
+          "net": "EOLR1_ADC",
+          "primitive": "04de58bc7576b367",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "CT_SENSE",
+          "primitive": "0c1942eabdfa7dbd",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "EOLR1_ADC",
+          "primitive": "22c3f0b84cb9627b",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "CT_HI_ADC",
+          "primitive": "27c5c6ebfce4d43e",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "CT_SENSE",
+          "primitive": "4b8be9d3a9f25e3e",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_LO",
+          "primitive": "4c9a9a435eeb69da",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_LO_ADC",
+          "primitive": "5bb21eda3411fe6d",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "VREF_DIV",
+          "primitive": "648368ac52569689",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "EOLR2_ADC",
+          "primitive": "6a1563fdf0077a5c",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "CT_SENSE",
+          "primitive": "70274aa684f1fe54",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_HI",
+          "primitive": "7266ae6f54a3484e",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_LO",
+          "primitive": "84c6b5df3425135c",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_FB",
+          "primitive": "85f6ae647ce22e4f",
+          "score": 1.0,
+          "second": 0.691781,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_LO",
+          "primitive": "8c82ef1c4f69ac15",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "CT_SENSE",
+          "primitive": "b7a7daffd1badf17",
+          "score": 1.0,
+          "second": 0.719178,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "VREF_DIV",
+          "primitive": "e9a7854b327adcbc",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "EOLR2_ADC",
+          "primitive": "f607bc8f7d7dfd7c",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "OUT"
+        }
+      ],
+      "doc": "9d4af899d01d65d2",
+      "file": "CareCore-Hub-P3_DualRange_CT_And_EOLR_AFE.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "1a2e1356011eaa5ab0d606c16288a9df110233e1280386f4ee06bfe78c51c603",
+      "png": "37242ab40da04fa2089787bfc28acce97adf2b2d284a6f1ce1eb4d9521ccbac7",
+      "previous_observation": [
+        "CT / EOLR",
+        "Dual EOLR ladder and op amp channels visible. Red OUT arrows at EOLR1_ADC/EOLR2_ADC.",
+        "Vertical blue EOLR1/2 names over R21/R23. VREF_DIV repeats along the bus. C10 adjacent blue text.",
+        "long identifier wraps beyond cell boundaries"
+      ],
+      "receipt": "4354c955bde777c1376641bb275897dc59c6261e24f837a5befe51dcee42c0ce",
+      "red_mask_delta": 11,
+      "same_file": false,
+      "strict": false,
+      "warning_count": 5
+    },
+    "P3_Warble_Vib_QuadLED_ACK": {
+      "alpha_delta": 0,
+      "board": "CarePager-Mate",
+      "change_bbox": [
+        1986,
+        1380,
+        2347,
+        1420
+      ],
+      "changed_pixels": 516,
+      "directions": [
+        {
+          "matches": true,
+          "net": "LED_R",
+          "primitive": "055a7ad5c2cfbe88",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "VIB_DRIVE",
+          "primitive": "0c5cc022fd6213c7",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LED_A_ANODE",
+          "primitive": "0d82a24a149de412",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "LED_W_ANODE",
+          "primitive": "1cfea9ecc9c7a5f8",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "ACK_BTN",
+          "primitive": "2c7257f5b08d6cac",
+          "score": 1.0,
+          "second": 0.787879,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "LED_R_ANODE",
+          "primitive": "45b594f1516a4e10",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "LED_G_ANODE",
+          "primitive": "56ee60a4eeb30974",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "VIB_LOW",
+          "primitive": "59193b007920c9d2",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_PWM",
+          "primitive": "599b96813175a1b8",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_LOW",
+          "primitive": "716176204c89304c",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "VIB_LOW",
+          "primitive": "a58f99cca0c84309",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_PWM",
+          "primitive": "b2216bdd5f2626fc",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LED_A",
+          "primitive": "d2938a72696dafdc",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LED_G",
+          "primitive": "dc4b4784afb26dc1",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "LED_W",
+          "primitive": "e14ead9a2108826e",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        }
+      ],
+      "doc": "ff9015bfd3d603b4",
+      "file": "CarePager-Mate-P3_Warble_Vib_QuadLED_ACK.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "901f316a9ce1b45c08e40ed54245ad7e4ed70341420923a26e51b8d4e3468435",
+      "png": "20dd22f94dc06ef628af4f26678b5022c85f14684ca93863e03332734f71771a",
+      "previous_observation": [
+        "ACK / SIGNALS",
+        "Four LED branches, SW1, load drivers, and 2700Hz part label visible. No physical two-tone claim.",
+        "Repeated ACK_BTN over SW1, plus repeated BUZZER_LOW and LED_*_ANODE. Extra marker branches still visible.",
+        "long identifier wraps beyond cell boundaries"
+      ],
+      "receipt": "6bc7fa474f35ec45b5d48e4adcb2198f7417fc753f7ff06daafdf031f0982aec",
+      "red_mask_delta": 2,
+      "same_file": false,
+      "strict": false,
+      "warning_count": 12
+    },
+    "P4_RS485_I2C_Actuators": {
+      "alpha_delta": 0,
+      "board": "CareCore-Hub",
+      "change_bbox": [
+        0,
+        0,
+        2399,
+        1710
+      ],
+      "changed_pixels": 726694,
+      "directions": [
+        {
+          "matches": true,
+          "net": "RS485_B",
+          "primitive": "0be0421aa4223b89",
+          "score": 1.0,
+          "second": 0.719178,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "NIGHT_LIGHT_PWM",
+          "primitive": "106f41f7fe6258f9",
+          "score": 1.0,
+          "second": 0.757576,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SDA",
+          "primitive": "1b5e08ac79e20e71",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_RX",
+          "primitive": "24c7e43b81e56097",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "OUT"
+        },
+        {
+          "matches": true,
+          "net": "RS485_B",
+          "primitive": "2537d48d2ed40912",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_G",
+          "primitive": "2aa6323613f813f9",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_LOW",
+          "primitive": "324a1b1654f2f5dc",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_R",
+          "primitive": "34702ce1014e992b",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_PWM",
+          "primitive": "5062b3fbc4e87d4b",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SCL",
+          "primitive": "5b633ca2b273156c",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_B",
+          "primitive": "668a3bb775f28b46",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "NIGHT_LIGHT_LOW",
+          "primitive": "801ed5d17c52d843",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_A",
+          "primitive": "879ede06d18fc8e1",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_DE",
+          "primitive": "94c5d3749261d6f8",
+          "score": 1.0,
+          "second": 0.765152,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "RS485_A",
+          "primitive": "954ea6e19d2aad4e",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "BUZZER_LOW",
+          "primitive": "95b2b85c0da18a3d",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "I2C_SDA",
+          "primitive": "9843a09a37f59ac6",
+          "score": 1.0,
+          "second": 0.712329,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_G_ANODE",
+          "primitive": "9a4231db5852bbf3",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "NIGHT_LIGHT_LOW",
+          "primitive": "cc2e78aca8adcdbc",
+          "score": 1.0,
+          "second": 0.705479,
+          "shape": "BI"
+        },
+        {
+          "matches": true,
+          "net": "RS485_TX",
+          "primitive": "e3448a970e945d3d",
+          "score": 1.0,
+          "second": 0.772727,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "NIGHT_LIGHT_PWM",
+          "primitive": "ea7546b11682beb0",
+          "score": 1.0,
+          "second": 0.75,
+          "shape": "IN"
+        },
+        {
+          "matches": true,
+          "net": "STATUS_LED_R_ANODE",
+          "primitive": "f233951af58f9003",
+          "score": 1.0,
+          "second": 0.69863,
+          "shape": "BI"
+        }
+      ],
+      "doc": "4a3471d8b51baa4b",
+      "file": "CareCore-Hub-P4_RS485_I2C_Actuators.png",
+      "frame": [
+        20.5,
+        1686.0,
+        2.0153846153846153,
+        2.015151515151515
+      ],
+      "old_png": "5d59d74643446dc79aff72e80110e4292d2ab60e76167ee3ecd0cb96c31f378f",
+      "png": "231f95a07c24590041025629bb44efbbec90b24def354137a3d175c40162d548",
+      "previous_observation": [
+        "FIELD BUS / OUTPUTS",
+        "SP3485, I2C connector, two low-side loads and indicator strings visible. RX, DE, TX have direction; bus pairs BI.",
+        "Overprinted blue STATUS_LED_G_ANODE and STATUS_LED_R_ANODE at the two LEDs. Repeated RS485_DE at pins 2 and 3.",
+        "single line"
+      ],
+      "receipt": "4354c955bde777c1376641bb275897dc59c6261e24f837a5befe51dcee42c0ce",
+      "red_mask_delta": 1,
+      "same_file": false,
+      "strict": false,
+      "warning_count": 10
+    }
+  },
+  "fields": {
+    "Manufacturer Part": 2,
+    "Name": 31,
+    "Value": 20
+  },
+  "limit": "Same schematic bytes and same 53 distinct native warning locations. Field differences are observed candidates, not proven sole causes. All pages rendered again; directions are geometric samples, not visual approval. Long titles and visibly repeated net labels are retained failures.",
+  "locations": [
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "different_Name"
+      ],
+      "component": "2966b0b83c0f097f",
+      "display": "2700Hz",
+      "field": "Name",
+      "page": "4a3471d8b51baa4b",
+      "ref": "BZ1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C255327",
+      "source": "a437a8acd0f6ac7c",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "de5959d04a23324d",
+      "display": "SMAJ5.0A",
+      "field": "Name",
+      "page": "2b40105fb25494b6",
+      "ref": "D1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C113952",
+      "source": "1dc0f81605de8b48",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "8f7f11322722ce5c",
+      "display": "SS14",
+      "field": "Name",
+      "page": "2b40105fb25494b6",
+      "ref": "D2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C2480",
+      "source": "94b26bf6ed899b17",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "881bace904b27f6a",
+      "display": "918-418K2023S40001",
+      "field": "Name",
+      "page": "2b40105fb25494b6",
+      "ref": "J1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C167321",
+      "source": "48937f843a5487b4",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "cb9015dcd0a9d6d3",
+      "display": "19-217/GHC-YR1S2/3T",
+      "field": "Name",
+      "page": "4a3471d8b51baa4b",
+      "ref": "LED1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C72043",
+      "source": "5dcfa0427f2329fa",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "f44f74babf5e6783",
+      "display": "KT-0603R",
+      "field": "Name",
+      "page": "4a3471d8b51baa4b",
+      "ref": "LED2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C2286",
+      "source": "d17f5178655a30df",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_LCSC Part Name",
+        "empty_both_Name",
+        "empty_both_Value",
+        "missing_device_Manufacturer",
+        "missing_device_Manufacturer Part",
+        "missing_device_Supplier"
+      ],
+      "component": "971bb1076db47659",
+      "display": "AO3401A",
+      "field": "Manufacturer Part",
+      "page": "2b40105fb25494b6",
+      "ref": "Q1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C15127",
+      "source": "5959755ad4df6ac5",
+      "visible": [
+        "Designator",
+        "Manufacturer Part"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "bd400b0d27c2ab27",
+      "display": "AO3400A",
+      "field": "Name",
+      "page": "4a3471d8b51baa4b",
+      "ref": "Q2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C20917",
+      "source": "bc503c1bf0f9856e",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "d980cdfa9c9d2084",
+      "display": "AO3400A",
+      "field": "Name",
+      "page": "4a3471d8b51baa4b",
+      "ref": "Q3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C20917",
+      "source": "bc503c1bf0f9856e",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "d5c6cb95b29c519b",
+      "display": "15kΩ",
+      "field": "Value",
+      "page": "9d4af899d01d65d2",
+      "ref": "R14",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C22809",
+      "source": "c0870ecca2380621",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "79912f541a4df957",
+      "display": "100Ω",
+      "field": "Value",
+      "page": "9d4af899d01d65d2",
+      "ref": "R16",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C22775",
+      "source": "09418c180db1da01",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "different_Name"
+      ],
+      "component": "54a2126656345a88",
+      "display": "3.3kΩ",
+      "field": "Name",
+      "page": "9d4af899d01d65d2",
+      "ref": "R18",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C22978",
+      "source": "e617880bf6abd02e",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "f3db8fa2df1eedbc",
+      "display": "4.7kΩ",
+      "field": "Value",
+      "page": "9d4af899d01d65d2",
+      "ref": "R19",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23162",
+      "source": "6dfb3139c99a095e",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "568345bea1f15173",
+      "display": "4.7kΩ",
+      "field": "Value",
+      "page": "9d4af899d01d65d2",
+      "ref": "R20",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23162",
+      "source": "6dfb3139c99a095e",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "bb6dd6635cbd864a",
+      "display": "4.7kΩ",
+      "field": "Value",
+      "page": "4a3471d8b51baa4b",
+      "ref": "R25",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23162",
+      "source": "6dfb3139c99a095e",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "9692768f3f8571e6",
+      "display": "4.7kΩ",
+      "field": "Value",
+      "page": "4a3471d8b51baa4b",
+      "ref": "R26",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23162",
+      "source": "6dfb3139c99a095e",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "6f161096f8a76e92",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "4a3471d8b51baa4b",
+      "ref": "R29",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "6cc090ea5adc69c5",
+      "display": "1kΩ",
+      "field": "Value",
+      "page": "2b40105fb25494b6",
+      "ref": "R3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C21190",
+      "source": "feeeb6ca09e7b83a",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "6799905e06f0d85e",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "4a3471d8b51baa4b",
+      "ref": "R30",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "ade6b4b5e4f035aa",
+      "display": "15kΩ",
+      "field": "Value",
+      "page": "2b40105fb25494b6",
+      "ref": "R5",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C22809",
+      "source": "c0870ecca2380621",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "64f112d832d383c3",
+      "display": "TS-1187A-B-A-B",
+      "field": "Name",
+      "page": "f632444e928ea02e",
+      "ref": "SW1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C318884",
+      "source": "f52e2511b27dfe73",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "9a291a060e98e89c",
+      "display": "ME6211C33M5G-N",
+      "field": "Name",
+      "page": "2b40105fb25494b6",
+      "ref": "U2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C82942",
+      "source": "e5d87984a7475b22",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "818166b968c6868c",
+      "display": "ESP32-WROOM-32U-N4",
+      "field": "Name",
+      "page": "f632444e928ea02e",
+      "ref": "U3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C328062",
+      "source": "12bbef463afce6d9",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareCore-Hub",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "4f77835474e6e0ef",
+      "display": "SP3485EN-L/TR",
+      "field": "Name",
+      "page": "4a3471d8b51baa4b",
+      "ref": "U4",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C8963",
+      "source": "43a9a29f2a0c7ad5",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "different_Name"
+      ],
+      "component": "ca1a4be0aa1a35a3",
+      "display": "2700Hz",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "BZ1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C255327",
+      "source": "a437a8acd0f6ac7c",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "d731de720b025df3",
+      "display": "SS14",
+      "field": "Name",
+      "page": "29a571b80ddccbba",
+      "ref": "D1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C2480",
+      "source": "94b26bf6ed899b17",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "490cca64ad57b47d",
+      "display": "918-418K2023S40001",
+      "field": "Name",
+      "page": "29a571b80ddccbba",
+      "ref": "J1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C167321",
+      "source": "48937f843a5487b4",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "49e75ce98c4e77ad",
+      "display": "KT-0603R",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "LED1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C2286",
+      "source": "d17f5178655a30df",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "12a68a5c80acb099",
+      "display": "19-217/GHC-YR1S2/3T",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "LED2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C72043",
+      "source": "5dcfa0427f2329fa",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "6e23d31c9bc32398",
+      "display": "19-213/Y2C-CQ2R2L/3T(CY)",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "LED3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C72038",
+      "source": "ccb1f115ddbb3f68",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "50ab56d8dcd9a8e4",
+      "display": "KT-0603白灯",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "LED4",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C2290",
+      "source": "55d41668eea8ec3d",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_LCSC Part Name",
+        "empty_both_Name",
+        "empty_both_Value",
+        "missing_device_Manufacturer",
+        "missing_device_Manufacturer Part",
+        "missing_device_Supplier"
+      ],
+      "component": "1bccb1326da0a793",
+      "display": "AO3401A",
+      "field": "Manufacturer Part",
+      "page": "29a571b80ddccbba",
+      "ref": "Q1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C15127",
+      "source": "5959755ad4df6ac5",
+      "visible": [
+        "Designator",
+        "Manufacturer Part"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "ceb0d77337b40727",
+      "display": "AO3400A",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "Q2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C20917",
+      "source": "bc503c1bf0f9856e",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "ddb389cf0d6c65b4",
+      "display": "AO3400A",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "Q3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C20917",
+      "source": "bc503c1bf0f9856e",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "df4d616ecaa925fd",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "ff9015bfd3d603b4",
+      "ref": "R15",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "60e70df9aa30bb1e",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "ff9015bfd3d603b4",
+      "ref": "R16",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "f03eb4d0cc78877f",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "ff9015bfd3d603b4",
+      "ref": "R17",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "468ca4e69aa31aff",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "ff9015bfd3d603b4",
+      "ref": "R18",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "667358c7b8d777b5",
+      "display": "1kΩ",
+      "field": "Value",
+      "page": "29a571b80ddccbba",
+      "ref": "R3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C21190",
+      "source": "feeeb6ca09e7b83a",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "ffd7c16da71e31a0",
+      "display": "15kΩ",
+      "field": "Value",
+      "page": "29a571b80ddccbba",
+      "ref": "R5",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C22809",
+      "source": "c0870ecca2380621",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "2838b5d40bdecd91",
+      "display": "TS-1187A-B-A-B",
+      "field": "Name",
+      "page": "ff9015bfd3d603b4",
+      "ref": "SW1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C318884",
+      "source": "f52e2511b27dfe73",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "c34279a8ede94f71",
+      "display": "ME6211C33M5G-N",
+      "field": "Name",
+      "page": "29a571b80ddccbba",
+      "ref": "U1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C82942",
+      "source": "e5d87984a7475b22",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "b387ce88f5b0668e",
+      "display": "ESP32-WROOM-32U-N4",
+      "field": "Name",
+      "page": "036721a9edfb3a1b",
+      "ref": "U2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C328062",
+      "source": "12bbef463afce6d9",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CarePager-Mate",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "6c1b158af03345fd",
+      "display": "SP3485EN-L/TR",
+      "field": "Name",
+      "page": "036721a9edfb3a1b",
+      "ref": "U3",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C8963",
+      "source": "43a9a29f2a0c7ad5",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "f6dd6fd9c5fb3a3e",
+      "display": "19-217/GHC-YR1S2/3T",
+      "field": "Name",
+      "page": "38f50b14eb744a75",
+      "ref": "LED1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C72043",
+      "source": "5dcfa0427f2329fa",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "7e6f4e8448a7e0f8",
+      "display": "AO3400A",
+      "field": "Name",
+      "page": "851e6eedaef8a067",
+      "ref": "Q1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C20917",
+      "source": "bc503c1bf0f9856e",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "ec42e57b0581de58",
+      "display": "15kΩ",
+      "field": "Value",
+      "page": "851e6eedaef8a067",
+      "ref": "R12",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C22809",
+      "source": "c0870ecca2380621",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "eb11a6c6c80bd592",
+      "display": "330Ω",
+      "field": "Value",
+      "page": "38f50b14eb744a75",
+      "ref": "R13",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23138",
+      "source": "4dbdee14f279e087",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "c8ff888350957d57",
+      "display": "4.7kΩ",
+      "field": "Value",
+      "page": "851e6eedaef8a067",
+      "ref": "R6",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23162",
+      "source": "6dfb3139c99a095e",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "missing_device_Value"
+      ],
+      "component": "55218056365ac228",
+      "display": "4.7kΩ",
+      "field": "Value",
+      "page": "851e6eedaef8a067",
+      "ref": "R7",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C23162",
+      "source": "6dfb3139c99a095e",
+      "visible": [
+        "Designator",
+        "Value"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "52e18c7d2cb14aa8",
+      "display": "TS-1187A-B-A-B",
+      "field": "Name",
+      "page": "38f50b14eb744a75",
+      "ref": "SW1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C318884",
+      "source": "f52e2511b27dfe73",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "ab47986ee559b19e",
+      "display": "ME6211C33M5G-N",
+      "field": "Name",
+      "page": "38f50b14eb744a75",
+      "ref": "U1",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C82942",
+      "source": "e5d87984a7475b22",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    },
+    {
+      "board": "CareSentinel-Wet",
+      "changes": [
+        "empty_both_Value"
+      ],
+      "component": "66ae20ad63949d0e",
+      "display": "ESP32-WROOM-32U-N4",
+      "field": "Name",
+      "page": "38f50b14eb744a75",
+      "ref": "U2",
+      "rule": "ATTRMATCHCODE",
+      "sku": "C328062",
+      "source": "12bbef463afce6d9",
+      "visible": [
+        "Designator",
+        "Name"
+      ]
+    }
+  ],
+  "previous": "c3a5984f3098e142badeda8d97cfca93345d5ed19564a32635405def3005a815",
+  "received": "b1bb64df7c14a74a21eb3ba0a0c7ce692b0e27efe45db07d7f8aa1398bf1e22c",
+  "review_only": true,
+  "same_pixels": 4,
+  "schema": "wish2care.r5.native-sheet-review/v2",
+  "sku_count": 20,
+  "source": "e7a7ae74a1333aa383cdbc8307cf83745e2e996f8e55cea628209acd8686ef2d",
+  "stage": {
+    "Wish2Care · CareMesh Pro v2.0.eprj3": "4290f598e370c601df2f755d38736ad8f19c04e8bd5c76c3916b58cd5b28287b",
+    "panel/CareCore-Overlay.epan2": "0f3d805e27461ea2e46fc16bdc75dd8867231d0a3a976406e61c1bb45a1a9c0d",
+    "pcb/PCB1.epcb2": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+    "pcb/PCB2.epcb2": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+    "pcb/PCB3.epcb2": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "9dae2849f9f7e6e2c44445741dfaae3c951fed70d324a525bec96f5f9788e53b",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "5b8619ed47bc15ba24d60ac06fb3600bc1665d3c55aba6114c7128ac63c13192",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "522fc561a3bff6f3f112f76b2d414fa447b7eb205334ca953f8a5a57f6f34d3b",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "865365e51bff82b8c57f73115f3850cc07187d9baaf884c3b1b9db9a1ab29ee8",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "2bff695dc36d8292a34a6e2efb57fffae49133c676e120dc042d3f1140b806f4",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "cbf51ce95858fdd78880befcb4be020ba580b07751e55423fd96a47166a6a328",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "d380b6208ad0a78d6310ad016c4e80e49bff44ffba0e25a0045ca3a25d720e7c",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "f505cfa643349c511981312aa7fcd439d3de882b5f8e9cc8315af3f05ef48ad1",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "def9c5dc6622356fdafa3697760d95542c95e4909b725b23cf56962368b2682e",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "status": "FAIL",
+  "unique_attribute_findings": 53,
+  "warnings_per_schematic": {
+    "CareCore-Hub": 24,
+    "CarePager-Mate": 20,
+    "CareSentinel-Wet": 9
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-13T13:35:25.861078+00:00",
+  "timeout_ms": 35000,
+  "action": "CareCore-Hub-strict",
+  "code_sha256": "22964c864d401b1bcdc5c6e611dc39a87ca2d5475cc48e06896ce03e508b8219",
+  "elapsed_ms": 2922,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "strict": false,
+    "focusRetained": true
+  },
+  "end": "2026-12-13T13:35:28.797395+00:00"
+}

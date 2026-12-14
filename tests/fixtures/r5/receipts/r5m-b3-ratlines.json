@@ -1,0 +1,26 @@
+{
+  "start": "2026-12-14T01:39:18.911293+00:00",
+  "timeout_ms": 20000,
+  "action": "r5m-b3-ratlines",
+  "code_sha256": "66c9e10123de3b7b8d5ff050a6bf5aedd82f2b18ddba8e92bd2ab8643d064433",
+  "elapsed_ms": 4172,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "focusRetained": true,
+    "doc": "734930b170259284",
+    "data": {
+      "owned": true,
+      "doc": "734930b170259284",
+      "focusRetained": true,
+      "valid": true,
+      "pages": 1,
+      "expected": 0,
+      "status": "active",
+      "total": 0,
+      "data": []
+    }
+  },
+  "end": "2026-12-14T01:39:27.990464+00:00"
+}

@@ -1,0 +1,1444 @@
+{
+  "api_receipts": 66,
+  "app_sha256": "6595d03d5a4416fd7390bb07269384df3151a276d9aa2f345e2babed9f0633f4",
+  "binding": {
+    "active": 1,
+    "headless": false,
+    "input_count": 17,
+    "origin": "cli",
+    "path_match": true,
+    "render_id_match": true,
+    "session_id_match": true,
+    "visible": 1
+  },
+  "checks": {
+    "CareCore-Hub-export-consistent": {
+      "code_sha256": "09636120fd9c7434c849f49ccaa64a7cfb2a26676caa249f202e48d49c5ad09c",
+      "elapsed_ms": 2937,
+      "end": "2026-12-13T13:35:22.049342+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "08f31415275b6739128225ac6b2a157bc09a8c1d02165d47d01b4cb1599d3741",
+      "start": "2026-12-13T13:35:19.106773+00:00",
+      "timeout_ms": 20000
+    },
+    "CareCore-Hub-export-focus": {
+      "code_sha256": "e574013b0cf7e35dc4e65cd789a4fac0f4fb077f34772aca7e8f142d486cea94",
+      "elapsed_ms": 2718,
+      "end": "2026-12-13T13:35:15.454368+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "853073e863d1e224c34d53efb5ed4a7c0a90fedfc045522134baaf821468975b",
+      "start": "2026-12-13T13:35:12.717134+00:00",
+      "timeout_ms": 26000
+    },
+    "CareCore-Hub-native-images": {
+      "code_sha256": "a7ad846c77c9f2275995a2e64208b05c903717d733322604f73c0e1f7bf06e36",
+      "elapsed_ms": 8500,
+      "end": "2026-12-13T13:35:39.262238+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "34f8fb8b7a39e3d1bfccd1eb6fb422a919f8aa16bf548a74490dd712abc19181",
+      "start": "2026-12-13T13:35:30.744223+00:00",
+      "timeout_ms": 60000
+    },
+    "CareCore-Hub-native-net-sch-consistent": {
+      "code_sha256": "09636120fd9c7434c849f49ccaa64a7cfb2a26676caa249f202e48d49c5ad09c",
+      "elapsed_ms": 7578,
+      "end": "2026-12-13T13:44:34.243594+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "4385447e9173dc48f3c9d015e64f486ccc98d259c1d8efcdfe4502227bb00b3a",
+      "start": "2026-12-13T13:44:26.671988+00:00",
+      "timeout_ms": 20000
+    },
+    "CareCore-Hub-native-net-sch-focus": {
+      "code_sha256": "675fa9d06d648ab9ab3c35e51038c738bbdcdf09112c000fcd5980a3b72f0788",
+      "elapsed_ms": 2812,
+      "end": "2026-12-13T13:44:23.173529+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "e4d23bad05ba3123eec01d58edc4c10cd8ce9cc2cb60a50837e5e7f86667c40a",
+      "start": "2026-12-13T13:44:20.354968+00:00",
+      "timeout_ms": 26000
+    },
+    "CareCore-Hub-pcb-drc": {
+      "code_sha256": "4392bddeb33e205e855058c450fe1800d56aca135f3ef48b4eac411197253305",
+      "elapsed_ms": 9235,
+      "end": "2026-12-13T13:36:29.984707+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "5c4c8695ef6d884693ceac9da2b0adc4e5c0ed6da0efb718c15a7a811eaa53f3",
+      "start": "2026-12-13T13:36:20.744484+00:00",
+      "timeout_ms": 35000
+    },
+    "CareCore-Hub-pcb-focus": {
+      "code_sha256": "7ca97c09df64338edf4f752612eb9f8e200e18a26acf0de16ca788d2df74764f",
+      "elapsed_ms": 22406,
+      "end": "2026-12-13T13:36:18.841733+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "b1147eca57a00ab5943ea5ad1cd791c47899898479a7927650721ce879367dc1",
+      "start": "2026-12-13T13:35:56.435492+00:00",
+      "timeout_ms": 26000
+    },
+    "CareCore-Hub-pcb-strict": {
+      "code_sha256": "8c51036805d086787bfeb5855200c001cf1ea4bbdd47181566fb257af04f0d29",
+      "elapsed_ms": 4078,
+      "end": "2026-12-13T13:36:35.803886+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "6377c0c428e870fbb8a0060534b093235e1241585913871a940db7b533f16d5d",
+      "start": "2026-12-13T13:36:31.734935+00:00",
+      "timeout_ms": 35000
+    },
+    "CareCore-Hub-ratline-pcb-focus": {
+      "code_sha256": "f1e676f9cb1e2d3c3940da2912650fe64c50b444e62dc8e63a9dc4948a9c708c",
+      "elapsed_ms": 3156,
+      "end": "2026-12-13T13:44:09.489883+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "5fb2279b1399a3c33796a4e48cb145472e22d7c50c268861c4b2713ca532f88d",
+      "start": "2026-12-13T13:44:06.335101+00:00",
+      "timeout_ms": 26000
+    },
+    "CareCore-Hub-ratlines": {
+      "code_sha256": "573214f2f7572ee5483936f49df4b5a61dd2dcc77e677a429b39957d43c75fcc",
+      "elapsed_ms": 4062,
+      "end": "2026-12-13T13:44:17.193120+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "e925bd3ed946e3c729ebb5edb3aa3a2a4cccc71144547ffaef7581e2413eccfe",
+      "start": "2026-12-13T13:44:13.135056+00:00",
+      "timeout_ms": 20000
+    },
+    "CareCore-Hub-sch-netlist": {
+      "code_sha256": "390471a5522c3e8cd2a806bf4bedbb6f26cc33753c544cdba4770644d584796d",
+      "elapsed_ms": 2469,
+      "end": "2026-12-13T13:44:40.013067+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "9e9dfb38a527bb355a39fd7f4e7b99f562060119ba4e4e8090bd4734decdb857",
+      "start": "2026-12-13T13:44:37.536478+00:00",
+      "timeout_ms": 30000
+    },
+    "CareCore-Hub-strict": {
+      "code_sha256": "22964c864d401b1bcdc5c6e611dc39a87ca2d5475cc48e06896ce03e508b8219",
+      "elapsed_ms": 2922,
+      "end": "2026-12-13T13:35:28.797395+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "604c4815b91ddac670aaf04a7f5913714eb2908217f238800589f21589e0b53c",
+      "start": "2026-12-13T13:35:25.861078+00:00",
+      "timeout_ms": 35000
+    },
+    "CareCore-Overlay-focus": {
+      "code_sha256": "f08f3f639b2b898ba9b0347788775afe76209b08caf982be40b054928c666799",
+      "elapsed_ms": 9297,
+      "end": "2026-12-13T13:46:34.545080+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "2bcc5c04b06d7dd1ae9b5892ddbe3de245d11afa30a555f6d8dde81cc202aeea",
+      "start": "2026-12-13T13:46:25.248447+00:00",
+      "timeout_ms": 26000
+    },
+    "CarePager-Mate-export-consistent": {
+      "code_sha256": "c5c596ccdabc3743037fe082b79d605cade5139afd92fd1d3cb5d8b5946a6033",
+      "elapsed_ms": 3031,
+      "end": "2026-12-13T13:34:26.793630+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "00618f6804b80f0a517b4ec7927f7994fc3d61fc503c97d2fc34282f8a329d3b",
+      "start": "2026-12-13T13:34:23.767123+00:00",
+      "timeout_ms": 20000
+    },
+    "CarePager-Mate-native-images": {
+      "code_sha256": "7329dee39eb7faf298c04d58d98269f597ebf8df3b28a422e5a38165f28fff57",
+      "elapsed_ms": 4312,
+      "end": "2026-12-13T13:34:41.648429+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "3d5fc2c894a5d0dc1cf43560990bfa418ac92ff7d3b573f818a270bfe12da2a5",
+      "start": "2026-12-13T13:34:37.310066+00:00",
+      "timeout_ms": 60000
+    },
+    "CarePager-Mate-native-net-sch-consistent": {
+      "code_sha256": "863af13a7035f63b00b9dd31ca4f3569ff4f121a86fb1d9aa541e9da832813f2",
+      "elapsed_ms": 4890,
+      "end": "2026-12-13T13:46:17.252334+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "06946b6fe9dcf1cf763ddb10142aa09294e10fa282720ccc4b18262f9d04439e",
+      "start": "2026-12-13T13:46:12.349423+00:00",
+      "timeout_ms": 20000
+    },
+    "CarePager-Mate-native-net-sch-focus": {
+      "code_sha256": "734516a4f6466092399a038318d62625f27a3468bb76df7357eed0ba1dfe6876",
+      "elapsed_ms": 2969,
+      "end": "2026-12-13T13:46:09.590873+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "7dfa87a8a9b70d4d01f8fe0bcaea7d0b66bee02f91b7088568770dd6641562ec",
+      "start": "2026-12-13T13:46:06.627029+00:00",
+      "timeout_ms": 26000
+    },
+    "CarePager-Mate-pcb-drc": {
+      "code_sha256": "7c1308dc9e0640686c39b6d7532c4ee6065b190bd329f9ce8452b543c980bf61",
+      "elapsed_ms": 3906,
+      "end": "2026-12-13T13:37:17.197622+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "b90b6c9b7b79074fe7b72d428242aa581f52be702250de1d82c2933cf2f120f4",
+      "start": "2026-12-13T13:37:13.299570+00:00",
+      "timeout_ms": 35000
+    },
+    "CarePager-Mate-pcb-focus": {
+      "code_sha256": "58cff6ce042766aef6f6bf46180e5eb2b564a4ed49398c2fe93b00462d1079ac",
+      "elapsed_ms": 11109,
+      "end": "2026-12-13T13:37:11.416885+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "457bdb444182ab3a4843a5ff7b207b17af8d6e50998220aa40c03139a7bf00b4",
+      "start": "2026-12-13T13:37:00.316794+00:00",
+      "timeout_ms": 26000
+    },
+    "CarePager-Mate-pcb-netlist": {
+      "code_sha256": "4b71ba6b8ed924073c14e7af30d95d5284e0511b533c702aee44d32c20475158",
+      "elapsed_ms": 15359,
+      "end": "2026-12-13T13:41:28.578106+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "5bdd87b0a30ef4588294b9ddeb02d94f2c14b6542fa51302c9924ef2499fddee",
+      "start": "2026-12-13T13:41:13.217120+00:00",
+      "timeout_ms": 30000
+    },
+    "CarePager-Mate-pcb-strict": {
+      "code_sha256": "fff4834a26c43999b3d695f35eb380aa212b091f95711dbe03368a777bfc1c52",
+      "elapsed_ms": 3703,
+      "end": "2026-12-13T13:37:22.587862+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "6ca044b9718701f60ae68fb1847181711b62fc0de20864ed6163807c5f321048",
+      "start": "2026-12-13T13:37:18.887041+00:00",
+      "timeout_ms": 35000
+    },
+    "CarePager-Mate-ratlines": {
+      "code_sha256": "4a47895f6ac1d7a2010ea51cf486fed770dd6e78707cef92dd363dc48818a706",
+      "elapsed_ms": 2703,
+      "end": "2026-12-13T13:43:48.927000+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "a6ae50931ff1afa80b97b4a4b50e2478bdf446f97893521da3a79e7a52ebb09a",
+      "start": "2026-12-13T13:43:46.205691+00:00",
+      "timeout_ms": 20000
+    },
+    "CarePager-Mate-sch-netlist": {
+      "code_sha256": "32b50616ddac74454807f6d570dc0b7f47b1f63d7f41441799808275f2e39f86",
+      "elapsed_ms": 2172,
+      "end": "2026-12-13T13:46:22.232753+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "a376ed6b38af1fcc1cc0e66a4b427da215c18f2a7c390ca0bb389b2b457f1d77",
+      "start": "2026-12-13T13:46:20.060888+00:00",
+      "timeout_ms": 30000
+    },
+    "CarePager-Mate-strict": {
+      "code_sha256": "50c2399e4a80854c158b31dcff6c5daf7aa39c04609cd41963a7230c29c364b4",
+      "elapsed_ms": 2719,
+      "end": "2026-12-13T13:34:33.378555+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "8bb6c5c6e0d8f3ef2bfd8fcdb0e6f4b78bbea8317b8c62a636b902bfa012ac2b",
+      "start": "2026-12-13T13:34:30.651799+00:00",
+      "timeout_ms": 35000
+    },
+    "CareSentinel-Wet-export-consistent": {
+      "code_sha256": "7295aa40c593130c868d5e9371de3479e043544763944402de70f624811139ef",
+      "elapsed_ms": 2938,
+      "end": "2026-12-13T13:34:55.470297+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "dceba8414f52db11780f2f351dbe33a408eb52ca3c2ddffcd4943b1b1b701a2c",
+      "start": "2026-12-13T13:34:52.519492+00:00",
+      "timeout_ms": 20000
+    },
+    "CareSentinel-Wet-export-focus": {
+      "code_sha256": "2083cdceda480f77848889163738a354b4d29fd662e871ab8a92f8e01cbe7277",
+      "elapsed_ms": 2984,
+      "end": "2026-12-13T13:34:48.748890+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "de3ec1c5ff4da1057d016875a368fef30d3a5f9ca508103e8572a1ab0185796a",
+      "start": "2026-12-13T13:34:45.766557+00:00",
+      "timeout_ms": 26000
+    },
+    "CareSentinel-Wet-native-images": {
+      "code_sha256": "2ff049968f9a631e86c17077f7f678f0c8112bdabebe65f0adad11a0eaaec8d2",
+      "elapsed_ms": 3297,
+      "end": "2026-12-13T13:35:08.725982+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "50c216a17937e879de8086a49376727eee7c863a556c5f7a780425126189aee4",
+      "start": "2026-12-13T13:35:05.419783+00:00",
+      "timeout_ms": 60000
+    },
+    "CareSentinel-Wet-native-net-sch-consistent": {
+      "code_sha256": "7295aa40c593130c868d5e9371de3479e043544763944402de70f624811139ef",
+      "elapsed_ms": 8937,
+      "end": "2026-12-13T13:45:56.781021+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "8308fbb9ef4610a3be2dbe8d322cb9eaeaa006cb1b0e0d444a23ed7391fa0698",
+      "start": "2026-12-13T13:45:47.834936+00:00",
+      "timeout_ms": 20000
+    },
+    "CareSentinel-Wet-native-net-sch-focus": {
+      "code_sha256": "221a36a65b5392d209b22f650baafd39f007bee40db79aacfcb7ce5f9a9a5d08",
+      "elapsed_ms": 3422,
+      "end": "2026-12-13T13:45:44.094422+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "88d8449a47af4dc79f915bcdaad16f38fec396789ff8abdf16c6403d370b3073",
+      "start": "2026-12-13T13:45:40.662572+00:00",
+      "timeout_ms": 26000
+    },
+    "CareSentinel-Wet-pcb-drc": {
+      "code_sha256": "a37e350b2f57d301c137da1ce6fbefbc6b7cc71bf91b9fab77ed5c779f3219c0",
+      "elapsed_ms": 3172,
+      "end": "2026-12-13T13:36:53.483794+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "93873edab9f5c165bad28b056ff86c01a256a2d50a79d8197a9dac1139ad757a",
+      "start": "2026-12-13T13:36:50.307730+00:00",
+      "timeout_ms": 35000
+    },
+    "CareSentinel-Wet-pcb-focus": {
+      "code_sha256": "2c1dbc7e39fcd755fc5227eb6e219477111ae09f0c466274b14a630dda880217",
+      "elapsed_ms": 10640,
+      "end": "2026-12-13T13:36:48.250697+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "9ce97534c8e426729ccd663d5db883b7dd7b4f5faa97cbc0f41c78da3457917c",
+      "start": "2026-12-13T13:36:37.597800+00:00",
+      "timeout_ms": 26000
+    },
+    "CareSentinel-Wet-pcb-strict": {
+      "code_sha256": "dfdccbe2febc13ba2dad141e1ebd16c908f0b2cba425f6533e26cf2c778680c4",
+      "elapsed_ms": 3297,
+      "end": "2026-12-13T13:36:58.518827+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "06f1ab005b81d648da33f5cd0f535dadb22f11fa5bad38d3a2483efd6a51876c",
+      "start": "2026-12-13T13:36:55.216857+00:00",
+      "timeout_ms": 35000
+    },
+    "CareSentinel-Wet-ratline-pcb-focus": {
+      "code_sha256": "53f849413edd35371ef1f93836cebac815150c1e6de2a743cbf154687741c3cc",
+      "elapsed_ms": 3360,
+      "end": "2026-12-13T13:43:55.896347+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "6633c40437ca2fbf596a58cf7bb3cf14718688f42d583e584f7a17c57446ce23",
+      "start": "2026-12-13T13:43:52.521381+00:00",
+      "timeout_ms": 26000
+    },
+    "CareSentinel-Wet-ratlines": {
+      "code_sha256": "366e8111ee626dcc4f9dc86e85b7af6b724e4478088d9ffe458ea8a5f6da6952",
+      "elapsed_ms": 3578,
+      "end": "2026-12-13T13:44:03.903699+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "730f21b33b9f109d5bf84dc4f744279ee710db6c617b1fbf6ec8a5b278a0f30c",
+      "start": "2026-12-13T13:44:00.319860+00:00",
+      "timeout_ms": 20000
+    },
+    "CareSentinel-Wet-sch-netlist": {
+      "code_sha256": "ff033aa828f782ed939e88380317e0b7e41895f2ca8ee4cefb7b728d3d7ce0d0",
+      "elapsed_ms": 2610,
+      "end": "2026-12-13T13:46:03.263588+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "bfb1cb76b7f5e334e8dfe84e09b0ddbbafde6474c67b6311697c9f2b83150eab",
+      "start": "2026-12-13T13:46:00.645629+00:00",
+      "timeout_ms": 30000
+    },
+    "CareSentinel-Wet-strict": {
+      "code_sha256": "8adadbe6882807277c60709bed78ebebc10a4daeb67dfd91b4fecd13f67a03df",
+      "elapsed_ms": 2860,
+      "end": "2026-12-13T13:35:01.984164+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "25acc7a639f9faca914860ae141dce2edaae503353ed13e7ac744b9e178d164f",
+      "start": "2026-12-13T13:34:59.114335+00:00",
+      "timeout_ms": 35000
+    },
+    "focused-page": {
+      "code_sha256": "f02245c49fb2671d31cb79a4668ae231aab72d6f83a93e0df74dceb780aa8895",
+      "elapsed_ms": 3204,
+      "end": "2026-12-13T13:28:56.861281+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "901f2cddd65d1f4331e2aeb2957f590e49b1a784b2d7b0495ada24e063ef7ed2",
+      "start": "2026-12-13T13:28:53.652731+00:00",
+      "timeout_ms": 8000
+    },
+    "hub-P1-consistent": {
+      "code_sha256": "09636120fd9c7434c849f49ccaa64a7cfb2a26676caa249f202e48d49c5ad09c",
+      "elapsed_ms": 2891,
+      "end": "2026-12-13T13:30:09.912567+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "d95d8f7e79068635f9566250d3159a9acc7dea4f092ade257bb206a184cc50b9",
+      "start": "2026-12-13T13:30:07.027576+00:00",
+      "timeout_ms": 20000
+    },
+    "hub-P1-drc": {
+      "code_sha256": "309734f06ff9623b65f7c88fe45a65f101bbc731b45b66a4fb7a3064840afcda",
+      "elapsed_ms": 8984,
+      "end": "2026-12-13T13:30:22.503732+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "49585778fd0e20f9620d15503391c53a6c6fba4c9e9ad10ba5ccecad98d6041b",
+      "start": "2026-12-13T13:30:13.502972+00:00",
+      "timeout_ms": 35000
+    },
+    "hub-P1-ready": {
+      "code_sha256": "b9a0d8a331060cac2ae8e925a9484246abc6a8eed6b343f7024167c585e6905e",
+      "elapsed_ms": 2610,
+      "end": "2026-12-13T13:30:03.440708+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "d9f9a5b5c44ec5df332c10280519f5783ff051132dba598c0202588def432602",
+      "start": "2026-12-13T13:30:00.828050+00:00",
+      "timeout_ms": 14000
+    },
+    "hub-P2-consistent": {
+      "code_sha256": "b8441e0158d4e599dad980ef22e2b35af42654c386a22c4688050e36cf0d99eb",
+      "elapsed_ms": 2844,
+      "end": "2026-12-13T13:31:30.180813+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "cab42124ec2f0351e1df56a386ee6133b509278f4950aefe680fa45f06e4e9e7",
+      "start": "2026-12-13T13:31:27.336432+00:00",
+      "timeout_ms": 20000
+    },
+    "hub-P2-drc": {
+      "code_sha256": "a4ab82f2b345302f205a07868b9edee6f74ce50350e17c2bcc59e83fd380623f",
+      "elapsed_ms": 2828,
+      "end": "2026-12-13T13:31:36.897665+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "c07f9f206348b1e107ec75cff854f42f1c5b1149ad526a36e0508956c10bae5f",
+      "start": "2026-12-13T13:31:34.065647+00:00",
+      "timeout_ms": 35000
+    },
+    "hub-P2-focus": {
+      "code_sha256": "58fcd8242beb94e65e0658136d26424cc249922fa3c373b62f2ffaa9d9673b6f",
+      "elapsed_ms": 3281,
+      "end": "2026-12-13T13:31:23.719691+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "b8609731e62ffe85dc13c6d81555548bb01851f616e017425e2cfabf9bb9fc27",
+      "start": "2026-12-13T13:31:20.437045+00:00",
+      "timeout_ms": 26000
+    },
+    "hub-P3-consistent": {
+      "code_sha256": "37c16882359e1284042c2d7486db62c4591263506ac85cc9318d6173ccee4d36",
+      "elapsed_ms": 2953,
+      "end": "2026-12-13T13:31:51.344551+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "395649bedfd9304e6eecf20cf95e1624ba008698a283a19efd173cd993ea05ad",
+      "start": "2026-12-13T13:31:48.382959+00:00",
+      "timeout_ms": 20000
+    },
+    "hub-P3-drc": {
+      "code_sha256": "e5df3c9c1561da5f3cc5137c28a2f8540d3a5693e221f85db46dad18685543b4",
+      "elapsed_ms": 2828,
+      "end": "2026-12-13T13:31:57.926958+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "7fa17a538495e281cedf520db2fe2fd94b5edc85132d17732e6647d5cd5ade5a",
+      "start": "2026-12-13T13:31:55.082446+00:00",
+      "timeout_ms": 35000
+    },
+    "hub-P3-focus": {
+      "code_sha256": "df109d25c0e7e9c8ac0752839a1be20deba1e468887da02fcd3425cebadb1e8c",
+      "elapsed_ms": 3360,
+      "end": "2026-12-13T13:31:44.434034+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "cb727317aa055700fb41858c22a468593736e9748bd15d41adb07e5dada1cfc4",
+      "start": "2026-12-13T13:31:41.067681+00:00",
+      "timeout_ms": 26000
+    },
+    "hub-P4-consistent": {
+      "code_sha256": "13b41fcb72b4d8ed958fe157baedfe8391ad416ab1259163eb96f57876628a07",
+      "elapsed_ms": 2813,
+      "end": "2026-12-13T13:32:11.971884+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "c92b22d9e5a9ed7c470bbc8e22a7efedd721aff3088e84f55aff6d811529f8bc",
+      "start": "2026-12-13T13:32:09.148078+00:00",
+      "timeout_ms": 20000
+    },
+    "hub-P4-drc": {
+      "code_sha256": "d219c58ceb350224686bc3ce07f7a8dcbc397cbc15d5bae382ee68960813dbfe",
+      "elapsed_ms": 2813,
+      "end": "2026-12-13T13:32:18.259360+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "98d0a438c0990c734166ffbc6455ac71cdd59d1b322212e302dd188066c87ea1",
+      "start": "2026-12-13T13:32:15.453088+00:00",
+      "timeout_ms": 35000
+    },
+    "hub-P4-focus": {
+      "code_sha256": "22b56bdf5efe2d621e7f79e77b59d84a0e99de9c0e435ea15b966cb02e82fcbb",
+      "elapsed_ms": 3360,
+      "end": "2026-12-13T13:32:05.269448+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "6aa9ebcdd30860fb6305d597f3abc5099299ef645399cc197d547d5320dcddfa",
+      "start": "2026-12-13T13:32:01.894517+00:00",
+      "timeout_ms": 26000
+    },
+    "native-read-capabilities": {
+      "code_sha256": "d02517ae30a725af70828b74f56cbf55368066fb23443bf842e2c7a1df57b4d0",
+      "elapsed_ms": 1687,
+      "end": "2026-12-13T13:40:48.082034+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "5284a5c148d0e1960e74ce9ef1149d1a192772fe0057fddd2e456e5cec90415d",
+      "start": "2026-12-13T13:40:46.391334+00:00",
+      "timeout_ms": 10000
+    },
+    "pager-P1-consistent": {
+      "code_sha256": "863af13a7035f63b00b9dd31ca4f3569ff4f121a86fb1d9aa541e9da832813f2",
+      "elapsed_ms": 2813,
+      "end": "2026-12-13T13:33:15.982248+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "100113097a465b1f1a872b95edd6ec281acd382f647d478a0d623638ace21f77",
+      "start": "2026-12-13T13:33:13.173068+00:00",
+      "timeout_ms": 20000
+    },
+    "pager-P1-drc": {
+      "code_sha256": "4acbdf767fe21582d776751b2a62331957d32d7fb45ba2feffcad13b4a904112",
+      "elapsed_ms": 3875,
+      "end": "2026-12-13T13:33:23.683885+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "28ae795225f8e07916b4b22f3bdc9a1906fef0e020bc9910a4c527892c38280d",
+      "start": "2026-12-13T13:33:19.802865+00:00",
+      "timeout_ms": 35000
+    },
+    "pager-P1-focus": {
+      "code_sha256": "cacfaec10e9ae5b23eecdf4774f03a592357d6c50f32614ca9c1aea86d0c245b",
+      "elapsed_ms": 3359,
+      "end": "2026-12-13T13:33:09.532836+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "4b2266e2b43176afd38084b89400fe135f6925dda69758645ad7b09f4f239bf7",
+      "start": "2026-12-13T13:33:06.173545+00:00",
+      "timeout_ms": 26000
+    },
+    "pager-P2-consistent": {
+      "code_sha256": "4f4cfbd04b351fab22b05dddc600a863218042126371ba71417475267bdb1a66",
+      "elapsed_ms": 3015,
+      "end": "2026-12-13T13:33:38.155627+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "6cb5a1a4c5929b2a1eafe0e605dd250f53e87a746c25ffb5e80876dae9fb3e3f",
+      "start": "2026-12-13T13:33:35.139972+00:00",
+      "timeout_ms": 20000
+    },
+    "pager-P2-drc": {
+      "code_sha256": "a029a32599fc39964bfaf728a617ad336b3d248f2586ec98c7fc03967f55de20",
+      "elapsed_ms": 2734,
+      "end": "2026-12-13T13:33:44.201102+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "7102c6a13e31169cc81928e264545b98fa488784eb7fc5cb9d84c29c0a8e5cdd",
+      "start": "2026-12-13T13:33:41.469372+00:00",
+      "timeout_ms": 35000
+    },
+    "pager-P2-focus": {
+      "code_sha256": "6395d621baf9248b71ab044e2d06ae9aa47e7cfc9fdd8af7c9a2c1cbe87d4abe",
+      "elapsed_ms": 3390,
+      "end": "2026-12-13T13:33:31.453621+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "7441f784cf498ceeadb4d193e45caab4dccf87e9c3fdec769604392b9b5cc027",
+      "start": "2026-12-13T13:33:28.059081+00:00",
+      "timeout_ms": 26000
+    },
+    "pager-P3-consistent": {
+      "code_sha256": "c5c596ccdabc3743037fe082b79d605cade5139afd92fd1d3cb5d8b5946a6033",
+      "elapsed_ms": 2953,
+      "end": "2026-12-13T13:33:58.258657+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "84129ff483279bdfe00058a7e6bb891209172db9bcf22536c47f0492f9a1ce9f",
+      "start": "2026-12-13T13:33:55.300593+00:00",
+      "timeout_ms": 20000
+    },
+    "pager-P3-drc": {
+      "code_sha256": "136a5b0c483446c1688a610509437b8559a34f8fdfff715dd07447be816fa0df",
+      "elapsed_ms": 2922,
+      "end": "2026-12-13T13:34:04.947994+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "bd1159c5384489107e5d4cb182543d14328daf42a029fefc714eeaef7ee53fcd",
+      "start": "2026-12-13T13:34:02.030154+00:00",
+      "timeout_ms": 35000
+    },
+    "pager-P3-focus": {
+      "code_sha256": "417a8d3fa49418de26a1459a40e05b84ad1bb103c6d88a919115110a684e6561",
+      "elapsed_ms": 3484,
+      "end": "2026-12-13T13:33:51.722360+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "0a449940357a0f047cfcc7b647fc33d2129213ca7a01abce1494a10ed0f93b6b",
+      "start": "2026-12-13T13:33:48.234140+00:00",
+      "timeout_ms": 26000
+    },
+    "project-binding": {
+      "code_sha256": "bc730cd3a2d675d4136c4152136c7061ea38a152e942bee8eaeaf92d5c96c8a9",
+      "elapsed_ms": 3062,
+      "end": "2026-12-13T13:29:03.879929+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "d2a405d40b947e2a0458e6ec4de03d104016024ad69e411ff91063e1b6753d8f",
+      "start": "2026-12-13T13:29:00.799309+00:00",
+      "timeout_ms": 8000
+    },
+    "wet-P1-consistent": {
+      "code_sha256": "7295aa40c593130c868d5e9371de3479e043544763944402de70f624811139ef",
+      "elapsed_ms": 2766,
+      "end": "2026-12-13T13:32:32.356737+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "cfdbf5f5b15faa3ce8068fda5749e00510534b2e2f809b199c69f1a4fbe6e5b8",
+      "start": "2026-12-13T13:32:29.587544+00:00",
+      "timeout_ms": 20000
+    },
+    "wet-P1-drc": {
+      "code_sha256": "099b53310c3f4278847232e6287b53761913f893971008740c4f079a016f7e92",
+      "elapsed_ms": 6000,
+      "end": "2026-12-13T13:32:42.036298+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "5eef17c1a06364f52df52f440e6cf5c955166786944763a6c5e4a1108ee256a8",
+      "start": "2026-12-13T13:32:36.026102+00:00",
+      "timeout_ms": 35000
+    },
+    "wet-P1-focus": {
+      "code_sha256": "62abf67a860262ae817efa73ffb2dbd296945edc3cd6af80016033ca0772deae",
+      "elapsed_ms": 3250,
+      "end": "2026-12-13T13:32:25.977879+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "51c16763959b0a0cb48cfb84da91c07b5c8bc9f8050a63d7b762df0fe1e97059",
+      "start": "2026-12-13T13:32:22.720670+00:00",
+      "timeout_ms": 26000
+    },
+    "wet-P2-consistent": {
+      "code_sha256": "4d1b3390737fdf3eb5abeff9bf2414b080ce6053d76b5ec12897c925840bcffa",
+      "elapsed_ms": 3000,
+      "end": "2026-12-13T13:32:56.518529+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "9151f998057495f5f7d23662a716262533fde4a8bcb44c403e2ae1a02491c3f9",
+      "start": "2026-12-13T13:32:53.515646+00:00",
+      "timeout_ms": 20000
+    },
+    "wet-P2-drc": {
+      "code_sha256": "3da3b0eebca1af95eed200cb6ece4ac5f79c62018b9bd9d813b7821984ab58e0",
+      "elapsed_ms": 2625,
+      "end": "2026-12-13T13:33:02.514507+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "07784eb9f938bfcfe1bc67e076cb737130bceb7e2b2702ca8be7b554a59cdc33",
+      "start": "2026-12-13T13:32:59.883105+00:00",
+      "timeout_ms": 35000
+    },
+    "wet-P2-focus": {
+      "code_sha256": "cdb8d9cecb78acc8221f3ca0024607b62027ca8544b9afb4526a9a7dbb7fdff5",
+      "elapsed_ms": 3563,
+      "end": "2026-12-13T13:32:49.720817+00:00",
+      "exit": 0,
+      "outer_ok": true,
+      "raw_envelope_sha256": "5c68c8aa2b4654501ae1bc1296472c6c2696adfa1d2c0ede3541a365344b3f8c",
+      "start": "2026-12-13T13:32:46.143420+00:00",
+      "timeout_ms": 26000
+    }
+  },
+  "exports_sha256": "77ae143638fc79842bb15b1900b4b2f9408bdfc9645e6a5eb3a2585c732748da",
+  "first_focus": {
+    "documentPresent": true,
+    "hasParent": true,
+    "hasTab": true,
+    "pageMatches": true
+  },
+  "harness": "session, path and renderer identity checked before each call; document+parent focus guard; no Bridge or active fallback",
+  "inputs": {
+    "Wish2Care CareMesh-Pro Staging 032 1797005501991.eprj3": "90035e004341b83edbb33684d5198606000a46bf594adfef9eb41af0fc110a85",
+    "panel/CareCore-Overlay.epan2": "83f2d4c342b68639b9036049798cd6ba5d72db377dd26c31567fad28aa0d6873",
+    "pcb/PCB1.epcb2": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+    "pcb/PCB2.epcb2": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+    "pcb/PCB3.epcb2": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "c5e8605638ecf32e647973ba7ec4545fffde3b750d2eaec1b0caa61a2d377a7e",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "852056e943301a853a202c424a567bc1c830d95951ca0ebe62596895c167d9c6",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "e31d4af29b9fb7cafac8442060ae7a11a7b7902a72230563c7dcc7e09a10d861",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "c047c906d57cad66afe3dcfd8fc02a87da4b6aa9375828617dd00248dad8fd5c",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "7868502be22c90679b5f26f31d0493cb87a6dbeaf7ae84f355b22ea1318751cd",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "76b7b50feada2b838ef61a9ba70ae347405e0baac5a228227d73a242fb2e20d0",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "ea275b9871d4738f1dab772a8290e1b1c239c3086eb833498aafc56c961199d6",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "5348ee7edc4aca472d029f45f849d25c520e3d52a2e3c401df91ad192fac0f9f",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "9890970753628703259780a1ad7b206ac1a45810037394399023b5b23b9db2ee",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "manufacturing": "BLOCKED",
+  "native_version": "4.1.126",
+  "netlist_sha256": "714f19d85c6a552685323df6ef6c200764f489336378b88f9ded6cac09630e68",
+  "open_exit": 0,
+  "open_utc": "2026-12-13T13:19:56.686377+00:00",
+  "opened": true,
+  "panel": {
+    "image": "NOT RUN",
+    "saved": false,
+    "tab": {
+      "focused": true,
+      "opened": true,
+      "owned": true,
+      "ready": true
+    },
+    "uid": "1410ce48a7b6f2b6"
+  },
+  "pcb_violations": 3,
+  "postflight": "Separate close evidence required; no release inference.",
+  "preflight": "OFFLINE/0 active/0 visible",
+  "project": {
+    "boardCount": 3,
+    "focus": true,
+    "hasUUID": true,
+    "hubContainsPage": true,
+    "parentMatches": true
+  },
+  "ready_panels": 1,
+  "ready_pcbs": 3,
+  "ready_sheets": 9,
+  "results": {
+    "036721a9edfb3a1b": {
+      "board": "CarePager-Mate",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "9c27cf28dce77def873732e8755a4f119caf81f46c1f46d4631a27498e7ec7e7",
+      "kind": "SCH_PAGE",
+      "leaf_count": 20,
+      "operation": "pager-P2-drc",
+      "raw_sha256": "c8a0b4ce52ac6254181f77066a9c0d4836520038b5f51b82c0d6fc95d1259d40",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "0c8d9d8651e9b603": {
+      "board": "CareSentinel-Wet",
+      "error": "Netlist Error",
+      "focus_retained": true,
+      "group_count": 1,
+      "kind": "PCB",
+      "leaf_count": 1,
+      "operation": "CareSentinel-Wet-pcb-drc",
+      "pages": 1,
+      "pours_rebuilt": false,
+      "ratline_status": "active",
+      "ratlines": 0,
+      "raw_sha256": "37cb8563bac88ce42d8f163bc8a7d49da7363471c1c7bf8df6a328681d11a46f",
+      "ready": true,
+      "rule": "Import Changes",
+      "strict": false
+    },
+    "29a571b80ddccbba": {
+      "board": "CarePager-Mate",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "d95dcfa030f9bed30d4797db63d95a5d457a94d68c2751ecd28c330ebf75849d",
+      "kind": "SCH_PAGE",
+      "leaf_count": 20,
+      "operation": "pager-P1-drc",
+      "raw_sha256": "a5caa89f4b4d8be3ab4494d7c594e96a39db1863b636e2c3173607f6c8567228",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "2b40105fb25494b6": {
+      "board": "CareCore-Hub",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "1e796d2ca52860d6b73f231372c72f21341c2f0705a1d6415c80d5e8aad0f090",
+      "kind": "SCH_PAGE",
+      "leaf_count": 24,
+      "operation": "hub-P1-drc",
+      "raw_sha256": "0fe0464cc8990d26950fb7cfab67addcdc4a31236b21807cdcff0fbda819c495",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "38f50b14eb744a75": {
+      "board": "CareSentinel-Wet",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "ee6a3e8448a98b37ba84885d3073a0db853d766d7a8804542fc0b832d566ee6b",
+      "kind": "SCH_PAGE",
+      "leaf_count": 9,
+      "operation": "wet-P1-drc",
+      "raw_sha256": "53e28372c28f59c1a77c3ba322c63fa149c223a9af32cf4f193e6cc43d694243",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "4a3471d8b51baa4b": {
+      "board": "CareCore-Hub",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "09a628bd9e9b10eb7fd523023240bc624f967febe9926bb261d5f25b46b141c8",
+      "kind": "SCH_PAGE",
+      "leaf_count": 24,
+      "operation": "hub-P4-drc",
+      "raw_sha256": "5913179538765f62426820a5f22f2b0d1a64495a47b4cbb5de7a6e7f1b74619d",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "734930b170259284": {
+      "board": "CarePager-Mate",
+      "error": "Netlist Error",
+      "focus_retained": true,
+      "group_count": 1,
+      "kind": "PCB",
+      "leaf_count": 1,
+      "operation": "CarePager-Mate-pcb-drc",
+      "pages": 1,
+      "pours_rebuilt": false,
+      "ratline_status": "active",
+      "ratlines": 0,
+      "raw_sha256": "396069104865b894bbf666579e42e4e9e895a920c9ed39c46afee06f01a061cc",
+      "ready": true,
+      "rule": "Import Changes",
+      "strict": false
+    },
+    "851e6eedaef8a067": {
+      "board": "CareSentinel-Wet",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "7f0bf7960e69d18a24f2c4961260afb588ffc1bb276ddddd8d62ea19b4a5b5bc",
+      "kind": "SCH_PAGE",
+      "leaf_count": 9,
+      "operation": "wet-P2-drc",
+      "raw_sha256": "2dff39b5a245cd28a3684e2750732aee87c94d50f715e6bfab3db144d071c899",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "9d4af899d01d65d2": {
+      "board": "CareCore-Hub",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "9cfc6014370b247edf4bbdb4ede6fe7374d94bbf22433eca223035ea5d334955",
+      "kind": "SCH_PAGE",
+      "leaf_count": 24,
+      "operation": "hub-P3-drc",
+      "raw_sha256": "12ca2acd7a21a484ad9c56e98d905b7c8cb56a16f832c877f4566ebfc6bd8530",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "df6327d80f884c52": {
+      "board": "CareCore-Hub",
+      "error": "Netlist Error",
+      "focus_retained": true,
+      "group_count": 1,
+      "kind": "PCB",
+      "leaf_count": 1,
+      "operation": "CareCore-Hub-pcb-drc",
+      "pages": 1,
+      "pours_rebuilt": false,
+      "ratline_status": "active",
+      "ratlines": 0,
+      "raw_sha256": "f1f7fa589db43ef6cd87dcb1dcb65a13d52e6946df994e73bee6eae3ff20e39e",
+      "ready": true,
+      "rule": "Import Changes",
+      "strict": false
+    },
+    "f632444e928ea02e": {
+      "board": "CareCore-Hub",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "30b59148a91f5779ad7739380620982a70253f868e5b824f964c2042406d5852",
+      "kind": "SCH_PAGE",
+      "leaf_count": 24,
+      "operation": "hub-P2-drc",
+      "raw_sha256": "4f53857be452baab0ed2934de8d5b36b572fbbd56b479d8e43595009f3f1eedc",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    },
+    "ff9015bfd3d603b4": {
+      "board": "CarePager-Mate",
+      "consistent": true,
+      "focus_retained": true,
+      "group_count": 1,
+      "image_sha256": "a2d694dfe60ed99a3657cd6878e6b0afb8224d8a1ffacaa272575f6e96f378f3",
+      "kind": "SCH_PAGE",
+      "leaf_count": 20,
+      "operation": "pager-P3-drc",
+      "raw_sha256": "b6feb69235c1b0d62e7f1baa7c2c5befaca59f0d16cd1ae8e429bc864765920a",
+      "ready": true,
+      "scope": "whole active schematic",
+      "strict": false
+    }
+  },
+  "schema_observation": "pcb_Net.getNetlist JLCEDA yielded three strings; initial single-string verifier rejected. All three matched by UUID+refs+part+pad domain and nets, no retry. sch_Netlist per focus returned a single string.",
+  "schematic_scopes": {
+    "CareCore-Hub": {
+      "findings": [
+        {
+          "primitiveId": "6cc090ea5adc69c5",
+          "ref": "R3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C21190",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "881bace904b27f6a",
+          "ref": "J1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C167321",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "8f7f11322722ce5c",
+          "ref": "D2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C2480",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "971bb1076db47659",
+          "ref": "Q1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C15127",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "9a291a060e98e89c",
+          "ref": "U2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C82942",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "ade6b4b5e4f035aa",
+          "ref": "R5",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C22809",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "de5959d04a23324d",
+          "ref": "D1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "2b40105fb25494b6",
+          "sku": "C113952",
+          "title": "P1_Power_ZeroReset_UPS"
+        },
+        {
+          "primitiveId": "2966b0b83c0f097f",
+          "ref": "BZ1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C255327",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "4f77835474e6e0ef",
+          "ref": "U4",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C8963",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "6799905e06f0d85e",
+          "ref": "R30",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C23138",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "6f161096f8a76e92",
+          "ref": "R29",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C23138",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "9692768f3f8571e6",
+          "ref": "R26",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C23162",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "bb6dd6635cbd864a",
+          "ref": "R25",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C23162",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "bd400b0d27c2ab27",
+          "ref": "Q2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C20917",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "cb9015dcd0a9d6d3",
+          "ref": "LED1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C72043",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "d980cdfa9c9d2084",
+          "ref": "Q3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C20917",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "f44f74babf5e6783",
+          "ref": "LED2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "4a3471d8b51baa4b",
+          "sku": "C2286",
+          "title": "P4_RS485_I2C_Actuators"
+        },
+        {
+          "primitiveId": "54a2126656345a88",
+          "ref": "R18",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "9d4af899d01d65d2",
+          "sku": "C22978",
+          "title": "P3_DualRange_CT_And_EOLR_AFE"
+        },
+        {
+          "primitiveId": "568345bea1f15173",
+          "ref": "R20",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "9d4af899d01d65d2",
+          "sku": "C23162",
+          "title": "P3_DualRange_CT_And_EOLR_AFE"
+        },
+        {
+          "primitiveId": "79912f541a4df957",
+          "ref": "R16",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "9d4af899d01d65d2",
+          "sku": "C22775",
+          "title": "P3_DualRange_CT_And_EOLR_AFE"
+        },
+        {
+          "primitiveId": "d5c6cb95b29c519b",
+          "ref": "R14",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "9d4af899d01d65d2",
+          "sku": "C22809",
+          "title": "P3_DualRange_CT_And_EOLR_AFE"
+        },
+        {
+          "primitiveId": "f3db8fa2df1eedbc",
+          "ref": "R19",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "9d4af899d01d65d2",
+          "sku": "C23162",
+          "title": "P3_DualRange_CT_And_EOLR_AFE"
+        },
+        {
+          "primitiveId": "64f112d832d383c3",
+          "ref": "SW1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "f632444e928ea02e",
+          "sku": "C318884",
+          "title": "P2_ESP32_Core_Debug"
+        },
+        {
+          "primitiveId": "818166b968c6868c",
+          "ref": "U3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "f632444e928ea02e",
+          "sku": "C328062",
+          "title": "P2_ESP32_Core_Debug"
+        }
+      ],
+      "per_page": {
+        "P1_Power_ZeroReset_UPS": 7,
+        "P2_ESP32_Core_Debug": 2,
+        "P3_DualRange_CT_And_EOLR_AFE": 5,
+        "P4_RS485_I2C_Actuators": 10
+      },
+      "same_tree_for_every_focus": true,
+      "sheets": 4,
+      "unique_by_rule_sheet_primitive": 24
+    },
+    "CarePager-Mate": {
+      "findings": [
+        {
+          "primitiveId": "6c1b158af03345fd",
+          "ref": "U3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "036721a9edfb3a1b",
+          "sku": "C8963",
+          "title": "P2_ESP32_RS485"
+        },
+        {
+          "primitiveId": "b387ce88f5b0668e",
+          "ref": "U2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "036721a9edfb3a1b",
+          "sku": "C328062",
+          "title": "P2_ESP32_RS485"
+        },
+        {
+          "primitiveId": "1bccb1326da0a793",
+          "ref": "Q1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "29a571b80ddccbba",
+          "sku": "C15127",
+          "title": "P1_USB_UPS_LDO"
+        },
+        {
+          "primitiveId": "490cca64ad57b47d",
+          "ref": "J1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "29a571b80ddccbba",
+          "sku": "C167321",
+          "title": "P1_USB_UPS_LDO"
+        },
+        {
+          "primitiveId": "667358c7b8d777b5",
+          "ref": "R3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "29a571b80ddccbba",
+          "sku": "C21190",
+          "title": "P1_USB_UPS_LDO"
+        },
+        {
+          "primitiveId": "c34279a8ede94f71",
+          "ref": "U1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "29a571b80ddccbba",
+          "sku": "C82942",
+          "title": "P1_USB_UPS_LDO"
+        },
+        {
+          "primitiveId": "d731de720b025df3",
+          "ref": "D1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "29a571b80ddccbba",
+          "sku": "C2480",
+          "title": "P1_USB_UPS_LDO"
+        },
+        {
+          "primitiveId": "ffd7c16da71e31a0",
+          "ref": "R5",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "29a571b80ddccbba",
+          "sku": "C22809",
+          "title": "P1_USB_UPS_LDO"
+        },
+        {
+          "primitiveId": "12a68a5c80acb099",
+          "ref": "LED2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C72043",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "2838b5d40bdecd91",
+          "ref": "SW1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C318884",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "468ca4e69aa31aff",
+          "ref": "R18",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C23138",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "49e75ce98c4e77ad",
+          "ref": "LED1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C2286",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "50ab56d8dcd9a8e4",
+          "ref": "LED4",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C2290",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "60e70df9aa30bb1e",
+          "ref": "R16",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C23138",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "6e23d31c9bc32398",
+          "ref": "LED3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C72038",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "ca1a4be0aa1a35a3",
+          "ref": "BZ1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C255327",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "ceb0d77337b40727",
+          "ref": "Q2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C20917",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "ddb389cf0d6c65b4",
+          "ref": "Q3",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C20917",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "df4d616ecaa925fd",
+          "ref": "R15",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C23138",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        },
+        {
+          "primitiveId": "f03eb4d0cc78877f",
+          "ref": "R17",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "ff9015bfd3d603b4",
+          "sku": "C23138",
+          "title": "P3_Warble_Vib_QuadLED_ACK"
+        }
+      ],
+      "per_page": {
+        "P1_USB_UPS_LDO": 6,
+        "P2_ESP32_RS485": 2,
+        "P3_Warble_Vib_QuadLED_ACK": 12
+      },
+      "same_tree_for_every_focus": true,
+      "sheets": 3,
+      "unique_by_rule_sheet_primitive": 20
+    },
+    "CareSentinel-Wet": {
+      "findings": [
+        {
+          "primitiveId": "52e18c7d2cb14aa8",
+          "ref": "SW1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "38f50b14eb744a75",
+          "sku": "C318884",
+          "title": "P1_Battery_LDO_ESP32"
+        },
+        {
+          "primitiveId": "66ae20ad63949d0e",
+          "ref": "U2",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "38f50b14eb744a75",
+          "sku": "C328062",
+          "title": "P1_Battery_LDO_ESP32"
+        },
+        {
+          "primitiveId": "ab47986ee559b19e",
+          "ref": "U1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "38f50b14eb744a75",
+          "sku": "C82942",
+          "title": "P1_Battery_LDO_ESP32"
+        },
+        {
+          "primitiveId": "eb11a6c6c80bd592",
+          "ref": "R13",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "38f50b14eb744a75",
+          "sku": "C23138",
+          "title": "P1_Battery_LDO_ESP32"
+        },
+        {
+          "primitiveId": "f6dd6fd9c5fb3a3e",
+          "ref": "LED1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "38f50b14eb744a75",
+          "sku": "C72043",
+          "title": "P1_Battery_LDO_ESP32"
+        },
+        {
+          "primitiveId": "55218056365ac228",
+          "ref": "R7",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "851e6eedaef8a067",
+          "sku": "C23162",
+          "title": "P2_SHT30_Water_Door_Radar"
+        },
+        {
+          "primitiveId": "7e6f4e8448a7e0f8",
+          "ref": "Q1",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "851e6eedaef8a067",
+          "sku": "C20917",
+          "title": "P2_SHT30_Water_Door_Radar"
+        },
+        {
+          "primitiveId": "c8ff888350957d57",
+          "ref": "R6",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "851e6eedaef8a067",
+          "sku": "C23162",
+          "title": "P2_SHT30_Water_Door_Radar"
+        },
+        {
+          "primitiveId": "ec42e57b0581de58",
+          "ref": "R12",
+          "rule": "ATTRMATCHCODE",
+          "severity": "warn",
+          "sheet": "851e6eedaef8a067",
+          "sku": "C22809",
+          "title": "P2_SHT30_Water_Door_Radar"
+        }
+      ],
+      "per_page": {
+        "P1_Battery_LDO_ESP32": 5,
+        "P2_SHT30_Water_Door_Radar": 4
+      },
+      "same_tree_for_every_focus": true,
+      "sheets": 2,
+      "unique_by_rule_sheet_primitive": 9
+    }
+  },
+  "scope": "R2 visible isolated CLI read-only observation. 13 ready documents; no save, no ECO, no pour rebuild, no routing, no fabrication. Independent of the earlier headless timeout.",
+  "strict_checks": "check(true,false,true) verbose; check(true,false,false) boolean",
+  "unique_schematic_primitives": 53,
+  "visual": {
+    "candidate": "R3.TEXT.1: offline-only 18 property additions. Native visual check not transferred.",
+    "direction": "absent is down. y=750 maps to -750 in up coordinates; generator must explicitly set up for its own newly generated local TEXT.",
+    "native_pages": "native-review-r2",
+    "reason": "All 9 pages are distinct and populated, but both annotations per page render below A4. Do not crop the file or call this a pass.",
+    "source": "https://prodocs.lceda.cn/cn/format/primitives/symbol/text/",
+    "status": "FAIL",
+    "views": {
+      "anchors": "bddd8d3cd157365184a9a0a4f29c968afe166657786d948dcc6fe2661eb7da90",
+      "grid": "97241810d0fe8140445220fb947792edae6af7baea03e0f9bd77e6e0850e47c8"
+    },
+    "views_are_previews_only": true
+  }
+}

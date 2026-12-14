@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-14T08:40:31.982233+00:00",
+  "end": "2026-12-14T08:40:45.309697+00:00",
+  "exit": 0,
+  "outer_ok": true,
+  "stdout_sha256": "be9324827869e210c34a59df9d1f44534e231bf100970ba88f1db7ab32dc9466",
+  "value": {
+    "doc": "29a571b80ddccbba",
+    "kind": 1,
+    "project": "af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "tab": "29a571b80ddccbba@af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "ready": true,
+    "consistent": true,
+    "focusRetained": true,
+    "data": {
+      "size": 1851475,
+      "sha256": "694ec01da5215919a266f944a490b6decc7d359b1d6c535b47cd854723d13e21"
+    }
+  },
+  "duration_ms": 10830,
+  "code_sha256": "85b6c62c07b97c3590e97b242fafc70a320102cf1c47baddfc8a362f714d2e13",
+  "session_sha256": "b34640177e382e4464ddba432a4392a715404c3ab1799895abb6d079990317b5",
+  "action": "s31-png"
+}

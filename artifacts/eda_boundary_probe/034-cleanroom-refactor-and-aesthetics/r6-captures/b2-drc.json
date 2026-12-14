@@ -1,0 +1,30 @@
+{
+  "start": "2026-12-14T08:36:02.707754+00:00",
+  "end": "2026-12-14T08:36:28.207067+00:00",
+  "exit": 0,
+  "outer_ok": true,
+  "stdout_sha256": "3f30f2c48d3a26da8630c95ae957b92a472e5da3453970d8afa1b25bd36f7d1b",
+  "value": {
+    "doc": "0c8d9d8651e9b603",
+    "kind": 3,
+    "project": "af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "tab": "0c8d9d8651e9b603@af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "ready": true,
+    "consistent": true,
+    "focusRetained": true,
+    "data": {
+      "drc": [],
+      "strict": true,
+      "status": "active",
+      "rats": {
+        "items": [],
+        "hasMore": false,
+        "total": 0
+      }
+    }
+  },
+  "duration_ms": 23657,
+  "code_sha256": "2c22f87d23936dee6101e7ce5055448d1cf7ce4b78b538df9d15879a6b54826a",
+  "session_sha256": "b34640177e382e4464ddba432a4392a715404c3ab1799895abb6d079990317b5",
+  "action": "b2-drc"
+}

@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "R4E-PAGER-4-DRILL-1",
+    "22837f791edadc355056c718155cd3ce818071fea32190bed5d4f6ad4073eff5"
+  ],
+  "pre_design": "025cbe11022a610c34fc7909d324016f91a97e95d89d699e4ba36bed4118d4f8",
+  "pre_ses": "4f5a3fa954f11274f75d9c55df34c19af1ab1318e4d1dc645b545dcb5e356b4c",
+  "projected": "4a95e93cd884d350be53d03362fe444a54627fb0e3270b985f328593bd2e325f",
+  "purpose": "Z3/HiGHS projected integer-lattice candidate. Not signed off. Independent FR release check and native review pending.",
+  "refined_dsn": "d3e24f877e3393cf2012a031948795774bfaa1ac90faa36c12bd0db6d2f64e7e",
+  "release": false,
+  "source": "2352ecc6c7a83297908715953e0c6290ab3cd9df80bc032590d2a2968130b8eb"
+}

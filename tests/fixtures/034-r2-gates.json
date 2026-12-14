@@ -1,0 +1,2629 @@
+{
+  "schema": "wish2care.release-closure/v2",
+  "checked_utc": "2026-12-13T15:02:49.163495+00:00",
+  "passed": 5,
+  "total": 14,
+  "checks": [
+    {
+      "gate": "RG-01_NON_C_DRIVE",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "doctor_exit": 0,
+        "doctor_strict": true,
+        "checks": {
+          "python_dependencies": true,
+          "native_commands": true,
+          "external_artifacts": true
+        },
+        "versions": {
+          "gcc": "15.2.0",
+          "java": "17.0.19",
+          "ngspice": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley "
+        },
+        "actual_profile_cache_exists": false,
+        "repository_pio": [],
+        "core_pinned": true
+      }
+    },
+    {
+      "gate": "RG-02_BOUNDARY_SAFETY",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "protected_git_changes": 0,
+        "git_exit": 0,
+        "formal_exists": false,
+        "registry_source": "visible R2 controlled close",
+        "last_registry_active": 0,
+        "last_registry_utc": "2026-12-13T13:58:06.261067+00:00",
+        "exclusive_probe_cleanup": true,
+        "fresh_registry": false,
+        "note": "No live editor calls from this verifier. Reconfirm registry independently."
+      }
+    },
+    {
+      "gate": "RG-03_UNIFIED_IR_AND_CATALOG",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "parts": [
+          65,
+          29,
+          44
+        ],
+        "catalog_basic": 124,
+        "catalog_basic_ratio": 0.8985507246376812,
+        "bom_evidence": {
+          "ok": false,
+          "positions": 138,
+          "required_ratio": 0.898,
+          "catalog_only": {
+            "basic": 124,
+            "ratio": 0.8985507246376812
+          },
+          "xh_only_scenario": {
+            "basic": 109,
+            "ratio": 0.7898550724637681,
+            "qualification": "Counterfactual only; other catalog classes unchanged"
+          },
+          "embedded_snapshot": {
+            "Extended Part": 29,
+            "Basic Part": 107,
+            "unclassified": 2
+          },
+          "supported_source_positions": 103,
+          "class_conflicts": [
+            {
+              "board": "CareCore-Hub",
+              "ref": "J2",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareCore-Hub",
+              "ref": "J3",
+              "physical_sku": "C146127",
+              "expected_sku": "C146127",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareCore-Hub",
+              "ref": "J4",
+              "physical_sku": "C146126",
+              "expected_sku": "C146126",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareCore-Hub",
+              "ref": "J6",
+              "physical_sku": "C146126",
+              "expected_sku": "C146126",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareCore-Hub",
+              "ref": "J7",
+              "physical_sku": "C146127",
+              "expected_sku": "C146127",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareCore-Hub",
+              "ref": "J8",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "J1",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "J2",
+              "physical_sku": "C146127",
+              "expected_sku": "C146127",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "J3",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "J4",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "J5",
+              "physical_sku": "C146127",
+              "expected_sku": "C146127",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CarePager-Mate",
+              "ref": "J2",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CarePager-Mate",
+              "ref": "J3",
+              "physical_sku": "C146127",
+              "expected_sku": "C146127",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CarePager-Mate",
+              "ref": "J4",
+              "physical_sku": "C146126",
+              "expected_sku": "C146126",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            },
+            {
+              "board": "CarePager-Mate",
+              "ref": "J5",
+              "physical_sku": "C146125",
+              "expected_sku": "C146125",
+              "catalog": "Basic Part",
+              "embedded": "Extended Part",
+              "public": "Extended Part"
+            }
+          ],
+          "ambiguous_skus": [],
+          "missing_class_evidence": [],
+          "physical_source_mismatches": [
+            {
+              "board": "CareCore-Hub",
+              "ref": "R11",
+              "physical_sku": "C25804",
+              "expected_sku": "C25803",
+              "catalog": "Basic Part",
+              "embedded": "Basic Part",
+              "public": "Basic Part"
+            },
+            {
+              "board": "CareCore-Hub",
+              "ref": "R12",
+              "physical_sku": "C25804",
+              "expected_sku": "C25803",
+              "catalog": "Basic Part",
+              "embedded": "Basic Part",
+              "public": "Basic Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "R4",
+              "physical_sku": "C25804",
+              "expected_sku": "C25803",
+              "catalog": "Basic Part",
+              "embedded": "Basic Part",
+              "public": "Basic Part"
+            },
+            {
+              "board": "CareSentinel-Wet",
+              "ref": "R5",
+              "physical_sku": "C25804",
+              "expected_sku": "C25803",
+              "catalog": "Basic Part",
+              "embedded": "Basic Part",
+              "public": "Basic Part"
+            },
+            {
+              "board": "CarePager-Mate",
+              "ref": "R10",
+              "physical_sku": "C25804",
+              "expected_sku": "C25803",
+              "catalog": "Basic Part",
+              "embedded": "Basic Part",
+              "public": "Basic Part"
+            },
+            {
+              "board": "CarePager-Mate",
+              "ref": "R11",
+              "physical_sku": "C25804",
+              "expected_sku": "C25803",
+              "catalog": "Basic Part",
+              "embedded": "Basic Part",
+              "public": "Basic Part"
+            }
+          ],
+          "vendor_snapshots": {
+            "C146125": {
+              "class": "Extended Part",
+              "url": "https://jlcpcb.com/partdetail/BOOMELE_Boom_Precision_Elec-XH_2P/C146125",
+              "checked_utc_date": "2026-12-13",
+              "index_age_at_check": "last week"
+            },
+            "C146126": {
+              "class": "Extended Part",
+              "url": "https://jlcpcb.com/partdetail/BOOMELE_Boom_Precision_Elec-XH_3P/C146126",
+              "checked_utc_date": "2026-12-13",
+              "index_age_at_check": "last year"
+            },
+            "C146127": {
+              "class": "Extended Part",
+              "url": "https://jlcpcb.com/partdetail/BOOMELE_Boom_Precision_Elec-C146127/C146127",
+              "checked_utc_date": "2026-12-13",
+              "index_age_at_check": "2 weeks ago"
+            },
+            "C15127": {
+              "class": "Basic Part",
+              "url": "https://jlcpcb.com/partdetail/C15127",
+              "checked_utc_date": "2026-12-13",
+              "index_age_at_check": "today"
+            },
+            "C25803": {
+              "class": "Basic Part",
+              "url": "https://jlcpcb.com/partdetail/C25803",
+              "checked_utc_date": "2026-12-13",
+              "index_age_at_check": "today"
+            },
+            "C25804": {
+              "class": "Basic Part",
+              "url": "https://jlcpcb.com/partdetail/C25804",
+              "checked_utc_date": "2026-12-13",
+              "index_age_at_check": "today"
+            }
+          },
+          "scope": "Staging DEVICE plus six public snapshots; not live stock or an SMT quotation.",
+          "inputs_sha256": {
+            "Wish2Care CareMesh-Pro Staging 032 1797005501991.eprj3": "90035e004341b83edbb33684d5198606000a46bf594adfef9eb41af0fc110a85",
+            "pcb/PCB1.epcb2": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+            "pcb/PCB2.epcb2": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+            "pcb/PCB3.epcb2": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a"
+          },
+          "identity_sha256": "1a1363ed6adb42a0923d51e0e979386ede7089e92e7189d662fb8a1c6b9c691a",
+          "native_binding": {
+            "receipt_sha256": "45b100e10822813bc2df2458e568f01dccce4704ae2c7e4b922f0b0090de2bb0",
+            "netlist_delta_sha256": "714f19d85c6a552685323df6ef6c200764f489336378b88f9ded6cac09630e68",
+            "boards": {
+              "CareCore-Hub": {
+                "pcb_uuid": "df6327d80f884c52",
+                "refs": 65,
+                "pcb_netlist_sha256": "c3f02b8fd17242b050b3b0cf3f21b95ea3b7fbc700ef6cddf16f1432075af507",
+                "classes": {
+                  "Extended Part": 13,
+                  "Basic Part": 51,
+                  "unclassified": 1
+                }
+              },
+              "CarePager-Mate": {
+                "pcb_uuid": "734930b170259284",
+                "refs": 44,
+                "pcb_netlist_sha256": "88edf9170908cd22b3aba3cdc534df049b9910cd2f0271ad153104a8376de805",
+                "classes": {
+                  "Extended Part": 8,
+                  "Basic Part": 35,
+                  "unclassified": 1
+                }
+              },
+              "CareSentinel-Wet": {
+                "pcb_uuid": "0c8d9d8651e9b603",
+                "refs": 29,
+                "pcb_netlist_sha256": "1d30824cfd4f17a1a36f3bb27a5b299f0d1a587c2f7b20e5582f07983f8cd8d1",
+                "classes": {
+                  "Basic Part": 21,
+                  "Extended Part": 8
+                }
+              }
+            }
+          }
+        },
+        "dimensions_mm": {
+          "2": [
+            7.5,
+            5.8
+          ],
+          "3": [
+            10.0,
+            5.8
+          ],
+          "4": [
+            12.5,
+            5.8
+          ]
+        },
+        "errors": [],
+        "shared_source": true
+      }
+    },
+    {
+      "gate": "RG-04_NINE_REAL_SCH_PAGES",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "geometry": true,
+        "net_parity": false,
+        "device_parity": false,
+        "boards": {
+          "CareCore-Hub": {
+            "endpoints": 188,
+            "actual": 187,
+            "delta": {
+              "J1.0": {
+                "design": "GND",
+                "pcb": null
+              }
+            },
+            "material_delta": {
+              "R11": {
+                "pcb": "C25804",
+                "design": "C25803"
+              },
+              "R12": {
+                "pcb": "C25804",
+                "design": "C25803"
+              }
+            },
+            "device_errors": [],
+            "errors": [],
+            "refs_per_page": [
+              18,
+              10,
+              18,
+              19
+            ]
+          },
+          "CareSentinel-Wet": {
+            "endpoints": 87,
+            "actual": 89,
+            "delta": {
+              "U3.2": {
+                "design": "GND",
+                "pcb": "3V3"
+              },
+              "U3.3": {
+                "design": null,
+                "pcb": "GND"
+              },
+              "U3.6": {
+                "design": null,
+                "pcb": "3V3"
+              }
+            },
+            "material_delta": {
+              "R4": {
+                "pcb": "C25804",
+                "design": "C25803"
+              },
+              "R5": {
+                "pcb": "C25804",
+                "design": "C25803"
+              }
+            },
+            "device_errors": [],
+            "errors": [],
+            "refs_per_page": [
+              16,
+              13
+            ]
+          },
+          "CarePager-Mate": {
+            "endpoints": 128,
+            "actual": 127,
+            "delta": {
+              "J1.0": {
+                "design": "GND",
+                "pcb": null
+              }
+            },
+            "material_delta": {
+              "R10": {
+                "pcb": "C25804",
+                "design": "C25803"
+              },
+              "R11": {
+                "pcb": "C25804",
+                "design": "C25803"
+              }
+            },
+            "device_errors": [],
+            "errors": [],
+            "refs_per_page": [
+              17,
+              8,
+              19
+            ]
+          }
+        },
+        "drc": {
+          "ok": false,
+          "bound": true,
+          "verified": 9,
+          "expected": 9,
+          "boards": {
+            "CarePager-Mate": {
+              "strict": false,
+              "focus_count": 3,
+              "findings": 20,
+              "per_page": {
+                "P3_Warble_Vib_QuadLED_ACK": 12,
+                "P1_USB_UPS_LDO": 6,
+                "P2_ESP32_RS485": 2
+              },
+              "rules": {
+                "ATTRMATCHCODE": 20
+              }
+            },
+            "CareCore-Hub": {
+              "strict": false,
+              "focus_count": 4,
+              "findings": 24,
+              "per_page": {
+                "P3_DualRange_CT_And_EOLR_AFE": 5,
+                "P4_RS485_I2C_Actuators": 10,
+                "P1_Power_ZeroReset_UPS": 7,
+                "P2_ESP32_Core_Debug": 2
+              },
+              "rules": {
+                "ATTRMATCHCODE": 24
+              }
+            },
+            "CareSentinel-Wet": {
+              "strict": false,
+              "focus_count": 2,
+              "findings": 9,
+              "per_page": {
+                "P1_Battery_LDO_ESP32": 5,
+                "P2_SHT30_Water_Door_Radar": 4
+              },
+              "rules": {
+                "ATTRMATCHCODE": 9
+              }
+            }
+          },
+          "total_findings": 53,
+          "scope": "focused schematic, deduplicated by rule/sheet/primitive"
+        },
+        "images": {
+          "ok": false,
+          "capture_complete": true,
+          "files": 9,
+          "unique_png": 9,
+          "stale_or_unproven": [],
+          "visual_review": "FAIL",
+          "visual_reason": "All 9 pages are distinct and populated, but both annotations per page render below A4. Do not crop the file or call this a pass.",
+          "source": "native-review-r2/"
+        }
+      }
+    },
+    {
+      "gate": "RG-05_TRUE_6MIL_DRC_AND_POURS",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "boards": {
+          "PCB1": {
+            "source_sha256": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+            "route_proven": false,
+            "offline_screen_ok": false,
+            "checks": {
+              "spacing_at_least_5p9_mil": false,
+              "outline": true,
+              "holes_present": false,
+              "rf_matches": false,
+              "anchors_match": false,
+              "gnd_span_screen": false,
+              "no_package_envelope_overlaps": false,
+              "no_non_rf_intrusions": true,
+              "edge_margin": true,
+              "local_caps": false
+            },
+            "native_drc": null,
+            "counts": {
+              "segments": 957,
+              "vias": 136,
+              "pads": 229
+            },
+            "actual_outline_mm": [
+              0.0,
+              0.0,
+              85.0,
+              60.0
+            ],
+            "intended_outline_mm": [
+              0,
+              0,
+              85.0,
+              60.0
+            ],
+            "min_spacing_mil": 3.5433,
+            "rf_target_mm": [
+              58.0,
+              52.0,
+              76.0,
+              59.5
+            ],
+            "rf_record_mm": [
+              [
+                1.4732,
+                1.3208,
+                1.9304,
+                1.5113
+              ]
+            ],
+            "gnd": {
+              "1": {
+                "declared_regions": 2,
+                "area_mm2": 2.54785,
+                "bounds_mm": [
+                  0.0203,
+                  0.0203,
+                  2.1387,
+                  1.5037
+                ],
+                "intersects_target_rf": false,
+                "covers_board_span": false
+              },
+              "2": {
+                "declared_regions": 2,
+                "area_mm2": 2.54785,
+                "bounds_mm": [
+                  0.0203,
+                  0.0203,
+                  2.1387,
+                  1.5037
+                ],
+                "intersects_target_rf": false,
+                "covers_board_span": false
+              }
+            },
+            "source_lines": {
+              "61012c9386c1c0fa": 5755,
+              "GND_TOP_PCB1": 8191,
+              "GND_TOP_PCB1_2": 8192,
+              "GND_BOTTOM_PCB1": 8193,
+              "GND_BOTTOM_PCB1_2": 8194,
+              "RF_ANTENNA_KEEP_OUT_PCB1": 8195
+            },
+            "pad_envelope_overlap_candidates": [
+              "J8/U4",
+              "J8/U5"
+            ],
+            "pad_rectangle_intersections": [
+              "J8/U4"
+            ],
+            "rf_envelope_candidates": [],
+            "too_close_to_edge": [],
+            "anchor_deviations": {
+              "J1": [
+                76.2,
+                33.02,
+                0
+              ],
+              "J2": [
+                76.2,
+                8.89,
+                0
+              ],
+              "J4": [
+                27.94,
+                8.89,
+                0
+              ],
+              "J5": [
+                43.18,
+                8.89,
+                0
+              ],
+              "J6": [
+                31.75,
+                20.32,
+                0
+              ],
+              "J7": [
+                12.7,
+                20.32,
+                0
+              ],
+              "J8": [
+                60.96,
+                8.89,
+                0
+              ],
+              "J3": [
+                10.16,
+                8.89,
+                0
+              ],
+              "U3": [
+                50.8,
+                33.02,
+                0
+              ],
+              "SW1": [
+                76.2,
+                46.99,
+                0
+              ],
+              "LED1": [
+                15.7299,
+                2.178,
+                0
+              ],
+              "LED2": [
+                19.54,
+                2.178,
+                0
+              ],
+              "BZ1": [
+                17.78,
+                36.83,
+                0
+              ],
+              "U1": [
+                64.9433,
+                19.2565,
+                0
+              ],
+              "U2": [
+                58.1892,
+                16.9983,
+                0
+              ],
+              "U5": [
+                52.2386,
+                5.5731,
+                0
+              ],
+              "U4": [
+                52.2278,
+                14.3486,
+                0
+              ]
+            },
+            "target_anchor_envelope_overlaps": [],
+            "supply_pad_proximity": {
+              "C1": {
+                "closest_supply_pad": "U2.3",
+                "gap_mm": 17.7502
+              },
+              "C2": {
+                "closest_supply_pad": "U2.3",
+                "gap_mm": 12.6895
+              },
+              "C3": {
+                "closest_supply_pad": "U2.5",
+                "gap_mm": 5.8919
+              },
+              "C6": {
+                "closest_supply_pad": "U3.2",
+                "gap_mm": 19.8186
+              },
+              "C8": {
+                "closest_supply_pad": "U4.8",
+                "gap_mm": 19.0141
+              }
+            },
+            "silk_draft": {
+              "planned_centers_mm": {
+                "LED1": [
+                  15.7299,
+                  3.4035
+                ],
+                "LED2": [
+                  19.54,
+                  3.4035
+                ],
+                "BZ1": [
+                  17.78,
+                  43.4556
+                ],
+                "C10": [
+                  67.6487,
+                  30.1231
+                ],
+                "R10": [
+                  68.9758,
+                  0.9811
+                ],
+                "R11": [
+                  27.0664,
+                  0.9811
+                ],
+                "R12": [
+                  30.8764,
+                  0.9811
+                ],
+                "R13": [
+                  21.9853,
+                  28.8386
+                ],
+                "R14": [
+                  72.7851,
+                  0.9811
+                ],
+                "R15": [
+                  76.5951,
+                  3.4385
+                ],
+                "R16": [
+                  80.4057,
+                  0.9811
+                ],
+                "R17": [
+                  81.6752,
+                  26.2986
+                ],
+                "R18": [
+                  14.3655,
+                  28.8386
+                ],
+                "R19": [
+                  83.3057,
+                  19.9898
+                ],
+                "R20": [
+                  34.6864,
+                  0.9811
+                ],
+                "R21": [
+                  67.7057,
+                  27.5686
+                ],
+                "R22": [
+                  61.3564,
+                  3.4385
+                ],
+                "R23": [
+                  38.4963,
+                  3.4385
+                ],
+                "R24": [
+                  83.3057,
+                  22.5298
+                ],
+                "R25": [
+                  71.5157,
+                  25.111
+                ],
+                "R26": [
+                  42.3065,
+                  0.9811
+                ],
+                "R27": [
+                  25.7953,
+                  28.8386
+                ],
+                "R28": [
+                  46.1164,
+                  3.4385
+                ],
+                "R30": [
+                  76.9549,
+                  23.7998
+                ],
+                "SW1": [
+                  76.2,
+                  50.1657
+                ],
+                "C1": [
+                  41.5824,
+                  21.7329
+                ],
+                "C2": [
+                  46.6625,
+                  21.7329
+                ],
+                "C3": [
+                  51.7428,
+                  21.7329
+                ],
+                "C4": [
+                  37.1679,
+                  28.8531
+                ],
+                "C5": [
+                  63.8379,
+                  28.8531
+                ],
+                "C6": [
+                  75.2684,
+                  28.8531
+                ],
+                "C7": [
+                  79.0783,
+                  28.8531
+                ],
+                "C8": [
+                  33.3579,
+                  26.4021
+                ],
+                "C9": [
+                  29.5493,
+                  26.4021
+                ],
+                "D1": [
+                  72.1808,
+                  18.2728
+                ],
+                "D2": [
+                  43.5441,
+                  18.2731
+                ],
+                "D3": [
+                  4.064,
+                  3.6039
+                ],
+                "D4": [
+                  10.4131,
+                  3.6039
+                ],
+                "F1": [
+                  56.6841,
+                  21.6381
+                ],
+                "J1": [
+                  76.2,
+                  36.7297
+                ],
+                "J2": [
+                  76.2,
+                  13.2905
+                ],
+                "J3": [
+                  10.16,
+                  13.2906
+                ],
+                "J4": [
+                  27.94,
+                  13.2905
+                ],
+                "J5": [
+                  43.2549,
+                  14.5149
+                ],
+                "J6": [
+                  31.75,
+                  24.7205
+                ],
+                "J7": [
+                  12.7,
+                  24.7206
+                ],
+                "J8": [
+                  60.96,
+                  13.2905
+                ],
+                "Q1": [
+                  81.2778,
+                  17.0986
+                ],
+                "Q2": [
+                  75.9375,
+                  18.7333
+                ],
+                "R1": [
+                  65.1658,
+                  3.4385
+                ],
+                "R2": [
+                  2.9355,
+                  28.8386
+                ],
+                "R3": [
+                  23.2564,
+                  3.4385
+                ],
+                "R4": [
+                  63.8958,
+                  26.2986
+                ],
+                "R5": [
+                  10.5555,
+                  26.381
+                ],
+                "R6": [
+                  6.7452,
+                  28.8386
+                ],
+                "R7": [
+                  57.5464,
+                  3.4385
+                ],
+                "R8": [
+                  18.1754,
+                  26.381
+                ],
+                "R9": [
+                  77.8652,
+                  26.2986
+                ],
+                "U1": [
+                  64.9433,
+                  23.2903
+                ],
+                "U2": [
+                  58.1892,
+                  19.0738
+                ],
+                "U3": [
+                  50.8,
+                  43.3204
+                ],
+                "U4": [
+                  52.2278,
+                  18.1634
+                ],
+                "U5": [
+                  56.4361,
+                  5.5731
+                ]
+              },
+              "unplaced": [
+                "Q3",
+                "R29"
+              ],
+              "font_height_mil": 35,
+              "stroke_mil": 6,
+              "applied_to_pcb": false
+            }
+          },
+          "PCB2": {
+            "source_sha256": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+            "route_proven": false,
+            "offline_screen_ok": false,
+            "checks": {
+              "spacing_at_least_5p9_mil": false,
+              "outline": true,
+              "holes_present": false,
+              "rf_matches": false,
+              "anchors_match": false,
+              "gnd_span_screen": false,
+              "no_package_envelope_overlaps": false,
+              "no_non_rf_intrusions": true,
+              "edge_margin": true,
+              "local_caps": false
+            },
+            "native_drc": null,
+            "counts": {
+              "segments": 377,
+              "vias": 42,
+              "pads": 122
+            },
+            "actual_outline_mm": [
+              0.0,
+              0.0,
+              55.0,
+              42.0
+            ],
+            "intended_outline_mm": [
+              0,
+              0,
+              55.0,
+              42.0
+            ],
+            "min_spacing_mil": 3.5433,
+            "rf_target_mm": [
+              28.0,
+              34.0,
+              46.0,
+              41.5
+            ],
+            "rf_record_mm": [
+              [
+                0.7112,
+                0.8636,
+                1.1684,
+                1.0541
+              ]
+            ],
+            "gnd": {
+              "1": {
+                "declared_regions": 2,
+                "area_mm2": 1.00638,
+                "bounds_mm": [
+                  0.0203,
+                  0.0203,
+                  1.3767,
+                  1.0465
+                ],
+                "intersects_target_rf": false,
+                "covers_board_span": false
+              },
+              "2": {
+                "declared_regions": 2,
+                "area_mm2": 1.00638,
+                "bounds_mm": [
+                  0.0203,
+                  0.0203,
+                  1.3767,
+                  1.0465
+                ],
+                "intersects_target_rf": false,
+                "covers_board_span": false
+              }
+            },
+            "source_lines": {
+              "b42257a57d077bb4": 2902,
+              "GND_TOP_PCB2": 3354,
+              "GND_TOP_PCB2_2": 3355,
+              "GND_BOTTOM_PCB2": 3356,
+              "GND_BOTTOM_PCB2_2": 3357,
+              "RF_ANTENNA_KEEP_OUT_PCB2": 3358
+            },
+            "pad_envelope_overlap_candidates": [
+              "J1/J2",
+              "J3/J5"
+            ],
+            "pad_rectangle_intersections": [
+              "J1/J2",
+              "J3/J5"
+            ],
+            "rf_envelope_candidates": [],
+            "too_close_to_edge": [],
+            "anchor_deviations": {
+              "J1": [
+                47.752,
+                7.62,
+                0
+              ],
+              "J3": [
+                47.752,
+                20.32,
+                0
+              ],
+              "J4": [
+                7.62,
+                31.75,
+                0
+              ],
+              "J5": [
+                33.02,
+                20.32,
+                0
+              ],
+              "J2": [
+                33.02,
+                7.62,
+                0
+              ],
+              "U2": [
+                13.208,
+                11.938,
+                0
+              ],
+              "U1": [
+                29.21,
+                31.75,
+                0
+              ],
+              "U3": [
+                43.18,
+                31.75,
+                0
+              ],
+              "SW1": [
+                20.32,
+                31.75,
+                0
+              ],
+              "LED1": [
+                13.1895,
+                23.7686,
+                0
+              ],
+              "Q1": [
+                35.56,
+                31.75,
+                0
+              ]
+            },
+            "target_anchor_envelope_overlaps": [
+              "J2/U2"
+            ],
+            "supply_pad_proximity": {
+              "C1": {
+                "closest_supply_pad": "U1.1",
+                "gap_mm": 27.4382
+              },
+              "C2": {
+                "closest_supply_pad": "U2.2",
+                "gap_mm": 11.8279
+              },
+              "C5": {
+                "closest_supply_pad": "U3.2",
+                "gap_mm": 2.8975
+              }
+            },
+            "silk_draft": {
+              "planned_centers_mm": {
+                "R10": [
+                  38.4956,
+                  26.3816
+                ],
+                "R11": [
+                  39.7659,
+                  31.3792
+                ],
+                "R12": [
+                  15.6363,
+                  27.5692
+                ],
+                "R13": [
+                  20.7165,
+                  25.0292
+                ],
+                "SW1": [
+                  20.32,
+                  34.9257
+                ],
+                "C1": [
+                  3.4831,
+                  25.5433
+                ],
+                "C2": [
+                  8.5628,
+                  25.5433
+                ],
+                "C3": [
+                  39.7086,
+                  33.9337
+                ],
+                "C4": [
+                  51.1392,
+                  31.3937
+                ],
+                "C5": [
+                  47.3291,
+                  31.3935
+                ],
+                "J1": [
+                  47.752,
+                  12.0205
+                ],
+                "J2": [
+                  33.02,
+                  12.0206
+                ],
+                "J3": [
+                  47.752,
+                  24.7205
+                ],
+                "J4": [
+                  7.62,
+                  36.1505
+                ],
+                "J5": [
+                  33.02,
+                  24.7206
+                ],
+                "Q1": [
+                  35.56,
+                  33.8255
+                ],
+                "R1": [
+                  19.4455,
+                  27.5692
+                ],
+                "R2": [
+                  16.9064,
+                  25.0292
+                ],
+                "R3": [
+                  23.2559,
+                  28.8391
+                ],
+                "R4": [
+                  42.3056,
+                  26.3815
+                ],
+                "R5": [
+                  27.0653,
+                  28.8391
+                ],
+                "R6": [
+                  46.1159,
+                  28.8391
+                ],
+                "R7": [
+                  30.8756,
+                  28.8391
+                ],
+                "R8": [
+                  34.685,
+                  28.8391
+                ],
+                "R9": [
+                  49.9251,
+                  28.8392
+                ],
+                "U1": [
+                  29.21,
+                  33.8255
+                ],
+                "U2": [
+                  13.2081,
+                  1.6376
+                ]
+              },
+              "unplaced": [
+                "LED1",
+                "U3"
+              ],
+              "font_height_mil": 35,
+              "stroke_mil": 6,
+              "applied_to_pcb": false
+            }
+          },
+          "PCB3": {
+            "source_sha256": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a",
+            "route_proven": false,
+            "offline_screen_ok": false,
+            "checks": {
+              "spacing_at_least_5p9_mil": false,
+              "outline": false,
+              "holes_present": false,
+              "rf_matches": false,
+              "anchors_match": false,
+              "gnd_span_screen": false,
+              "no_package_envelope_overlaps": false,
+              "no_non_rf_intrusions": true,
+              "edge_margin": false,
+              "local_caps": false
+            },
+            "native_drc": null,
+            "counts": {
+              "segments": 616,
+              "vias": 97,
+              "pads": 164
+            },
+            "actual_outline_mm": [
+              0.0,
+              0.0,
+              55.0,
+              42.0
+            ],
+            "intended_outline_mm": [
+              0,
+              0,
+              60.0,
+              55.0
+            ],
+            "min_spacing_mil": 4.0,
+            "rf_target_mm": [
+              33.0,
+              47.0,
+              51.0,
+              54.5
+            ],
+            "rf_record_mm": [
+              [
+                0.8382,
+                1.1938,
+                1.2954,
+                1.3843
+              ]
+            ],
+            "gnd": {
+              "1": {
+                "declared_regions": 2,
+                "area_mm2": 1.47556,
+                "bounds_mm": [
+                  0.0203,
+                  0.0203,
+                  1.5037,
+                  1.3767
+                ],
+                "intersects_target_rf": false,
+                "covers_board_span": false
+              },
+              "2": {
+                "declared_regions": 2,
+                "area_mm2": 1.47556,
+                "bounds_mm": [
+                  0.0203,
+                  0.0203,
+                  1.5037,
+                  1.3767
+                ],
+                "intersects_target_rf": false,
+                "covers_board_span": false
+              }
+            },
+            "source_lines": {
+              "f6c6c14be1d3b1ea": 4509,
+              "GND_TOP_PCB3": 6014,
+              "GND_TOP_PCB3_2": 6015,
+              "GND_BOTTOM_PCB3": 6016,
+              "GND_BOTTOM_PCB3_2": 6017,
+              "RF_ANTENNA_KEEP_OUT_PCB3": 6018
+            },
+            "pad_envelope_overlap_candidates": [
+              "J2/J4",
+              "J3/J4"
+            ],
+            "pad_rectangle_intersections": [
+              "J2/J4",
+              "J3/J4"
+            ],
+            "rf_envelope_candidates": [],
+            "too_close_to_edge": [
+              "J3"
+            ],
+            "anchor_deviations": {
+              "J1": [
+                6.35,
+                21.59,
+                0
+              ],
+              "J2": [
+                37.592,
+                6.35,
+                0
+              ],
+              "J4": [
+                24.638,
+                6.35,
+                0
+              ],
+              "J3": [
+                9.144,
+                6.35,
+                0
+              ],
+              "J5": [
+                47.752,
+                8.89,
+                90
+              ],
+              "U2": [
+                27.94,
+                24.13,
+                0
+              ],
+              "SW1": [
+                6.35,
+                33.02,
+                0
+              ],
+              "BZ1": [
+                46.99,
+                21.59,
+                0
+              ],
+              "U1": [
+                11.938,
+                13.97,
+                0
+              ],
+              "U3": [
+                43.18,
+                36.83,
+                0
+              ],
+              "LED1": [
+                6.858,
+                14.986,
+                0
+              ],
+              "LED2": [
+                13.97,
+                23.114,
+                0
+              ],
+              "LED3": [
+                50.546,
+                24.13,
+                0
+              ],
+              "LED4": [
+                13.97,
+                25.146,
+                0
+              ]
+            },
+            "target_anchor_envelope_overlaps": [
+              "J2/J4"
+            ],
+            "supply_pad_proximity": {
+              "C1": {
+                "closest_supply_pad": "U1.3",
+                "gap_mm": 25.7026
+              },
+              "C2": {
+                "closest_supply_pad": "U1.3",
+                "gap_mm": 35.3498
+              },
+              "C3": {
+                "closest_supply_pad": "U1.5",
+                "gap_mm": 7.1761
+              },
+              "C6": {
+                "closest_supply_pad": "U3.8",
+                "gap_mm": 7.7627
+              }
+            },
+            "silk_draft": {
+              "planned_centers_mm": {
+                "LED1": [
+                  6.858,
+                  16.2115
+                ],
+                "LED3": [
+                  47.1361,
+                  24.13
+                ],
+                "BZ1": [
+                  43.7756,
+                  21.59
+                ],
+                "R10": [
+                  44.45,
+                  32.4707
+                ],
+                "R11": [
+                  37.4861,
+                  28.194
+                ],
+                "R12": [
+                  53.4459,
+                  28.194
+                ],
+                "R18": [
+                  52.578,
+                  31.4548
+                ],
+                "SW1": [
+                  6.35,
+                  36.1957
+                ],
+                "C1": [
+                  40.386,
+                  20.5975
+                ],
+                "C2": [
+                  53.521,
+                  20.066
+                ],
+                "C3": [
+                  10.995,
+                  21.082
+                ],
+                "C4": [
+                  43.434,
+                  27.3875
+                ],
+                "C6": [
+                  47.498,
+                  33.4835
+                ],
+                "D1": [
+                  4.826,
+                  11.2785
+                ],
+                "D2": [
+                  48.0071,
+                  22.098
+                ],
+                "J1": [
+                  6.35,
+                  17.531
+                ],
+                "J2": [
+                  37.592,
+                  10.7505
+                ],
+                "J3": [
+                  9.144,
+                  10.7505
+                ],
+                "J4": [
+                  24.638,
+                  10.7505
+                ],
+                "J5": [
+                  52.347,
+                  8.89
+                ],
+                "Q1": [
+                  50.546,
+                  14.8425
+                ],
+                "Q3": [
+                  13.97,
+                  15.9585
+                ],
+                "R1": [
+                  12.954,
+                  32.4707
+                ],
+                "R3": [
+                  6.858,
+                  24.9332
+                ],
+                "R4": [
+                  37.9306,
+                  26.162
+                ],
+                "R5": [
+                  53.0014,
+                  26.162
+                ],
+                "R6": [
+                  8.4666,
+                  27.178
+                ],
+                "R8": [
+                  2.794,
+                  29.4228
+                ],
+                "U1": [
+                  11.938,
+                  16.0455
+                ],
+                "U2": [
+                  27.9401,
+                  13.8296
+                ],
+                "U3": [
+                  43.18,
+                  40.6448
+                ]
+              },
+              "unplaced": [
+                "C5",
+                "D3",
+                "LED2",
+                "LED4",
+                "Q2",
+                "R13",
+                "R14",
+                "R15",
+                "R16",
+                "R17",
+                "R2",
+                "R7",
+                "R9"
+              ],
+              "font_height_mil": 35,
+              "stroke_mil": 6,
+              "applied_to_pcb": false
+            }
+          }
+        },
+        "native_drc": {
+          "ok": false,
+          "bound": true,
+          "verified": 3,
+          "expected": 3,
+          "boards": {
+            "CareSentinel-Wet": {
+              "strict": false,
+              "ratlines": 0,
+              "pours_rebuilt": false,
+              "findings": 1,
+              "rules": {
+                "Import Changes": 1
+              },
+              "categories": {
+                "Netlist Error": 1
+              }
+            },
+            "CarePager-Mate": {
+              "strict": false,
+              "ratlines": 0,
+              "pours_rebuilt": false,
+              "findings": 1,
+              "rules": {
+                "Import Changes": 1
+              },
+              "categories": {
+                "Netlist Error": 1
+              }
+            },
+            "CareCore-Hub": {
+              "strict": false,
+              "ratlines": 0,
+              "pours_rebuilt": false,
+              "findings": 1,
+              "rules": {
+                "Import Changes": 1
+              },
+              "categories": {
+                "Netlist Error": 1
+              }
+            }
+          },
+          "total_findings": 3,
+          "scope": "board"
+        },
+        "note": "Polygon/rectangular screens cannot substitute for DRC."
+      }
+    },
+    {
+      "gate": "RG-06_CONCENTRIC_ELDER_PANEL",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "canvas": [
+          "85mm",
+          "60mm"
+        ],
+        "layers": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "primitives": 32,
+        "image": {
+          "dimensions": [
+            850,
+            600
+          ],
+          "sha256": "03f4ed6404c741072d61ce09aae3a70e955ccdb0ae851a58123f73f39d8962f3",
+          "ok": true,
+          "visible_colors": 5,
+          "pixel_variance": 273.7327
+        },
+        "native_tab_ready": true,
+        "export_bound_to_source": false
+      }
+    },
+    {
+      "gate": "RG-07_FRESH_MANUFACTURING_ASSETS",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "expected": 22,
+        "older_than_source": [
+          "panel.png",
+          "CareCore-Hub-pcb.png",
+          "CareCore-Hub-gerber.zip",
+          "CareCore-Hub-bom.csv",
+          "CareCore-Hub-pick-and-place.csv",
+          "CareSentinel-Wet-pcb.png",
+          "CareSentinel-Wet-gerber.zip",
+          "CareSentinel-Wet-bom.csv",
+          "CareSentinel-Wet-pick-and-place.csv",
+          "CarePager-Mate-pcb.png",
+          "CarePager-Mate-gerber.zip",
+          "CarePager-Mate-bom.csv",
+          "CarePager-Mate-pick-and-place.csv"
+        ],
+        "legacy_identical": [
+          "CareCore-Hub-pcb.png",
+          "CareCore-Hub-gerber.zip",
+          "CareCore-Hub-bom.csv",
+          "CareCore-Hub-pick-and-place.csv",
+          "CareSentinel-Wet-pcb.png",
+          "CareSentinel-Wet-gerber.zip",
+          "CareSentinel-Wet-bom.csv",
+          "CareSentinel-Wet-pick-and-place.csv",
+          "CarePager-Mate-pcb.png",
+          "CarePager-Mate-gerber.zip",
+          "CarePager-Mate-bom.csv",
+          "CarePager-Mate-pick-and-place.csv"
+        ],
+        "uncertified": [
+          "panel.png",
+          "CareCore-Hub-pcb.png",
+          "CareCore-Hub-gerber.zip",
+          "CareCore-Hub-bom.csv",
+          "CareCore-Hub-pick-and-place.csv",
+          "CareSentinel-Wet-pcb.png",
+          "CareSentinel-Wet-gerber.zip",
+          "CareSentinel-Wet-bom.csv",
+          "CareSentinel-Wet-pick-and-place.csv",
+          "CarePager-Mate-pcb.png",
+          "CarePager-Mate-gerber.zip",
+          "CarePager-Mate-bom.csv",
+          "CarePager-Mate-pick-and-place.csv"
+        ],
+        "missing_or_conflicting": [
+          "CareCore-Hub/gerber.zip differs from the flat export",
+          "CareSentinel-Wet/gerber.zip differs from the flat export",
+          "CarePager-Mate/gerber.zip differs from the flat export"
+        ],
+        "sheets": {
+          "ok": false,
+          "capture_complete": true,
+          "files": 9,
+          "unique_png": 9,
+          "stale_or_unproven": [],
+          "visual_review": "FAIL",
+          "visual_reason": "All 9 pages are distinct and populated, but both annotations per page render below A4. Do not crop the file or call this a pass.",
+          "source": "native-review-r2/"
+        },
+        "gerbers": {
+          "CareCore-Hub": {
+            "ok": false,
+            "invalid_or_missing": [
+              "member bytes copied from earlier archive"
+            ],
+            "layers": {
+              "Gerber_TopLayer.GTL": {
+                "bytes": 24109,
+                "draws": 489
+              },
+              "Gerber_BottomLayer.GBL": {
+                "bytes": 5480,
+                "draws": 102
+              },
+              "Gerber_TopSilkscreenLayer.GTO": {
+                "bytes": 75178,
+                "draws": 2260
+              },
+              "Gerber_BoardOutlineLayer.GKO": {
+                "bytes": 736,
+                "draws": 4
+              },
+              "Drill_PTH_Through.DRL": {
+                "bytes": 1413,
+                "draws": 0
+              },
+              "Drill_NPTH_Through.DRL": {
+                "bytes": 317,
+                "draws": 0
+              },
+              "Drill_PTH_Through_Via.DRL": {
+                "bytes": 1227,
+                "draws": 0
+              }
+            },
+            "reused_members": 15
+          },
+          "CareCore-Hub/gerber.zip": {
+            "ok": false,
+            "invalid_or_missing": [
+              "CareMesh.GTL",
+              "CareMesh.GBL",
+              "CareMesh.GTO",
+              "CareMesh.GKO",
+              "CareMesh.DRL",
+              "member bytes copied from earlier archive"
+            ],
+            "layers": {
+              "Gerber_TopLayer.GTL": {
+                "bytes": 24109,
+                "draws": 489
+              },
+              "CareMesh.GTL": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_BottomLayer.GBL": {
+                "bytes": 5480,
+                "draws": 102
+              },
+              "CareMesh.GBL": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_TopSilkscreenLayer.GTO": {
+                "bytes": 75178,
+                "draws": 2260
+              },
+              "CareMesh.GTO": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_BoardOutlineLayer.GKO": {
+                "bytes": 736,
+                "draws": 4
+              },
+              "CareMesh.GKO": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Drill_PTH_Through.DRL": {
+                "bytes": 1413,
+                "draws": 0
+              },
+              "Drill_NPTH_Through.DRL": {
+                "bytes": 317,
+                "draws": 0
+              },
+              "Drill_PTH_Through_Via.DRL": {
+                "bytes": 1227,
+                "draws": 0
+              },
+              "CareMesh.DRL": {
+                "bytes": 9,
+                "draws": 0
+              }
+            },
+            "reused_members": 15
+          },
+          "CareSentinel-Wet": {
+            "ok": false,
+            "invalid_or_missing": [
+              "member bytes copied from earlier archive"
+            ],
+            "layers": {
+              "Gerber_TopLayer.GTL": {
+                "bytes": 31717,
+                "draws": 626
+              },
+              "Gerber_BottomLayer.GBL": {
+                "bytes": 8068,
+                "draws": 129
+              },
+              "Gerber_TopSilkscreenLayer.GTO": {
+                "bytes": 31017,
+                "draws": 887
+              },
+              "Gerber_BoardOutlineLayer.GKO": {
+                "bytes": 736,
+                "draws": 4
+              },
+              "Drill_PTH_Through.DRL": {
+                "bytes": 1649,
+                "draws": 0
+              },
+              "Drill_PTH_Through_Via.DRL": {
+                "bytes": 1653,
+                "draws": 0
+              }
+            },
+            "reused_members": 14
+          },
+          "CareSentinel-Wet/gerber.zip": {
+            "ok": false,
+            "invalid_or_missing": [
+              "CareMesh.GTL",
+              "CareMesh.GBL",
+              "CareMesh.GTO",
+              "CareMesh.GKO",
+              "CareMesh.DRL",
+              "member bytes copied from earlier archive"
+            ],
+            "layers": {
+              "Gerber_TopLayer.GTL": {
+                "bytes": 31717,
+                "draws": 626
+              },
+              "CareMesh.GTL": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_BottomLayer.GBL": {
+                "bytes": 8068,
+                "draws": 129
+              },
+              "CareMesh.GBL": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_TopSilkscreenLayer.GTO": {
+                "bytes": 31017,
+                "draws": 887
+              },
+              "CareMesh.GTO": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_BoardOutlineLayer.GKO": {
+                "bytes": 736,
+                "draws": 4
+              },
+              "CareMesh.GKO": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Drill_PTH_Through.DRL": {
+                "bytes": 1649,
+                "draws": 0
+              },
+              "Drill_PTH_Through_Via.DRL": {
+                "bytes": 1653,
+                "draws": 0
+              },
+              "CareMesh.DRL": {
+                "bytes": 9,
+                "draws": 0
+              }
+            },
+            "reused_members": 14
+          },
+          "CarePager-Mate": {
+            "ok": false,
+            "invalid_or_missing": [
+              "member bytes copied from earlier archive"
+            ],
+            "layers": {
+              "Gerber_TopLayer.GTL": {
+                "bytes": 14063,
+                "draws": 260
+              },
+              "Gerber_BottomLayer.GBL": {
+                "bytes": 3077,
+                "draws": 48
+              },
+              "Gerber_TopSilkscreenLayer.GTO": {
+                "bytes": 49295,
+                "draws": 1440
+              },
+              "Gerber_BoardOutlineLayer.GKO": {
+                "bytes": 736,
+                "draws": 4
+              },
+              "Drill_PTH_Through.DRL": {
+                "bytes": 883,
+                "draws": 0
+              },
+              "Drill_NPTH_Through.DRL": {
+                "bytes": 236,
+                "draws": 0
+              },
+              "Drill_PTH_Through_Via.DRL": {
+                "bytes": 697,
+                "draws": 0
+              }
+            },
+            "reused_members": 15
+          },
+          "CarePager-Mate/gerber.zip": {
+            "ok": false,
+            "invalid_or_missing": [
+              "CareMesh.GTL",
+              "CareMesh.GBL",
+              "CareMesh.GTO",
+              "CareMesh.GKO",
+              "CareMesh.DRL",
+              "member bytes copied from earlier archive"
+            ],
+            "layers": {
+              "Gerber_TopLayer.GTL": {
+                "bytes": 14063,
+                "draws": 260
+              },
+              "CareMesh.GTL": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_BottomLayer.GBL": {
+                "bytes": 3077,
+                "draws": 48
+              },
+              "CareMesh.GBL": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_TopSilkscreenLayer.GTO": {
+                "bytes": 49295,
+                "draws": 1440
+              },
+              "CareMesh.GTO": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Gerber_BoardOutlineLayer.GKO": {
+                "bytes": 736,
+                "draws": 4
+              },
+              "CareMesh.GKO": {
+                "bytes": 9,
+                "draws": 0
+              },
+              "Drill_PTH_Through.DRL": {
+                "bytes": 883,
+                "draws": 0
+              },
+              "Drill_NPTH_Through.DRL": {
+                "bytes": 236,
+                "draws": 0
+              },
+              "Drill_PTH_Through_Via.DRL": {
+                "bytes": 697,
+                "draws": 0
+              },
+              "CareMesh.DRL": {
+                "bytes": 9,
+                "draws": 0
+              }
+            },
+            "reused_members": 15
+          }
+        }
+      }
+    },
+    {
+      "gate": "RG-08_STRICT_FORMAT_AND_EPRJ3",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "files": {
+          "pcb/PCB1.epcb2": {
+            "valid": true,
+            "sha256": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": "strict-format-boundaries-r1.json"
+          },
+          "pcb/PCB2.epcb2": {
+            "valid": true,
+            "sha256": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": "strict-format-boundaries-r1.json"
+          },
+          "pcb/PCB3.epcb2": {
+            "valid": true,
+            "sha256": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": "strict-format-boundaries-r1.json"
+          },
+          "panel/CareCore-Overlay.epan2": {
+            "valid": true,
+            "sha256": "83f2d4c342b68639b9036049798cd6ba5d72db377dd26c31567fad28aa0d6873",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": {
+            "valid": true,
+            "sha256": "c5e8605638ecf32e647973ba7ec4545fffde3b750d2eaec1b0caa61a2d377a7e",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic1/P2_ESP32_Core_Debug.esch2": {
+            "valid": true,
+            "sha256": "852056e943301a853a202c424a567bc1c830d95951ca0ebe62596895c167d9c6",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": {
+            "valid": true,
+            "sha256": "e31d4af29b9fb7cafac8442060ae7a11a7b7902a72230563c7dcc7e09a10d861",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": {
+            "valid": true,
+            "sha256": "c047c906d57cad66afe3dcfd8fc02a87da4b6aa9375828617dd00248dad8fd5c",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": {
+            "valid": true,
+            "sha256": "7868502be22c90679b5f26f31d0493cb87a6dbeaf7ae84f355b22ea1318751cd",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": {
+            "valid": true,
+            "sha256": "76b7b50feada2b838ef61a9ba70ae347405e0baac5a228227d73a242fb2e20d0",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic3/P1_USB_UPS_LDO.esch2": {
+            "valid": true,
+            "sha256": "ea275b9871d4738f1dab772a8290e1b1c239c3086eb833498aafc56c961199d6",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic3/P2_ESP32_RS485.esch2": {
+            "valid": true,
+            "sha256": "5348ee7edc4aca472d029f45f849d25c520e3d52a2e3c401df91ad192fac0f9f",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          },
+          "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": {
+            "valid": true,
+            "sha256": "9890970753628703259780a1ad7b206ac1a45810037394399023b5b23b9db2ee",
+            "errors": 0,
+            "warnings": 0,
+            "reuse": null
+          }
+        },
+        "errors": [],
+        "missing_uuids": [],
+        "bundle_ok": true,
+        "scope": "exact bytes and captured native CLI raw replies, not DRC"
+      }
+    },
+    {
+      "gate": "RG-09_SBH_ZERO_WITH_SINGLE_I2C",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "summary": {
+          "positive_pass": 10,
+          "negative_pass": 10,
+          "total": 20
+        },
+        "single_i2c_missing_pullup": true,
+        "allSbhsZero": false,
+        "boards": {
+          "CareCore-Hub": {
+            "exit": 0,
+            "sha256": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+            "violations": []
+          },
+          "CareSentinel-Wet": {
+            "exit": 2,
+            "sha256": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+            "violations": [
+              {
+                "code": "SBH-004",
+                "message": "U3: SHT30 ADDR selects 0x45; firmware expects ['0x44']"
+              }
+            ]
+          },
+          "CarePager-Mate": {
+            "exit": 0,
+            "sha256": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a",
+            "violations": []
+          }
+        },
+        "harness": {
+          "schema": "wish2care.live-harness-verification/v2",
+          "errors": {},
+          "ok": true,
+          "boards": {
+            "CareCore-Hub": {
+              "components": 65,
+              "pads": 229
+            },
+            "CareSentinel-Wet": {
+              "components": 29,
+              "pads": 122
+            },
+            "CarePager-Mate": {
+              "components": 44,
+              "pads": 164
+            }
+          },
+          "links": [
+            {
+              "name": "RS485_CORE_PAGER",
+              "domain": "wired_rs485",
+              "ports": "J4 ↔ J4",
+              "ok": true,
+              "expected": {
+                "1": "RS485_A",
+                "2": "RS485_B",
+                "3": "GND"
+              },
+              "source": {
+                "3": "GND",
+                "2": "RS485_B",
+                "1": "RS485_A"
+              },
+              "target": {
+                "3": "GND",
+                "2": "RS485_B",
+                "1": "RS485_A"
+              }
+            },
+            {
+              "name": "WET_ESP_NOW_ISOLATION",
+              "domain": "wireless_isolation",
+              "ok": true,
+              "physical_cable": false,
+              "expected": {
+                "J1": {
+                  "1": "VBAT",
+                  "2": "GND"
+                },
+                "J3": {
+                  "1": "DOOR_CONTACT",
+                  "2": "GND"
+                },
+                "J4": {
+                  "1": "3V3",
+                  "2": "WATER_ADC"
+                },
+                "J5": {
+                  "1": "VBAT",
+                  "2": "RADAR_RETURN",
+                  "3": "RADAR_OUT",
+                  "4": "GND"
+                }
+              },
+              "local_connectors": {
+                "J1": {
+                  "1": "VBAT",
+                  "2": "GND"
+                },
+                "J2": {
+                  "4": "RXD0",
+                  "3": "TXD0",
+                  "2": "GND",
+                  "1": "3V3"
+                },
+                "J3": {
+                  "1": "DOOR_CONTACT",
+                  "2": "GND"
+                },
+                "J4": {
+                  "1": "3V3",
+                  "2": "WATER_ADC"
+                },
+                "J5": {
+                  "4": "GND",
+                  "3": "RADAR_OUT",
+                  "2": "RADAR_RETURN",
+                  "1": "VBAT"
+                }
+              }
+            },
+            {
+              "name": "CORE_EXTERNAL_EOLR_SCT013",
+              "domain": "external_safety_loop",
+              "ok": true,
+              "expected": {
+                "J6": {
+                  "1": "EOLR1_ADC",
+                  "2": "EOLR2_ADC",
+                  "3": "GND"
+                },
+                "J5": {
+                  "1": "VREF_DIV",
+                  "4": "CT_SENSE"
+                }
+              },
+              "actual": {
+                "J6": {
+                  "3": "GND",
+                  "2": "EOLR2_ADC",
+                  "1": "EOLR1_ADC"
+                },
+                "J5": {
+                  "1": "VREF_DIV",
+                  "4": "CT_SENSE"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gate": "RG-10_CAUSAL_SPICE_AND_TRUE_PARETO",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "ngspice_47": true,
+        "circuits": {
+          "ups": true,
+          "ct": true,
+          "eolr": true
+        },
+        "zero_volts": 0.0,
+        "prices": [
+          301.8,
+          291.8,
+          283.8
+        ],
+        "feasible_days": [
+          365.93479707252163,
+          351.88739603326934
+        ]
+      }
+    },
+    {
+      "gate": "RG-11_REAL_FLEET_AND_DEDUP_FIRMWARE",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "firmware_build_and_sim": true,
+        "sources_bound": true,
+        "binaries_bound": {
+          "carecore_hub/firmware.elf": true,
+          "carecore_hub/firmware.bin": true,
+          "caresentinel_wet/firmware.elf": true,
+          "caresentinel_wet/firmware.bin": true,
+          "carepager_mate/firmware.elf": true,
+          "carepager_mate/firmware.bin": true
+        },
+        "host_assertions": 52,
+        "fleet": true,
+        "frame_count": 7,
+        "legacy_src_removed": true,
+        "loops": true,
+        "capture_window": true,
+        "device_light_verified": false,
+        "device_policy": "failed: no lux input"
+      }
+    },
+    {
+      "gate": "RG-12_FLAGSHIP_WORKBENCH_V4",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "bom_projection_bound": true,
+        "native_status_bound": true,
+        "payload_hash": true,
+        "route_counts": [
+          957,
+          377,
+          616
+        ],
+        "geometry_match": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "samples_match": true,
+        "trace_match": true,
+        "cross_probes": 5,
+        "self_contained": true,
+        "browser_checks": [
+          54,
+          54
+        ],
+        "browser_provenance": true
+      }
+    },
+    {
+      "gate": "RG-13_DOCS_AND_ARTIFACT_HYGIENE",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "docs": true,
+        "extensionless_plan": false,
+        "oversized_json": []
+      }
+    },
+    {
+      "gate": "RG-14_PYTEST_180_CLEAN_GIT_AND_SECRETS",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "git_exit": 0,
+        "status_records": 131,
+        "secret_scan_exit": 1,
+        "files_matching_key_pattern": 0,
+        "secret_scan_exclusions": [
+          "designs/care_node_mini",
+          "designs/care_mesh_pro"
+        ],
+        "pytest": [
+          "335 passed, 10 subtests passed in 88.16s (0:01:28)"
+        ],
+        "source_sha256": "10e53e6d424caee320dfe11e042b80051361b0b88258829b6c5897f7e787652e",
+        "returncode": 0,
+        "passed": 335,
+        "input_count": 188,
+        "inputs_stable": true,
+        "manifest": {
+          "designs/staging/care_mesh_pro_v2/Wish2Care CareMesh-Pro Staging 032 1797005501991.eprj3": "90035e004341b83edbb33684d5198606000a46bf594adfef9eb41af0fc110a85",
+          "designs/staging/care_mesh_pro_v2/panel/CareCore-Overlay.epan2": "83f2d4c342b68639b9036049798cd6ba5d72db377dd26c31567fad28aa0d6873",
+          "designs/staging/care_mesh_pro_v2/pcb/PCB1.epcb2": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+          "designs/staging/care_mesh_pro_v2/pcb/PCB2.epcb2": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+          "designs/staging/care_mesh_pro_v2/pcb/PCB3.epcb2": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "c5e8605638ecf32e647973ba7ec4545fffde3b750d2eaec1b0caa61a2d377a7e",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic1/P2_ESP32_Core_Debug.esch2": "852056e943301a853a202c424a567bc1c830d95951ca0ebe62596895c167d9c6",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "e31d4af29b9fb7cafac8442060ae7a11a7b7902a72230563c7dcc7e09a10d861",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "c047c906d57cad66afe3dcfd8fc02a87da4b6aa9375828617dd00248dad8fd5c",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "7868502be22c90679b5f26f31d0493cb87a6dbeaf7ae84f355b22ea1318751cd",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "76b7b50feada2b838ef61a9ba70ae347405e0baac5a228227d73a242fb2e20d0",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic3/P1_USB_UPS_LDO.esch2": "ea275b9871d4738f1dab772a8290e1b1c239c3086eb833498aafc56c961199d6",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic3/P2_ESP32_RS485.esch2": "5348ee7edc4aca472d029f45f849d25c520e3d52a2e3c401df91ad192fac0f9f",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "9890970753628703259780a1ad7b206ac1a45810037394399023b5b23b9db2ee",
+          "designs/staging/care_mesh_pro_v2/sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76",
+          "eda_adapter/__init__.py": "2dc1799ffc49919674543cfa3374865529c685ad1ae139061fd88b5946108bc4",
+          "eda_adapter/bridge.py": "d5c11035f3bc7deea2c2aa519ec4718c51a73acd1595f657263a15b58ef1ffbb",
+          "eda_adapter/build_demo.py": "45f5fbeb2ef231284b1d4a0c0592b58a29c8dcf50b8aadc390772118aebc313c",
+          "eda_adapter/builder.py": "a9fd25e72f75a1fa18654486bfc3ca1fffdb2c5684dfdbdb318834bbe194b443",
+          "eda_adapter/cli.py": "71cdffd81f7bdd25381e608a4a8f6ec586a15b0f3b4d2031e1e9c0854d041833",
+          "eda_adapter/family_builder.py": "e04b09d35c9344f511a3486b86bc4eef82024faea64391216b880f3264406285",
+          "eda_adapter/freerouting_pipeline.py": "9437a3959f0da33a93d12ff1337de05b5a85f5e468055ce215812996837cfa1c",
+          "eda_adapter/freerouting_runner.py": "1df93ba0369ad9e23ffc2ef68d238c1fb64174307cb85227d473cce63b720c5d",
+          "eda_adapter/native_schematic.py": "bf5676eaef81d934d670ad9308fa293e3bc2a0d17263e27f320ae6a5b2322072",
+          "eda_adapter/nonempty_probe.py": "9fcb1b9058d7a5172e9559135c7fd3a2ed2e51bebc57a929b4ce7e6d732bbb4e",
+          "eda_adapter/panel_synthesizer.py": "02c4cc579394e5d19d12fa0e90d9f3c469f5d1383d37d7bd472444965088b983",
+          "eda_adapter/pcb_layout_engine.py": "6715a2545cf3457723474507d4cdf92147d1c545dfddbd0eaf951d5163f50b09",
+          "eda_adapter/pcb_placer.py": "f0c1ed0f043e0afaf0cd3567b4ff0810b7f094b329cd8b8d1063553bb5795c24",
+          "eda_adapter/probe.py": "9d4cdace2a9d8f5c7ebb2aba62f527bffdfaa2a8707de4a1059a9cf7b85812af",
+          "eda_adapter/run_e2e_suite.py": "e0f315a6cc2ebf2dc068f27467cf1bb83f631eba8672ce74ddd0f4791975b99d",
+          "eda_adapter/sch_layout.py": "55a37fea62c9b5937f57c9d11dbfb5eacb32e8d6d37fcf4f6dde3baabd1f0ba5",
+          "eda_adapter/sch_multipage.py": "44a24a4a73b32b1348cf7cd66116b0856e7ae7fe11fc4cdca1bd512e0cca6cc5",
+          "firmware/care_mesh_pro/carecore_hub/src/board_pins.h": "5a65b60edaac21dd2ad322dcd57788e088ed9bf9e67bbb835ac896ab5c8dca2a",
+          "firmware/care_mesh_pro/carecore_hub/src/main.cpp": "e7696273643bb98db2046b0c3836d4642d9917e44f2ffc5eee4db4318c633cc3",
+          "firmware/care_mesh_pro/carepager_mate/src/board_pins.h": "59849770357369d61af49c7091be272255baedfc298102eeb661fa6c8cf56071",
+          "firmware/care_mesh_pro/carepager_mate/src/main.cpp": "a044551ff3e5174f72f63e63819f180985c021243be8755b4e076ce865a2c732",
+          "firmware/care_mesh_pro/caresentinel_wet/src/board_pins.h": "1b0bc284f187de75680b5e17365d5679eebc04886eead817c890927af08f03a8",
+          "firmware/care_mesh_pro/caresentinel_wet/src/main.cpp": "92940c7efcf09c93c64a8863cd5a7a575fe9cf5b7415dfdd54d8adef29b235a6",
+          "firmware/care_mesh_pro/common/care_bathroom_syncope.c": "553ed3112ba1f3beae62e18f5aae6a0b27d1cd7a6ebf0e6513a6238a0cb8c0b7",
+          "firmware/care_mesh_pro/common/care_bathroom_syncope.h": "f7c45c676ad0a8efc6b06d6c59636c77030d35ea985ce9f25713caabe8cb7c45",
+          "firmware/care_mesh_pro/common/care_bist.c": "8eb990969f2c5fa826bbdf31aae22de8cceb6e400c67edc209176c6e61987cdd",
+          "firmware/care_mesh_pro/common/care_bist.h": "3eae6e0d68654443dd08c4c203f8161ac715229dbe8aa33840d9e521a082b41b",
+          "firmware/care_mesh_pro/common/care_ct_appliance.c": "0e6d1a4adaabe783a69cd748c79840b54a548e7ccb82460e743eb9131610383f",
+          "firmware/care_mesh_pro/common/care_ct_appliance.h": "2fd0b752892b2e0e8f267b2d3aee49682923905e4c903d4826ace29d57ca476b",
+          "firmware/care_mesh_pro/common/care_elder_ux.c": "6af29ecb4c07b8d5438aeb7cefb3d6b5d0c9e6d3d6b8603f4cabeb3df454af90",
+          "firmware/care_mesh_pro/common/care_elder_ux.h": "9cf1d201265f4dae60b6e062e617be49c0f19684fb1e33c019a370d4a83b8042",
+          "firmware/care_mesh_pro/common/care_env_drivers.c": "a5aa8832429b937b5b425d2179743b1dc22a55041fbaadb879c2d8016be2eb97",
+          "firmware/care_mesh_pro/common/care_env_drivers.h": "357e809c317fb74b4bcfcb4888142651c745d193638cb901bb0d20404b5e26de",
+          "firmware/care_mesh_pro/common/care_eolr_safety.c": "f3ed8a3eb2e642a0ec77950c3e35b5db6c2129605fe96e66b3e96c470b6b1176",
+          "firmware/care_mesh_pro/common/care_eolr_safety.h": "6abe5f0d5ccb4f67d44ffd93ab23b9a864246ea7134d69ca2bcac1cd0ba603fd",
+          "firmware/care_mesh_pro/common/care_hal.h": "f2b3426507a973170ec0f281bf9a54bac007e78c1450f3347e60154b25b6a76b",
+          "firmware/care_mesh_pro/common/care_i2c_heal.c": "30547a9aafdd5c9991c44dcf5db997d352a1371c416728ed1bf471593fdb26c4",
+          "firmware/care_mesh_pro/common/care_i2c_heal.h": "80c58060b3347336d56f0479e835fb29871ee123966a10feb03740dedc55f461",
+          "firmware/care_mesh_pro/common/care_mesh_link.c": "bfcd3f1d6eb0eae892b7c0dd4fd5df5f811653e70cc8a693a1b1b4556d5b99be",
+          "firmware/care_mesh_pro/common/care_mesh_link.h": "a5caca77726a02a347fdd684fb4ac2ac3435d7cb82534c04c5f5e51794e656d8",
+          "firmware/care_mesh_pro/common/care_spatial_transit.c": "f7a8f33c2393a21800d8369f8b030e22eddab6178e57bcdbfd2ca5943c67f8e8",
+          "firmware/care_mesh_pro/common/care_spatial_transit.h": "7fa3d2a3b3bd25d82d7bcb40bdaa6caa991977131b4d8795ba5538e2c6ea2afc",
+          "firmware/care_mesh_pro/common/care_ups_blackout.c": "a3dd9d08fe8bad7dd30e6f6dd37ada42f76f0c1ab99fc291c3fb048294d1ff3c",
+          "firmware/care_mesh_pro/common/care_ups_blackout.h": "aab619e9f31e9edaac1b3ce6b878cd64f070eaf9c74420594a5d3af65f0ae3cf",
+          "firmware/care_mesh_pro/common/hal_esp32.c": "2943ef2978c1df0202ca04295e0abc7acf746938c9d75059a7679f24ecf8a3cf",
+          "firmware/care_mesh_pro/platformio.ini": "9aec90fd70d2ee7a7cd1bfaf9554f61f1eb2346f1ef9fc3033e370e28dc88f3f",
+          "pyproject.toml": "7a0c4bad6551514de884c70531db71a09ef0d74d7b9dfc99c9d3c01e4111ef58",
+          "tests/c99_host_test_main.c": "330ad38608048b6c28db30848336b8c2564e69df7f2f88a06c428f209f7fc52f",
+          "tests/test_034_bom_evidence.py": "2ab26f5802428fbcf6db69504f5bb40b9a7874c7abe85962820a3f08842d8d86",
+          "tests/test_034_physical_contracts.py": "f52a592b1fb0ed5c10013e1658c263837da4f8b30c942cc6367df5f8cfb2a7e0",
+          "tests/test_034_proof_gates.py": "d041057e7898289f748abb415f24520ee2fd44afc2a0970eed5852ea41697df8",
+          "tests/test_acceptance.py": "8e6038df18b0f20ac8dc10f7b86c75e93924a1db526617da1711dbce58fe6c10",
+          "tests/test_board_audit.py": "6be452f65ed9016becf17281832d4cb9564ac34d3f8836ae1326ef77b7c88f12",
+          "tests/test_builder.py": "e8452a4948b2b36c9d279c5b9d2fb198fc976aba78162e55f73002e0c161e977",
+          "tests/test_c99_firmware_engines.py": "18c9f3a4f709e0eff7b98b4459884729022460b31b96df0a6a84ebf4d9c7b635",
+          "tests/test_catalog.py": "cacaf301a2a8f61da8b93a5dec39a46316a1e0d654b304e7e82ef2d5a3390f03",
+          "tests/test_cleanroom_refactor.py": "f9cf5e99a200b66e4306a30e4306b11dd560b155f7bfa72bddf1cf43224c7e22",
+          "tests/test_family_source.py": "0fb71a5c8efa4f9b5d9eb5feaa8bf69e58f781f87813a4f01bf6083bc00039bd",
+          "tests/test_firmware_gen.py": "fdbe5d64de527f51280e8f22caeb39cd6e3580460debcbd60371b8a7605cb189",
+          "tests/test_geometry_engines.py": "dc8c497e8c909ce5bf2f336d4d460fa147955411de903dc1b51cab57e71989a5",
+          "tests/test_goal_mode_closure_features.py": "ae0d7846c78210bf3b073c7e7c2841730c09e3f6590e1f99c55798a0b03808b9",
+          "tests/test_gpio_contract.py": "d4ad893fa5b0729597d71ee866a60525cafe078e1452fe2975b42d7c13e579f0",
+          "tests/test_ir_and_subcircuits.py": "0b33c149903e903c2646ce8430903e3d44759eff81e2afae1b467258753cbc3a",
+          "tests/test_isolated_staging.py": "fbd8eec2501c3cf7b068a7b4378b82c549b7b7a58dd7b6faa0d5fe4136e215e4",
+          "tests/test_model_router.py": "91e17b3683e0d0793a1a4fbcfca67dfe1fe2379ce79572f1861eefcd46508cf8",
+          "tests/test_native_device_binding.py": "8781d226f01d9bd702db2a6df21ae2a1cd8c5c11c1b586bde5ec1316265aea8b",
+          "tests/test_native_review.py": "57be6db0667780e97d5075a8370ca1bec1cf0f9de65e3c1a82b2166f4ce6d749",
+          "tests/test_nl_parser.py": "1b3aa95b895b19102b5a8d1f3d685171e2b100c81117ee15d38fb14f0ac7c72c",
+          "tests/test_planner.py": "9d244e1e3e0d82b04813d1b8be7cf0d74178becd5c0c26d971b734437d21574b",
+          "tests/test_providers.py": "2574891a193e92f77d8ca5cc67bf034e7d422e90448ba1e9c0425f7f06672ffb",
+          "tests/test_real_fleet.py": "9db83999546ec09b411c0650d4851f7e0b1464f7b4d733dc90815c114fbe3638",
+          "tests/test_record_boundaries.py": "c8541e8bd8862ccb39339833a8cb29a16c46fbced2dde9890e0f0b68b7c30198",
+          "tests/test_release.py": "e6b89cf7cf3f0b89d2684df8349d917dc0d0dc5d8e04b2ee1cd21498ee53ea50",
+          "tests/test_silent_bug_hunter.py": "9d149b3afee8605c6c8b2bc23b04acc854eb1f8f4812787def5523f57123097e",
+          "tests/test_smt_quantity.py": "90ea69807845b582ee13a3d72dbe6a5e8e2b2b1c997b2b92818321108e9261ad",
+          "tests/test_spice_and_pareto.py": "c369f5f5fa9577fd54142753991db5871b4c59c9a2f1bb5678bacd95e954d801",
+          "tests/test_staging_archive.py": "c15d3427458b9ddafa13c705d9d8af812698ebf99a8159a8431d36a40545a8d7",
+          "tests/test_synthesizer.py": "c9f6f898720ce070d96ea1c08ec187fae56a363af717f69bc74dd2abe80c7453",
+          "tests/test_toolchain_and_runners.py": "19b1a57219c82aca6d451c704ee3fa69d25a4be2ca08ca5d0b72ace19bcd8fd8",
+          "tests/test_z3_and_smt.py": "21a2078c7bff04599bcf7f95b4af558fa7068cdd6cd26a409425d494bd1aaad9",
+          "tests/test_zero_floating_and_causal_spice.py": "48be2c051b3a30504d69dae9147c59f4c16b7d8540c6c1130ea25e6d20618c3d",
+          "tools/bootstrap_external_tools.py": "aa1e74a72f2fa4f122dcc6b06998caae609ef68f69aabacf42d7e8e4144f7f9c",
+          "tools/compile_c99_host.py": "262e36ff880cacefe47741ecc986dd7260cbf5843501474d1ef051652a6f0804",
+          "tools/eda_boundary/bom_evidence.py": "fbd682d1248907c3bc63499ac4575161831741725c51a6289e231598b90359a2",
+          "tools/eda_boundary/native_netlists.py": "6f4ec661dc5c32b4a1aa2b2e356f4d277ede2d15394d7d5b6e990e7a461425a4",
+          "tools/eda_boundary/native_records.py": "b3ba03ccf76b4cccd2f1c52e780fd04db5fabe835dcea9388eef7b814af9d5f3",
+          "tools/eda_boundary/native_review.py": "ca645bee8c52e5a6c6c9cf90de5bdda542dfa3ce7c7a524339abeba548f678ca",
+          "tools/eda_boundary/normalize_staging_format.py": "c738fe1255fb91c627b34ef5c8d78c1a98bdec1ec5f19df643d5c138ae05f783",
+          "tools/eda_boundary/release_assets.py": "8e8fae0b44c33cbecb558e5e58879c013c13e7141b4879926e011c26badd62dd",
+          "tools/eda_boundary/validate_eprj3_bundle.py": "0061c4f919e3c4b744a0c70e171ae9ed5b55ca0bc6425059b9b95160f5485f28",
+          "tools/eda_boundary/verify_elib_catalog.py": "e5837f0014e609d74d629e67fe33e13a14c39a4c63a132a05a7e4ffa929b37d2",
+          "tools/eda_boundary/verify_isolated_staging.py": "204769b148b5a66a186e1e87b24612e2b51169b8cba489adb9ca04e15f59349e",
+          "tools/eda_boundary/verify_schematic_geometry.py": "75a7548ee440877e2b762ba8140127516dc7f0390f3027e7702ecc1789f3cec1",
+          "tools/generate_024_evidence.py": "73733dbbbb4ae8d713c4c7a4f668cba912c6bc47667131b75292096f6c3bef7a",
+          "tools/generate_026_evidence.py": "63aaf2088cd3e4021c6f4e756a7e17b728b2189d1158df2c6320d5fb1ca4e176",
+          "tools/generate_028_evidence.py": "7e2daef7bc7b213b33c96c601af817dcc73ba69ab90a69d559037eed52d00248",
+          "tools/release/promote_formal_design.py": "3d7dadc07eab8f032acfea164b24f01e109bf8715efb191990b2311533c89624",
+          "tools/verify_031_goal_closure.py": "fcb75a3b2417d1a9465002db19c531f82e7016c0fd439c485aee0fc645045c3d",
+          "tools/verify_release_closure.py": "2695a831f6e6a893c53d9c9fbc66ef4e3b857cddcddad9247db1719c8e9ad0af",
+          "tools/workbench_smoke.py": "1f925ddfd2a4fb9d1243ad3599f05e7cdd48dbcc4f279680d870fc037f3ef014",
+          "wish2care/__init__.py": "3c4005bfaae5e7e6d40b4db0e9a43b99fbbe441311de57f507b9e69bf10bf05b",
+          "wish2care/audit/__init__.py": "8b33abb114f80f4ebfbce67baa6fda06fd2c7f290addda5c209ea973473b7860",
+          "wish2care/audit/engine.py": "66372730730803983c18fb623c3dc939620eb36adacfad7cf975989269da7700",
+          "wish2care/audit/epcb_parser.py": "a08e440c2e58e8cec3d9b59ef9071f8457747d59a040d9e80f4afa993720b5c7",
+          "wish2care/audit/firmware_ast.py": "9208170014fe9d1bdb59b714116b2a9e4b36c53efe350ded266aab96c2997951",
+          "wish2care/audit/rules_electrical.py": "d00415297dfac507f3a4f4aa85ecd15e53e900157549f59b50f296b1b29867a8",
+          "wish2care/audit/rules_interface_layout.py": "a90ce998a00982ca1ee727f974d70682477253a4b4dd837da8d36ffee9b14b27",
+          "wish2care/audit/sbh_fixtures.py": "e5ceb5ef3af5d550c8a54659d8a39172ec5cb8b401cd835032d5c84fd1f9d0db",
+          "wish2care/catalog.py": "ff49108bc9e5b359f2e948a5f009457ef0a83eb92d3365247f8a620bdd8aca8d",
+          "wish2care/cli.py": "7fdb86700a98b82d6ac31806966366370e8855c68e4e86f5e151e62bb24a3c59",
+          "wish2care/env.py": "0eee1c5bd744616690f7364c3b54d07a82718ba042689871148436f09335df68",
+          "wish2care/families/__init__.py": "93ed41046c1f057c497ea2778f0b8cdca65854e15e54f40e435c8d1b0748c461",
+          "wish2care/families/care_mesh_pro.py": "630129a9066ab1b2cfe0d19bca3f3353b448de334f4b0a9b58e23d34e30ff4a1",
+          "wish2care/firmware_gen.py": "40515de20a336db43996bba58bb85ddefa8feaf57c1a7e8c05b24c3bbb15e835",
+          "wish2care/firmware_templates/__init__.py": "acda276d856706426ee0eb31f3bdb4c8e010c30aa27e455f5553bf96840a10e3",
+          "wish2care/firmware_templates/care_bathroom_syncope.c": "553ed3112ba1f3beae62e18f5aae6a0b27d1cd7a6ebf0e6513a6238a0cb8c0b7",
+          "wish2care/firmware_templates/care_bathroom_syncope.h": "f7c45c676ad0a8efc6b06d6c59636c77030d35ea985ce9f25713caabe8cb7c45",
+          "wish2care/firmware_templates/care_bist.c": "8eb990969f2c5fa826bbdf31aae22de8cceb6e400c67edc209176c6e61987cdd",
+          "wish2care/firmware_templates/care_bist.h": "3eae6e0d68654443dd08c4c203f8161ac715229dbe8aa33840d9e521a082b41b",
+          "wish2care/firmware_templates/care_ct_appliance.c": "0e6d1a4adaabe783a69cd748c79840b54a548e7ccb82460e743eb9131610383f",
+          "wish2care/firmware_templates/care_ct_appliance.h": "2fd0b752892b2e0e8f267b2d3aee49682923905e4c903d4826ace29d57ca476b",
+          "wish2care/firmware_templates/care_elder_ux.c": "6af29ecb4c07b8d5438aeb7cefb3d6b5d0c9e6d3d6b8603f4cabeb3df454af90",
+          "wish2care/firmware_templates/care_elder_ux.h": "9cf1d201265f4dae60b6e062e617be49c0f19684fb1e33c019a370d4a83b8042",
+          "wish2care/firmware_templates/care_env_drivers.c": "a5aa8832429b937b5b425d2179743b1dc22a55041fbaadb879c2d8016be2eb97",
+          "wish2care/firmware_templates/care_env_drivers.h": "357e809c317fb74b4bcfcb4888142651c745d193638cb901bb0d20404b5e26de",
+          "wish2care/firmware_templates/care_eolr_safety.c": "f3ed8a3eb2e642a0ec77950c3e35b5db6c2129605fe96e66b3e96c470b6b1176",
+          "wish2care/firmware_templates/care_eolr_safety.h": "6abe5f0d5ccb4f67d44ffd93ab23b9a864246ea7134d69ca2bcac1cd0ba603fd",
+          "wish2care/firmware_templates/care_i2c_heal.c": "30547a9aafdd5c9991c44dcf5db997d352a1371c416728ed1bf471593fdb26c4",
+          "wish2care/firmware_templates/care_i2c_heal.h": "80c58060b3347336d56f0479e835fb29871ee123966a10feb03740dedc55f461",
+          "wish2care/firmware_templates/care_mesh_link.c": "bfcd3f1d6eb0eae892b7c0dd4fd5df5f811653e70cc8a693a1b1b4556d5b99be",
+          "wish2care/firmware_templates/care_mesh_link.h": "a5caca77726a02a347fdd684fb4ac2ac3435d7cb82534c04c5f5e51794e656d8",
+          "wish2care/firmware_templates/care_spatial_transit.c": "f7a8f33c2393a21800d8369f8b030e22eddab6178e57bcdbfd2ca5943c67f8e8",
+          "wish2care/firmware_templates/care_spatial_transit.h": "7fa3d2a3b3bd25d82d7bcb40bdaa6caa991977131b4d8795ba5538e2c6ea2afc",
+          "wish2care/firmware_templates/care_ups_blackout.c": "a3dd9d08fe8bad7dd30e6f6dd37ada42f76f0c1ab99fc291c3fb048294d1ff3c",
+          "wish2care/firmware_templates/care_ups_blackout.h": "aab619e9f31e9edaac1b3ce6b878cd64f070eaf9c74420594a5d3af65f0ae3cf",
+          "wish2care/firmware_templates/common/care_hal.h": "f2b3426507a973170ec0f281bf9a54bac007e78c1450f3347e60154b25b6a76b",
+          "wish2care/firmware_templates/common/hal_esp32.c": "2943ef2978c1df0202ca04295e0abc7acf746938c9d75059a7679f24ecf8a3cf",
+          "wish2care/firmware_templates/common/hal_sim_host.c": "b2c9dd989030d7cab7bf696def91407da9ec9fa07e0316fd6c18ecfeebc8ad40",
+          "wish2care/firmware_templates/common/hal_sim_host.h": "5626184d76159117c6e04ee5feafdeed1e4c4b6c44d7babee0dc19e1e6ffdc1b",
+          "wish2care/firmware_templates/sim_fleet_runner.c": "ec154bfc2f826d220e7894edbabab7a3e36cd4004d5380ba9fd4046b6c51f46f",
+          "wish2care/harness_verifier.py": "f64587c26591ca1070c9966914eba198dc43d58d7b62e7e9496afb228cbc11ad",
+          "wish2care/ir.py": "7d2100f9251ee1fb63e0dc127917b1099bc18d1a6b9a407cc4596349c9f81a35",
+          "wish2care/model_router.py": "ced7df45781828672d0e3cc06950de2c4bc02b4712d6dd912da4e3ca8247afc4",
+          "wish2care/nl_parser.py": "aadbeaf031283c293b621b894a4efbeea7e5028884d9cca194150b483413fbb7",
+          "wish2care/pareto.py": "41a68cd56c8795abe65f9050019b4d7143b590a170c812907a745ebcb8d15977",
+          "wish2care/pcb_projection.py": "f7f25ec988428a1ee6e5da2ab18e87cb0013629a2f56a3b601cbc6f12e764486",
+          "wish2care/planner.py": "96cf76f1d1b009ca59609ff48947925ba795aebc831bba8b1e4bd23eba5f4969",
+          "wish2care/providers/__init__.py": "53cb2479a2376513968d1eee100156b182ebd0ff52c3665e246bdf86249d34e6",
+          "wish2care/providers/base.py": "10d07ef71e0792f77ee09e70b470f6551d316891ec3bde0877412ead7794f982",
+          "wish2care/providers/gemini_provider.py": "07bbf9d342daad65b9d08f60ecc57a7d867112e84f3df398ee5d27aa8e7dae84",
+          "wish2care/providers/gpt_provider.py": "763f4c9a5cf11980b76762bc5ae544bdc65fc549ef5eb8fda0c1a3b8c4f07ca9",
+          "wish2care/providers/matrix.py": "864975200148a65644ec4595a5e26f33c61ef9dfd26f48eb4fe03355e00f04ee",
+          "wish2care/providers/openai_compatible.py": "42c72924eb490caeb8bcb298260a1af379fef9a133e228e7031f5c273271fb25",
+          "wish2care/runners/__init__.py": "d2e9fb0887493d1a4d2f9e3326021f7131cb81ae36bebfec76e1c94717dc1f26",
+          "wish2care/runners/ngspice_runner.py": "e3a1335d7d855c0a1e06f36302304dff767e11084f59cd8adb1b7d81ce71af09",
+          "wish2care/runners/pio_runner.py": "dd731f1f0d6310d69339b6207b644af642cacbe862ec62651427ed0f0aacb8cc",
+          "wish2care/sim/__init__.py": "afae5d03e969610b5187e55b8e9e73881449a84c8303deed5e17c59cc1bbac93",
+          "wish2care/sim/mixed_signal_theater.py": "4a04d870d8c31d828ac29dd4ee0fd8fa818e2813d281d077d1d3c258da1ff03e",
+          "wish2care/smt_optimizer.py": "c8913ac88802b60685fec9b300eec3ca43f69fd9ecffea557e44006a6c78302f",
+          "wish2care/spice_verifier.py": "3ec2b83d8671518bdf06b49f773f0f997484f16e6af1efe611f3af426089a435",
+          "wish2care/subcircuits/__init__.py": "2934b80da46e4bb6adabbdb2c14a78bcb64a08c6f57348c272afced2b16c6148",
+          "wish2care/subcircuits/_circuit.py": "030a8b81bedd69fcc78bfb94fc1f5b5a3dfe02e7769bfa02e994bab492bbf680",
+          "wish2care/subcircuits/analog_afe.py": "25ce4429731c4ae392115e488a76e8c6d38e5a01a5ca2e9ad1f2201e731e39c3",
+          "wish2care/subcircuits/family.py": "67f3b2a4c67347115c5e87be6f29234c4dc035af06fb9836fc8fb8bcc1ee6bfb",
+          "wish2care/subcircuits/peripherals_and_bus.py": "9e8c5c5b006e5b52f4a6ac6826f44619a5b4cfa9c424a2af39d165ffbbe243ec",
+          "wish2care/subcircuits/power_ups.py": "d9f23c9121e0df0b8ffa267031ada81a4cc2ab95be32c479fbd8f0cbde788345",
+          "wish2care/synthesizer.py": "f09e8e4b3cf75565359ebd82f15785cbc83c5b40a6de6018f31fd6e3158ec10e",
+          "wish2care/toolchain.py": "08d1ae170d1662b1e8d7f4f38dc9515ed258a0eb9cfd981f21ab29c0034edc17",
+          "wish2care/workbench.py": "f657ce144de41078f16035b4e819ee688dc61847344877cb41c0d3e966d0ab69",
+          "wish2care/workbench_view.py": "71f2f1f0aa3787e0e60ad88865abb3f38c6d2e96881658f37e2233845ea8f567",
+          "wish2care/z3_architect.py": "de5dab445702fb9bdcda9f9235021eb352e488feba403a513b36cfafb44241e0"
+        },
+        "git_unchanged": true
+      }
+    }
+  ],
+  "ok": false
+}

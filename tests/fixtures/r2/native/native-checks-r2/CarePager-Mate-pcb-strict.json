@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-13T13:37:18.887041+00:00",
+  "timeout_ms": 35000,
+  "action": "CarePager-Mate-pcb-strict",
+  "code_sha256": "fff4834a26c43999b3d695f35eb380aa212b091f95711dbe03368a777bfc1c52",
+  "elapsed_ms": 3703,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "strict": false,
+    "focusRetained": true
+  },
+  "end": "2026-12-13T13:37:22.587862+00:00"
+}

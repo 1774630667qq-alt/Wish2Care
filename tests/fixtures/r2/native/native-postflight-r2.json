@@ -1,0 +1,14 @@
+{
+  "verified_utc": "2026-12-13T13:58:02.050352+00:00",
+  "initial_open_utc": "2026-12-13T13:19:56.686377+00:00",
+  "active_before": 1,
+  "visible_before": 1,
+  "ownership_confirmed": true,
+  "naturally_closed": false,
+  "close_exit": 0,
+  "close_outer_ok": true,
+  "closed": true,
+  "remaining_sessions": 0,
+  "visible_after": 0,
+  "end": "2026-12-13T13:58:06.261067+00:00"
+}

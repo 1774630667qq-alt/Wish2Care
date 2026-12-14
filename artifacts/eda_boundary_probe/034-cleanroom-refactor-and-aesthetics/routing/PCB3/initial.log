@@ -1,0 +1,22 @@
+2026-12-14 03:55:02.629 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-14 03:55:02.663 INFO   Hardware: 12 CPU cores, 32534 MB RAM
+2026-12-14 03:55:02.978 INFO   [EFFD70\267D35] Loading board file 'PCB3.dsn'...
+2026-12-14 03:55:03.035 INFO   [EFFD70\267D35] Job 'EFFD70\267D35' started at 2026-12-13T19:55:03.035215400Z.
+2026-12-14 03:55:03.062 INFO   [EFFD70\267D35] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-14 03:55:03.069 INFO   [EFFD70\267D35] Fanout stage started on board '09b0c362c30e98801e8492cf48840631' with 121 of 160 SMD pins needing fanout (6 already connected, 33 netless, 0 ignored).
+2026-12-14 03:55:03.069 INFO   BGA detector: evaluated 1 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-14 03:55:03.069 INFO   [EFFD70\267D35] BGA detector: evaluated 1 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-14 03:55:04.503 INFO   [EFFD70\267D35] Fanout pass #1 on board '792ee7f8a9e6ce2004cf6371cba61a1f' completed in 1.43 seconds with 115 SMD pins fanouted, 0 not routed, 0 insert errors, +63 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-14 03:55:04.551 INFO   [EFFD70\267D35] Fanout pass #2 on board '33f9036e02a8817ada594cb4138e3527' completed in 0.04 seconds with 1 SMD pin fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-14 03:55:04.581 INFO   [EFFD70\267D35] Fanout pass #3 on board '33f9036e02a8817ada594cb4138e3527' completed in 0.02 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-14 03:55:04.585 INFO   [EFFD70\267D35] Fanout stage completed: started with 127 total SMD pins, completed in 1.52 seconds, escaped pins: 127/127 (100.0%), using 1.47 total CPU seconds, 0.58 GB total allocated, and 119.8 MB peak heap usage.
+2026-12-14 03:55:04.609 INFO   [EFFD70\267D35] Auto-routing stage started on board '33f9036e02a8817ada594cb4138e3527' with baseline score 407.41 for 44 unrouted items.
+2026-12-14 03:55:06.833 INFO   [EFFD70\267D35] Auto-routing pass #1 on board '33f9036e02a8817ada594cb4138e3527' was completed in 2.21 seconds with score 959.60 (3 unrouted and 0 violations).
+2026-12-14 03:55:07.272 INFO   [EFFD70\267D35] Auto-routing pass #2 on board '94bb3cfeb90703181c106785198a397a' was completed in 0.37 seconds with score 973.06 (2 unrouted and 0 violations).
+2026-12-14 03:55:07.475 INFO   [EFFD70\267D35] Auto-routing pass #3 on board 'f36fa291fc428fbe7521ebded8a8fe60' was completed in 0.17 seconds with score 986.53 (1 unrouted and 0 violations).
+2026-12-14 03:55:07.658 INFO   [EFFD70\267D35] Auto-routing pass #4 on board 'c5528fa4947f52294afeb88b5e27addd' was completed in 0.15 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-14 03:55:07.699 INFO   [EFFD70\267D35] Auto-routing pass #5 on board '43e8fd1f9b0d664776926a5d58eab222' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-14 03:55:07.800 INFO   [EFFD70\267D35] Auto-routing stage completed: started with 95 unrouted nets, completed in 4.72 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 59.3 MB peak heap usage.
+2026-12-14 03:55:07.807 INFO   [EFFD70\267D35] Job 'EFFD70\267D35' finished with state: COMPLETED (elapsed: 4.77 seconds, finished at UTC: 2026-12-13T19:55:07.807381400Z).
+2026-12-14 03:55:07.817 INFO   Saving output file 'D:\Wish2Care_Toolchains\tmp\wish2care-034-resume-6b1e\r3-text-zgc8d5cy\R4E-FR-P3-M3-1\PCB3.ses' (SES)...
+2026-12-14 03:55:07.820 INFO   Successfully saved output file 'D:\Wish2Care_Toolchains\tmp\wish2care-034-resume-6b1e\r3-text-zgc8d5cy\R4E-FR-P3-M3-1\PCB3.ses' (39765 bytes).

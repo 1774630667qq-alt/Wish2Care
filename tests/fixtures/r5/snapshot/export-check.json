@@ -1,0 +1,693 @@
+{
+  "acceptance": "Presence, independent raw identity, parse and freshness only. CAD print/visual and electrical acceptance are distinct.",
+  "actual": {
+    "expected": 22,
+    "gerbers": {
+      "CareCore-Hub": {
+        "identical_vendor_notices": [
+          "PCB下单必读.txt"
+        ],
+        "invalid_or_missing": [],
+        "layers": {
+          "Drill_NPTH_Through.DRL": {
+            "bytes": 402,
+            "draws": 0
+          },
+          "Drill_PTH_Through.DRL": {
+            "bytes": 1862,
+            "draws": 0
+          },
+          "Drill_PTH_Through_Via.DRL": {
+            "bytes": 1672,
+            "draws": 0
+          },
+          "Gerber_BoardOutlineLayer.GKO": {
+            "bytes": 736,
+            "draws": 4
+          },
+          "Gerber_BottomLayer.GBL": {
+            "bytes": 54696,
+            "draws": 1817
+          },
+          "Gerber_TopLayer.GTL": {
+            "bytes": 212015,
+            "draws": 6775
+          },
+          "Gerber_TopSilkscreenLayer.GTO": {
+            "bytes": 810555,
+            "draws": 32600
+          }
+        },
+        "ok": true,
+        "reused_design_members": [],
+        "reused_members": 0
+      },
+      "CarePager-Mate": {
+        "identical_vendor_notices": [
+          "PCB下单必读.txt"
+        ],
+        "invalid_or_missing": [],
+        "layers": {
+          "Drill_NPTH_Through.DRL": {
+            "bytes": 320,
+            "draws": 0
+          },
+          "Drill_PTH_Through.DRL": {
+            "bytes": 1297,
+            "draws": 0
+          },
+          "Drill_PTH_Through_Via.DRL": {
+            "bytes": 1107,
+            "draws": 0
+          },
+          "Gerber_BoardOutlineLayer.GKO": {
+            "bytes": 736,
+            "draws": 4
+          },
+          "Gerber_BottomLayer.GBL": {
+            "bytes": 35023,
+            "draws": 1161
+          },
+          "Gerber_TopLayer.GTL": {
+            "bytes": 143592,
+            "draws": 4562
+          },
+          "Gerber_TopSilkscreenLayer.GTO": {
+            "bytes": 559945,
+            "draws": 22825
+          }
+        },
+        "ok": true,
+        "reused_design_members": [],
+        "reused_members": 0
+      },
+      "CareSentinel-Wet": {
+        "identical_vendor_notices": [
+          "PCB下单必读.txt"
+        ],
+        "invalid_or_missing": [],
+        "layers": {
+          "Drill_NPTH_Through.DRL": {
+            "bytes": 242,
+            "draws": 0
+          },
+          "Drill_PTH_Through.DRL": {
+            "bytes": 751,
+            "draws": 0
+          },
+          "Drill_PTH_Through_Via.DRL": {
+            "bytes": 755,
+            "draws": 0
+          },
+          "Gerber_BoardOutlineLayer.GKO": {
+            "bytes": 736,
+            "draws": 4
+          },
+          "Gerber_BottomLayer.GBL": {
+            "bytes": 19978,
+            "draws": 639
+          },
+          "Gerber_TopLayer.GTL": {
+            "bytes": 94456,
+            "draws": 2941
+          },
+          "Gerber_TopSilkscreenLayer.GTO": {
+            "bytes": 490527,
+            "draws": 19927
+          }
+        },
+        "ok": true,
+        "reused_design_members": [],
+        "reused_members": 0
+      }
+    },
+    "legacy_identical": [],
+    "missing_or_conflicting": [],
+    "ok": false,
+    "older_than_source": [],
+    "sheets": {
+      "capture_complete": false,
+      "files": 9,
+      "ok": false,
+      "source": "legacy flat files",
+      "stale_or_unproven": [],
+      "unique_png": 9,
+      "visual_reason": null,
+      "visual_review": "NOT RUN"
+    },
+    "uncertified": []
+  },
+  "all_nine_exported_again": true,
+  "boardHD": false,
+  "board_stage": "e7a7ae74a1333aa383cdbc8307cf83745e2e996f8e55cea628209acd8686ef2d",
+  "bundle": {
+    "duplicate_uuids": {},
+    "errors": [],
+    "files": [
+      {
+        "docType": "PANEL",
+        "has_canvas": true,
+        "path": "panel/CareCore-Overlay.epan2",
+        "title": "CareCore-Overlay",
+        "uuid": "1410ce48a7b6f2b6"
+      },
+      {
+        "docType": "PCB",
+        "has_canvas": true,
+        "path": "pcb/PCB1.epcb2",
+        "title": "PCB1",
+        "uuid": "df6327d80f884c52"
+      },
+      {
+        "docType": "PCB",
+        "has_canvas": true,
+        "path": "pcb/PCB2.epcb2",
+        "title": "PCB2",
+        "uuid": "0c8d9d8651e9b603"
+      },
+      {
+        "docType": "PCB",
+        "has_canvas": true,
+        "path": "pcb/PCB3.epcb2",
+        "title": "PCB3",
+        "uuid": "734930b170259284"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2",
+        "title": "P1_Power_ZeroReset_UPS",
+        "uuid": "2b40105fb25494b6"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic1/P2_ESP32_Core_Debug.esch2",
+        "title": "P2_ESP32_Core_Debug",
+        "uuid": "f632444e928ea02e"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2",
+        "title": "P3_DualRange_CT_And_EOLR_AFE",
+        "uuid": "9d4af899d01d65d2"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic1/P4_RS485_I2C_Actuators.esch2",
+        "title": "P4_RS485_I2C_Actuators",
+        "uuid": "4a3471d8b51baa4b"
+      },
+      {
+        "docType": "SCH",
+        "has_canvas": false,
+        "path": "sch/Schematic1/Schematic1.ecfg",
+        "title": "Schematic1",
+        "uuid": "25a990839a30f694"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic2/P1_Battery_LDO_ESP32.esch2",
+        "title": "P1_Battery_LDO_ESP32",
+        "uuid": "38f50b14eb744a75"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2",
+        "title": "P2_SHT30_Water_Door_Radar",
+        "uuid": "851e6eedaef8a067"
+      },
+      {
+        "docType": "SCH",
+        "has_canvas": false,
+        "path": "sch/Schematic2/Schematic2.ecfg",
+        "title": "Schematic2",
+        "uuid": "12360c9d54dd2572"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic3/P1_USB_UPS_LDO.esch2",
+        "title": "P1_USB_UPS_LDO",
+        "uuid": "29a571b80ddccbba"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic3/P2_ESP32_RS485.esch2",
+        "title": "P2_ESP32_RS485",
+        "uuid": "036721a9edfb3a1b"
+      },
+      {
+        "docType": "SCH_PAGE",
+        "has_canvas": true,
+        "path": "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2",
+        "title": "P3_Warble_Vib_QuadLED_ACK",
+        "uuid": "ff9015bfd3d603b4"
+      },
+      {
+        "docType": "SCH",
+        "has_canvas": false,
+        "path": "sch/Schematic3/Schematic3.ecfg",
+        "title": "Schematic3",
+        "uuid": "62a75931384aed0b"
+      }
+    ],
+    "missing_uuids": [],
+    "ok": true,
+    "present_uuid_count": 16,
+    "project": "Wish2Care · CareMesh Pro v2.0.eprj3",
+    "referenced_uuid_count": 16,
+    "schema": "wish2care.eprj3-closure/v2"
+  },
+  "checker": "34b651fb529ac2b194df4b2ce8b989eb482dbf9e491bf310d3d37f09c65ee1f4",
+  "each_schematic_view": {
+    "CareCore-Hub": {
+      "2b40105fb25494b6": {
+        "board_findings": 24,
+        "own_findings": 7,
+        "receipts": {
+          "consistent": "879ece788c02c28c0a686f749bd25e76e3b96bc2c1fde651c3384bb9fcb58c6d",
+          "drc": "27b165d6e9382b0be86f275cf251cc69f2a7250411825b7297da19675e1e7e69",
+          "open": "6e1f6fcda733e2e4fd70a123eb3a9ce36a60ec5430f13536bf9e8c5acaa9df27",
+          "strict": "0035e712bcace64984ab15b448174990806ee8ed41dfbe6a5a5f4792ac114fcb"
+        },
+        "strict": false,
+        "title": "P1_Power_ZeroReset_UPS"
+      },
+      "4a3471d8b51baa4b": {
+        "board_findings": 24,
+        "own_findings": 10,
+        "receipts": {
+          "consistent": "157063cc9e8c4cb02463e99d208b3df1f205364c23bb10ff46880ca22f9d441f",
+          "drc": "4e39819a4b5810927c412f2a255383c142ea0fe5a56805493197fe91dc2da9e5",
+          "open": "93dc7411b9f645b00e972b0c240c6acb41b7b5dfde4423db2f42e593ed7a1dac",
+          "strict": "ef4af5f10c332333e0001cd282353bb79b53a7e7e4a1e2b83dae902bce76cc3e"
+        },
+        "strict": false,
+        "title": "P4_RS485_I2C_Actuators"
+      },
+      "9d4af899d01d65d2": {
+        "board_findings": 24,
+        "own_findings": 5,
+        "receipts": {
+          "consistent": "fff090c1e62f3f8cb23f7aa26374b23eb50ae17d8ae821c15d2e72688627d825",
+          "drc": "f5263763cec021a21271f8827edec72d299e839fae885c86d5a832f727270321",
+          "open": "9252f60b747930e7aa6da085a0c9b4ea5aaad383b6591931a0662f8b1f17060c",
+          "strict": "3d0282b6f383dd8e4ba89e2379eb511b2ccaa3896ee77cfa3da9c96c9d9c1d87"
+        },
+        "strict": false,
+        "title": "P3_DualRange_CT_And_EOLR_AFE"
+      },
+      "f632444e928ea02e": {
+        "board_findings": 24,
+        "own_findings": 2,
+        "receipts": {
+          "consistent": "e3264e947337119a7c6e87b12dad642994cfd9a40be7b3aed1d2a8b97f52daed",
+          "drc": "c1f9eac66e26990e8ee343d3fae21024082e17c86c5e7f76f762d14f113ea0fc",
+          "open": "0668388b3c913faeb129834ca787b9c3190dd9092c170dda742d4df0b7276a1e",
+          "strict": "e3ecf433f4b56433f79d8cdb8d6393851cafb95ed81dd95d8edbbeb803baa436"
+        },
+        "strict": false,
+        "title": "P2_ESP32_Core_Debug"
+      }
+    },
+    "CarePager-Mate": {
+      "036721a9edfb3a1b": {
+        "board_findings": 20,
+        "own_findings": 2,
+        "receipts": {
+          "consistent": "902b06a04d26fdfc31a8752712ac585ae5792b0b6fc0f1132285a39baf5301eb",
+          "drc": "924b55cd2ac67a9785652a59a505aac249db34f45fe0840688ffe5f65058e2d0",
+          "open": "6ba87e94501b3c9fd79d945433bb3d372a0312bac8fa7aa44b34f3784f66c0a2",
+          "strict": "63a032b914a03327facc3e6ae7a97e61eefad8685a5174bbe70264f3e8894506"
+        },
+        "strict": false,
+        "title": "P2_ESP32_RS485"
+      },
+      "29a571b80ddccbba": {
+        "board_findings": 20,
+        "own_findings": 6,
+        "receipts": {
+          "consistent": "59cfe60fecfbd039bc3eeb012d54673c88fde501364851200ab8075285249a66",
+          "drc": "d0259f0a56312aef1406e2e5b322b6c66d7bb81c2f9d74339ee3203c0872f46f",
+          "open": "65a53ee5cb13a116425197e5ea576d625402e4131972ceefaa0f58aa8e0d0c20",
+          "strict": "6513cf1305c865c97807f1dcb92760e777df314a07a127de262b283d2dc10c1c"
+        },
+        "strict": false,
+        "title": "P1_USB_UPS_LDO"
+      },
+      "ff9015bfd3d603b4": {
+        "board_findings": 20,
+        "own_findings": 12,
+        "receipts": {
+          "consistent": "130f8170a250991886395804ee3480ca897e981c1422d64644fc3e044506beee",
+          "drc": "afee764b41c5477ca2820130cd8fb6a7bd7fa5d9e6e83d9b895b51228862e8a0",
+          "open": "7d4998326dd71cba934a3b8c7c35b3176d129e267a9d5ebb2eecb6a3d729ab47",
+          "strict": "c1fc440a5e82783e6315ef57b202e6c0f69b9939a90235ff6b6d1a35f14f95ef"
+        },
+        "strict": false,
+        "title": "P3_Warble_Vib_QuadLED_ACK"
+      }
+    },
+    "CareSentinel-Wet": {
+      "38f50b14eb744a75": {
+        "board_findings": 9,
+        "own_findings": 5,
+        "receipts": {
+          "consistent": "a28c11ddc479aeadfc4640c899db52b9ca36018d2ee66ed065c2d91add123b46",
+          "drc": "695c99b7e14f193cd613f0f4b7704f03b8aa3bb7ba790b2961cd2f1c895ce27c",
+          "open": "5f891fb13e66293c549f4fa93a6ffffdeee0ca43127af67543dce014af777fda",
+          "strict": "1bd3de64307b896751dba5746572145d4a8345668e338cbb43e491dfed80797c"
+        },
+        "strict": false,
+        "title": "P1_Battery_LDO_ESP32"
+      },
+      "851e6eedaef8a067": {
+        "board_findings": 9,
+        "own_findings": 4,
+        "receipts": {
+          "consistent": "50e4a47f0f7dbfe6389ac6d8897757b58eab4dfe16485315a3108b2fce6b58ca",
+          "drc": "0128fe2a28279901c9682f37a7f2aede9ecdebf8643e009e22b5097590bf4744",
+          "open": "c73c4a7bd6367130cf7dcaa9095a99f61d819548714b9b8efb81f1d33873321b",
+          "strict": "bed71954fd5eb52d6b6fd728ed2e657cf2a06685e9e169fc350a7b8dee89ac83"
+        },
+        "strict": false,
+        "title": "P2_SHT30_Water_Door_Radar"
+      }
+    }
+  },
+  "editor": "4.1.126",
+  "exports": "b1bb64df7c14a74a21eb3ba0a0c7ce692b0e27efe45db07d7f8aa1398bf1e22c",
+  "latest_input_ns": 1797210800117536900,
+  "legacy_prior": "b91e789816ebccf29523932622b30b180b0e1001c41b287bc09d50efc8a52bd3",
+  "older_schematic_same_bytes": 4,
+  "panelHD": false,
+  "pixel_widths": {
+    "board_viewports": 924,
+    "panel_viewport": 718,
+    "schematics": 2400
+  },
+  "release": false,
+  "review_only": true,
+  "rule": "ATTRMATCHCODE",
+  "schema": "wish2care.review.rg07-r5/v1",
+  "shapes": "7ff6dcf113730d27bd5b6bdcc93a0cf751e753c4c2fa805c8947a4a80995a71e",
+  "source": {
+    "Wish2Care · CareMesh Pro v2.0.eprj3": "4290f598e370c601df2f755d38736ad8f19c04e8bd5c76c3916b58cd5b28287b",
+    "panel/CareCore-Overlay.epan2": "0f3d805e27461ea2e46fc16bdc75dd8867231d0a3a976406e61c1bb45a1a9c0d",
+    "pcb/PCB1.epcb2": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+    "pcb/PCB2.epcb2": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+    "pcb/PCB3.epcb2": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "9dae2849f9f7e6e2c44445741dfaae3c951fed70d324a525bec96f5f9788e53b",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "5b8619ed47bc15ba24d60ac06fb3600bc1665d3c55aba6114c7128ac63c13192",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "522fc561a3bff6f3f112f76b2d414fa447b7eb205334ca953f8a5a57f6f34d3b",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "865365e51bff82b8c57f73115f3850cc07187d9baaf884c3b1b9db9a1ab29ee8",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "2bff695dc36d8292a34a6e2efb57fffae49133c676e120dc042d3f1140b806f4",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "cbf51ce95858fdd78880befcb4be020ba580b07751e55423fd96a47166a6a328",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "d380b6208ad0a78d6310ad016c4e80e49bff44ffba0e25a0045ca3a25d720e7c",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "f505cfa643349c511981312aa7fcd439d3de882b5f8e9cc8315af3f05ef48ad1",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "def9c5dc6622356fdafa3697760d95542c95e4909b725b23cf56962368b2682e",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "test": "dcbf4392617f611ebf57e166ee8f4f1f2d64dd463539f1806eb51191b26416d0",
+  "unique_findings": {
+    "CareCore-Hub": [
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "6cc090ea5adc69c5"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "881bace904b27f6a"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "8f7f11322722ce5c"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "971bb1076db47659"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "9a291a060e98e89c"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "ade6b4b5e4f035aa"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "2b40105fb25494b6",
+        "de5959d04a23324d"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "2966b0b83c0f097f"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "4f77835474e6e0ef"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "6799905e06f0d85e"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "6f161096f8a76e92"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "9692768f3f8571e6"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "bb6dd6635cbd864a"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "bd400b0d27c2ab27"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "cb9015dcd0a9d6d3"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "d980cdfa9c9d2084"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "4a3471d8b51baa4b",
+        "f44f74babf5e6783"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "9d4af899d01d65d2",
+        "54a2126656345a88"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "9d4af899d01d65d2",
+        "568345bea1f15173"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "9d4af899d01d65d2",
+        "79912f541a4df957"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "9d4af899d01d65d2",
+        "d5c6cb95b29c519b"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "9d4af899d01d65d2",
+        "f3db8fa2df1eedbc"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "f632444e928ea02e",
+        "64f112d832d383c3"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "f632444e928ea02e",
+        "818166b968c6868c"
+      ]
+    ],
+    "CarePager-Mate": [
+      [
+        "ATTRMATCHCODE",
+        "036721a9edfb3a1b",
+        "6c1b158af03345fd"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "036721a9edfb3a1b",
+        "b387ce88f5b0668e"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "29a571b80ddccbba",
+        "1bccb1326da0a793"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "29a571b80ddccbba",
+        "490cca64ad57b47d"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "29a571b80ddccbba",
+        "667358c7b8d777b5"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "29a571b80ddccbba",
+        "c34279a8ede94f71"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "29a571b80ddccbba",
+        "d731de720b025df3"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "29a571b80ddccbba",
+        "ffd7c16da71e31a0"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "12a68a5c80acb099"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "2838b5d40bdecd91"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "468ca4e69aa31aff"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "49e75ce98c4e77ad"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "50ab56d8dcd9a8e4"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "60e70df9aa30bb1e"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "6e23d31c9bc32398"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "ca1a4be0aa1a35a3"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "ceb0d77337b40727"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "ddb389cf0d6c65b4"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "df4d616ecaa925fd"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "ff9015bfd3d603b4",
+        "f03eb4d0cc78877f"
+      ]
+    ],
+    "CareSentinel-Wet": [
+      [
+        "ATTRMATCHCODE",
+        "38f50b14eb744a75",
+        "52e18c7d2cb14aa8"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "38f50b14eb744a75",
+        "66ae20ad63949d0e"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "38f50b14eb744a75",
+        "ab47986ee559b19e"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "38f50b14eb744a75",
+        "eb11a6c6c80bd592"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "38f50b14eb744a75",
+        "f6dd6fd9c5fb3a3e"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "851e6eedaef8a067",
+        "55218056365ac228"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "851e6eedaef8a067",
+        "7e6f4e8448a7e0f8"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "851e6eedaef8a067",
+        "c8ff888350957d57"
+      ],
+      [
+        "ATTRMATCHCODE",
+        "851e6eedaef8a067",
+        "ec42e57b0581de58"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-14T08:39:31.207708+00:00",
+  "end": "2026-12-14T08:39:43.151374+00:00",
+  "exit": 0,
+  "outer_ok": true,
+  "stdout_sha256": "8641f61e013118f475f50657d33ec658474c22aa35d361d1b0304caf1464e314",
+  "value": {
+    "doc": "df6327d80f884c52",
+    "kind": 3,
+    "project": "af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "tab": "df6327d80f884c52@af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "ready": true,
+    "consistent": true,
+    "focusRetained": true,
+    "data": {
+      "size": 346549,
+      "sha256": "27202024a3c91d3e3acd413b0b3bce19385d453bb22ce4f7fba984faac2d36d9"
+    }
+  },
+  "duration_ms": 9532,
+  "code_sha256": "38476fabeb2739e313891a51e2b250c8d1b91fc68d81f0966cfaa309b9ae3eac",
+  "session_sha256": "b34640177e382e4464ddba432a4392a715404c3ab1799895abb6d079990317b5",
+  "action": "b1-gerber"
+}

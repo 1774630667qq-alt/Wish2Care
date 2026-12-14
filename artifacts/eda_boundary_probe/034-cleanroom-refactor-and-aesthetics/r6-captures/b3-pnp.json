@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-14T08:41:06.978004+00:00",
+  "end": "2026-12-14T08:41:13.883539+00:00",
+  "exit": 0,
+  "outer_ok": true,
+  "stdout_sha256": "2276d2c0bc336954c7db0d6f50afc3a25e1f215723f393f793a6c8835e20c4ee",
+  "value": {
+    "doc": "734930b170259284",
+    "kind": 3,
+    "project": "af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "tab": "734930b170259284@af236340463c79b5bce2121fb0288abbd2380c26c3aafe04034532d0bd9f1ddc",
+    "ready": true,
+    "consistent": true,
+    "focusRetained": true,
+    "data": {
+      "size": 21002,
+      "sha256": "787325553533cd66c1abce35f0d9230c41fbb5d3196fa8dd383a11f502d8a9de"
+    }
+  },
+  "duration_ms": 4437,
+  "code_sha256": "b527ff828e8292c5dc1fdc72ae49198cdb6354c198d9c45e7206aae0fc6137b7",
+  "session_sha256": "b34640177e382e4464ddba432a4392a715404c3ab1799895abb6d079990317b5",
+  "action": "b3-pnp"
+}

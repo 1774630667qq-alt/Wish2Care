@@ -1,0 +1,21 @@
+{
+  "start": "2026-12-14T01:32:14.611558+00:00",
+  "timeout_ms": 35000,
+  "action": "r5m-b2-pcb-drc",
+  "code_sha256": "728737251a1c2d63b2221bf025ec71d1efad0aee2b61c1a04512fdfe9364d576",
+  "elapsed_ms": 5610,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "focusRetained": true,
+    "doc": "0c8d9d8651e9b603",
+    "data": {
+      "owned": true,
+      "doc": "0c8d9d8651e9b603",
+      "drc": [],
+      "focusRetained": true
+    }
+  },
+  "end": "2026-12-14T01:32:24.223088+00:00"
+}

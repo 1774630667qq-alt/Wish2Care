@@ -1,0 +1,16 @@
+{
+  "start": "2026-12-13T13:46:25.248447+00:00",
+  "timeout_ms": 26000,
+  "action": "CareCore-Overlay-focus",
+  "code_sha256": "f08f3f639b2b898ba9b0347788775afe76209b08caf982be40b054928c666799",
+  "elapsed_ms": 9297,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "opened": true,
+    "ready": true,
+    "focused": true
+  },
+  "end": "2026-12-13T13:46:34.545080+00:00"
+}

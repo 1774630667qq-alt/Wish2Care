@@ -1,0 +1,17 @@
+{
+  "start": "2026-12-13T13:29:00.799309+00:00",
+  "timeout_ms": 8000,
+  "action": "project-binding",
+  "code_sha256": "bc730cd3a2d675d4136c4152136c7061ea38a152e942bee8eaeaf92d5c96c8a9",
+  "elapsed_ms": 3062,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "focus": true,
+    "parentMatches": true,
+    "hasUUID": true,
+    "boardCount": 3,
+    "hubContainsPage": true
+  },
+  "end": "2026-12-13T13:29:03.879929+00:00"
+}

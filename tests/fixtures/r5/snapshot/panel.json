@@ -1,0 +1,446 @@
+{
+  "HD_print": false,
+  "RG06_literal": false,
+  "anchors": {
+    "ACK_BUN": {
+      "center_mm": [
+        42.999914,
+        29.99994
+      ],
+      "n": 315,
+      "observed_image_xy": [
+        359.3936507936508,
+        281.48571428571427
+      ],
+      "predicted_image_xy": [
+        359.405844168,
+        281.50010872
+      ],
+      "residual": 0.018864732079358595
+    },
+    "BZ1_SOUND_1": {
+      "center_mm": [
+        68.00011800000001,
+        19.999959999999998
+      ],
+      "n": 3,
+      "observed_image_xy": [
+        404.6666666666667,
+        299.6666666666667
+      ],
+      "predicted_image_xy": [
+        404.70621381600006,
+        299.62007248
+      ],
+      "residual": 0.061114607513492784
+    },
+    "BZ1_SOUND_2": {
+      "center_mm": [
+        71.000112,
+        19.999959999999998
+      ],
+      "n": 2,
+      "observed_image_xy": [
+        410.0,
+        299.5
+      ],
+      "predicted_image_xy": [
+        410.142202944,
+        299.62007248
+      ],
+      "residual": 0.1861157643393411
+    },
+    "BZ1_SOUND_3": {
+      "center_mm": [
+        69.499988,
+        22.598125999999997
+      ],
+      "n": 2,
+      "observed_image_xy": [
+        407.5,
+        295.0
+      ],
+      "predicted_image_xy": [
+        407.423978256,
+        294.912195688
+      ],
+      "residual": 0.11614173567927978
+    },
+    "BZ1_SOUND_4": {
+      "center_mm": [
+        66.49999400000002,
+        22.598125999999997
+      ],
+      "n": 1,
+      "observed_image_xy": [
+        402.0,
+        295.0
+      ],
+      "predicted_image_xy": [
+        401.98798912800004,
+        294.912195688
+      ],
+      "residual": 0.08862199643425628
+    },
+    "BZ1_SOUND_5": {
+      "center_mm": [
+        65.000124,
+        19.999959999999998
+      ],
+      "n": 3,
+      "observed_image_xy": [
+        399.3333333333333,
+        299.6666666666667
+      ],
+      "predicted_image_xy": [
+        399.270224688,
+        299.62007248
+      ],
+      "residual": 0.07844564581249969
+    },
+    "BZ1_SOUND_6": {
+      "center_mm": [
+        66.49999400000002,
+        17.402048
+      ],
+      "n": 2,
+      "observed_image_xy": [
+        402.0,
+        304.5
+      ],
+      "predicted_image_xy": [
+        401.98798912800004,
+        304.327489024
+      ],
+      "residual": 0.17292859187154766
+    },
+    "BZ1_SOUND_7": {
+      "center_mm": [
+        69.499988,
+        17.402048
+      ],
+      "n": 4,
+      "observed_image_xy": [
+        407.5,
+        304.5
+      ],
+      "predicted_image_xy": [
+        407.423978256,
+        304.327489024
+      ],
+      "residual": 0.1885188117968036
+    },
+    "LED1_SAFE_WINDOW": {
+      "center_mm": [
+        35.999928,
+        40.999918
+      ],
+      "n": 21,
+      "observed_image_xy": [
+        346.76190476190476,
+        261.6190476190476
+      ],
+      "predicted_image_xy": [
+        346.721869536,
+        261.568148584
+      ],
+      "residual": 0.06475747896590343
+    },
+    "LED2_ALERT_WINDOW": {
+      "center_mm": [
+        49.9999,
+        40.999918
+      ],
+      "n": 23,
+      "observed_image_xy": [
+        372.04347826086956,
+        261.60869565217394
+      ],
+      "predicted_image_xy": [
+        372.0898188,
+        261.568148584
+      ],
+      "residual": 0.06157524100154282
+    },
+    "M3_HOLE_1": {
+      "center_mm": [
+        2.999994,
+        2.999994
+      ],
+      "n": 11,
+      "observed_image_xy": [
+        286.90909090909093,
+        330.3636363636364
+      ],
+      "predicted_image_xy": [
+        286.92598912799997,
+        330.424010872
+      ],
+      "residual": 0.0626947450943601
+    },
+    "M3_HOLE_2": {
+      "center_mm": [
+        82.00009000000001,
+        2.999994
+      ],
+      "n": 12,
+      "observed_image_xy": [
+        430.0,
+        330.5
+      ],
+      "predicted_image_xy": [
+        430.07416308000006,
+        330.424010872
+      ],
+      "residual": 0.1061814956067982
+    },
+    "M3_HOLE_3": {
+      "center_mm": [
+        82.00009000000001,
+        56.999886
+      ],
+      "n": 12,
+      "observed_image_xy": [
+        430.0,
+        232.5
+      ],
+      "predicted_image_xy": [
+        430.07416308000006,
+        232.576206568
+      ],
+      "residual": 0.10633721569344745
+    },
+    "M3_HOLE_4": {
+      "center_mm": [
+        2.999994,
+        56.999886
+      ],
+      "n": 11,
+      "observed_image_xy": [
+        286.90909090909093,
+        232.63636363636363
+      ],
+      "predicted_image_xy": [
+        286.92598912799997,
+        232.576206568
+      ],
+      "residual": 0.06248537970120053
+    }
+  },
+  "capture": "7f6ebca67b205bd6cb441d46f51e01c68ae59993313d3e23ea80da2c63dd3791",
+  "die_pixel_extents": [
+    282,
+    435,
+    227,
+    336
+  ],
+  "labels": {
+    "Acknowledge": {
+      "best_distance": 0.0,
+      "height": 6.192802529280016,
+      "requested": "#0F172A",
+      "screen_box": [
+        351.37858516032003,
+        278.40370745536,
+        367.43310317568,
+        284.59650998464
+      ],
+      "within_145": 38,
+      "within_75": 25
+    },
+    "AlertState": {
+      "best_distance": 20.83266665599966,
+      "height": 3.607451438879991,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        379.77105415632,
+        259.76442286456,
+        407.53474153968,
+        263.37187430344
+      ],
+      "within_145": 20,
+      "within_75": 3
+    },
+    "BackupBus": {
+      "best_distance": 0.0,
+      "height": 3.491781911520036,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        288.99369008784,
+        256.19826487624,
+        305.15246348016,
+        259.69004678776
+      ],
+      "within_145": 4,
+      "within_75": 2
+    },
+    "Battery": {
+      "best_distance": 0.0,
+      "height": 3.6622393607999584,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        290.99141954424,
+        283.2929817916,
+        303.15473402376,
+        286.9552211524
+      ],
+      "within_145": 7,
+      "within_75": 3
+    },
+    "CurrentClamp": {
+      "best_distance": 0.0,
+      "height": 3.5009040268800504,
+      "requested": "#BAE6FD",
+      "screen_box": [
+        314.30586189672,
+        326.86156248256,
+        335.64996415128,
+        330.36246650944
+      ],
+      "within_145": 9,
+      "within_75": 4
+    },
+    "Debug": {
+      "best_distance": 0.0,
+      "height": 3.478075726079993,
+      "requested": "#FCD34D",
+      "screen_box": [
+        346.22410672152,
+        232.64916508096,
+        361.71560335848,
+        236.12724080703998
+      ],
+      "within_145": 8,
+      "within_75": 4
+    },
+    "Extension": {
+      "best_distance": 0.0,
+      "height": 3.097542679679975,
+      "requested": "#BAE6FD",
+      "screen_box": [
+        388.8031265976,
+        327.06324315616,
+        398.8644240264,
+        330.16078583584
+      ],
+      "within_145": 4,
+      "within_75": 3
+    },
+    "HeroTitle": {
+      "best_distance": 13.856406460551018,
+      "height": 5.479307669759976,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        323.2788845196,
+        239.98364038912,
+        393.7212676884,
+        245.46294805888
+      ],
+      "within_145": 93,
+      "within_75": 20
+    },
+    "Loops": {
+      "best_distance": 0.0,
+      "height": 3.4971023784000295,
+      "requested": "#BAE6FD",
+      "screen_box": [
+        348.1801192992,
+        326.8634633068,
+        370.6315690368,
+        330.3605656852
+      ],
+      "within_145": 5,
+      "within_75": 4
+    },
+    "NightLight": {
+      "best_distance": 0.0,
+      "height": 3.531344829600016,
+      "requested": "#FCD34D",
+      "screen_box": [
+        307.92168824904,
+        232.6225305292,
+        327.53816679096,
+        236.1538753588
+      ],
+      "within_145": 7,
+      "within_75": 3
+    },
+    "NormalState": {
+      "best_distance": 52.1344415909483,
+      "height": 3.6188655892800057,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        313.3627032852,
+        259.75871578936,
+        338.4055793868,
+        263.37758137864
+      ],
+      "within_145": 23,
+      "within_75": 4
+    },
+    "Power": {
+      "best_distance": 0.0,
+      "height": 3.491781911519979,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        288.8618152284,
+        308.74615978024,
+        305.2843383396,
+        312.23794169176
+      ],
+      "within_145": 4,
+      "within_75": 2
+    },
+    "Reassurance": {
+      "best_distance": 0.0,
+      "height": 5.525691463200019,
+      "requested": "#F8FAFC",
+      "screen_box": [
+        335.16935017728,
+        302.6554310524,
+        383.64233815872,
+        308.1811225156
+      ],
+      "within_145": 63,
+      "within_75": 14
+    },
+    "Subtitle": {
+      "best_distance": 107.96758772891057,
+      "height": 3.2930560300800096,
+      "requested": "#CBD5E1",
+      "screen_box": [
+        337.42909882008,
+        246.96563936895998,
+        379.57105338792,
+        250.25869539904
+      ],
+      "within_145": 9,
+      "within_75": 0
+    }
+  },
+  "method": "x=358.5+1.812*(u-42.5), y=281.5-1.812*(v-30). Compare M3/LED with checkers, BZ with each local near-white center, ACK with near-white face. Face is not a measurement of emboss depth. Color distance in sRGB, Euclidean, uncorrected.",
+  "red_registered_cols": [
+    177,
+    209,
+    508,
+    540
+  ],
+  "red_registered_rows": [
+    9,
+    10,
+    41,
+    522,
+    553,
+    554
+  ],
+  "registry": "4.1.126",
+  "release": false,
+  "review": [
+    "Native 718x564 viewport. Centered on a 200x300 mm sheet, four red press zones clearly external. Finished 85x60 shape is 154x110 px here; do not declare small text legible from this.",
+    "Hero text over dial. Green safe LED left, red alert right, dark ACK centered on white, seven sound holes lower right. This is not a software-generated preview or order proof.",
+    "Color residual near a predicted text box is evidence of ink, not OCR. The title, central ACK, colored tags and direction were also visually inspected separately."
+  ],
+  "schema": "wish2care.overlay-native-view/v1",
+  "source": "0f3d805e27461ea2e46fc16bdc75dd8867231d0a3a976406e61c1bb45a1a9c0d",
+  "viewport": "1b8ce37a051d6469357a51d6c50fa1fb87fc77ebc073fd7bea15ba50ca42e6e2"
+}

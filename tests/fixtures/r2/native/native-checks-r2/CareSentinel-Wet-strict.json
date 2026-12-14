@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-13T13:34:59.114335+00:00",
+  "timeout_ms": 35000,
+  "action": "CareSentinel-Wet-strict",
+  "code_sha256": "8adadbe6882807277c60709bed78ebebc10a4daeb67dfd91b4fecd13f67a03df",
+  "elapsed_ms": 2860,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "strict": false,
+    "focusRetained": true
+  },
+  "end": "2026-12-13T13:35:01.984164+00:00"
+}

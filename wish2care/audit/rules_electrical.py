@@ -4,7 +4,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from ..catalog import CATALOG
 
 
 def _text(board: dict[str, Any]) -> str:
@@ -22,27 +21,48 @@ def _net_names(board: dict[str, Any]) -> set[str]:
     return names
 
 
-def _component_resistance(component: dict[str, Any]) -> str:
-    value = " ".join(str(component.get(key, "")) for key in ("value", "device_name", "catalog_id", "lcsc_id"))
-    value = value.replace("Ω", "ohm").replace("Ω", "ohm").lower()
-    if any(token in value for token in ("4.7k", "4k7", "4700", "4701", "c23162", "c25900", "res_4k7")):
-        return "4.7k"
-    if any(token in value for token in ("10k", "10000", "c25804", "res_10k")):
-        return "10k"
-    return ""
-
-
 def _i2c_pullup_nets(board: dict[str, Any]) -> set[str]:
     result: set[str] = set()
     for component in board.get("components", []):
-        if not _component_resistance(component):
+        value = " ".join(str(component.get(k, "")) for k in
+                         ("value", "device_name", "catalog_id", "lcsc_id")).lower()
+        if not re.search(r"(?<![\d.])(?:4\.7k|4k7|4700|10k|10000)(?!\d)|"
+                         r"res_(?:4k7|10k)_basic|waf(?:4701|1002)|\bc(?:23162|25804)\b", value):
             continue
-        pin_nets = {str(pin): str(net) for pin, net in (component.get("pin_nets") or {}).items() if net}
-        values = set(pin_nets.values())
-        for signal in ("I2C_SDA", "I2C_SCL", "SDA", "SCL"):
-            if signal in values and ("3V3" in values or "VDD" in values):
-                result.add(signal)
+        pins = component.get("pin_nets") or {}
+        if len(pins) != 2:
+            continue
+        nets = set(pins.values())
+        if nets & {"3V3", "VDD"}:
+            result.update(nets & {"I2C_SDA", "I2C_SCL", "SDA", "SCL"})
     return result
+
+
+def _i2c_issues(board: dict[str, Any], firmware: dict[str, Any]) -> list[str]:
+    addresses = firmware.get("i2c_addresses", [])
+    problems = []
+    if len(addresses) != len(set(addresses)):
+        problems.append("I2C address collision")
+    signals = _net_names(board)
+    for component in board.get("components", []):
+        signals.update((component.get("pin_nets") or {}).values())
+    pairs = [{"I2C_SDA", "I2C_SCL"}, {"SDA", "SCL"}]
+    required = [pair for pair in pairs if signals & pair]
+    if not required and (addresses or firmware.get("i2c_calls")):
+        problems.append("No I2C wiring found for firmware transaction")
+    pulls = _i2c_pullup_nets(board)
+    for pair in required:
+        if pair - pulls:
+            problems.append("Missing external I2C pull-up: " + ", ".join(sorted(pair - pulls)))
+    for component in board.get("components", []):
+        if not (component.get("lcsc_id") == "C77361" or component.get("catalog_id") == "temp_hum_sht30"):
+            continue
+        pins = component.get("pin_nets") or {}
+        strapped = {"GND": "0x44", "3V3": "0x45", "VDD": "0x45"}.get(pins.get("2"))
+        if not strapped or strapped not in addresses:
+            problems.append(f"{component.get('ref')}: SHT30 ADDR selects {strapped or 'unknown'}; "
+                            f"firmware expects {addresses}")
+    return problems
 
 
 def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[dict[str, Any]]:
@@ -50,7 +70,8 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
     text = firmware.get("text", "")
     nets = _net_names(board)
     buzzer = _has_part(board, "C255327", "GSD9605", "BUZZER")
-    has_pwm = bool(re.search(r"(?:ledcWriteTone|ledcWrite|tone\s*\(|pwm_set|hal_pwm_set_tone_hz)", text))
+    has_pwm = bool(re.search(r"\b(?:ledcWriteTone|ledcWrite|tone|pwm_set\w*|hal_pwm_set_tone_hz)"
+                             r"\s*\(\s*(?!\s*(?:u?int\d+_t|int|unsigned|void)\b)", text))
     if buzzer and not has_pwm and ("BUZZER" in " ".join(nets) or re.search(r"gpio_(?:set_level|digitalWrite)", text)):
         violations.append({"code": "SBH-001", "message": "Passive buzzer is driven by DC GPIO without PWM"})
     if firmware.get("wifi") and (firmware.get("adc2_channels") or re.search(r"ADC2_CHANNEL_|GPIO(?:0|2|4|12|13|14|15|25|26|27).*ADC", text)):
@@ -58,16 +79,8 @@ def check_electrical(board: dict[str, Any], firmware: dict[str, Any]) -> list[di
     thresholds = firmware.get("adc_thresholds_mv", [])
     if any(value > 2450 or (index and value - thresholds[index - 1] < 150) for index, value in enumerate(thresholds)):
         violations.append({"code": "SBH-003", "message": "ADC state window is saturated or insufficiently separated"})
-    addresses = firmware.get("i2c_addresses", [])
-    pullups = [item for item in board.get("components", []) if _component_resistance(item)]
-    pullup_nets = _i2c_pullup_nets(board)
-    has_i2c = bool(addresses or re.search(r"Wire\.beginTransmission|hal_i2c_xfer|i2c_(?:write|read|transfer)", text))
-    topology_known = any(item.get("pin_nets") for item in pullups)
-    missing_pullups = has_i2c and bool(re.search(r"I2C_(?:SDA|SCL)", text)) and ((topology_known and not (set(pullup_nets) >= {"I2C_SDA", "I2C_SCL"})) or (not topology_known and not pullups)) and not any("PULLUP" in str(item).upper() for item in board.get("pads", []))
-    # A single I2C slave still needs both external pull-ups.  The previous
-    # ``len(addresses) > 1`` guard silently skipped the common one-sensor case.
-    if (len(addresses) != len(set(addresses))) or missing_pullups:
-        violations.append({"code": "SBH-004", "message": "I2C address collision or missing external pull-up"})
+    violations.extend({"code": "SBH-004", "message": issue}
+                      for issue in _i2c_issues(board, firmware))
     unsafe_ldo = any(str(item.get("catalog_id", "")) in {"reg_3v3", "C6186"} or "AMS1117" in str(item) or float(item.get("v_dropout_mv", 0) or 0) > 600 for item in board.get("components", []))
     if unsafe_ldo and ("VBAT" in nets or firmware.get("single_cell") or "BAT" in text.upper()):
         violations.append({"code": "SBH-005", "message": "LDO dropout is unsafe for a single lithium cell"})

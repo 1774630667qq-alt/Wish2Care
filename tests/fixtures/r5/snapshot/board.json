@@ -1,0 +1,390 @@
+{
+  "api": "4.1.126",
+  "before": "f2a6a6c1e52ed31c4812ef1b2a49d63492aaee9918efade31745b8d1aec15be4",
+  "binding": "5fa0eb441f258da06c1c541b11044edbcd3c8f22ca73ef11db0203c413efa1b6",
+  "board_values": {
+    "CareCore-Hub": {
+      "R14": {
+        "device": "C22809",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "15kΩ"
+      },
+      "R16": {
+        "device": "C22775",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "100Ω"
+      },
+      "R19": {
+        "device": "C23162",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "4.7kΩ"
+      },
+      "R20": {
+        "device": "C23162",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "4.7kΩ"
+      },
+      "R25": {
+        "device": "C23162",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "4.7kΩ"
+      },
+      "R26": {
+        "device": "C23162",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "4.7kΩ"
+      },
+      "R29": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R3": {
+        "device": "C21190",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "1kΩ"
+      },
+      "R30": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R5": {
+        "device": "C22809",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "15kΩ"
+      }
+    },
+    "CarePager-Mate": {
+      "R15": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R16": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R17": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R18": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R3": {
+        "device": "C21190",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "1kΩ"
+      },
+      "R5": {
+        "device": "C22809",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "15kΩ"
+      }
+    },
+    "CareSentinel-Wet": {
+      "R12": {
+        "device": "C22809",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "15kΩ"
+      },
+      "R13": {
+        "device": "C23138",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "330Ω"
+      },
+      "R6": {
+        "device": "C23162",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "4.7kΩ"
+      },
+      "R7": {
+        "device": "C23162",
+        "footprint": "5e3e8c57adc9e0e6",
+        "previous": null,
+        "value": "4.7kΩ"
+      }
+    }
+  },
+  "commit": false,
+  "firmware_contract": {
+    "CareCore-Hub": {
+      "cross_checked": [
+        "board UUID",
+        "ref",
+        "unique ID",
+        "channel ID vs PCB",
+        "embedded device",
+        "footprint",
+        "physical pad number/net",
+        "SCH pin walk",
+        "source IR",
+        "firmware"
+      ],
+      "device_delta": {},
+      "drawing_endpoints": 188,
+      "endpoint_delta": {},
+      "focused_page": "2b40105fb25494b6",
+      "gpio_header_sha256": "f415cddae7f54b65b363d477f5d3c39603b5216ad7ea431e2008aa4f672cf2df",
+      "gpio_headers_verified": 17,
+      "native_attribute_differences": {
+        "Name": 33,
+        "PCB Layer": 65,
+        "Symbol": 65
+      },
+      "parity": true,
+      "pcb_sha256": "994f424481547408f170a536b26f1abb566d937aca02b2f7fb5b8ccb11bae407",
+      "pcb_uuid": "df6327d80f884c52",
+      "physical_endpoints": 188,
+      "refs": 65,
+      "schematic_sha256": "752a88d032ca8d298a0b922e0cc534bbe1a0e5b15c5efca602cb16e8a36c7f05",
+      "source_schematic": "25a990839a30f694"
+    },
+    "CarePager-Mate": {
+      "cross_checked": [
+        "board UUID",
+        "ref",
+        "unique ID",
+        "channel ID vs PCB",
+        "embedded device",
+        "footprint",
+        "physical pad number/net",
+        "SCH pin walk",
+        "source IR",
+        "firmware"
+      ],
+      "device_delta": {},
+      "drawing_endpoints": 128,
+      "endpoint_delta": {},
+      "focused_page": "29a571b80ddccbba",
+      "gpio_header_sha256": "4ba070a1df0a602414fa05fdeb0f7ba95417e02fc33e25c66604d481ef386011",
+      "gpio_headers_verified": 13,
+      "native_attribute_differences": {
+        "Name": 24,
+        "PCB Layer": 44,
+        "Symbol": 44
+      },
+      "parity": true,
+      "pcb_sha256": "66e8d60319bffe63579d3b81b117c72f6186c2aa205c3d2c53f0fde01889c02d",
+      "pcb_uuid": "734930b170259284",
+      "physical_endpoints": 128,
+      "refs": 44,
+      "schematic_sha256": "d280146b114d2440b48878d57030f31bedc4fc8857a83327d5b9ded469e4499d",
+      "source_schematic": "62a75931384aed0b"
+    },
+    "CareSentinel-Wet": {
+      "cross_checked": [
+        "board UUID",
+        "ref",
+        "unique ID",
+        "channel ID vs PCB",
+        "embedded device",
+        "footprint",
+        "physical pad number/net",
+        "SCH pin walk",
+        "source IR",
+        "firmware"
+      ],
+      "device_delta": {},
+      "drawing_endpoints": 87,
+      "endpoint_delta": {},
+      "focused_page": "851e6eedaef8a067",
+      "gpio_header_sha256": "41a6901900f1e6f79f27233a02ca255355db7c75a4a5563cc401c494d83c62c6",
+      "gpio_headers_verified": 10,
+      "native_attribute_differences": {
+        "Name": 15,
+        "PCB Layer": 29,
+        "Symbol": 29
+      },
+      "parity": true,
+      "pcb_sha256": "1e71810245de0a6193a803d3ae6a44d075aad33367cc7e989803052499bcadde",
+      "pcb_uuid": "0c8d9d8651e9b603",
+      "physical_endpoints": 87,
+      "refs": 29,
+      "schematic_sha256": "3c12cd14b16d65e06d27f83b2fbd29f7931b9cf2cfc74e3d25237cb298387fce",
+      "source_schematic": "12360c9d54dd2572"
+    }
+  },
+  "flashed": false,
+  "known_initial_normalization": {
+    "Wish2Care · CareMesh Pro v2.0.eprj3": "4290f598e370c601df2f755d38736ad8f19c04e8bd5c76c3916b58cd5b28287b",
+    "panel/CareCore-Overlay.epan2": "0f3d805e27461ea2e46fc16bdc75dd8867231d0a3a976406e61c1bb45a1a9c0d",
+    "pcb/PCB1.epcb2": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+    "pcb/PCB2.epcb2": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+    "pcb/PCB3.epcb2": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "9dae2849f9f7e6e2c44445741dfaae3c951fed70d324a525bec96f5f9788e53b",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "5b8619ed47bc15ba24d60ac06fb3600bc1665d3c55aba6114c7128ac63c13192",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "522fc561a3bff6f3f112f76b2d414fa447b7eb205334ca953f8a5a57f6f34d3b",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "865365e51bff82b8c57f73115f3850cc07187d9baaf884c3b1b9db9a1ab29ee8",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "2bff695dc36d8292a34a6e2efb57fffae49133c676e120dc042d3f1140b806f4",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "cbf51ce95858fdd78880befcb4be020ba580b07751e55423fd96a47166a6a328",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "d380b6208ad0a78d6310ad016c4e80e49bff44ffba0e25a0045ca3a25d720e7c",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "f505cfa643349c511981312aa7fcd439d3de882b5f8e9cc8315af3f05ef48ad1",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "def9c5dc6622356fdafa3697760d95542c95e4909b725b23cf56962368b2682e",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "manifest": "e7a7ae74a1333aa383cdbc8307cf83745e2e996f8e55cea628209acd8686ef2d",
+  "note": "Visible CLI review only. Explicit session and parent linkage. getNetlist list growth tracks open documents (1/2/3); last result verified against 138 actual PCB components, 515 physical pads, 403 endpoints, cold sch graph, 40 firmware GPIO and all three separately focused schematics. Earlier strict failure repeated independently; here no force ECO, save or rule change. This does not clear schematic ATTRMATCHCODE warnings, RF, physical tests or manufacturing gates.",
+  "raw": {
+    "r5m-b1-p1-open": "6b25a77615faaebf3013711e568f6f341b63a7e62ffc7055e4f58814c2140211",
+    "r5m-b1-pcb-drc": "7a9c9d3043e96fb92cd8eea9f9bd8ea4f3c5a5400a9242f058979ec8e1c326e5",
+    "r5m-b1-pcb-open": "b11ae42bb9918062121b8ec2d416b9aaf62a22636021ddc1865a763267239647",
+    "r5m-b1-pcb-strict": "c845f1531db7ca50b7412f240d1bd5c5fa53d8012a01244de4cabcc2cede1756",
+    "r5m-b1-ratlines": "e77594369034e43e40cdd9f5a5b4911d597959c2d60bd5443f820483f6cba6af",
+    "r5m-b2-pcb-drc": "5fa69982b747a99dce982ef81006ea0a0ed89fa3c2b08276277ef8b1db510a7f",
+    "r5m-b2-pcb-open": "cea779bd5a4989d2001fcfbdc600068e82511c3c2c74d0937d10382243b38b0c",
+    "r5m-b2-pcb-strict": "068731fabcf002496bf3b9962aaf065284b54a2fc513749a3670576f0ece96fd",
+    "r5m-b2-ratlines": "9d66974a86696279f9d3cd8983126404c3e4e6758fb00ed7bef50c7ea3f15dbf",
+    "r5m-b3-p1-open": "4d75041cd5a071c705e369152231943e4abfd0ccdce083a07a7209857a20e918",
+    "r5m-b3-pcb-drc": "daf81a443c0faa07d38d00caebccae8876eec850961a950bc13c0b8a86ddeb34",
+    "r5m-b3-pcb-open": "3465833975ebe35c3573e74dfcf6fccf685c38fccbb67e4bfc57bd0c49f15c23",
+    "r5m-b3-pcb-strict": "ac2a00728822eb1b55ff11493ad3ef7452ded49399c22adf3e77791d7e1bb799",
+    "r5m-b3-ratlines": "72705499a1e2a342aff340c7f3b95d329507acfa8298e0a6218f315801e81014",
+    "r5m-bound-panel-open": "8123b994196e1eb16a5a3ee4b35c57641e7a9fb90c857fa105386f7f9c3feabf",
+    "r5m-bound-panel-view": "e8c2c01fcf9dfd570eb2018b357ca6de3cd2bc5ce57d16150ea837de42dfa5ae",
+    "r5m-v2-pcb-1-live": "835a2ddfbe3d3072b5b13bd2428e5a42947d75dc5f2b0ed25419108580e98706",
+    "r5m-v2-pcb-2-live": "7d8b56ec4433b43508e240b7bd34775de9a6e036c7256e22afc0e28c9f5679ca",
+    "r5m-v2-pcb-3-live": "48f37b4dc25beaa5147b5411f53bfe16713eb104fa752ce62d30127743057418",
+    "r5m-v2-sch-1-live": "bf72b59c982b2a696b514365e520fee664b20a8f5b1271adaa7dc2ba367e8828",
+    "r5m-v2-sch-2-live": "9656fa0c3aaea3149e4c501763a06b92e3ca94c5f171e5eb6b081b1e79574a95",
+    "r5m-v2-sch-3-live": "a826e37c8729d90f1b970374e3187c1c15c87f60db5d068f29e1e71abfbcbc79"
+  },
+  "readback": {
+    "CareCore-Hub": {
+      "old_strict": false,
+      "pcb_focus": "df6327d80f884c52",
+      "pcb_netlist_scope": [
+        [
+          29,
+          87
+        ],
+        [
+          65,
+          188
+        ]
+      ],
+      "preserved": {
+        "COMPONENT": 65,
+        "FILL": 4,
+        "LINE": 664,
+        "PAD_NET": 229,
+        "POUR": 2,
+        "POURED": 2,
+        "RULE": 17,
+        "VIA": 80
+      },
+      "ratlines": 0,
+      "sch_focus": "2b40105fb25494b6",
+      "sha256": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+      "status": "active",
+      "steps": [
+        "7a9c9d3043e96fb92cd8eea9f9bd8ea4f3c5a5400a9242f058979ec8e1c326e5",
+        "c845f1531db7ca50b7412f240d1bd5c5fa53d8012a01244de4cabcc2cede1756",
+        "e77594369034e43e40cdd9f5a5b4911d597959c2d60bd5443f820483f6cba6af"
+      ],
+      "strict": true,
+      "verbose": []
+    },
+    "CarePager-Mate": {
+      "old_strict": false,
+      "pcb_focus": "734930b170259284",
+      "pcb_netlist_scope": [
+        [
+          29,
+          87
+        ],
+        [
+          44,
+          128
+        ],
+        [
+          65,
+          188
+        ]
+      ],
+      "preserved": {
+        "COMPONENT": 44,
+        "FILL": 4,
+        "LINE": 428,
+        "PAD_NET": 164,
+        "POUR": 2,
+        "POURED": 2,
+        "RULE": 17,
+        "VIA": 49
+      },
+      "ratlines": 0,
+      "sch_focus": "29a571b80ddccbba",
+      "sha256": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+      "status": "active",
+      "steps": [
+        "daf81a443c0faa07d38d00caebccae8876eec850961a950bc13c0b8a86ddeb34",
+        "ac2a00728822eb1b55ff11493ad3ef7452ded49399c22adf3e77791d7e1bb799",
+        "72705499a1e2a342aff340c7f3b95d329507acfa8298e0a6218f315801e81014"
+      ],
+      "strict": true,
+      "verbose": []
+    },
+    "CareSentinel-Wet": {
+      "old_strict": false,
+      "pcb_focus": "0c8d9d8651e9b603",
+      "pcb_netlist_scope": [
+        [
+          29,
+          87
+        ]
+      ],
+      "preserved": {
+        "COMPONENT": 29,
+        "FILL": 4,
+        "LINE": 305,
+        "PAD_NET": 122,
+        "POUR": 2,
+        "POURED": 2,
+        "RULE": 17,
+        "VIA": 30
+      },
+      "ratlines": 0,
+      "sch_focus": "851e6eedaef8a067",
+      "sha256": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+      "status": "active",
+      "steps": [
+        "5fa69982b747a99dce982ef81006ea0a0ed89fa3c2b08276277ef8b1db510a7f",
+        "068731fabcf002496bf3b9962aaf065284b54a2fc513749a3670576f0ece96fd",
+        "9d66974a86696279f9d3cd8983126404c3e4e6758fb00ed7bef50c7ea3f15dbf"
+      ],
+      "strict": true,
+      "verbose": []
+    }
+  },
+  "release": false,
+  "sch_erc_claim": false,
+  "schema": "wish2care.bound-native-pcb/v1",
+  "script": "36c950440d217b3bb89192287cd97187e8484f1c5691e8aadb3884cda0fe950a",
+  "source_gate": "ec9052948eb7148ad0ed87f45557e29a04ad43608c631d0978d57afcfc69ecb7"
+}

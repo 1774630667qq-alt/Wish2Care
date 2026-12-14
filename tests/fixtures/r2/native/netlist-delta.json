@@ -1,0 +1,380 @@
+{
+  "CareCore-Hub": {
+    "cross_checked": [
+      "board UUID",
+      "ref",
+      "unique ID",
+      "channel ID vs PCB",
+      "embedded device",
+      "footprint",
+      "physical pad number/net",
+      "SCH pin walk",
+      "source IR",
+      "firmware"
+    ],
+    "device_delta": {
+      "R11": {
+        "Device": {
+          "pcb": "07e7c47f033e1dfe",
+          "sch": "a5e43f55558de1db"
+        },
+        "Footprint": {
+          "pcb": "5e3e8c57adc9e0e6",
+          "sch": "5e3e8c57adc9e0e6"
+        },
+        "Manufacturer Part": {
+          "pcb": "0603WAF1002T5E",
+          "sch": "0603WAF1003T5E"
+        },
+        "Supplier Part": {
+          "pcb": "C25804",
+          "sch": "C25803"
+        },
+        "Value": {
+          "pcb": "10kΩ",
+          "sch": "100kΩ"
+        },
+        "pins": {
+          "1": "VBAT",
+          "2": "BAT_ADC"
+        }
+      },
+      "R12": {
+        "Device": {
+          "pcb": "07e7c47f033e1dfe",
+          "sch": "a5e43f55558de1db"
+        },
+        "Footprint": {
+          "pcb": "5e3e8c57adc9e0e6",
+          "sch": "5e3e8c57adc9e0e6"
+        },
+        "Manufacturer Part": {
+          "pcb": "0603WAF1002T5E",
+          "sch": "0603WAF1003T5E"
+        },
+        "Supplier Part": {
+          "pcb": "C25804",
+          "sch": "C25803"
+        },
+        "Value": {
+          "pcb": "10kΩ",
+          "sch": "100kΩ"
+        },
+        "pins": {
+          "1": "BAT_ADC",
+          "2": "GND"
+        }
+      }
+    },
+    "drawing_endpoints": 188,
+    "endpoint_delta": {
+      "J1.0": {
+        "pcb": "",
+        "physical_pads": [
+          {
+            "id": "e12",
+            "net": "",
+            "x_mil": -170.1,
+            "y_mil": -103.7
+          },
+          {
+            "id": "e13",
+            "net": "",
+            "x_mil": 170.1,
+            "y_mil": -103.7
+          },
+          {
+            "id": "e14",
+            "net": "",
+            "x_mil": 170.1,
+            "y_mil": 61.6
+          },
+          {
+            "id": "e15",
+            "net": "",
+            "x_mil": -170.1,
+            "y_mil": 61.6
+          }
+        ],
+        "sch": "GND"
+      }
+    },
+    "focused_page": "2b40105fb25494b6",
+    "gpio_header_sha256": "f415cddae7f54b65b363d477f5d3c39603b5216ad7ea431e2008aa4f672cf2df",
+    "gpio_headers_verified": 17,
+    "native_attribute_differences": {
+      "Channel ID": 47,
+      "Description": 2,
+      "Device": 2,
+      "DeviceName": 2,
+      "LCSC Part Name": 2,
+      "Manufacturer Part": 2,
+      "Name": 35,
+      "PCB Layer": 65,
+      "Supplier Part": 2,
+      "Symbol": 65,
+      "Value": 2
+    },
+    "parity": false,
+    "pcb_sha256": "c3f02b8fd17242b050b3b0cf3f21b95ea3b7fbc700ef6cddf16f1432075af507",
+    "pcb_uuid": "df6327d80f884c52",
+    "physical_endpoints": 187,
+    "refs": 65,
+    "schematic_sha256": "b5fe64bde3a62b47bf2682b1f2785aa8319723987c02021236ab5ae2bcf731d4",
+    "source_schematic": "25a990839a30f694"
+  },
+  "CarePager-Mate": {
+    "cross_checked": [
+      "board UUID",
+      "ref",
+      "unique ID",
+      "channel ID vs PCB",
+      "embedded device",
+      "footprint",
+      "physical pad number/net",
+      "SCH pin walk",
+      "source IR",
+      "firmware"
+    ],
+    "device_delta": {
+      "R10": {
+        "Device": {
+          "pcb": "07e7c47f033e1dfe",
+          "sch": "a5e43f55558de1db"
+        },
+        "Footprint": {
+          "pcb": "5e3e8c57adc9e0e6",
+          "sch": "5e3e8c57adc9e0e6"
+        },
+        "Manufacturer Part": {
+          "pcb": "0603WAF1002T5E",
+          "sch": "0603WAF1003T5E"
+        },
+        "Supplier Part": {
+          "pcb": "C25804",
+          "sch": "C25803"
+        },
+        "Value": {
+          "pcb": "10kΩ",
+          "sch": "100kΩ"
+        },
+        "pins": {
+          "1": "VBAT",
+          "2": "BAT_ADC"
+        }
+      },
+      "R11": {
+        "Device": {
+          "pcb": "07e7c47f033e1dfe",
+          "sch": "a5e43f55558de1db"
+        },
+        "Footprint": {
+          "pcb": "5e3e8c57adc9e0e6",
+          "sch": "5e3e8c57adc9e0e6"
+        },
+        "Manufacturer Part": {
+          "pcb": "0603WAF1002T5E",
+          "sch": "0603WAF1003T5E"
+        },
+        "Supplier Part": {
+          "pcb": "C25804",
+          "sch": "C25803"
+        },
+        "Value": {
+          "pcb": "10kΩ",
+          "sch": "100kΩ"
+        },
+        "pins": {
+          "1": "BAT_ADC",
+          "2": "GND"
+        }
+      }
+    },
+    "drawing_endpoints": 128,
+    "endpoint_delta": {
+      "J1.0": {
+        "pcb": "",
+        "physical_pads": [
+          {
+            "id": "e12",
+            "net": "",
+            "x_mil": -170.1,
+            "y_mil": -103.7
+          },
+          {
+            "id": "e13",
+            "net": "",
+            "x_mil": 170.1,
+            "y_mil": -103.7
+          },
+          {
+            "id": "e14",
+            "net": "",
+            "x_mil": 170.1,
+            "y_mil": 61.6
+          },
+          {
+            "id": "e15",
+            "net": "",
+            "x_mil": -170.1,
+            "y_mil": 61.6
+          }
+        ],
+        "sch": "GND"
+      }
+    },
+    "focused_page": "29a571b80ddccbba",
+    "gpio_header_sha256": "4ba070a1df0a602414fa05fdeb0f7ba95417e02fc33e25c66604d481ef386011",
+    "gpio_headers_verified": 13,
+    "native_attribute_differences": {
+      "Channel ID": 30,
+      "Description": 2,
+      "Device": 2,
+      "DeviceName": 2,
+      "LCSC Part Name": 2,
+      "Manufacturer Part": 2,
+      "Name": 26,
+      "PCB Layer": 44,
+      "Supplier Part": 2,
+      "Symbol": 44,
+      "Value": 2
+    },
+    "parity": false,
+    "pcb_sha256": "88edf9170908cd22b3aba3cdc534df049b9910cd2f0271ad153104a8376de805",
+    "pcb_uuid": "734930b170259284",
+    "physical_endpoints": 127,
+    "refs": 44,
+    "schematic_sha256": "a562724103290aa54d113a6d44d622acf9ccff82566742e01015ab8c4f3e4fe8",
+    "source_schematic": "62a75931384aed0b"
+  },
+  "CareSentinel-Wet": {
+    "cross_checked": [
+      "board UUID",
+      "ref",
+      "unique ID",
+      "channel ID vs PCB",
+      "embedded device",
+      "footprint",
+      "physical pad number/net",
+      "SCH pin walk",
+      "source IR",
+      "firmware"
+    ],
+    "device_delta": {
+      "R4": {
+        "Device": {
+          "pcb": "07e7c47f033e1dfe",
+          "sch": "a5e43f55558de1db"
+        },
+        "Footprint": {
+          "pcb": "5e3e8c57adc9e0e6",
+          "sch": "5e3e8c57adc9e0e6"
+        },
+        "Manufacturer Part": {
+          "pcb": "0603WAF1002T5E",
+          "sch": "0603WAF1003T5E"
+        },
+        "Supplier Part": {
+          "pcb": "C25804",
+          "sch": "C25803"
+        },
+        "Value": {
+          "pcb": "10kΩ",
+          "sch": "100kΩ"
+        },
+        "pins": {
+          "1": "VBAT",
+          "2": "BAT_ADC"
+        }
+      },
+      "R5": {
+        "Device": {
+          "pcb": "07e7c47f033e1dfe",
+          "sch": "a5e43f55558de1db"
+        },
+        "Footprint": {
+          "pcb": "5e3e8c57adc9e0e6",
+          "sch": "5e3e8c57adc9e0e6"
+        },
+        "Manufacturer Part": {
+          "pcb": "0603WAF1002T5E",
+          "sch": "0603WAF1003T5E"
+        },
+        "Supplier Part": {
+          "pcb": "C25804",
+          "sch": "C25803"
+        },
+        "Value": {
+          "pcb": "10kΩ",
+          "sch": "100kΩ"
+        },
+        "pins": {
+          "1": "BAT_ADC",
+          "2": "GND"
+        }
+      }
+    },
+    "drawing_endpoints": 87,
+    "endpoint_delta": {
+      "U3.2": {
+        "pcb": "3V3",
+        "physical_pads": [
+          {
+            "id": "e10",
+            "net": "3V3",
+            "x_mil": -9.8,
+            "y_mil": -47.2
+          }
+        ],
+        "sch": "GND"
+      },
+      "U3.3": {
+        "pcb": "GND",
+        "physical_pads": [
+          {
+            "id": "e9",
+            "net": "GND",
+            "x_mil": 9.8,
+            "y_mil": -47.2
+          }
+        ],
+        "sch": ""
+      },
+      "U3.6": {
+        "pcb": "3V3",
+        "physical_pads": [
+          {
+            "id": "e5",
+            "net": "3V3",
+            "x_mil": 9.8,
+            "y_mil": 47.2
+          }
+        ],
+        "sch": ""
+      }
+    },
+    "focused_page": "38f50b14eb744a75",
+    "gpio_header_sha256": "41a6901900f1e6f79f27233a02ca255355db7c75a4a5563cc401c494d83c62c6",
+    "gpio_headers_verified": 10,
+    "native_attribute_differences": {
+      "Channel ID": 15,
+      "Description": 2,
+      "Device": 2,
+      "DeviceName": 2,
+      "LCSC Part Name": 2,
+      "Manufacturer Part": 2,
+      "Name": 17,
+      "PCB Layer": 29,
+      "Supplier Part": 2,
+      "Symbol": 29,
+      "Value": 2
+    },
+    "parity": false,
+    "pcb_sha256": "1d30824cfd4f17a1a36f3bb27a5b299f0d1a587c2f7b20e5582f07983f8cd8d1",
+    "pcb_uuid": "0c8d9d8651e9b603",
+    "physical_endpoints": 89,
+    "refs": 29,
+    "schematic_sha256": "67a6faa388fc7da8382f2ff7acfc077998c3452fcf2ebfbb6cd02e62c04e7ef7",
+    "source_schematic": "12360c9d54dd2572"
+  }
+}

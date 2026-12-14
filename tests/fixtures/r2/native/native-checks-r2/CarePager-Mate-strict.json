@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-13T13:34:30.651799+00:00",
+  "timeout_ms": 35000,
+  "action": "CarePager-Mate-strict",
+  "code_sha256": "50c2399e4a80854c158b31dcff6c5daf7aa39c04609cd41963a7230c29c364b4",
+  "elapsed_ms": 2719,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "strict": false,
+    "focusRetained": true
+  },
+  "end": "2026-12-13T13:34:33.378555+00:00"
+}

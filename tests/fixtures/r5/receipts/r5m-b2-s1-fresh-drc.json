@@ -1,0 +1,68 @@
+{
+  "start": "2026-12-14T02:01:35.632647+00:00",
+  "timeout_ms": 35000,
+  "action": "r5m-b2-s1-fresh-drc",
+  "code_sha256": "cd0656d552a86bc750d6e5091d209e169a3c10b1072a06592aa931a7462c7aa9",
+  "elapsed_ms": 4906,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "focusRetained": true,
+    "doc": "38f50b14eb744a75",
+    "data": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "ab47986ee559b19e",
+            "sheet": "38f50b14eb744a75",
+            "name": "U1($1I3)"
+          },
+          {
+            "primitiveId": "52e18c7d2cb14aa8",
+            "sheet": "38f50b14eb744a75",
+            "name": "SW1($1I10)"
+          },
+          {
+            "primitiveId": "66ae20ad63949d0e",
+            "sheet": "38f50b14eb744a75",
+            "name": "U2($1I11)"
+          },
+          {
+            "primitiveId": "eb11a6c6c80bd592",
+            "sheet": "38f50b14eb744a75",
+            "name": "R13($1I16)"
+          },
+          {
+            "primitiveId": "f6dd6fd9c5fb3a3e",
+            "sheet": "38f50b14eb744a75",
+            "name": "LED1($1I17)"
+          },
+          {
+            "primitiveId": "c8ff888350957d57",
+            "sheet": "851e6eedaef8a067",
+            "name": "R6($2I4)"
+          },
+          {
+            "primitiveId": "55218056365ac228",
+            "sheet": "851e6eedaef8a067",
+            "name": "R7($2I5)"
+          },
+          {
+            "primitiveId": "7e6f4e8448a7e0f8",
+            "sheet": "851e6eedaef8a067",
+            "name": "Q1($2I11)"
+          },
+          {
+            "primitiveId": "ec42e57b0581de58",
+            "sheet": "851e6eedaef8a067",
+            "name": "R12($2I14)"
+          }
+        ]
+      }
+    ]
+  },
+  "end": "2026-12-14T02:01:44.341746+00:00"
+}

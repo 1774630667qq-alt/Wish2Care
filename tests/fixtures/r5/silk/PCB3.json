@@ -1,0 +1,1375 @@
+{
+  "after": {
+    "Wish2Care CareMesh-Pro Staging 032 1797005501991.eprj3": "a6a131751e0f041729cec15acc4cb1f5d971ae194ff3eba96b88a2d670fc391a",
+    "panel/CareCore-Overlay.epan2": "83f2d4c342b68639b9036049798cd6ba5d72db377dd26c31567fad28aa0d6873",
+    "pcb/PCB1.epcb2": "09e991ba1a843fb2734ba9784e15ac68bb55ca625907f0f2c7a0847e8b9bcfd1",
+    "pcb/PCB2.epcb2": "33aa091d3a493ed47a2f7456f2fa209602875b997c955fd56a6e54fd3725182d",
+    "pcb/PCB3.epcb2": "4d7eead481d90c79f2ab5a692640f6da969328110f6894c4f289d7c3ded11c48",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "84d8843db431d4484a8cb4dd4a15d347da681141a03b8e16e6455ed385f032a6",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "d0492ea7a4fe491246e9e22d16dab865c7160ca5b08dab9d536e40defa279507",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "48eeeb2a0ff6fbcd5c5eb8a47bd21c7cef2d94e4916610c14d39b527963c9e16",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "32d900aaddb68dd9595489b53bf7025c48b628e5d94a158e6abbe8bc76e2c481",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "4295802496207c256a78388f0e31615d459089dcf227cc9fc503718b96a19b40",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "6fd815833bcbd29dfcfedb9a7887c7e2d76412c2546c767da0f506812d464573",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "ff4ceb7a583a727c5a5d26e90e814c7a46f34c7d47b3948037cc2dc70f86dd61",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "e58907bafd6e04857bd20931a1fd1bd3bc983231c5a2329c8c3911a94482b6be",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "10f5fafab5685308e9b77d80665aaad403283a76dfb63f25c8a8f005b9cc2f3d",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "before": {
+    "Wish2Care CareMesh-Pro Staging 032 1797005501991.eprj3": "a6a131751e0f041729cec15acc4cb1f5d971ae194ff3eba96b88a2d670fc391a",
+    "panel/CareCore-Overlay.epan2": "83f2d4c342b68639b9036049798cd6ba5d72db377dd26c31567fad28aa0d6873",
+    "pcb/PCB1.epcb2": "09e991ba1a843fb2734ba9784e15ac68bb55ca625907f0f2c7a0847e8b9bcfd1",
+    "pcb/PCB2.epcb2": "33aa091d3a493ed47a2f7456f2fa209602875b997c955fd56a6e54fd3725182d",
+    "pcb/PCB3.epcb2": "4d7eead481d90c79f2ab5a692640f6da969328110f6894c4f289d7c3ded11c48",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "84d8843db431d4484a8cb4dd4a15d347da681141a03b8e16e6455ed385f032a6",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "d0492ea7a4fe491246e9e22d16dab865c7160ca5b08dab9d536e40defa279507",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "48eeeb2a0ff6fbcd5c5eb8a47bd21c7cef2d94e4916610c14d39b527963c9e16",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "32d900aaddb68dd9595489b53bf7025c48b628e5d94a158e6abbe8bc76e2c481",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "4295802496207c256a78388f0e31615d459089dcf227cc9fc503718b96a19b40",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "6fd815833bcbd29dfcfedb9a7887c7e2d76412c2546c767da0f506812d464573",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "ff4ceb7a583a727c5a5d26e90e814c7a46f34c7d47b3948037cc2dc70f86dd61",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "e58907bafd6e04857bd20931a1fd1bd3bc983231c5a2329c8c3911a94482b6be",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "10f5fafab5685308e9b77d80665aaad403283a76dfb63f25c8a8f005b9cc2f3d",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "changed": [],
+  "details": {
+    "board": 3,
+    "group": "8e9d0843527283d3aa70fa0d24e42c4e8a29d2b438c456a0c81ac1619d3b4e62",
+    "landing": "257524a21857c54130dc1d102ba7e048b4eb8bdc38e56fd8c10440d6f46d15b6",
+    "phase": "silk-legend-measured",
+    "placed": "81f57ea104ce8e9bc356d87338d0a03181fd56374a1fe51815ebab2d274ab422",
+    "plan": "2ea9a852d31d0c2e96d3fd444430fe501194171a84d8d6ba890b5096af0d2e51",
+    "report": {
+      "dimension_tolerance_mil": 0.00016,
+      "drawing_count": 10,
+      "id_to_item": {
+        "1a4dc0494db9419a": "probe-caption:TP_PAGER_3V3",
+        "1c1bc05e62cc6333": "port:J4",
+        "SILK_PCB3_0": "plate",
+        "SILK_PCB3_1": "rf",
+        "SILK_PCB3_2": "subtitle",
+        "a308d9df1639d649": "TP_PAGER_3V3",
+        "a43a0c11432bd0e5": "port:J2",
+        "cca020983b988d9e": "port:J1",
+        "cd15ad27f0a61d46": "port:J3",
+        "f2b6c2f524a6fe35": "port:J5"
+      },
+      "insertions": 7,
+      "kept_bodies": 1045,
+      "markers": {
+        "TP_PAGER_3V3": {
+          "bbox_mm": [
+            54.2668968,
+            38.1422783,
+            55.1309032,
+            38.9487537
+          ],
+          "center_mm": [
+            54.698899999999995,
+            38.5445
+          ],
+          "end_deg": 410,
+          "label": "TP_PAGER_3V3",
+          "layer": 3,
+          "marker_id": "a308d9df1639d649",
+          "net": "3V3",
+          "pad_id": "ed7fdbc26163e14ee13",
+          "pad_key": "[\"PAD_NET\",\"ed7fdbc26163e14e\",\"1\",\"e13\"]",
+          "physical_access_verified": false,
+          "point": "R7.1",
+          "radius_mil": 55,
+          "separate_pad_created": false,
+          "start_deg": 205,
+          "stroke_mil": 5
+        }
+      },
+      "measured": {
+        "plate": {
+          "bbox_mil": [
+            398.75,
+            187.5,
+            1361.25,
+            242.5
+          ],
+          "bbox_mm": [
+            10.12825,
+            4.7625,
+            34.57575,
+            6.1595
+          ],
+          "rotation": 0,
+          "sid": "SILK_PCB3_0",
+          "stroke_mm": 0.2032,
+          "text": "CareMesh Pro · CarePager-Mate V2.0",
+          "text_wh_mm": [
+            24.4475,
+            1.397
+          ]
+        },
+        "port:J1": {
+          "bbox_mil": [
+            337.30000000000007,
+            255.89999999999998,
+            367.30000000000007,
+            435.9
+          ],
+          "bbox_mm": [
+            8.56742,
+            6.49986,
+            9.32942,
+            11.07186
+          ],
+          "rotation": 90,
+          "sid": "cca020983b988d9e",
+          "stroke_mm": 0.127,
+          "text": "5V USB-C UPS",
+          "text_wh_mm": [
+            4.572,
+            0.762
+          ]
+        },
+        "port:J2": {
+          "bbox_mil": [
+            428.2,
+            1073.2,
+            458.2,
+            1238.2
+          ],
+          "bbox_mm": [
+            10.87628,
+            27.25928,
+            11.63828,
+            31.45028
+          ],
+          "rotation": 90,
+          "sid": "a43a0c11432bd0e5",
+          "stroke_mm": 0.127,
+          "text": "BAT [+ | -]",
+          "text_wh_mm": [
+            4.191,
+            0.762
+          ]
+        },
+        "port:J3": {
+          "bbox_mil": [
+            876.8,
+            1689.2000000000003,
+            1131.8,
+            1719.2000000000003
+          ],
+          "bbox_mm": [
+            22.27072,
+            42.90568,
+            28.74772,
+            43.66768
+          ],
+          "rotation": 180,
+          "sid": "cd15ad27f0a61d46",
+          "stroke_mm": 0.127,
+          "text": "UART [3V|G|TX|RX]",
+          "text_wh_mm": [
+            6.477,
+            0.762
+          ]
+        },
+        "port:J4": {
+          "bbox_mil": [
+            427.4,
+            1411.9,
+            457.4,
+            1666.9
+          ],
+          "bbox_mm": [
+            10.85596,
+            35.86226,
+            11.61796,
+            42.33926
+          ],
+          "rotation": 90,
+          "sid": "1c1bc05e62cc6333",
+          "stroke_mm": 0.127,
+          "text": "RS485 [A | B | G]",
+          "text_wh_mm": [
+            6.477,
+            0.762
+          ]
+        },
+        "port:J5": {
+          "bbox_mil": [
+            1610.4,
+            439.20000000000005,
+            1775.4,
+            469.20000000000005
+          ],
+          "bbox_mm": [
+            40.90416,
+            11.15568,
+            45.09516,
+            11.91768
+          ],
+          "rotation": 0,
+          "sid": "f2b6c2f524a6fe35",
+          "stroke_mm": 0.127,
+          "text": "VIB [+ | -]",
+          "text_wh_mm": [
+            4.191,
+            0.762
+          ]
+        },
+        "probe-caption:TP_PAGER_3V3": {
+          "bbox_mil": [
+            2131,
+            1412.5,
+            2176,
+            1442.5
+          ],
+          "bbox_mm": [
+            54.1274,
+            35.8775,
+            55.2704,
+            36.6395
+          ],
+          "rotation": 0,
+          "sid": "1a4dc0494db9419a",
+          "stroke_mm": 0.127,
+          "text": "3V3",
+          "text_wh_mm": [
+            1.143,
+            0.762
+          ]
+        },
+        "ref:BZ1": {
+          "bbox_mil": [
+            1907.75,
+            710.8,
+            1960.25,
+            745.8
+          ],
+          "bbox_mm": [
+            48.45685,
+            18.05432,
+            49.79035,
+            18.94332
+          ],
+          "rotation": 0,
+          "sid": "6965612db2face71e21",
+          "stroke_mm": 0.1524,
+          "text": "BZ1",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:C1": {
+          "bbox_mil": [
+            550.8,
+            960.8,
+            585.8,
+            995.8
+          ],
+          "bbox_mm": [
+            13.99032,
+            24.40432,
+            14.87932,
+            25.29332
+          ],
+          "rotation": 0,
+          "sid": "5906798f06fc7148e20",
+          "stroke_mm": 0.1524,
+          "text": "C1",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:C2": {
+          "bbox_mil": [
+            691.2,
+            1274.1,
+            726.2,
+            1309.1
+          ],
+          "bbox_mm": [
+            17.55648,
+            32.36214,
+            18.44548,
+            33.25114
+          ],
+          "rotation": 0,
+          "sid": "7c24f63fc6d53b5de20",
+          "stroke_mm": 0.1524,
+          "text": "C2",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:C3": {
+          "bbox_mil": [
+            533.7,
+            1197.7,
+            568.7,
+            1232.7
+          ],
+          "bbox_mm": [
+            13.55598,
+            30.42158,
+            14.44498,
+            31.31058
+          ],
+          "rotation": 0,
+          "sid": "615f71874acd3c43e20",
+          "stroke_mm": 0.1524,
+          "text": "C3",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:C4": {
+          "bbox_mil": [
+            2135.9,
+            1787.3,
+            2170.9,
+            1822.3
+          ],
+          "bbox_mm": [
+            54.25186,
+            45.39742,
+            55.14086,
+            46.28642
+          ],
+          "rotation": 0,
+          "sid": "926703684bfed880e18",
+          "stroke_mm": 0.1524,
+          "text": "C4",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:C5": {
+          "bbox_mil": [
+            1019.5999999999999,
+            683.4000000000001,
+            1054.6,
+            718.4000000000001
+          ],
+          "bbox_mm": [
+            25.89784,
+            17.35836,
+            26.78684,
+            18.24736
+          ],
+          "rotation": 0,
+          "sid": "0a17758338bbc62be18",
+          "stroke_mm": 0.1524,
+          "text": "C5",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:C6": {
+          "bbox_mil": [
+            474.1,
+            1618.6,
+            509.1,
+            1653.6
+          ],
+          "bbox_mm": [
+            12.04214,
+            41.11244,
+            12.93114,
+            42.00144
+          ],
+          "rotation": 0,
+          "sid": "7b85b1022bc1068ae18",
+          "stroke_mm": 0.1524,
+          "text": "C6",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:D1": {
+          "bbox_mil": [
+            533.7,
+            705.7,
+            568.7,
+            740.7
+          ],
+          "bbox_mm": [
+            13.55598,
+            17.92478,
+            14.44498,
+            18.81378
+          ],
+          "rotation": 0,
+          "sid": "51a8ce96e3d36539e18",
+          "stroke_mm": 0.1524,
+          "text": "D1",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:D2": {
+          "bbox_mil": [
+            1319.8,
+            844.7,
+            1354.8,
+            879.7
+          ],
+          "bbox_mm": [
+            33.52292,
+            21.45538,
+            34.41192,
+            22.34438
+          ],
+          "rotation": 0,
+          "sid": "998570f674ac4d96e18",
+          "stroke_mm": 0.1524,
+          "text": "D2",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:D3": {
+          "bbox_mil": [
+            1943.1,
+            597.1,
+            1978.1,
+            632.1
+          ],
+          "bbox_mm": [
+            49.35474,
+            15.16634,
+            50.24374,
+            16.05534
+          ],
+          "rotation": 0,
+          "sid": "be66598dde6e0b21e18",
+          "stroke_mm": 0.1524,
+          "text": "D3",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:J1": {
+          "bbox_mil": [
+            134.9,
+            759.9,
+            169.90000000000003,
+            794.9
+          ],
+          "bbox_mm": [
+            3.42646,
+            19.30146,
+            4.31546,
+            20.19046
+          ],
+          "rotation": 0,
+          "sid": "fc24fb2a9717d885e65",
+          "stroke_mm": 0.1524,
+          "text": "J1",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:J2": {
+          "bbox_mil": [
+            198.9,
+            841,
+            233.9,
+            876
+          ],
+          "bbox_mm": [
+            5.05206,
+            21.3614,
+            5.94106,
+            22.2504
+          ],
+          "rotation": 0,
+          "sid": "05f20d49b5c11456e22",
+          "stroke_mm": 0.1524,
+          "text": "J2",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:J3": {
+          "bbox_mil": [
+            1155.8,
+            1913.1,
+            1190.8,
+            1948.1
+          ],
+          "bbox_mm": [
+            29.35732,
+            48.59274,
+            30.24632,
+            49.48174
+          ],
+          "rotation": 0,
+          "sid": "0fc0a9ade96e9a21e31",
+          "stroke_mm": 0.1524,
+          "text": "J3",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:J4": {
+          "bbox_mil": [
+            197.40000000000003,
+            1890.6,
+            232.40000000000003,
+            1925.6
+          ],
+          "bbox_mm": [
+            5.01396,
+            48.02124,
+            5.90296,
+            48.91024
+          ],
+          "rotation": 0,
+          "sid": "280a387c25a8e168e26",
+          "stroke_mm": 0.1524,
+          "text": "J4",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:J5": {
+          "bbox_mil": [
+            1431.5,
+            214.90000000000003,
+            1466.5,
+            249.90000000000003
+          ],
+          "bbox_mm": [
+            36.3601,
+            5.45846,
+            37.2491,
+            6.34746
+          ],
+          "rotation": 0,
+          "sid": "aec0741d91d608a8e22",
+          "stroke_mm": 0.1524,
+          "text": "J5",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:LED1": {
+          "bbox_mil": [
+            547.2,
+            454.9,
+            617.2,
+            489.9
+          ],
+          "bbox_mm": [
+            13.89888,
+            11.55446,
+            15.67688,
+            12.44346
+          ],
+          "rotation": 0,
+          "sid": "c4aab2d2ae0d7af0e21",
+          "stroke_mm": 0.1524,
+          "text": "LED1",
+          "text_wh_mm": [
+            1.778,
+            0.889
+          ]
+        },
+        "ref:LED2": {
+          "bbox_mil": [
+            830.1,
+            526.4,
+            900.1,
+            561.4
+          ],
+          "bbox_mm": [
+            21.08454,
+            13.37056,
+            22.86254,
+            14.25956
+          ],
+          "rotation": 0,
+          "sid": "077245e14ad9a01de21",
+          "stroke_mm": 0.1524,
+          "text": "LED2",
+          "text_wh_mm": [
+            1.778,
+            0.889
+          ]
+        },
+        "ref:LED3": {
+          "bbox_mil": [
+            987.6,
+            526.4,
+            1057.6000000000001,
+            561.4
+          ],
+          "bbox_mm": [
+            25.08504,
+            13.37056,
+            26.86304,
+            14.25956
+          ],
+          "rotation": 0,
+          "sid": "f24f8dbd3191874ce21",
+          "stroke_mm": 0.1524,
+          "text": "LED3",
+          "text_wh_mm": [
+            1.778,
+            0.889
+          ]
+        },
+        "ref:LED4": {
+          "bbox_mil": [
+            1145.1,
+            526.4,
+            1215.1,
+            561.4
+          ],
+          "bbox_mm": [
+            29.08554,
+            13.37056,
+            30.86354,
+            14.25956
+          ],
+          "rotation": 0,
+          "sid": "990d58db7faa257ae21",
+          "stroke_mm": 0.1524,
+          "text": "LED4",
+          "text_wh_mm": [
+            1.778,
+            0.889
+          ]
+        },
+        "ref:Q1": {
+          "bbox_mil": [
+            455.9,
+            834.2,
+            490.9,
+            869.2
+          ],
+          "bbox_mm": [
+            11.57986,
+            21.18868,
+            12.46886,
+            22.07768
+          ],
+          "rotation": 0,
+          "sid": "51fe7a6064c1fedeee18",
+          "stroke_mm": 0.1524,
+          "text": "Q1",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:Q2": {
+          "bbox_mil": [
+            1266.1,
+            694.5,
+            1301.1,
+            729.5
+          ],
+          "bbox_mm": [
+            32.15894,
+            17.6403,
+            33.04794,
+            18.5293
+          ],
+          "rotation": 0,
+          "sid": "56c4d66dca8fa1f9e19",
+          "stroke_mm": 0.1524,
+          "text": "Q2",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:Q3": {
+          "bbox_mil": [
+            2107.6,
+            297.5,
+            2142.6,
+            332.5
+          ],
+          "bbox_mm": [
+            53.53304,
+            7.5565,
+            54.42204,
+            8.4455
+          ],
+          "rotation": 0,
+          "sid": "edd8a9160214bfd2e19",
+          "stroke_mm": 0.1524,
+          "text": "Q3",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R1": {
+          "bbox_mil": [
+            509.5,
+            508.1,
+            544.5,
+            543.1
+          ],
+          "bbox_mm": [
+            12.9413,
+            12.90574,
+            13.8303,
+            13.79474
+          ],
+          "rotation": 0,
+          "sid": "d20877716661112ae16",
+          "stroke_mm": 0.1524,
+          "text": "R1",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R10": {
+          "bbox_mil": [
+            1064.65,
+            1485.9,
+            1117.15,
+            1520.9
+          ],
+          "bbox_mm": [
+            27.04211,
+            37.74186,
+            28.37561,
+            38.63086
+          ],
+          "rotation": 0,
+          "sid": "94614961ec5b6e45e16",
+          "stroke_mm": 0.1524,
+          "text": "R10",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R11": {
+          "bbox_mil": [
+            965.8500000000001,
+            1291.1,
+            1018.3500000000001,
+            1326.1
+          ],
+          "bbox_mm": [
+            24.53259,
+            32.79394,
+            25.86609,
+            33.68294
+          ],
+          "rotation": 0,
+          "sid": "a4be079f6650a8e3e16",
+          "stroke_mm": 0.1524,
+          "text": "R11",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R12": {
+          "bbox_mil": [
+            513.15,
+            1380.6999999999998,
+            565.65,
+            1415.6999999999998
+          ],
+          "bbox_mm": [
+            13.03401,
+            35.06978,
+            14.36751,
+            35.95878
+          ],
+          "rotation": 0,
+          "sid": "ff26aec59bad1fb7e16",
+          "stroke_mm": 0.1524,
+          "text": "R12",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R13": {
+          "bbox_mil": [
+            1351.75,
+            476.1,
+            1404.25,
+            511.1
+          ],
+          "bbox_mm": [
+            34.33445,
+            12.09294,
+            35.66795,
+            12.98194
+          ],
+          "rotation": 0,
+          "sid": "0d9d993dfbf31487e16",
+          "stroke_mm": 0.1524,
+          "text": "R13",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R14": {
+          "bbox_mil": [
+            2009.15,
+            113.9,
+            2061.65,
+            148.9
+          ],
+          "bbox_mm": [
+            51.03241,
+            2.89306,
+            52.36591,
+            3.78206
+          ],
+          "rotation": 0,
+          "sid": "4a503ef5770a02b6e16",
+          "stroke_mm": 0.1524,
+          "text": "R14",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R15": {
+          "bbox_mil": [
+            682.45,
+            275.3,
+            734.95,
+            310.3
+          ],
+          "bbox_mm": [
+            17.33423,
+            6.99262,
+            18.66773,
+            7.88162
+          ],
+          "rotation": 0,
+          "sid": "90519fe3c8112c05e16",
+          "stroke_mm": 0.1524,
+          "text": "R15",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R16": {
+          "bbox_mil": [
+            839.85,
+            275.3,
+            892.35,
+            310.3
+          ],
+          "bbox_mm": [
+            21.33219,
+            6.99262,
+            22.66569,
+            7.88162
+          ],
+          "rotation": 0,
+          "sid": "0ca6511bce2b793fe16",
+          "stroke_mm": 0.1524,
+          "text": "R16",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R17": {
+          "bbox_mil": [
+            997.35,
+            275.3,
+            1049.85,
+            310.3
+          ],
+          "bbox_mm": [
+            25.33269,
+            6.99262,
+            26.66619,
+            7.88162
+          ],
+          "rotation": 0,
+          "sid": "b8301ac903735a1ae16",
+          "stroke_mm": 0.1524,
+          "text": "R17",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R18": {
+          "bbox_mil": [
+            1253.65,
+            336.8,
+            1306.15,
+            371.8
+          ],
+          "bbox_mm": [
+            31.84271,
+            8.55472,
+            33.17621,
+            9.44372
+          ],
+          "rotation": 0,
+          "sid": "3ecb4a605ea3e485e16",
+          "stroke_mm": 0.1524,
+          "text": "R18",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:R2": {
+          "bbox_mil": [
+            419.5,
+            780.2,
+            454.5,
+            815.2
+          ],
+          "bbox_mm": [
+            10.6553,
+            19.81708,
+            11.5443,
+            20.70608
+          ],
+          "rotation": 0,
+          "sid": "b6350af535c0d96ee16",
+          "stroke_mm": 0.1524,
+          "text": "R2",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R3": {
+          "bbox_mil": [
+            720.7,
+            561.8,
+            755.7,
+            596.8
+          ],
+          "bbox_mm": [
+            18.30578,
+            14.26972,
+            19.19478,
+            15.15872
+          ],
+          "rotation": 0,
+          "sid": "71e73ce139b08ea4e16",
+          "stroke_mm": 0.1524,
+          "text": "R3",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R4": {
+          "bbox_mil": [
+            661.5999999999999,
+            719.3,
+            696.5999999999999,
+            754.3
+          ],
+          "bbox_mm": [
+            16.80464,
+            18.27022,
+            17.69364,
+            19.15922
+          ],
+          "rotation": 0,
+          "sid": "c480be8426e474a7e16",
+          "stroke_mm": 0.1524,
+          "text": "R4",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R5": {
+          "bbox_mil": [
+            844.7,
+            1130.6,
+            879.7,
+            1165.6
+          ],
+          "bbox_mm": [
+            21.45538,
+            28.71724,
+            22.34438,
+            29.60624
+          ],
+          "rotation": 0,
+          "sid": "169c4742f97be119e16",
+          "stroke_mm": 0.1524,
+          "text": "R5",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R6": {
+          "bbox_mil": [
+            1017.9000000000001,
+            1130.6,
+            1052.9,
+            1165.6
+          ],
+          "bbox_mm": [
+            25.85466,
+            28.71724,
+            26.74366,
+            29.60624
+          ],
+          "rotation": 0,
+          "sid": "dd8919774dd09667e16",
+          "stroke_mm": 0.1524,
+          "text": "R6",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R7": {
+          "bbox_mil": [
+            2197.5,
+            1571.4,
+            2232.5,
+            1606.4
+          ],
+          "bbox_mm": [
+            55.8165,
+            39.91356,
+            56.7055,
+            40.80256
+          ],
+          "rotation": 0,
+          "sid": "ed7fdbc26163e14ee16",
+          "stroke_mm": 0.1524,
+          "text": "R7",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R8": {
+          "bbox_mil": [
+            1044.9,
+            596.7,
+            1079.9,
+            631.7
+          ],
+          "bbox_mm": [
+            26.54046,
+            15.15618,
+            27.42946,
+            16.04518
+          ],
+          "rotation": 0,
+          "sid": "468f61a913efa1cbe16",
+          "stroke_mm": 0.1524,
+          "text": "R8",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:R9": {
+          "bbox_mil": [
+            974.6000000000001,
+            1614.9,
+            1009.6000000000001,
+            1649.9
+          ],
+          "bbox_mm": [
+            24.75484,
+            41.01846,
+            25.64384,
+            41.90746
+          ],
+          "rotation": 0,
+          "sid": "6253449519ba9d97e16",
+          "stroke_mm": 0.1524,
+          "text": "R9",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:SW1": {
+          "bbox_mil": [
+            918.65,
+            986.5,
+            971.15,
+            1021.5
+          ],
+          "bbox_mm": [
+            23.33371,
+            25.0571,
+            24.66721,
+            25.9461
+          ],
+          "rotation": 0,
+          "sid": "42a4a7125907e03be33",
+          "stroke_mm": 0.1524,
+          "text": "SW1",
+          "text_wh_mm": [
+            1.3335,
+            0.889
+          ]
+        },
+        "ref:U1": {
+          "bbox_mil": [
+            755.2,
+            1080.4,
+            790.2,
+            1115.4
+          ],
+          "bbox_mm": [
+            19.18208,
+            27.44216,
+            20.07108,
+            28.33116
+          ],
+          "rotation": 0,
+          "sid": "6734c8889b6fd29ae24",
+          "stroke_mm": 0.1524,
+          "text": "U1",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:U2": {
+          "bbox_mil": [
+            1206.1,
+            1411.1,
+            1241.1,
+            1446.1
+          ],
+          "bbox_mm": [
+            30.63494,
+            35.84194,
+            31.52394,
+            36.73094
+          ],
+          "rotation": 0,
+          "sid": "691ee88f72a76445e88",
+          "stroke_mm": 0.1524,
+          "text": "U2",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "ref:U3": {
+          "bbox_mil": [
+            691.2,
+            1379.1,
+            726.2,
+            1414.1
+          ],
+          "bbox_mm": [
+            17.55648,
+            35.02914,
+            18.44548,
+            35.91814
+          ],
+          "rotation": 0,
+          "sid": "483c4e78528cb31ce36",
+          "stroke_mm": 0.1524,
+          "text": "U3",
+          "text_wh_mm": [
+            0.889,
+            0.889
+          ]
+        },
+        "rf": {
+          "bbox_mil": [
+            1254.1999999999998,
+            1915.5,
+            1284.1999999999998,
+            2080.5
+          ],
+          "bbox_mm": [
+            31.85668,
+            48.6537,
+            32.61868,
+            52.8447
+          ],
+          "rotation": 90,
+          "sid": "SILK_PCB3_1",
+          "stroke_mm": 0.127,
+          "text": "RF KEEP-OUT",
+          "text_wh_mm": [
+            4.191,
+            0.762
+          ]
+        },
+        "subtitle": {
+          "bbox_mil": [
+            592,
+            136,
+            1168,
+            168
+          ],
+          "bbox_mm": [
+            15.0368,
+            3.4544,
+            29.6672,
+            4.2672
+          ],
+          "rotation": 0,
+          "sid": "SILK_PCB3_2",
+          "stroke_mm": 0.1524,
+          "text": "Wish2Care Open Hardware · SELV <=5V",
+          "text_wh_mm": [
+            14.6304,
+            0.8128
+          ]
+        }
+      },
+      "non_semantic_ticket_shifts": {
+        "ATTR": 113,
+        "COMPONENT": 44,
+        "PAD_NET": 164,
+        "POURED": 2,
+        "STRING": 3
+      },
+      "post_getter_at_most_one_ulp": {
+        "port:J1": {
+          "/X": [
+            352.3,
+            352.30000000000007
+          ]
+        },
+        "port:J3": {
+          "/Y": [
+            1704.2,
+            1704.2000000000003
+          ]
+        },
+        "port:J5": {
+          "/Y": [
+            454.2,
+            454.20000000000005
+          ]
+        }
+      },
+      "record_count": 1055,
+      "static": {
+        "board": 3,
+        "covered_by_top_GND": [
+          "plate",
+          "subtitle"
+        ],
+        "minimum_clearance_mil": {
+          "bodies": [
+            3.8911535664060466,
+            "TP_PAGER_3V3",
+            "R7"
+          ],
+          "edge": [
+            82.35429999999997,
+            "rf"
+          ],
+          "fp_silk": [
+            4.860360685317692,
+            "TP_PAGER_3V3",
+            "R7:e6"
+          ],
+          "holes": [
+            20.218903149606376,
+            "ref:J4",
+            "965ddcab6496e72"
+          ],
+          "keepout": [
+            12.512600000000019,
+            "rf",
+            "rf"
+          ],
+          "mutual": [
+            7.929731219326181,
+            "ref:R7",
+            "TP_PAGER_3V3"
+          ],
+          "pads": [
+            8.55000000000001,
+            "port:J5",
+            "6965612db2face71e11"
+          ],
+          "vias": [
+            6.2999999999999545,
+            "port:J2",
+            "329325a420c2a56b"
+          ]
+        },
+        "offset_uncertainty": 0.04920999999990272,
+        "pad_count": 164,
+        "scope": "Conservative measured planar envelopes; not soldermask or assembly certification. Approximation of inherited footprint texts/infill checked separately.",
+        "via_count": 49
+      },
+      "unchanged_electrical": true
+    }
+  },
+  "evidence": {
+    "r4j-silk-p3-decor-begin.js": "648370dc726b2d0d2ea8db6ddfff7aa5f0ad37abe9581d5fc33cc3c41e82b725",
+    "r4j-silk-p3-decor-begin.json": "8e9d0843527283d3aa70fa0d24e42c4e8a29d2b438c456a0c81ac1619d3b4e62",
+    "r4j-silk-p3-decor-place.js": "b61d92ef4c957c126199c83a88ded63f8bea8ce451db2b8955098da5e774dca7",
+    "r4j-silk-p3-decor-place.json": "81f57ea104ce8e9bc356d87338d0a03181fd56374a1fe51815ebab2d274ab422",
+    "r4j-silk-p3-landing.js": "814dcf42db8ea457bd76eae397c1668b30df3828a89f2b94850a5d61d16057b2",
+    "r4j-silk-p3-landing.json": "257524a21857c54130dc1d102ba7e048b4eb8bdc38e56fd8c10440d6f46d15b6"
+  },
+  "locked_at_utc": "2026-12-13T22:40:22.794041+00:00",
+  "phase": "Verified in isolated memory before explicit commit. Actual top silk BBOX and legacy TP PAD_NET. No additional PAD. Not for fabrication.",
+  "project_id_sha": "8a1deee743aefea9f56d67836f3c34220e75564e220e176930e00aea111a9dad",
+  "protected_E": {
+    "Wish2Care CareMesh-Pro Staging 032 1797005501991.eprj3": "90035e004341b83edbb33684d5198606000a46bf594adfef9eb41af0fc110a85",
+    "panel/CareCore-Overlay.epan2": "83f2d4c342b68639b9036049798cd6ba5d72db377dd26c31567fad28aa0d6873",
+    "panel/panel.png": "03f4ed6404c741072d61ce09aae3a70e955ccdb0ae851a58123f73f39d8962f3",
+    "pcb/PCB1.epcb2": "1870066273c71534ea821dd69691389cf7c855eebaa0dfcf5beebf1d393b25a8",
+    "pcb/PCB2.epcb2": "a2b6a2daa0821b976d2ec9cef55c973516fb4c77f223854b4da49b3b0334a728",
+    "pcb/PCB3.epcb2": "9b195f5ce6101fe675a34cc99402cb8b4e87c1d7cf3fdaa61ba55e553d51b97a",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "c5e8605638ecf32e647973ba7ec4545fffde3b750d2eaec1b0caa61a2d377a7e",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "852056e943301a853a202c424a567bc1c830d95951ca0ebe62596895c167d9c6",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "e31d4af29b9fb7cafac8442060ae7a11a7b7902a72230563c7dcc7e09a10d861",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "c047c906d57cad66afe3dcfd8fc02a87da4b6aa9375828617dd00248dad8fd5c",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "7868502be22c90679b5f26f31d0493cb87a6dbeaf7ae84f355b22ea1318751cd",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "76b7b50feada2b838ef61a9ba70ae347405e0baac5a228227d73a242fb2e20d0",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "ea275b9871d4738f1dab772a8290e1b1c239c3086eb833498aafc56c961199d6",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "5348ee7edc4aca472d029f45f849d25c520e3d52a2e3c401df91ad192fac0f9f",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "9890970753628703259780a1ad7b206ac1a45810037394399023b5b23b9db2ee",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "release": false
+}

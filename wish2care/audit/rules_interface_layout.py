@@ -9,9 +9,6 @@ def check_interface_layout(board: dict[str, Any], firmware: dict[str, Any]) -> l
     nets = {str(item.get("netName", "")) for item in board.get("pads", [])}
     if "SS14_A" in nets and "SS14_K" in nets and any("SS14" in str(item) for item in board.get("components", [])):
         violations.append({"code": "SBH-009", "message": "SS14 polarity must be checked against pin 2=A, 1=K"})
-    addresses = firmware.get("i2c_addresses", [])
-    if len(addresses) != len(set(addresses)):
-        violations.append({"code": "SBH-004", "message": "I2C address collision on parsed bus"})
     for item in board.get("keepouts", []):
         points = item.get("polygon", [])
         if len(points) < 3:

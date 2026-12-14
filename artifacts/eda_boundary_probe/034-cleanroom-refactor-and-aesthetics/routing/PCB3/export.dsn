@@ -1,0 +1,699 @@
+(PCB "PCB3"
+  (parser
+    (host_cad "EasyEDA Pro")
+    (host_version "4.1.126")
+  )
+  (resolution mil 1000)
+  (structure
+    (boundary(path signal 0 0 0 0 2165.35 2362.2 2165.35 2362.2 0 0 0 )
+    )
+    (via via0
+    )
+    (grid via   0.25)
+    (grid wire   0.25)
+    (grid place   0.25)
+    (rule(clear 6.05))
+    (rule(clear 6.05 (type default_smd)))
+    (rule(clear 6.05 (type smd_smd)))
+    (rule(width 10.05))
+    (layer TopLayer
+      (type signal)
+    )
+    (layer BottomLayer
+      (type signal)
+    )
+  )
+
+  (placement
+    (component u1
+      (place u1 0 0 front 0
+      )
+    )
+  )
+  (library
+    (image u1
+      (pin p6965612db2fac71e10 6965612db2fac71e10 1692.9 917.3)
+      (pin p6965612db2fac71e10 6965612db2fac71e11 1692.9 539.3)
+      (pin p5906798f06fc714816 5906798f06fc714816 720.47 978.3)
+      (pin p5906798f06fc714816 5906798f06fc714817 641.73 978.3)
+      (pin p5906798f06fc714816 7c24f63fc6d53b5d16 748.07 1220.5)
+      (pin p5906798f06fc714816 7c24f63fc6d53b5d17 669.33 1220.5)
+      (pin p615f71874acd3c4316 615f71874acd3c4316 551.2 1141.77)
+      (pin p615f71874acd3c4316 615f71874acd3c4317 551.2 1063.03)
+      (pin p926703684bfd880e14 926703684bfd880e14 2153.5 1740.16)
+      (pin p926703684bfd880e14 926703684bfd880e15 2153.5 1685.04)
+      (pin p0a17758338bbc62b14 0a17758338bbc62b14 972.46 700.8)
+      (pin p0a17758338bbc62b14 0a17758338bbc62b15 917.34 700.8)
+      (pin p7b85b1022bc1068a14 7b85b1022bc1068a14 557.1 1608.24)
+      (pin p7b85b1022bc1068a14 7b85b1022bc1068a15 557.1 1663.36)
+      (pin p51a8c96e3d36539e6 51a8c96e3d36539e6 450.2 633.9)
+      (pin p51a8c96e3d36539e6 51a8c96e3d36539e7 652.2 633.9)
+      (pin p998570f674ac4d966 998570f674ac4d966 1409.4 930.51)
+      (pin p998570f674ac4d966 998570f674ac4d967 1409.4 793.9)
+      (pin p998570f674ac4d966 b66598dde6e0b21e6 1960.6 560.41)
+      (pin p998570f674ac4d966 b66598dde6e0b21e7 1960.6 423.8)
+      (pin pfc24fb2a9717d88512 fc24fb2a9717d88512 89.2 721.3)
+      (pin pfc24fb2a9717d88512 fc24fb2a9717d88513 89.2 381.1)
+      (pin pfc24fb2a9717d88514 fc24fb2a9717d88514 254.5 381.1)
+      (pin pfc24fb2a9717d88514 fc24fb2a9717d88515 254.5 721.3)
+      (pin pfc24fb2a9717d88516 fc24fb2a9717d88516 296.6 425.2)
+      (pin pfc24fb2a9717d88516 fc24fb2a9717d88517 296.6 456.7)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88518 296.6 482.3)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88519 296.6 502)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88520 296.6 521.7)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88521 296.6 541.4)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88522 296.6 561)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88523 296.6 580.7)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88524 296.6 600.4)
+      (pin pfc24fb2a9717d88518 fc24fb2a9717d88525 296.6 620.1)
+      (pin pfc24fb2a9717d88516 fc24fb2a9717d88526 296.6 645.7)
+      (pin pfc24fb2a9717d88516 fc24fb2a9717d88527 296.6 677.2)
+      (pin p05f20d49b5c114569 05f20d49b5c114569 323.82 1052.43)
+      (pin p05f20d49b5c114569 05f20d49b5c1145610 323.82 1152.42)
+      (pin p05f20d49b5c1145611 05f20d49b5c1145611 113.19 926.42)
+      (pin p05f20d49b5c1145611 05f20d49b5c1145612 113.19 1278.39)
+      (pin p0fc0a9ad96e9a21e12 0fc0a9ad96e9a21e12 676.8 2038.4)
+      (pin p0fc0a9ad96e9a21e12 0fc0a9ad96e9a21e13 776.8 2038.4)
+      (pin p0fc0a9ad96e9a21e14 0fc0a9ad96e9a21e14 550.8 1827.8)
+      (pin p0fc0a9ad96e9a21e14 0fc0a9ad96e9a21e15 1102.8 1827.8)
+      (pin p0fc0a9ad96e9a21e12 0fc0a9ad96e9a21e16 876.8 2038.4)
+      (pin p0fc0a9ad96e9a21e12 0fc0a9ad96e9a21e17 976.8 2038.4)
+      (pin p05f20d49b5c114569 280a387c25a8168e11 323.82 1714.2)
+      (pin p05f20d49b5c1145611 280a387c25a8168e12 113.19 1840.21)
+      (pin p05f20d49b5c1145611 280a387c25a8168e13 113.19 1388.2)
+      (pin p05f20d49b5c114569 280a387c25a8168e14 323.82 1614.2)
+      (pin p05f20d49b5c114569 280a387c25a8168e15 323.82 1514.2)
+      (pin pac0741d91d608a8e9 ac0741d91d608a8e9 1642.93 124.99)
+      (pin pac0741d91d608a8e9 ac0741d91d608a8e10 1742.92 124.99)
+      (pin pac0741d91d608a8e11 ac0741d91d608a8e11 1516.92 335.62)
+      (pin pac0741d91d608a8e11 ac0741d91d608a8e12 1868.89 335.62)
+      (pin pc4aab2d2a0d7af0e11 c4aab2d2a0d7af0e11 742.2 472.4)
+      (pin pc4aab2d2a0d7af0e11 c4aab2d2a0d7af0e12 675.2 472.4)
+      (pin pc4aab2d2a0d7af0e11 07724514ad9a01de11 899.6 472.4)
+      (pin pc4aab2d2a0d7af0e11 07724514ad9a01de12 832.6 472.4)
+      (pin pc4aab2d2a0d7af0e11 f24f8dbd3191874c11 1057.1 472.4)
+      (pin pc4aab2d2a0d7af0e11 f24f8dbd3191874c12 990.1 472.4)
+      (pin pc4aab2d2a0d7af0e11 990d58db7faa257a11 1147.6 472.4)
+      (pin pc4aab2d2a0d7af0e11 990d58db7faa257a12 1214.6 472.4)
+      (pin p51f7a6064c1fedee1 51f7a6064c1fedee1 616.18 876)
+      (pin p51f7a6064c1fedee1 51f7a6064c1fedee2 525.62 838.6)
+      (pin p51f7a6064c1fedee1 51f7a6064c1fedee3 616.18 801.2)
+      (pin p56c4d66dca8fa1f96 56c4d66dca8fa1f96 1434.43 635.8)
+      (pin p56c4d66dca8fa1f96 56c4d66dca8fa1f97 1434.43 710.6)
+      (pin p56c4d66dca8fa1f96 56c4d66dca8fa1f98 1337.18 673.2)
+      (pin p56c4d66dca8fa1f96 dd8a9160214bfd2e6 2068.33 277.6)
+      (pin p56c4d66dca8fa1f96 dd8a9160214bfd2e7 2068.33 352.4)
+      (pin p56c4d66dca8fa1f96 dd8a9160214bfd2e8 1971.08 315)
+      (pin pd20877716661112a12 d20877716661112a12 466.66 511.8)
+      (pin pd20877716661112a12 d20877716661112a13 407.34 511.8)
+      (pin pd20877716661112a12 b6350af535c0d96e12 466.66 736.2)
+      (pin pd20877716661112a12 b6350af535c0d96e13 407.34 736.2)
+      (pin p7173ce139b08ea4e12 7173ce139b08ea4e12 738.2 698.96)
+      (pin p7173ce139b08ea4e12 7173ce139b08ea4e13 738.2 639.64)
+      (pin p7173ce139b08ea4e12 c480b8426e474a7e12 720.5 856.46)
+      (pin p7173ce139b08ea4e12 c480b8426e474a7e13 720.5 797.14)
+      (pin pd20877716661112a12 169c4742f97b119e12 891.86 1086.6)
+      (pin pd20877716661112a12 169c4742f97b119e13 832.54 1086.6)
+      (pin pd20877716661112a12 dd8919774dd0966712 1065.06 1086.6)
+      (pin pd20877716661112a12 dd8919774dd0966713 1005.74 1086.6)
+      (pin p7173ce139b08ea4e12 d7fdbc26163e14ee12 2153.5 1576.86)
+      (pin p7173ce139b08ea4e12 d7fdbc26163e14ee13 2153.5 1517.54)
+      (pin pd20877716661112a12 468f61a913fa1cbe12 1002.06 614.2)
+      (pin pd20877716661112a12 468f61a913fa1cbe13 942.74 614.2)
+      (pin pd20877716661112a12 6253449519ba9d9712 1021.76 1570.9)
+      (pin pd20877716661112a12 6253449519ba9d9713 962.44 1570.9)
+      (pin pd20877716661112a12 94614961c5b6e45e12 1021.76 1464.6)
+      (pin pd20877716661112a12 94614961c5b6e45e13 962.44 1464.6)
+      (pin pd20877716661112a12 a4b079f6650a8e3e12 1021.76 1370.1)
+      (pin pd20877716661112a12 a4b079f6650a8e3e13 962.44 1370.1)
+      (pin p7173ce139b08ea4e12 ff26ac59bad1fb7e12 539.4 1517.86)
+      (pin p7173ce139b08ea4e12 ff26ac59bad1fb7e13 539.4 1458.54)
+      (pin pd20877716661112a12 0d9d993dfbf3148712 1407.66 555.1)
+      (pin pd20877716661112a12 0d9d993dfbf3148713 1348.34 555.1)
+      (pin pd20877716661112a12 4a503f5770a02b6e12 2065.06 192.9)
+      (pin pd20877716661112a12 4a503f5770a02b6e13 2005.74 192.9)
+      (pin pd20877716661112a12 90519f3c8112c05e12 738.36 354.3)
+      (pin pd20877716661112a12 90519f3c8112c05e13 679.04 354.3)
+      (pin pd20877716661112a12 0ca6511bc2b793fe12 895.76 354.3)
+      (pin pd20877716661112a12 0ca6511bc2b793fe13 836.44 354.3)
+      (pin pd20877716661112a12 b8301ac903735a1a12 1053.26 354.3)
+      (pin pd20877716661112a12 b8301ac903735a1a13 993.94 354.3)
+      (pin pd20877716661112a12 3cb4a605ea3e485e12 1210.76 354.3)
+      (pin pd20877716661112a12 3cb4a605ea3e485e13 1151.44 354.3)
+      (pin p42a4a712590703be17 42a4a712590703be17 814.98 938.94)
+      (pin p42a4a712590703be17 42a4a712590703be18 1074.82 938.94)
+      (pin p42a4a712590703be17 42a4a712590703be19 814.98 793.26)
+      (pin p42a4a712590703be17 42a4a712590703be20 1074.82 793.26)
+      (pin p6734c8889b6fd29a4 6734c8889b6fd29a4 618.12 1065)
+      (pin p6734c8889b6fd29a4 6734c8889b6fd29a5 618.12 1139.8)
+      (pin p6734c8889b6fd29a4 6734c8889b6fd29a6 720.49 1139.8)
+      (pin p6734c8889b6fd29a4 6734c8889b6fd29a7 720.49 1102.4)
+      (pin p6734c8889b6fd29a4 6734c8889b6fd29a8 720.49 1065)
+      (pin p691e88f72a76445e2 691e88f72a76445e2 1509.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e3 1559.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e4 1609.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e5 1659.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e6 1709.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e7 1759.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e8 1809.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e9 1859.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e10 1909.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e11 1959.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e12 2009.6 1767.73)
+      (pin p691e88f72a76445e13 691e88f72a76445e13 1297.4 1588.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e14 1297.4 1638.4)
+      (pin p691e88f72a76445e2 691e88f72a76445e15 1359.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e16 1409.6 1767.73)
+      (pin p691e88f72a76445e2 691e88f72a76445e17 1459.6 1767.73)
+      (pin p691e88f72a76445e13 691e88f72a76445e18 1297.4 1538.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e19 1297.4 1488.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e20 1297.4 1438.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e21 1297.4 1388.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e22 1297.4 1338.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e23 1297.4 1288.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e24 1297.4 1238.4)
+      (pin p691e88f72a76445e13 691e88f72a76445e25 1297.4 1188.4)
+      (pin p691e88f72a76445e2 691e88f72a76445e26 1359.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e27 1409.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e28 1459.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e29 1509.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e30 1559.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e31 1609.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e32 1659.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e33 1709.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e34 1759.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e35 1809.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e36 1859.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e37 1909.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e38 1959.6 1059.08)
+      (pin p691e88f72a76445e2 691e88f72a76445e39 2009.6 1059.08)
+      (pin p691e88f72a76445e40 691e88f72a76445e40 1705.48 1472.85)
+      (pin p483c478528cb31ce20 483c478528cb31ce20 633.7 1468.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce21 683.7 1468.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce22 733.7 1468.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce23 783.7 1468.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce24 633.7 1681.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce25 683.7 1681.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce26 733.7 1681.3)
+      (pin p483c478528cb31ce20 483c478528cb31ce27 783.7 1681.3)
+      (pin pfc24fb2a9717d88528 fc24fb2a9717d88528 230.5 665)
+      (pin pfc24fb2a9717d88528 fc24fb2a9717d88529 230.5 437.4)
+      (pin p0731aff47993230 0731aff47993230 118.11 118.11)
+      (pin p0731aff47993230 965ddcab6496e72 118.11 2047.24)
+      (pin p0731aff47993230 ffb923b11b340f3 2244.09 118.11)
+      (pin p0731aff47993230 96c65f153e9385e 2244.09 2047.24)
+    )
+
+    (padstack via0
+      (shape(circle TopLayer 24))
+      (shape(circle BottomLayer 24))
+    )
+
+    (padstack p6965612db2fac71e10
+      (shape(polygon TopLayer 0.1 -39.35 -59.05 -39.35 59.05 -39.35 59.05 39.35 59.05 39.35 59.05 39.35 -59.05 39.35 -59.05 -39.35 -59.05))
+    )
+    (padstack p5906798f06fc714816
+      (shape(polygon TopLayer 0.1 -27.76 -26.57 -27.76 26.58 -27.76 26.58 27.76 26.58 27.76 26.58 27.76 -26.57 27.76 -26.57 -27.76 -26.57))
+    )
+    (padstack p615f71874acd3c4316
+      (shape(polygon TopLayer 0.1 26.58 -27.76 -26.57 -27.76 -26.57 -27.76 -26.57 27.76 -26.57 27.76 26.58 27.76 26.58 27.76 26.58 -27.76))
+    )
+    (padstack p926703684bfd880e14
+      (shape(polygon TopLayer 0.1 17.72 -15.75 -17.72 -15.75 -17.72 -15.75 -17.72 15.75 -17.72 15.75 17.72 15.75 17.72 15.75 17.72 -15.75))
+    )
+    (padstack p0a17758338bbc62b14
+      (shape(polygon TopLayer 0.1 -15.75 -17.72 -15.75 17.72 -15.75 17.72 15.75 17.72 15.75 17.72 15.75 -17.72 15.75 -17.72 -15.75 -17.72))
+    )
+    (padstack p7b85b1022bc1068a14
+      (shape(polygon TopLayer 0.1 -17.72 15.75 17.72 15.75 17.72 15.75 17.72 -15.75 17.72 -15.75 -17.72 -15.75 -17.72 -15.75 -17.72 15.75))
+    )
+    (padstack p51a8c96e3d36539e6
+      (shape(polygon TopLayer 0.1 -43.31 -33.46 -43.31 33.46 -43.31 33.46 43.31 33.46 43.31 33.46 43.31 -33.46 43.31 -33.46 -43.31 -33.46))
+    )
+    (padstack p998570f674ac4d966
+      (shape(polygon TopLayer 0.1 19.69 -21.65 -19.68 -21.65 -19.68 -21.65 -19.68 21.65 -19.68 21.65 19.69 21.65 19.69 21.65 19.69 -21.65))
+    )
+    (padstack pfc24fb2a9717d88512
+      (shape(polygon TopLayer 0.1 -11.85 -23.6 -15.95 -23.24 -19.92 -22.18 -23.65 -20.44 -27.02 -18.08 -29.93 -15.17 -32.29 -11.8 -34.03 -8.07 -35.09 -4.1 -35.45 0 -35.09 4.1 -34.03 8.07 -32.29 11.8 -29.93 15.17 -27.02 18.08 -23.65 20.44 -19.92 22.18 -15.95 23.24 -11.85 23.6 -11.85 23.6 11.85 23.6 11.85 23.6 15.95 23.24 19.92 22.18 23.65 20.44 27.02 18.08 29.93 15.17 32.29 11.8 34.03 8.07 35.09 4.1 35.45 0 35.09 -4.1 34.03 -8.07 32.29 -11.8 29.93 -15.17 27.02 -18.08 23.65 -20.44 19.92 -22.18 15.95 -23.24 11.85 -23.6 11.85 -23.6 -11.85 -23.6))
+      (shape(polygon BottomLayer 0.1 -11.85 -23.6 -15.95 -23.24 -19.92 -22.18 -23.65 -20.44 -27.02 -18.08 -29.93 -15.17 -32.29 -11.8 -34.03 -8.07 -35.09 -4.1 -35.45 0 -35.09 4.1 -34.03 8.07 -32.29 11.8 -29.93 15.17 -27.02 18.08 -23.65 20.44 -19.92 22.18 -15.95 23.24 -11.85 23.6 -11.85 23.6 11.85 23.6 11.85 23.6 15.95 23.24 19.92 22.18 23.65 20.44 27.02 18.08 29.93 15.17 32.29 11.8 34.03 8.07 35.09 4.1 35.45 0 35.09 -4.1 34.03 -8.07 32.29 -11.8 29.93 -15.17 27.02 -18.08 23.65 -20.44 19.92 -22.18 15.95 -23.24 11.85 -23.6 11.85 -23.6 -11.85 -23.6))
+    )
+    (padstack pfc24fb2a9717d88514
+      (shape(polygon TopLayer 0.1 -17.7 -21.65 -21.68 -21.28 -25.52 -20.19 -29.1 -18.41 -32.29 -16 -34.98 -13.05 -37.08 -9.65 -38.52 -5.92 -39.26 -2 -39.26 2 -38.52 5.92 -37.08 9.65 -34.98 13.05 -32.29 16 -29.1 18.41 -25.52 20.19 -21.68 21.28 -17.7 21.65 -17.7 21.65 17.7 21.65 17.7 21.65 21.68 21.28 25.52 20.19 29.1 18.41 32.29 16 34.98 13.05 37.08 9.65 38.52 5.92 39.26 2 39.26 -2 38.52 -5.92 37.08 -9.65 34.98 -13.05 32.29 -16 29.1 -18.41 25.52 -20.19 21.68 -21.28 17.7 -21.65 17.7 -21.65 -17.7 -21.65))
+      (shape(polygon BottomLayer 0.1 -17.7 -21.65 -21.68 -21.28 -25.52 -20.19 -29.1 -18.41 -32.29 -16 -34.98 -13.05 -37.08 -9.65 -38.52 -5.92 -39.26 -2 -39.26 2 -38.52 5.92 -37.08 9.65 -34.98 13.05 -32.29 16 -29.1 18.41 -25.52 20.19 -21.68 21.28 -17.7 21.65 -17.7 21.65 17.7 21.65 17.7 21.65 21.68 21.28 25.52 20.19 29.1 18.41 32.29 16 34.98 13.05 37.08 9.65 38.52 5.92 39.26 2 39.26 -2 38.52 -5.92 37.08 -9.65 34.98 -13.05 32.29 -16 29.1 -18.41 25.52 -20.19 21.68 -21.28 17.7 -21.65 17.7 -21.65 -17.7 -21.65))
+    )
+    (padstack pfc24fb2a9717d88516
+      (shape(polygon TopLayer 0.1 -25.6 9.85 25.6 9.85 25.6 9.85 25.6 -9.85 25.6 -9.85 -25.6 -9.85 -25.6 -9.85 -25.6 9.85))
+    )
+    (padstack pfc24fb2a9717d88518
+      (shape(polygon TopLayer 0.1 -25.6 5.5 25.6 5.5 25.6 5.5 25.6 -5.5 25.6 -5.5 -25.6 -5.5 -25.6 -5.5 -25.6 5.5))
+    )
+    (padstack p05f20d49b5c114569
+      (shape(polygon TopLayer 0.1 88.58 -25.59 -88.58 -25.59 -88.58 -25.59 -88.58 25.59 -88.58 25.59 88.58 25.59 88.58 25.59 88.58 -25.59))
+    )
+    (padstack p05f20d49b5c1145611
+      (shape(polygon TopLayer 0.1 76.77 -35.43 -76.77 -35.43 -76.77 -35.43 -76.77 35.43 -76.77 35.43 76.77 35.43 76.77 35.43 76.77 -35.43))
+    )
+    (padstack p0fc0a9ad96e9a21e12
+      (shape(polygon TopLayer 0.1 25.6 88.6 25.6 -88.6 25.6 -88.6 -25.6 -88.6 -25.6 -88.6 -25.6 88.6 -25.6 88.6 25.6 88.6))
+    )
+    (padstack p0fc0a9ad96e9a21e14
+      (shape(polygon TopLayer 0.1 35.45 76.75 35.45 -76.75 35.45 -76.75 -35.45 -76.75 -35.45 -76.75 -35.45 76.75 -35.45 76.75 35.45 76.75))
+    )
+    (padstack pac0741d91d608a8e9
+      (shape(polygon TopLayer 0.1 -25.59 -88.58 -25.59 88.58 -25.59 88.58 25.59 88.58 25.59 88.58 25.59 -88.58 25.59 -88.58 -25.59 -88.58))
+    )
+    (padstack pac0741d91d608a8e11
+      (shape(polygon TopLayer 0.1 -35.43 -76.77 -35.43 76.77 -35.43 76.77 35.43 76.77 35.43 76.77 35.43 -76.77 35.43 -76.77 -35.43 -76.77))
+    )
+    (padstack pc4aab2d2a0d7af0e11
+      (shape(polygon TopLayer 0.1 15.75 -15.75 -15.75 -15.75 -15.75 -15.75 -15.75 15.75 -15.75 15.75 15.75 15.75 15.75 15.75 15.75 -15.75))
+    )
+    (padstack p51f7a6064c1fedee1
+      (shape(polygon TopLayer 0.1 19.69 15.75 19.69 -15.75 19.69 -15.75 -19.68 -15.75 -19.68 -15.75 -19.68 15.75 -19.68 15.75 19.69 15.75))
+    )
+    (padstack p56c4d66dca8fa1f96
+      (shape(polygon TopLayer 0.1 -21.06 -11.81 -21.06 11.81 -21.06 11.81 21.06 11.81 21.06 11.81 21.06 -11.81 21.06 -11.81 -21.06 -11.81))
+    )
+    (padstack pd20877716661112a12
+      (shape(polygon TopLayer 0.1 -15.88 -17.01 -15.88 17.01 -15.88 17.01 15.88 17.01 15.88 17.01 15.88 -17.01 15.88 -17.01 -15.88 -17.01))
+    )
+    (padstack p7173ce139b08ea4e12
+      (shape(polygon TopLayer 0.1 17.01 -15.88 -17.01 -15.88 -17.01 -15.88 -17.01 15.88 -17.01 15.88 17.01 15.88 17.01 15.88 17.01 -15.88))
+    )
+    (padstack p42a4a712590703be17
+      (shape(polygon TopLayer 0.1 -33.46 -19.68 -33.46 19.69 -33.46 19.69 33.46 19.69 33.46 19.69 33.46 -19.68 33.46 -19.68 -33.46 -19.68))
+    )
+    (padstack p6734c8889b6fd29a4
+      (shape(polygon TopLayer 0.1 -19.68 -11.81 -19.68 11.81 -19.68 11.81 19.69 11.81 19.69 11.81 19.69 -11.81 19.69 -11.81 -19.68 -11.81))
+    )
+    (padstack p691e88f72a76445e2
+      (shape(polygon TopLayer 0.1 -18.7 -41.34 -18.7 41.34 -18.7 41.34 18.7 41.34 18.7 41.34 18.7 -41.34 18.7 -41.34 -18.7 -41.34))
+    )
+    (padstack p691e88f72a76445e13
+      (shape(polygon TopLayer 0.1 -41.34 -18.7 -41.34 18.7 -41.34 18.7 41.34 18.7 41.34 18.7 41.34 -18.7 41.34 -18.7 -41.34 -18.7))
+    )
+    (padstack p691e88f72a76445e40
+      (shape(polygon TopLayer 0.1 -74.8 -74.8 -74.8 74.8 -74.8 74.8 74.8 74.8 74.8 74.8 74.8 -74.8 74.8 -74.8 -74.8 -74.8))
+    )
+    (padstack p483c478528cb31ce20
+      (shape(polygon TopLayer 0.1 11.19 -27.2 10.81 -30.1 9.69 -32.8 7.91 -35.11 5.59 -36.89 2.9 -38.01 0 -38.39 -2.9 -38.01 -5.59 -36.89 -7.91 -35.11 -9.69 -32.8 -10.81 -30.1 -11.19 -27.2 -11.19 -27.2 -11.19 27.2 -11.19 27.2 -10.81 30.1 -9.69 32.8 -7.91 35.11 -5.59 36.89 -2.9 38.01 0 38.39 2.9 38.01 5.59 36.89 7.91 35.11 9.69 32.8 10.81 30.1 11.19 27.2 11.19 27.2 11.19 -27.2))
+    )
+    (padstack pfc24fb2a9717d88528
+      (shape(circle TopLayer 29.6 0 0))
+      (shape(circle BottomLayer 29.6 0 0))
+    )
+    (padstack p0731aff47993230
+      (shape(circle TopLayer 125.98 0 0))
+      (shape(circle BottomLayer 125.98 0 0))
+    )
+  )
+  (network
+    (net BUZZER_LOW
+      (pins u1-6965612db2fac71e10 u1-998570f674ac4d966 u1-56c4d66dca8fa1f98)
+    )
+    (net 3V3
+      (pins u1-6965612db2fac71e11 u1-615f71874acd3c4317 u1-7b85b1022bc1068a15 u1-998570f674ac4d967 u1-b66598dde6e0b21e7 u1-0fc0a9ad96e9a21e17 u1-ac0741d91d608a8e9 u1-d7fdbc26163e14ee13 u1-468f61a913fa1cbe13 u1-6734c8889b6fd29a4 u1-691e88f72a76445e11 u1-483c478528cb31ce24)
+    )
+    (net GND
+      (pins u1-5906798f06fc714816 u1-7c24f63fc6d53b5d16 u1-615f71874acd3c4316 u1-926703684bfd880e14 u1-0a17758338bbc62b14 u1-7b85b1022bc1068a14 u1-fc24fb2a9717d88512 u1-fc24fb2a9717d88513 u1-fc24fb2a9717d88514 u1-fc24fb2a9717d88515 u1-fc24fb2a9717d88516 u1-fc24fb2a9717d88527 u1-05f20d49b5c1145610 u1-0fc0a9ad96e9a21e16 u1-280a387c25a8168e11 u1-c4aab2d2a0d7af0e12 u1-07724514ad9a01de12 u1-f24f8dbd3191874c12 u1-990d58db7faa257a11 u1-56c4d66dca8fa1f97 u1-dd8a9160214bfd2e7 u1-d20877716661112a12 u1-b6350af535c0d96e12 u1-c480b8426e474a7e12 u1-dd8919774dd0966712 u1-6253449519ba9d9712 u1-a4b079f6650a8e3e12 u1-0d9d993dfbf3148712 u1-4a503f5770a02b6e12 u1-42a4a712590703be19 u1-42a4a712590703be20 u1-6734c8889b6fd29a7 u1-691e88f72a76445e12 u1-691e88f72a76445e14 u1-691e88f72a76445e39 u1-691e88f72a76445e40 u1-483c478528cb31ce27)
+    )
+    (net VSYS
+      (pins u1-5906798f06fc714817 u1-7c24f63fc6d53b5d17 u1-51a8c96e3d36539e6 u1-51f7a6064c1fedee2 u1-6734c8889b6fd29a6 u1-6734c8889b6fd29a8)
+    )
+    (net EN
+      (pins u1-926703684bfd880e15 u1-d7fdbc26163e14ee12 u1-691e88f72a76445e10)
+    )
+    (net ACK_BTN
+      (pins u1-0a17758338bbc62b15 u1-468f61a913fa1cbe12 u1-42a4a712590703be17 u1-42a4a712590703be18 u1-691e88f72a76445e16)
+    )
+    (net VBUS
+      (pins u1-51a8c96e3d36539e7 u1-fc24fb2a9717d88517 u1-fc24fb2a9717d88526 u1-7173ce139b08ea4e13 u1-169c4742f97b119e13)
+    )
+    (net VIB_LOW
+      (pins u1-b66598dde6e0b21e6 u1-ac0741d91d608a8e10 u1-dd8a9160214bfd2e8)
+    )
+    (net CC2
+      (pins u1-fc24fb2a9717d88518 u1-b6350af535c0d96e13)
+    )
+    (net CC1
+      (pins u1-fc24fb2a9717d88524 u1-d20877716661112a13)
+    )
+    (net VBAT
+      (pins u1-05f20d49b5c114569 u1-51f7a6064c1fedee1 u1-94614961c5b6e45e13)
+    )
+    (net RXD0
+      (pins u1-0fc0a9ad96e9a21e12 u1-691e88f72a76445e35)
+    )
+    (net TXD0
+      (pins u1-0fc0a9ad96e9a21e13 u1-691e88f72a76445e36)
+    )
+    (net RS485_B
+      (pins u1-280a387c25a8168e14 u1-ff26ac59bad1fb7e12 u1-483c478528cb31ce25)
+    )
+    (net RS485_A
+      (pins u1-280a387c25a8168e15 u1-ff26ac59bad1fb7e13 u1-483c478528cb31ce26)
+    )
+    (net LED_R_ANODE
+      (pins u1-c4aab2d2a0d7af0e11 u1-90519f3c8112c05e12)
+    )
+    (net LED_G_ANODE
+      (pins u1-07724514ad9a01de11 u1-0ca6511bc2b793fe12)
+    )
+    (net LED_A_ANODE
+      (pins u1-f24f8dbd3191874c11 u1-b8301ac903735a1a12)
+    )
+    (net LED_W_ANODE
+      (pins u1-990d58db7faa257a12 u1-3cb4a605ea3e485e12)
+    )
+    (net OR_GATE
+      (pins u1-51f7a6064c1fedee3 u1-7173ce139b08ea4e12 u1-c480b8426e474a7e13)
+    )
+    (net BUZZER_PWM
+      (pins u1-56c4d66dca8fa1f96 u1-0d9d993dfbf3148713 u1-691e88f72a76445e31)
+    )
+    (net VIB_DRIVE
+      (pins u1-dd8a9160214bfd2e6 u1-4a503f5770a02b6e13 u1-691e88f72a76445e17)
+    )
+    (net VBUS_SENSE_ADC
+      (pins u1-169c4742f97b119e12 u1-dd8919774dd0966713 u1-691e88f72a76445e6)
+    )
+    (net BAT_ADC_EN
+      (pins u1-6253449519ba9d9713 u1-691e88f72a76445e5)
+    )
+    (net BAT_ADC
+      (pins u1-94614961c5b6e45e12 u1-a4b079f6650a8e3e13 u1-691e88f72a76445e9)
+    )
+    (net LED_R
+      (pins u1-90519f3c8112c05e13 u1-691e88f72a76445e28)
+    )
+    (net LED_G
+      (pins u1-0ca6511bc2b793fe13 u1-691e88f72a76445e27)
+    )
+    (net LED_A
+      (pins u1-b8301ac903735a1a13 u1-691e88f72a76445e2)
+    )
+    (net LED_W
+      (pins u1-3cb4a605ea3e485e13 u1-691e88f72a76445e38)
+    )
+    (net RS485_DE
+      (pins u1-691e88f72a76445e13 u1-483c478528cb31ce21 u1-483c478528cb31ce22)
+    )
+    (net RS485_RX
+      (pins u1-691e88f72a76445e29 u1-483c478528cb31ce20)
+    )
+    (net RS485_TX
+      (pins u1-691e88f72a76445e34 u1-483c478528cb31ce23)
+    )
+    (class BUZZER_LOW BUZZER_LOW
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class 3V3 3V3
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class GND GND
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class VSYS VSYS
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class EN EN
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class ACK_BTN ACK_BTN
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class VBUS VBUS
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class VIB_LOW VIB_LOW
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class CC2 CC2
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class CC1 CC1
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class VBAT VBAT
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class RXD0 RXD0
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class TXD0 TXD0
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class RS485_B RS485_B
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class RS485_A RS485_A
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_R_ANODE LED_R_ANODE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_G_ANODE LED_G_ANODE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_A_ANODE LED_A_ANODE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_W_ANODE LED_W_ANODE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class OR_GATE OR_GATE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class BUZZER_PWM BUZZER_PWM
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class VIB_DRIVE VIB_DRIVE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class VBUS_SENSE_ADC VBUS_SENSE_ADC
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class BAT_ADC_EN BAT_ADC_EN
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class BAT_ADC BAT_ADC
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_R LED_R
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_G LED_G
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_A LED_A
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class LED_W LED_W
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class RS485_DE RS485_DE
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class RS485_RX RS485_RX
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+    (class RS485_TX RS485_TX
+      (circuit 
+        (use_via via0)
+      )
+      (rule 
+        (width 10)
+        (clearance 6)
+      )
+    )
+  )
+
+  (wiring
+  )
+)

@@ -1,0 +1,20 @@
+{
+  "start": "2026-12-14T01:32:28.266893+00:00",
+  "timeout_ms": 35000,
+  "action": "r5m-b2-pcb-strict",
+  "code_sha256": "9dc62b206b320fda16b84e7c93f458a3b25b67c2a7f747313c92ab14edf153a8",
+  "elapsed_ms": 5219,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "focusRetained": true,
+    "doc": "0c8d9d8651e9b603",
+    "data": {
+      "owned": true,
+      "strict": true,
+      "focusRetained": true
+    }
+  },
+  "end": "2026-12-14T01:32:37.680927+00:00"
+}

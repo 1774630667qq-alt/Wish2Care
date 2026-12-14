@@ -1,0 +1,2595 @@
+{
+  "board_audit": "0a69f1ac9425e5776b52732050dd5c284e4e4dee186804d993a9331a06b010ed",
+  "boards": {
+    "CareCore-Hub": {
+      "assets": {
+        "bom.csv": {
+          "asset": "59bff55ea617853a8ba2a305bb0b440dc8999674b3812ee0464811d6a6c4d259",
+          "bytes": 5648,
+          "ended": "2026-12-14T01:53:04.753440+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797213184795276800,
+          "native_api": "pcb_ManufactureData.getBomFile",
+          "receipt": "195d8d694e12d8542cbddbeefb0fdc226923a4ba0235c3da31e61e259991de00",
+          "review_sha": "0232abd11f54a348c1f61c5517953742417265af76dd00861f8df05b2e7fa026",
+          "same_rules": true,
+          "script": "07bed2b8ba8e69d046763a7156ae35b01fc74654f135a0132f06d450d4116ae6",
+          "source": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+          "stable_objects": true,
+          "started": "2026-12-14T01:52:57.143880+00:00"
+        },
+        "gerber.zip": {
+          "asset": "3a44f5d0b1866ceb06e6d5523362100a795a3f800181e6d0d81a3e22944b466a",
+          "bytes": 346552,
+          "ended": "2026-12-14T01:53:32.917811+00:00",
+          "equal_body_except_initial_header": false,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797213213203807300,
+          "native_api": "pcb_ManufactureData.getGerberFile",
+          "receipt": "bed95c0fd815430b392d8ef07874e1a885d5be0eaacbdd54c2c43118dbcd087e",
+          "review_sha": "0cb9469183c3e810d9cabf303cc4419970cc4da12ccb19db726c9ff00fb38ffb",
+          "same_rules": true,
+          "script": "4ac67163483caf91beff69960d740756fbf3689367050cbc821cb1fc71c7e424",
+          "source": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+          "stable_objects": true,
+          "started": "2026-12-14T01:53:21.441550+00:00"
+        },
+        "pcb-viewport.png": {
+          "asset": "282a6a49e4dad6d0103d8a3605127754ff9df2899eed476abaeb8f52a5d9db65",
+          "bytes": 336746,
+          "ended": "2026-12-14T01:52:52.608711+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797213172668843600,
+          "native_api": "dmt_EditorControl.getCurrentRenderedAreaImage",
+          "receipt": "49b08f06f98d7f33373ae07b5879f936a1b767c2962b133bc6868716d5bda444",
+          "review_sha": "cc73015d55d9d17cd0b83effcfbfbd4a6941ef40ba55f9bd502706e22e52ee0c",
+          "same_rules": true,
+          "script": "f06878bd3e89cf366e0eecbc2fcb7ece54de54bedc333f23b43c2704bd5d50ac",
+          "source": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+          "stable_objects": true,
+          "started": "2026-12-14T01:52:43.112618+00:00"
+        },
+        "pick-and-place.csv": {
+          "asset": "c7f20a94977cbb84cd24a5990049afd71140498158b6ba00d04fcadf57118fdd",
+          "bytes": 31232,
+          "ended": "2026-12-14T01:53:16.327538+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797213196404786700,
+          "native_api": "pcb_ManufactureData.getPickAndPlaceFile",
+          "receipt": "02d3c4530f9b03d376138f4d2e00a9ccf8cbaab5accff6f8bf046efb3c831a1a",
+          "review_sha": "0cfc0f04827e59360a2fcda1ce3825d9ffcb4f6f8f12da722860e8d5fa69fad8",
+          "same_rules": true,
+          "script": "3dd9d846aec623ce8177318f161b5f97781fc16d4b0285f604f80f7e8b82a49c",
+          "source": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+          "stable_objects": true,
+          "started": "2026-12-14T01:53:08.878421+00:00"
+        }
+      },
+      "board": "CareCore-Hub",
+      "dimensions_mm": [
+        85.0,
+        60.0
+      ],
+      "drilling": {
+        "footprint_npth": [
+          [
+            585470,
+            1110996,
+            75184
+          ],
+          [
+            585470,
+            1689100,
+            75184
+          ],
+          [
+            2394966,
+            340106,
+            170180
+          ],
+          [
+            2394966,
+            940054,
+            170180
+          ]
+        ],
+        "four_m3_npth": [
+          [
+            300000,
+            300000,
+            320000
+          ],
+          [
+            300000,
+            5700000,
+            320000
+          ],
+          [
+            8200000,
+            300000,
+            320000
+          ],
+          [
+            8200000,
+            5700000,
+            320000
+          ]
+        ],
+        "plated_horizontal_slot_center_tool_span": [
+          [
+            226568,
+            967994,
+            70104,
+            69850
+          ],
+          [
+            226568,
+            1832102,
+            70104,
+            69850
+          ],
+          [
+            646430,
+            967994,
+            70104,
+            89916
+          ],
+          [
+            646430,
+            1832102,
+            70104,
+            89916
+          ]
+        ],
+        "quantum_mm": 1e-05,
+        "via_holes": 80,
+        "via_holes_already_in_plated_file": true
+      },
+      "output_hashes": {
+        "Drill_NPTH_Through.DRL": "57198697e3ba22530622e67ac0595c97a8e90dcd4dc5e5eb84d3bcaea0f5f3be",
+        "Drill_PTH_Through.DRL": "1f7b3236f65bfcde4c3dad723d16811164fdd7ec6cff64a19bdd4fb80f36cf3a",
+        "Drill_PTH_Through_Via.DRL": "b6a604ae8c307f515a034b43b3fb4a4fcd35e862ad686c51e13ce2ad52b9049d",
+        "FlyingProbeTesting.json": "b9ad623ae28b2139eb885c1d45398c404cc11c2497fe4a4468d2d2275d6a9f39",
+        "Gerber_BoardOutlineLayer.GKO": "cc33cabd276119041ea82a5a30543600d1d3fcf0f30429eedcdba9da4f8266ad",
+        "Gerber_BottomLayer.GBL": "14be0b4bb47064726595e6f887f81e2b489fe2f442237c3fc994bdac8c43e265",
+        "Gerber_BottomSilkscreenLayer.GBO": "d2f35abc97e33a741020a2930e80a7c74a5c87d67ee7695d42797eeed20a0ef9",
+        "Gerber_BottomSolderMaskLayer.GBS": "140ca34c24e63165411114042b8c3834f622c5bada5ec9f5759d6fb580200358",
+        "Gerber_DocumentLayer.GDL": "08573ab58b83d9e70c48148f171123f1d33ad138d0dfe26928b1311281a2a446",
+        "Gerber_DrillDrawingLayer.GDD": "9c699b9dd8adb1924eeeea1bcf0c7d6030befcf57d862b43b6df4d9b15f33821",
+        "Gerber_TopLayer.GTL": "a68bb6ee800fd8974dff93194a65fa9b28bdbc50f2a0705dd490bdc14cf1931e",
+        "Gerber_TopPasteMaskLayer.GTP": "af2d34e8cd0d848e46082be30aecdb06dcb5ecfc793de04309661bc88070863d",
+        "Gerber_TopSilkscreenLayer.GTO": "6889d329e9f84340a8f4a98baca3b717aa25d66dc4b7349c5a48522e0e6949f4",
+        "Gerber_TopSolderMaskLayer.GTS": "2f0a0e24fe7e6a8ccfe822c14d461c0b4a4672bf94a1f51516fc17dabab2def2",
+        "PCB下单必读.txt": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+      },
+      "plots": {
+        "GBL": {
+          "D01": 2010,
+          "fill_commands": {
+            "region_line": 1459,
+            "stroke_arc": 193,
+            "stroke_line": 219
+          },
+          "fill_regions": 2,
+          "pad_flashes": 4,
+          "segments": 139,
+          "via_flashes": 80,
+          "widths_mm": {
+            "0.254": 102,
+            "0.508": 37
+          }
+        },
+        "GTL": {
+          "D01": 7709,
+          "fill_commands": {
+            "region_line": 5109,
+            "stroke_arc": 934,
+            "stroke_line": 1141
+          },
+          "fill_regions": 4,
+          "pad_flashes": 229,
+          "segments": 525,
+          "via_flashes": 80,
+          "widths_mm": {
+            "0.254": 442,
+            "0.508": 83
+          }
+        }
+      },
+      "probe_file": {
+        "named_net_aliases": {
+          "LOCAL_ACK_BTN": "NET_1",
+          "NIGHT_LIGHT_LOW": "NET_2",
+          "NIGHT_LIGHT_PWM": "NET_26",
+          "STATUS_LED_G": "NET_28",
+          "STATUS_LED_G_ANODE": "NET_24",
+          "STATUS_LED_R": "NET_29",
+          "STATUS_LED_R_ANODE": "NET_25",
+          "VBUS_SENSE_ADC": "NET_27"
+        },
+        "one_extra_row_per_plated_slot": 4,
+        "partition_equal": true,
+        "physical_pads": 229,
+        "raw_pin_rows": 233,
+        "unassigned_singletons": 38
+      },
+      "sha256": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+      "silkscreen": {
+        "D01": 32670,
+        "claim": "straight segment endpoints only, not clearance or body extent",
+        "extent_mm": [
+          [
+            -0.3175,
+            81.60903
+          ],
+          [
+            -1.63068,
+            58.49945
+          ]
+        ],
+        "straight_centerline_exceptions_in_quantum": [
+          [
+            [
+              -31750,
+              967994
+            ],
+            [
+              -31750,
+              1832102
+            ]
+          ],
+          [
+            [
+              -31750,
+              967994
+            ],
+            [
+              115316,
+              967994
+            ]
+          ],
+          [
+            [
+              -31750,
+              1832102
+            ],
+            [
+              115316,
+              1832102
+            ]
+          ],
+          [
+            [
+              2648966,
+              -163068
+            ],
+            [
+              2648966,
+              40132
+            ]
+          ],
+          [
+            [
+              2140966,
+              -163068
+            ],
+            [
+              2140966,
+              40132
+            ]
+          ],
+          [
+            [
+              2648966,
+              -163068
+            ],
+            [
+              2140966,
+              -163068
+            ]
+          ]
+        ]
+      },
+      "source_id": "df6327d80f884c52",
+      "table": {
+        "PnpRows": 65,
+        "board": "CareCore-Hub",
+        "bomGroups": 34,
+        "bomQty": 65,
+        "entries": {
+          "BZ1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00012000000000966793,
+            "mid": [
+              68.001,
+              20.0
+            ],
+            "sku": "C255327",
+            "smd": "Yes",
+            "value": "2700Hz",
+            "x": 68.001,
+            "y": 20.0
+          },
+          "C1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0002999999999993008,
+            "mid": [
+              23.0,
+              28.9
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 23.0,
+            "y": 28.9
+          },
+          "C10": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00019999999999953388,
+            "mid": [
+              36.5,
+              20.701
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 36.5,
+            "y": 20.701
+          },
+          "C2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0002999999999993008,
+            "mid": [
+              23.0,
+              35.001
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 23.0,
+            "y": 35.001
+          },
+          "C3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00019999999999953388,
+            "mid": [
+              18.999,
+              31.999
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 18.999,
+            "y": 31.999
+          },
+          "C4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.000240000000005125,
+            "mid": [
+              80.899,
+              48.499
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 80.899,
+            "y": 48.499
+          },
+          "C5": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0001600000000010482,
+            "mid": [
+              37.201,
+              29.901
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 37.201,
+            "y": 29.901
+          },
+          "C6": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004000000000026205,
+            "mid": [
+              17.501,
+              47.899
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 17.501,
+            "y": 47.899
+          },
+          "C7": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00013999999999825263,
+            "mid": [
+              31.9,
+              10.0
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 31.9,
+            "y": 10.0
+          },
+          "C8": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00034000000000133923,
+            "mid": [
+              25.601,
+              21.801
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 25.601,
+            "y": 21.801
+          },
+          "C9": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0002599999999972624,
+            "mid": [
+              33.099,
+              20.701
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 33.099,
+            "y": 20.701
+          },
+          "D1": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004800000000013682,
+            "mid": [
+              11.4,
+              7.65
+            ],
+            "sku": "C113952",
+            "smd": "Yes",
+            "value": "",
+            "x": 11.4,
+            "y": 7.65
+          },
+          "D2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003399999999995629,
+            "mid": [
+              16.101,
+              14.15
+            ],
+            "sku": "C2480",
+            "smd": "Yes",
+            "value": "",
+            "x": 16.101,
+            "y": 14.15
+          },
+          "D3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0002400000000015723,
+            "mid": [
+              60.8,
+              23.099
+            ],
+            "sku": "C81598",
+            "smd": "Yes",
+            "value": "",
+            "x": 60.8,
+            "y": 23.099
+          },
+          "D4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00031999999999854367,
+            "mid": [
+              26.65,
+              52.301
+            ],
+            "sku": "C81598",
+            "smd": "Yes",
+            "value": "",
+            "x": 26.65,
+            "y": 52.301
+          },
+          "F1": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00019999999999953388,
+            "mid": [
+              11.1,
+              15.499
+            ],
+            "sku": "C207022",
+            "smd": "Yes",
+            "value": "",
+            "x": 11.1,
+            "y": 15.499
+          },
+          "J1": {
+            "angle": 270,
+            "max_axis_delta_mm": 0.0004800000000013682,
+            "mid": [
+              4.9,
+              14.0
+            ],
+            "sku": "C167321",
+            "smd": "No",
+            "value": "",
+            "x": 4.9,
+            "y": 14.0
+          },
+          "J2": {
+            "angle": 90,
+            "max_axis_delta_mm": 9.999999999976694e-05,
+            "mid": [
+              5.55,
+              28.001
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 5.55,
+            "y": 28.001
+          },
+          "J3": {
+            "angle": 180,
+            "max_axis_delta_mm": 0.00046000000000390173,
+            "mid": [
+              40.0,
+              54.099
+            ],
+            "sku": "C146127",
+            "smd": "Yes",
+            "value": "",
+            "x": 40.0,
+            "y": 54.099
+          },
+          "J4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00034000000000133923,
+            "mid": [
+              5.55,
+              43.0
+            ],
+            "sku": "C146126",
+            "smd": "Yes",
+            "value": "",
+            "x": 5.55,
+            "y": 43.0
+          },
+          "J5": {
+            "angle": 180,
+            "max_axis_delta_mm": 0.0004599999999967963,
+            "mid": [
+              24.0,
+              6.251
+            ],
+            "sku": "C128989",
+            "smd": "Yes",
+            "value": "",
+            "x": 24.0,
+            "y": 6.251
+          },
+          "J6": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              43.0,
+              5.85
+            ],
+            "sku": "C146126",
+            "smd": "Yes",
+            "value": "",
+            "x": 43.0,
+            "y": 5.85
+          },
+          "J7": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              61.999,
+              5.85
+            ],
+            "sku": "C146127",
+            "smd": "Yes",
+            "value": "",
+            "x": 61.999,
+            "y": 5.85
+          },
+          "J8": {
+            "angle": 180,
+            "max_axis_delta_mm": 0.00046000000000390173,
+            "mid": [
+              20.0,
+              54.099
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 20.0,
+            "y": 54.099
+          },
+          "LED1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004199999999983106,
+            "mid": [
+              35.999,
+              41.001
+            ],
+            "sku": "C72043",
+            "smd": "Yes",
+            "value": "",
+            "x": 35.999,
+            "y": 41.001
+          },
+          "LED2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00031999999999499096,
+            "mid": [
+              50.0,
+              41.001
+            ],
+            "sku": "C2286",
+            "smd": "Yes",
+            "value": "",
+            "x": 50.0,
+            "y": 41.001
+          },
+          "Q1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0001600000000010482,
+            "mid": [
+              16.5,
+              28.001
+            ],
+            "sku": "C15127",
+            "smd": "Yes",
+            "value": "",
+            "x": 16.5,
+            "y": 28.001
+          },
+          "Q2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00015999999999394277,
+            "mid": [
+              59.7,
+              18.801
+            ],
+            "sku": "C20917",
+            "smd": "Yes",
+            "value": "",
+            "x": 59.7,
+            "y": 18.801
+          },
+          "Q3": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              29.799,
+              52.301
+            ],
+            "sku": "C20917",
+            "smd": "Yes",
+            "value": "",
+            "x": 29.799,
+            "y": 52.301
+          },
+          "R1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004800000000013682,
+            "mid": [
+              11.4,
+              18.9
+            ],
+            "sku": "C23186",
+            "smd": "Yes",
+            "value": "5.1kΩ",
+            "x": 11.4,
+            "y": 18.9
+          },
+          "R10": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003600000000076875,
+            "mid": [
+              53.0,
+              48.1
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 53.0,
+            "y": 48.1
+          },
+          "R11": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              53.0,
+              45.601
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 53.0,
+            "y": 45.601
+          },
+          "R12": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003600000000076875,
+            "mid": [
+              53.0,
+              43.101
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 53.0,
+            "y": 43.101
+          },
+          "R13": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              13.899,
+              43.299
+            ],
+            "sku": "C22787",
+            "smd": "Yes",
+            "value": "120Ω",
+            "x": 13.899,
+            "y": 43.299
+          },
+          "R14": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00042000000000541604,
+            "mid": [
+              32.2,
+              7.351
+            ],
+            "sku": "C22809",
+            "smd": "Yes",
+            "value": "15kΩ",
+            "x": 32.2,
+            "y": 7.351
+          },
+          "R15": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00047999999999959186,
+            "mid": [
+              32.2,
+              5.05
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 32.2,
+            "y": 5.05
+          },
+          "R16": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00042000000000541604,
+            "mid": [
+              32.2,
+              12.7
+            ],
+            "sku": "C22775",
+            "smd": "Yes",
+            "value": "100Ω",
+            "x": 32.2,
+            "y": 12.7
+          },
+          "R17": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              31.801,
+              17.899
+            ],
+            "sku": "C31850",
+            "smd": "Yes",
+            "value": "22kΩ",
+            "x": 31.801,
+            "y": 17.899
+          },
+          "R18": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00019999999999953388,
+            "mid": [
+              31.801,
+              15.451
+            ],
+            "sku": "C22978",
+            "smd": "Yes",
+            "value": "3.3kΩ",
+            "x": 31.801,
+            "y": 15.451
+          },
+          "R19": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0002599999999972624,
+            "mid": [
+              33.099,
+              23.401
+            ],
+            "sku": "C23162",
+            "smd": "Yes",
+            "value": "4.7kΩ",
+            "x": 33.099,
+            "y": 23.401
+          },
+          "R2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00017999999999851468,
+            "mid": [
+              10.099,
+              12.149
+            ],
+            "sku": "C23186",
+            "smd": "Yes",
+            "value": "5.1kΩ",
+            "x": 10.099,
+            "y": 12.149
+          },
+          "R20": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00019999999999953388,
+            "mid": [
+              36.5,
+              23.401
+            ],
+            "sku": "C23162",
+            "smd": "Yes",
+            "value": "4.7kΩ",
+            "x": 36.5,
+            "y": 23.401
+          },
+          "R21": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              40.401,
+              13.299
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 40.401,
+            "y": 13.299
+          },
+          "R22": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00023999999999091415,
+            "mid": [
+              40.401,
+              15.649
+            ],
+            "sku": "C31850",
+            "smd": "Yes",
+            "value": "22kΩ",
+            "x": 40.401,
+            "y": 15.649
+          },
+          "R23": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              44.699,
+              13.299
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 44.699,
+            "y": 13.299
+          },
+          "R24": {
+            "angle": 0,
+            "max_axis_delta_mm": 8.000000000407681e-05,
+            "mid": [
+              44.699,
+              15.649
+            ],
+            "sku": "C31850",
+            "smd": "Yes",
+            "value": "22kΩ",
+            "x": 44.699,
+            "y": 15.649
+          },
+          "R25": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00027999999999650527,
+            "mid": [
+              55.199,
+              13.8
+            ],
+            "sku": "C23162",
+            "smd": "Yes",
+            "value": "4.7kΩ",
+            "x": 55.199,
+            "y": 13.8
+          },
+          "R26": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00027999999999650527,
+            "mid": [
+              55.199,
+              16.101
+            ],
+            "sku": "C23162",
+            "smd": "Yes",
+            "value": "4.7kΩ",
+            "x": 55.199,
+            "y": 16.101
+          },
+          "R27": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00022000000000588216,
+            "mid": [
+              59.799,
+              15.799
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 59.799,
+            "y": 15.799
+          },
+          "R28": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00021999999999877673,
+            "mid": [
+              29.7,
+              49.2
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 29.7,
+            "y": 49.2
+          },
+          "R29": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004199999999983106,
+            "mid": [
+              35.999,
+              38.4
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 35.999,
+            "y": 38.4
+          },
+          "R3": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00011999999999900979,
+            "mid": [
+              20.8,
+              26.599
+            ],
+            "sku": "C21190",
+            "smd": "Yes",
+            "value": "1kΩ",
+            "x": 20.8,
+            "y": 26.599
+          },
+          "R30": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0002800000000036107,
+            "mid": [
+              50.0,
+              38.4
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 50.0,
+            "y": 38.4
+          },
+          "R4": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00047999999999959186,
+            "mid": [
+              16.299,
+              31.399
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 16.299,
+            "y": 31.399
+          },
+          "R5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              24.699,
+              25.7
+            ],
+            "sku": "C22809",
+            "smd": "Yes",
+            "value": "15kΩ",
+            "x": 24.699,
+            "y": 25.7
+          },
+          "R6": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              28.801,
+              25.7
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 28.801,
+            "y": 25.7
+          },
+          "R7": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00045999999999857266,
+            "mid": [
+              15.999,
+              16.5
+            ],
+            "sku": "C4190",
+            "smd": "Yes",
+            "value": "2.2kΩ",
+            "x": 15.999,
+            "y": 16.5
+          },
+          "R8": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004800000000031446,
+            "mid": [
+              80.899,
+              44.801
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 80.899,
+            "y": 44.801
+          },
+          "R9": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00039999999999906777,
+            "mid": [
+              37.099,
+              33.299
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 37.099,
+            "y": 33.299
+          },
+          "SW1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00034000000000133923,
+            "mid": [
+              43.0,
+              30.0
+            ],
+            "sku": "C318884",
+            "smd": "Yes",
+            "value": "",
+            "x": 43.0,
+            "y": 30.0
+          },
+          "U1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004000000000026205,
+            "mid": [
+              17.501,
+              21.001
+            ],
+            "sku": "C16581",
+            "smd": "Yes",
+            "value": "",
+            "x": 17.501,
+            "y": 21.001
+          },
+          "U2": {
+            "angle": 0,
+            "max_axis_delta_mm": 8.00000000005241e-05,
+            "mid": [
+              21.999,
+              31.999
+            ],
+            "sku": "C82942",
+            "smd": "Yes",
+            "value": "",
+            "x": 21.999,
+            "y": 31.999
+          },
+          "U3": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00018000000000029104,
+            "mid": [
+              68.9,
+              40.851
+            ],
+            "sku": "C328062",
+            "smd": "Yes",
+            "value": "",
+            "x": 68.9,
+            "y": 40.851
+          },
+          "U4": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00034000000000133923,
+            "mid": [
+              18.499,
+              43.0
+            ],
+            "sku": "C8963",
+            "smd": "Yes",
+            "value": "",
+            "x": 18.499,
+            "y": 43.0
+          },
+          "U5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              27.0,
+              16.8
+            ],
+            "sku": "C7377",
+            "smd": "Yes",
+            "value": "",
+            "x": 27.0,
+            "y": 16.8
+          }
+        },
+        "max_axis_delta_mm": 0.0004800000000031446
+      }
+    },
+    "CarePager-Mate": {
+      "assets": {
+        "bom.csv": {
+          "asset": "301be1d2d45de5f887b3b5505da07202dd5b0e34bcc0a39d07a3f05e6055e10c",
+          "bytes": 4370,
+          "ended": "2026-12-14T01:45:22.038122+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212722089977700,
+          "native_api": "pcb_ManufactureData.getBomFile",
+          "receipt": "c739e32798f9d45518cbe61a8e3a775a6fcfa370f228a9879819801ec53d961b",
+          "review_sha": "d5cef7ea26fa8550ce2db295860224ff9b9e1a673feb555722fd8bbc266ed623",
+          "same_rules": true,
+          "script": "ab405bf453dda5cb15023e1274fd1d0d0a8706c4b047ff48a25039f9958559ca",
+          "source": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+          "stable_objects": null,
+          "started": "2026-12-14T01:45:14.930072+00:00"
+        },
+        "gerber.zip": {
+          "asset": "fe05d63938b62133d2dddf8ac07319952aa72d9fcd131e71db5b85fc71ea8e30",
+          "bytes": 244180,
+          "ended": "2026-12-14T01:45:49.224352+00:00",
+          "equal_body_except_initial_header": false,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212890133359100,
+          "native_api": "pcb_ManufactureData.getGerberFile",
+          "receipt": "2c5bd7ba8d672ad83cc87b699a516873fbc04c425859a2b4d10cb03b8816118f",
+          "review_sha": "2c994da610fab22e5efeac7079872b535950defc97c019731a147effe96345a0",
+          "same_rules": true,
+          "script": "aabdd1c43a08895bf21c550419bd191e82bc56412633df4835e3995385040d60",
+          "source": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+          "stable_objects": true,
+          "started": "2026-12-14T01:45:37.334395+00:00"
+        },
+        "pcb-viewport.png": {
+          "asset": "2e6282e73a83f148aa993229efe24aa8246252849e421361aca446da787412c9",
+          "bytes": 273863,
+          "ended": "2026-12-14T01:43:28.610401+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212710295291600,
+          "native_api": "dmt_EditorControl.getCurrentRenderedAreaImage",
+          "receipt": "d8622ac7059fa133f667852ef0cc1ec6a53d7e452de7945de515d708888d6eaa",
+          "review_sha": "cbd632c9fa8d772b9f7eb421a05a44a6a59d7ea5a9fc13336ae0684a16c0f342",
+          "same_rules": true,
+          "script": "c8dc7bdc64364f86fd93d4d449b5dbb56fbde974f0f255f545ed6f355673650b",
+          "source": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+          "stable_objects": null,
+          "started": "2026-12-14T01:43:18.537147+00:00"
+        },
+        "pick-and-place.csv": {
+          "asset": "896d031876cf44f7391e3a933363cb166293b70cb60aca30dc32cea365f18122",
+          "bytes": 21106,
+          "ended": "2026-12-14T01:45:33.112581+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212733157672200,
+          "native_api": "pcb_ManufactureData.getPickAndPlaceFile",
+          "receipt": "bfdb82d756c38d77b0046f3030b671e397017b538ea05f9e33c07b8b96f54007",
+          "review_sha": "1ceb413083d8d6604118d1c4038d62ae0ea5275864af462c39c7e0435b23353e",
+          "same_rules": true,
+          "script": "c8e46c691c3fb6d7aa5daf6a915742b103ab9ec66dc83843b99b2b310e810734",
+          "source": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+          "stable_objects": null,
+          "started": "2026-12-14T01:45:26.363910+00:00"
+        }
+      },
+      "board": "CarePager-Mate",
+      "dimensions_mm": [
+        60.0,
+        55.0
+      ],
+      "drilling": {
+        "footprint_npth": [
+          [
+            585470,
+            1110996,
+            75184
+          ],
+          [
+            585470,
+            1689100,
+            75184
+          ]
+        ],
+        "four_m3_npth": [
+          [
+            300000,
+            300000,
+            320000
+          ],
+          [
+            300000,
+            5200000,
+            320000
+          ],
+          [
+            5700000,
+            300000,
+            320000
+          ],
+          [
+            5700000,
+            5200000,
+            320000
+          ]
+        ],
+        "plated_horizontal_slot_center_tool_span": [
+          [
+            226568,
+            967994,
+            70104,
+            69850
+          ],
+          [
+            226568,
+            1832102,
+            70104,
+            69850
+          ],
+          [
+            646430,
+            967994,
+            70104,
+            89916
+          ],
+          [
+            646430,
+            1832102,
+            70104,
+            89916
+          ]
+        ],
+        "quantum_mm": 1e-05,
+        "via_holes": 49,
+        "via_holes_already_in_plated_file": true
+      },
+      "output_hashes": {
+        "Drill_NPTH_Through.DRL": "0f416cf522226ee264e939781fccde7da089de98a3b4ece04d7727ce80c99428",
+        "Drill_PTH_Through.DRL": "139907ee29d2d0bc9110f4759a1a30c55868a12e47ed687ba618d96e2ebec198",
+        "Drill_PTH_Through_Via.DRL": "1c8268d36556f08c6d5bb1ec023e222e5686b72da92519edb806903622ac7066",
+        "FlyingProbeTesting.json": "33740f72ccc64765e8396db9e1874a1c00820cc51d05ffa67114916fc9fbb5ec",
+        "Gerber_BoardOutlineLayer.GKO": "910fa338b3ab76aa3d531f3972c244b1a359b3323f3df3f456cd7d1bbc91f41b",
+        "Gerber_BottomLayer.GBL": "8fc09fa3add156d9ef2f2c31f2490b10ea962d0f8bd2fc79dc8c68b9ddf2c8d7",
+        "Gerber_BottomSilkscreenLayer.GBO": "10f8acb6b9b7bf99d336c73cc55095fac3163b9f70fb99c5903d4965bb15bdd5",
+        "Gerber_BottomSolderMaskLayer.GBS": "de44e50e987092c984467241bb9db3797b6bdd4ddc08fa0e8a79debbab6c6f5b",
+        "Gerber_DocumentLayer.GDL": "19b609556323755786cdd811089c623fd4527c24a5a136e4f41b4d09aa437e39",
+        "Gerber_DrillDrawingLayer.GDD": "bfd55e9766819d8ede683f54bb11ad16146549d440f804edecab76a96ccd2756",
+        "Gerber_TopLayer.GTL": "7ff719a9a33831c4a7696c4af55dedcf2d8d3c14fbc53df2dfc33f9721c14a32",
+        "Gerber_TopPasteMaskLayer.GTP": "0f7bf229eb97d819cf59b32ef22dc94fc4e11939d4783fc789bc3b9ae73e35a3",
+        "Gerber_TopSilkscreenLayer.GTO": "cd25c7bd11d877c77a51d2a0faf6a0a5f24920d541a6253a356af019861c901e",
+        "Gerber_TopSolderMaskLayer.GTS": "91fd6d253320231629ada0a66278de7e52d329384f37cd0a98599232f61fbd59",
+        "PCB下单必读.txt": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+      },
+      "plots": {
+        "GBL": {
+          "D01": 1280,
+          "fill_commands": {
+            "region_line": 917,
+            "stroke_arc": 119,
+            "stroke_line": 159
+          },
+          "fill_regions": 2,
+          "pad_flashes": 4,
+          "segments": 85,
+          "via_flashes": 49,
+          "widths_mm": {
+            "0.254": 65,
+            "0.508": 20
+          }
+        },
+        "GTL": {
+          "D01": 5202,
+          "fill_commands": {
+            "region_line": 3415,
+            "stroke_arc": 640,
+            "stroke_line": 804
+          },
+          "fill_regions": 1,
+          "pad_flashes": 164,
+          "segments": 343,
+          "via_flashes": 49,
+          "widths_mm": {
+            "0.254": 274,
+            "0.508": 69
+          }
+        }
+      },
+      "probe_file": {
+        "named_net_aliases": {
+          "LED_A_ANODE": "NET_17",
+          "LED_G_ANODE": "NET_16",
+          "LED_R_ANODE": "NET_15",
+          "LED_W_ANODE": "NET_18",
+          "VBUS_SENSE_ADC": "NET_19"
+        },
+        "one_extra_row_per_plated_slot": 4,
+        "partition_equal": true,
+        "physical_pads": 164,
+        "raw_pin_rows": 168,
+        "unassigned_singletons": 33
+      },
+      "sha256": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+      "silkscreen": {
+        "D01": 22870,
+        "claim": "straight segment endpoints only, not clearance or body extent",
+        "extent_mm": [
+          [
+            -0.3175,
+            56.67048
+          ],
+          [
+            1.44963,
+            52.80314
+          ]
+        ],
+        "straight_centerline_exceptions_in_quantum": [
+          [
+            [
+              -31750,
+              967994
+            ],
+            [
+              -31750,
+              1832102
+            ]
+          ],
+          [
+            [
+              -31750,
+              967994
+            ],
+            [
+              115316,
+              967994
+            ]
+          ],
+          [
+            [
+              -31750,
+              1832102
+            ],
+            [
+              115316,
+              1832102
+            ]
+          ]
+        ]
+      },
+      "source_id": "734930b170259284",
+      "table": {
+        "PnpRows": 44,
+        "board": "CarePager-Mate",
+        "bomGroups": 26,
+        "bomQty": 44,
+        "entries": {
+          "BZ1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00034000000000133923,
+            "mid": [
+              43.0,
+              18.499
+            ],
+            "sku": "C255327",
+            "smd": "Yes",
+            "value": "2700Hz",
+            "x": 43.0,
+            "y": 18.499
+          },
+          "C1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00018000000000384375,
+            "mid": [
+              17.3,
+              24.849
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 17.3,
+            "y": 24.849
+          },
+          "C2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00030000000000285354,
+            "mid": [
+              18.001,
+              31.001
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 18.001,
+            "y": 31.001
+          },
+          "C3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004800000000013682,
+            "mid": [
+              14.0,
+              28.001
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 14.0,
+            "y": 28.001
+          },
+          "C4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00010000000000331966,
+            "mid": [
+              54.699,
+              43.5
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 54.699,
+            "y": 43.5
+          },
+          "C5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004599999999967963,
+            "mid": [
+              24.0,
+              17.8
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 24.0,
+            "y": 17.8
+          },
+          "C6": {
+            "angle": 270,
+            "max_axis_delta_mm": 0.0003399999999995629,
+            "mid": [
+              14.15,
+              41.549
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 14.15,
+            "y": 41.549
+          },
+          "D1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004800000000013682,
+            "mid": [
+              14.0,
+              16.101
+            ],
+            "sku": "C2480",
+            "smd": "Yes",
+            "value": "",
+            "x": 14.0,
+            "y": 16.101
+          },
+          "D2": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00023999999999801958,
+            "mid": [
+              35.799,
+              21.9
+            ],
+            "sku": "C81598",
+            "smd": "Yes",
+            "value": "",
+            "x": 35.799,
+            "y": 21.9
+          },
+          "D3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0003399999999995629,
+            "mid": [
+              49.799,
+              12.499
+            ],
+            "sku": "C81598",
+            "smd": "Yes",
+            "value": "",
+            "x": 49.799,
+            "y": 12.499
+          },
+          "J1": {
+            "angle": 270,
+            "max_axis_delta_mm": 0.0004800000000013682,
+            "mid": [
+              4.9,
+              14.0
+            ],
+            "sku": "C167321",
+            "smd": "No",
+            "value": "",
+            "x": 4.9,
+            "y": 14.0
+          },
+          "J2": {
+            "angle": 90,
+            "max_axis_delta_mm": 9.999999999976694e-05,
+            "mid": [
+              5.55,
+              28.001
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 5.55,
+            "y": 28.001
+          },
+          "J3": {
+            "angle": 180,
+            "max_axis_delta_mm": 0.0002800000000036107,
+            "mid": [
+              21.001,
+              49.101
+            ],
+            "sku": "C146127",
+            "smd": "Yes",
+            "value": "",
+            "x": 21.001,
+            "y": 49.101
+          },
+          "J4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00031999999999499096,
+            "mid": [
+              5.55,
+              41.001
+            ],
+            "sku": "C146126",
+            "smd": "Yes",
+            "value": "",
+            "x": 5.55,
+            "y": 41.001
+          },
+          "J5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              43.0,
+              5.85
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 43.0,
+            "y": 5.85
+          },
+          "LED1": {
+            "angle": 0,
+            "max_axis_delta_mm": 4.0000000002038405e-05,
+            "mid": [
+              18.001,
+              11.999
+            ],
+            "sku": "C2286",
+            "smd": "Yes",
+            "value": "",
+            "x": 18.001,
+            "y": 11.999
+          },
+          "LED2": {
+            "angle": 0,
+            "max_axis_delta_mm": 5.999999999772854e-05,
+            "mid": [
+              21.999,
+              11.999
+            ],
+            "sku": "C72043",
+            "smd": "Yes",
+            "value": "",
+            "x": 21.999,
+            "y": 11.999
+          },
+          "LED3": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              25.999,
+              11.999
+            ],
+            "sku": "C72038",
+            "smd": "Yes",
+            "value": "",
+            "x": 25.999,
+            "y": 11.999
+          },
+          "LED4": {
+            "angle": 0,
+            "max_axis_delta_mm": 6.0000000004833964e-05,
+            "mid": [
+              30.0,
+              11.999
+            ],
+            "sku": "C2290",
+            "smd": "Yes",
+            "value": "",
+            "x": 30.0,
+            "y": 11.999
+          },
+          "Q1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00043999999999755346,
+            "mid": [
+              14.501,
+              21.3
+            ],
+            "sku": "C15127",
+            "smd": "Yes",
+            "value": "",
+            "x": 14.501,
+            "y": 21.3
+          },
+          "Q2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003200000000020964,
+            "mid": [
+              35.199,
+              17.099
+            ],
+            "sku": "C20917",
+            "smd": "Yes",
+            "value": "",
+            "x": 35.199,
+            "y": 17.099
+          },
+          "Q3": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              51.3,
+              8.001
+            ],
+            "sku": "C20917",
+            "smd": "Yes",
+            "value": "",
+            "x": 51.3,
+            "y": 8.001
+          },
+          "R1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              11.1,
+              13.0
+            ],
+            "sku": "C23186",
+            "smd": "Yes",
+            "value": "5.1kΩ",
+            "x": 11.1,
+            "y": 13.0
+          },
+          "R10": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003399999999977865,
+            "mid": [
+              25.199,
+              37.201
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 25.199,
+            "y": 37.201
+          },
+          "R11": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00046000000000390173,
+            "mid": [
+              25.199,
+              34.801
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 25.199,
+            "y": 34.801
+          },
+          "R12": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0002800000000036107,
+            "mid": [
+              13.701,
+              37.8
+            ],
+            "sku": "C22787",
+            "smd": "Yes",
+            "value": "120Ω",
+            "x": 13.701,
+            "y": 37.8
+          },
+          "R13": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.000460000000000349,
+            "mid": [
+              35.001,
+              14.1
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 35.001,
+            "y": 14.1
+          },
+          "R14": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00034000000000045105,
+            "mid": [
+              51.699,
+              4.9
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 51.699,
+            "y": 4.9
+          },
+          "R15": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00021999999999877673,
+            "mid": [
+              18.001,
+              8.999
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 18.001,
+            "y": 8.999
+          },
+          "R16": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00021999999999877673,
+            "mid": [
+              21.999,
+              8.999
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 21.999,
+            "y": 8.999
+          },
+          "R17": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              25.999,
+              8.999
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 25.999,
+            "y": 8.999
+          },
+          "R18": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00021999999999877673,
+            "mid": [
+              30.0,
+              8.999
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 30.0,
+            "y": 8.999
+          },
+          "R2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00047999999999959186,
+            "mid": [
+              11.1,
+              18.699
+            ],
+            "sku": "C23186",
+            "smd": "Yes",
+            "value": "5.1kΩ",
+            "x": 11.1,
+            "y": 18.699
+          },
+          "R3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              18.75,
+              17.0
+            ],
+            "sku": "C21190",
+            "smd": "Yes",
+            "value": "1kΩ",
+            "x": 18.75,
+            "y": 17.0
+          },
+          "R4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0002999999999993008,
+            "mid": [
+              18.301,
+              21.001
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 18.301,
+            "y": 21.001
+          },
+          "R5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003600000000041348,
+            "mid": [
+              21.9,
+              27.6
+            ],
+            "sku": "C22809",
+            "smd": "Yes",
+            "value": "15kΩ",
+            "x": 21.9,
+            "y": 27.6
+          },
+          "R6": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003600000000041348,
+            "mid": [
+              26.299,
+              27.6
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 26.299,
+            "y": 27.6
+          },
+          "R7": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0001200000000025625,
+            "mid": [
+              54.699,
+              39.299
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 54.699,
+            "y": 39.299
+          },
+          "R8": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00032000000000032003,
+            "mid": [
+              24.699,
+              15.601
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 24.699,
+            "y": 15.601
+          },
+          "R9": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003399999999977865,
+            "mid": [
+              25.199,
+              39.901
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 25.199,
+            "y": 39.901
+          },
+          "SW1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004599999999967963,
+            "mid": [
+              24.0,
+              21.999
+            ],
+            "sku": "C318884",
+            "smd": "Yes",
+            "value": "",
+            "x": 24.0,
+            "y": 21.999
+          },
+          "U1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00021999999999877673,
+            "mid": [
+              17.0,
+              28.001
+            ],
+            "sku": "C82942",
+            "smd": "Yes",
+            "value": "",
+            "x": 17.0,
+            "y": 28.001
+          },
+          "U2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003600000000005821,
+            "mid": [
+              41.999,
+              35.9
+            ],
+            "sku": "C328062",
+            "smd": "Yes",
+            "value": "",
+            "x": 41.999,
+            "y": 35.9
+          },
+          "U3": {
+            "angle": 0,
+            "max_axis_delta_mm": 8.000000000407681e-05,
+            "mid": [
+              18.001,
+              40.0
+            ],
+            "sku": "C8963",
+            "smd": "Yes",
+            "value": "",
+            "x": 18.001,
+            "y": 40.0
+          }
+        },
+        "max_axis_delta_mm": 0.0004800000000013682
+      }
+    },
+    "CareSentinel-Wet": {
+      "assets": {
+        "bom.csv": {
+          "asset": "43c2bab099a98c5c08c901cbe3250ba247cf299610e25c3a618302c6c213aaf2",
+          "bytes": 2750,
+          "ended": "2026-12-14T01:49:32.667332+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212972711990900,
+          "native_api": "pcb_ManufactureData.getBomFile",
+          "receipt": "ddd9f0f350c142ff7c061a8e34fdf9aa9abf78fe5cdf6f1222c3f2971468c1eb",
+          "review_sha": "043dac74ab22072e195a6d34800ba99f752e6144fa3f6571108ecb52334fff0e",
+          "same_rules": true,
+          "script": "6eb6adfe54f00e3a6dc2662fb7436601bf863eafe15d77c8be99b22f23d51c8e",
+          "source": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+          "stable_objects": true,
+          "started": "2026-12-14T01:49:24.875550+00:00"
+        },
+        "gerber.zip": {
+          "asset": "3567b1b84de342d74ec3dabdd66025ed66d6031b58e3c4b05a60f9383992f3f6",
+          "bytes": 190480,
+          "ended": "2026-12-14T01:49:58.767094+00:00",
+          "equal_body_except_initial_header": false,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212998923592900,
+          "native_api": "pcb_ManufactureData.getGerberFile",
+          "receipt": "51cb1127653a2074970ecbb96eb83c9ae149de984f969f931c4a58547d6e4d6b",
+          "review_sha": "5247f2c0c5611c31b2e59524cb722fdf9d6b9001b77f65674b0d72857b4b9a01",
+          "same_rules": true,
+          "script": "7bc5faf8e4167e003fb2c4b439d44ae40279af8014cb66068aeba334c139785c",
+          "source": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+          "stable_objects": true,
+          "started": "2026-12-14T01:49:48.562558+00:00"
+        },
+        "pcb-viewport.png": {
+          "asset": "f8735ff3165c8c64184ac408ac024a6a1f60c532e89c858e1a194ec14ff87888",
+          "bytes": 249995,
+          "ended": "2026-12-14T01:49:20.310862+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212960375416000,
+          "native_api": "dmt_EditorControl.getCurrentRenderedAreaImage",
+          "receipt": "c5bec38949d613ed1abc5ff7613e9302ba27c2306c1202e8f3e726f64c9aaa36",
+          "review_sha": "cb933b03c1d17cb353c731e2d23ab587176ef1e69605965a1d490dd027b618c3",
+          "same_rules": true,
+          "script": "7379dd029e55dcab82b2beb4aa4e40da87b1f6359137d2d8fe6b8bd28c669069",
+          "source": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+          "stable_objects": true,
+          "started": "2026-12-14T01:49:10.832708+00:00"
+        },
+        "pick-and-place.csv": {
+          "asset": "e86d22ddf97f2e9fd74d17bb528681d55ddd34791ceec207e8618d1eb9c1fee2",
+          "bytes": 14244,
+          "ended": "2026-12-14T01:49:44.225258+00:00",
+          "equal_body_except_initial_header": true,
+          "exact_renderer_string": false,
+          "mtime_ns": 1797212984292489500,
+          "native_api": "pcb_ManufactureData.getPickAndPlaceFile",
+          "receipt": "9eb9979160dde4a52a36fa766c9fea55d600f5446e1a0a36ff2ff045d85d81d4",
+          "review_sha": "a3fe4636f0d775878f0c32fef4303c95a18fc9f8b420b4eca9f0df1bd708b8a2",
+          "same_rules": true,
+          "script": "1b3b0277392a0b42041efb1fedf5c246a5ecd4921aad6b4e240dde86903bccc7",
+          "source": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+          "stable_objects": true,
+          "started": "2026-12-14T01:49:36.947667+00:00"
+        }
+      },
+      "board": "CareSentinel-Wet",
+      "dimensions_mm": [
+        54.99989,
+        41.99992
+      ],
+      "drilling": {
+        "footprint_npth": [],
+        "four_m3_npth": [
+          [
+            300000,
+            300000,
+            320000
+          ],
+          [
+            300000,
+            3900000,
+            320000
+          ],
+          [
+            5200000,
+            300000,
+            320000
+          ],
+          [
+            5200000,
+            3900000,
+            320000
+          ]
+        ],
+        "plated_horizontal_slot_center_tool_span": [],
+        "quantum_mm": 1e-05,
+        "via_holes": 30,
+        "via_holes_already_in_plated_file": true
+      },
+      "output_hashes": {
+        "Drill_NPTH_Through.DRL": "1dd85c6494ee9e5f66c81c409d1339197b7ed938578837141fe1cd5769a4a3c5",
+        "Drill_PTH_Through.DRL": "6cd2b55770c0327e647b94dde061478f5cb60b54481668079fe0599a924b5626",
+        "Drill_PTH_Through_Via.DRL": "c9f07d0eaf8fa8ae7ad713d0cddafb40a3f508e5ab1cc231e63a05e10d55e85a",
+        "FlyingProbeTesting.json": "b9c058bc811ec85e72cc7fda9c1946911ee4e9fd69668309a2cb3b6cc1b4086a",
+        "Gerber_BoardOutlineLayer.GKO": "4b2c2d47e16fc47daf4d1b2274c59d15f41e0ec3045013dddfa247276bc66db0",
+        "Gerber_BottomLayer.GBL": "f7902d1330eb086949d885f2a574cdaadc2537dd425ae5725672b04e97856e54",
+        "Gerber_BottomSilkscreenLayer.GBO": "e862d2a1b3d9b81d7075ec05abe91f67648bf97054cbcd8702081603dabc162e",
+        "Gerber_BottomSolderMaskLayer.GBS": "b83109ff98d27579a70729a5e0b5b3e7dfd63978981b32241ab79a6389927cda",
+        "Gerber_DocumentLayer.GDL": "77ebba6e94b04680dcea4f5ab669d70de65d615c1a32e21c48338ce5e62a99ca",
+        "Gerber_DrillDrawingLayer.GDD": "202c7c0a67e8049ea43b28ac8a01fcf25120f80ec661541e0a3288fbdb1f15e2",
+        "Gerber_TopLayer.GTL": "28d25d5d08372cce7063e076821cc9d3517ef56336eac2e7e5035e4657dea556",
+        "Gerber_TopPasteMaskLayer.GTP": "752e20cd74b23ec9331526419f2312ed3f764ee69e00c4a3952429e0aa095553",
+        "Gerber_TopSilkscreenLayer.GTO": "05a0dfc4b473e5acf56c156b16608fb0c4f06886e10a2f6f7b46c812194c622d",
+        "Gerber_TopSolderMaskLayer.GTS": "b7992cf1088dfc37a2623f3e2a8c5eae5f43f851aeea436b1ca63f06a9b3d52e",
+        "PCB下单必读.txt": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+      },
+      "plots": {
+        "GBL": {
+          "D01": 714,
+          "fill_commands": {
+            "region_line": 496,
+            "stroke_arc": 75,
+            "stroke_line": 91
+          },
+          "fill_regions": 2,
+          "pad_flashes": 0,
+          "segments": 52,
+          "via_flashes": 30,
+          "widths_mm": {
+            "0.254": 37,
+            "0.508": 15
+          }
+        },
+        "GTL": {
+          "D01": 3384,
+          "fill_commands": {
+            "region_line": 2142,
+            "stroke_arc": 443,
+            "stroke_line": 546
+          },
+          "fill_regions": 3,
+          "pad_flashes": 122,
+          "segments": 253,
+          "via_flashes": 30,
+          "widths_mm": {
+            "0.254": 209,
+            "0.4064": 1,
+            "0.508": 43
+          }
+        }
+      },
+      "probe_file": {
+        "named_net_aliases": {
+          "DOOR_CONTACT": "NET_5",
+          "MMWAVE_PWR_GATE": "NET_14",
+          "RADAR_RETURN": "NET_10",
+          "STATUS_LED_G": "NET_15",
+          "STATUS_LED_G_ANODE": "NET_13"
+        },
+        "one_extra_row_per_plated_slot": 0,
+        "partition_equal": true,
+        "physical_pads": 122,
+        "raw_pin_rows": 122,
+        "unassigned_singletons": 35
+      },
+      "sha256": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+      "silkscreen": {
+        "D01": 19965,
+        "claim": "straight segment endpoints only, not clearance or body extent",
+        "extent_mm": [
+          [
+            0.62446,
+            54.37632
+          ],
+          [
+            0.54333,
+            41.0718
+          ]
+        ],
+        "straight_centerline_exceptions_in_quantum": []
+      },
+      "source_id": "0c8d9d8651e9b603",
+      "table": {
+        "PnpRows": 29,
+        "board": "CareSentinel-Wet",
+        "bomGroups": 15,
+        "bomQty": 29,
+        "entries": {
+          "C1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              16.551,
+              12.101
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 16.551,
+            "y": 12.101
+          },
+          "C2": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              13.0,
+              15.001
+            ],
+            "sku": "C45783",
+            "smd": "Yes",
+            "value": "22uF",
+            "x": 13.0,
+            "y": 15.001
+          },
+          "C3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004000000000026205,
+            "mid": [
+              48.499,
+              30.201
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 48.499,
+            "y": 30.201
+          },
+          "C4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00045999999999857266,
+            "mid": [
+              11.3,
+              35.7
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 11.3,
+            "y": 35.7
+          },
+          "C5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              16.8,
+              29.85
+            ],
+            "sku": "C14663",
+            "smd": "Yes",
+            "value": "100nF",
+            "x": 16.8,
+            "y": 29.85
+          },
+          "J1": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.000280000000000058,
+            "mid": [
+              5.55,
+              13.0
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 5.55,
+            "y": 13.0
+          },
+          "J2": {
+            "angle": 270,
+            "max_axis_delta_mm": 0.0002599999999972624,
+            "mid": [
+              49.451,
+              18.001
+            ],
+            "sku": "C146127",
+            "smd": "Yes",
+            "value": "",
+            "x": 49.451,
+            "y": 18.001
+          },
+          "J3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004400000000011062,
+            "mid": [
+              5.55,
+              25.999
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 5.55,
+            "y": 25.999
+          },
+          "J4": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              16.35,
+              5.85
+            ],
+            "sku": "C146125",
+            "smd": "Yes",
+            "value": "",
+            "x": 16.35,
+            "y": 5.85
+          },
+          "J5": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0003799999999998249,
+            "mid": [
+              33.0,
+              5.85
+            ],
+            "sku": "C146127",
+            "smd": "Yes",
+            "value": "",
+            "x": 33.0,
+            "y": 5.85
+          },
+          "LED1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004599999999967963,
+            "mid": [
+              24.0,
+              35.499
+            ],
+            "sku": "C72043",
+            "smd": "Yes",
+            "value": "",
+            "x": 24.0,
+            "y": 35.499
+          },
+          "Q1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00014000000000180535,
+            "mid": [
+              20.851,
+              13.5
+            ],
+            "sku": "C20917",
+            "smd": "Yes",
+            "value": "",
+            "x": 20.851,
+            "y": 13.5
+          },
+          "R1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0002599999999972624,
+            "mid": [
+              48.499,
+              33.099
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 48.499,
+            "y": 33.099
+          },
+          "R10": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004999999999988347,
+            "mid": [
+              20.5,
+              16.7
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 20.5,
+            "y": 16.7
+          },
+          "R11": {
+            "angle": 0,
+            "max_axis_delta_mm": 9.999999999976694e-05,
+            "mid": [
+              29.299,
+              11.999
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 29.299,
+            "y": 11.999
+          },
+          "R12": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0002800000000036107,
+            "mid": [
+              33.701,
+              11.999
+            ],
+            "sku": "C22809",
+            "smd": "Yes",
+            "value": "15kΩ",
+            "x": 33.701,
+            "y": 11.999
+          },
+          "R13": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.0004599999999967963,
+            "mid": [
+              24.0,
+              37.899
+            ],
+            "sku": "C23138",
+            "smd": "Yes",
+            "value": "330Ω",
+            "x": 24.0,
+            "y": 37.899
+          },
+          "R2": {
+            "angle": 0,
+            "max_axis_delta_mm": 6.0000000004833964e-05,
+            "mid": [
+              17.399,
+              31.651
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 17.399,
+            "y": 31.651
+          },
+          "R3": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00026000000000081513,
+            "mid": [
+              45.4,
+              30.401
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 45.4,
+            "y": 30.401
+          },
+          "R4": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00031999999999854367,
+            "mid": [
+              50.701,
+              28.301
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 50.701,
+            "y": 28.301
+          },
+          "R5": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00023999999999091415,
+            "mid": [
+              51.45,
+              31.9
+            ],
+            "sku": "C25803",
+            "smd": "Yes",
+            "value": "100kΩ",
+            "x": 51.45,
+            "y": 31.9
+          },
+          "R6": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004599999999967963,
+            "mid": [
+              13.0,
+              24.0
+            ],
+            "sku": "C23162",
+            "smd": "Yes",
+            "value": "4.7kΩ",
+            "x": 13.0,
+            "y": 24.0
+          },
+          "R7": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00046000000000390173,
+            "mid": [
+              18.951,
+              26.8
+            ],
+            "sku": "C23162",
+            "smd": "Yes",
+            "value": "4.7kΩ",
+            "x": 18.951,
+            "y": 26.8
+          },
+          "R8": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.00019999999999953388,
+            "mid": [
+              12.601,
+              28.499
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 12.601,
+            "y": 28.499
+          },
+          "R9": {
+            "angle": 90,
+            "max_axis_delta_mm": 0.0004199999999983106,
+            "mid": [
+              23.299,
+              8.4
+            ],
+            "sku": "C25804",
+            "smd": "Yes",
+            "value": "10kΩ",
+            "x": 23.299,
+            "y": 8.4
+          },
+          "SW1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00021999999999877673,
+            "mid": [
+              17.0,
+              35.499
+            ],
+            "sku": "C318884",
+            "smd": "Yes",
+            "value": "",
+            "x": 17.0,
+            "y": 35.499
+          },
+          "U1": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00045999999999857266,
+            "mid": [
+              15.999,
+              15.199
+            ],
+            "sku": "C82942",
+            "smd": "Yes",
+            "value": "",
+            "x": 15.999,
+            "y": 15.199
+          },
+          "U2": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00014000000000180535,
+            "mid": [
+              33.251,
+              22.949
+            ],
+            "sku": "C328062",
+            "smd": "Yes",
+            "value": "",
+            "x": 33.251,
+            "y": 22.949
+          },
+          "U3": {
+            "angle": 0,
+            "max_axis_delta_mm": 0.00045999999999857266,
+            "mid": [
+              15.999,
+              27.0
+            ],
+            "sku": "C77361",
+            "smd": "Yes",
+            "value": "",
+            "x": 15.999,
+            "y": 27.0
+          }
+        },
+        "max_axis_delta_mm": 0.0004999999999988347
+      }
+    }
+  },
+  "cli": "4.1.126 / offline / visible own session",
+  "descriptor": "e7a7ae74a1333aa383cdbc8307cf83745e2e996f8e55cea628209acd8686ef2d",
+  "high_definition": false,
+  "manufacturing": false,
+  "method": [
+    "Archive names flat and unique; no extraction; native content, time, size, CRC, CLI invocation and SHA bound.",
+    "GKO ordered four edges and center widths. GTL/GBL X45Y45 in mm. Actual CAD non-mirrored cardinal-angle pads, quantized half-up in 0.00001 mm. All line ends/widths, flashes, drill tools, centers and G85 slots checked.",
+    "3.2 mm NPTH holes do not include the six locating holes in the footprint library. PTH_Through_Via is a subset, not added twice.",
+    "Probe body: all physical pads keyed by designator-pin and absolute coordinate. Check bijection after preserving 18 native named-net aliases; per-pin unassigned singletons never merged. Four J1.0 slots per USB-C footprint each have one extra DIP record.",
+    "BOM grouping, quantities, SKUs, selected hidden Values, placement side, position, rotation and footprint columns; 0.0005 mm half least-significant-digit position bound.",
+    "GTO straight centerlines cross outline: 6/0/3 (Hub, Wet, Pager). Fail visual print scope; do not crop or infer component overhang from a silk primitive.",
+    "Plot fill counts do not prove CAM equivalence of every poured area/arc. Drilling and artwork checks are not impedance, plated cross-section, antenna, assembly, pressability, or DFM results. No order or authorization to fabricate."
+  ],
+  "pixel_size": [
+    924,
+    762
+  ],
+  "raw_17": {
+    "Wish2Care · CareMesh Pro v2.0.eprj3": "4290f598e370c601df2f755d38736ad8f19c04e8bd5c76c3916b58cd5b28287b",
+    "panel/CareCore-Overlay.epan2": "0f3d805e27461ea2e46fc16bdc75dd8867231d0a3a976406e61c1bb45a1a9c0d",
+    "pcb/PCB1.epcb2": "5c496a74bfbae7b927f323f468607332042c2abdb8d8383e30173036154583cd",
+    "pcb/PCB2.epcb2": "2ecd97245c27fcd5f09b548b09bea0ccbd43c7e56f42675d5b7f20a92ed8f899",
+    "pcb/PCB3.epcb2": "5f66e28ae2f876cf31e5d811103fd399dd7df1126398ee87499cf76c8e9d082b",
+    "sch/Schematic1/P1_Power_ZeroReset_UPS.esch2": "9dae2849f9f7e6e2c44445741dfaae3c951fed70d324a525bec96f5f9788e53b",
+    "sch/Schematic1/P2_ESP32_Core_Debug.esch2": "5b8619ed47bc15ba24d60ac06fb3600bc1665d3c55aba6114c7128ac63c13192",
+    "sch/Schematic1/P3_DualRange_CT_And_EOLR_AFE.esch2": "522fc561a3bff6f3f112f76b2d414fa447b7eb205334ca953f8a5a57f6f34d3b",
+    "sch/Schematic1/P4_RS485_I2C_Actuators.esch2": "865365e51bff82b8c57f73115f3850cc07187d9baaf884c3b1b9db9a1ab29ee8",
+    "sch/Schematic1/Schematic1.ecfg": "cc2cb837a4b2a0098478fcd7747a3cea54bf187384511e41457807b3f6e30b82",
+    "sch/Schematic2/P1_Battery_LDO_ESP32.esch2": "2bff695dc36d8292a34a6e2efb57fffae49133c676e120dc042d3f1140b806f4",
+    "sch/Schematic2/P2_SHT30_Water_Door_Radar.esch2": "cbf51ce95858fdd78880befcb4be020ba580b07751e55423fd96a47166a6a328",
+    "sch/Schematic2/Schematic2.ecfg": "e155027936c5551c06c80dc11edb5e9b0b81c91f748403348017db3b6ab5c6c0",
+    "sch/Schematic3/P1_USB_UPS_LDO.esch2": "d380b6208ad0a78d6310ad016c4e80e49bff44ffba0e25a0045ca3a25d720e7c",
+    "sch/Schematic3/P2_ESP32_RS485.esch2": "f505cfa643349c511981312aa7fcd439d3de882b5f8e9cc8315af3f05ef48ad1",
+    "sch/Schematic3/P3_Warble_Vib_QuadLED_ACK.esch2": "def9c5dc6622356fdafa3697760d95542c95e4909b725b23cf56962368b2682e",
+    "sch/Schematic3/Schematic3.ecfg": "968eccf6f4b806fa0e2e0898769095e297975a0e27c36d6b20ff8fbc8f4fcb76"
+  },
+  "release": false,
+  "review_only": true,
+  "schema": "wish2care.native.local-review/v1"
+}

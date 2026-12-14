@@ -1,0 +1,20 @@
+{
+  "start": "2026-12-13T13:40:46.391334+00:00",
+  "timeout_ms": 10000,
+  "action": "native-read-capabilities",
+  "code_sha256": "d02517ae30a725af70828b74f56cbf55368066fb23443bf842e2c7a1df57b4d0",
+  "elapsed_ms": 1687,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "schNet": true,
+    "pcbNet": true,
+    "ratlines": true,
+    "calc": true,
+    "panelSize": false,
+    "panelPng": false,
+    "panelInfo": false
+  },
+  "end": "2026-12-13T13:40:48.082034+00:00"
+}

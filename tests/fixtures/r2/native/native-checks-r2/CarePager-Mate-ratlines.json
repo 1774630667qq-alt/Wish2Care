@@ -1,0 +1,21 @@
+{
+  "start": "2026-12-13T13:43:46.205691+00:00",
+  "timeout_ms": 20000,
+  "action": "CarePager-Mate-ratlines",
+  "code_sha256": "4a47895f6ac1d7a2010ea51cf486fed770dd6e78707cef92dd363dc48818a706",
+  "elapsed_ms": 2703,
+  "exit": 0,
+  "outer_ok": true,
+  "value": {
+    "owned": true,
+    "doc": "734930b170259284",
+    "focusRetained": true,
+    "valid": true,
+    "pages": 1,
+    "expected": 0,
+    "status": "active",
+    "total": 0,
+    "data": []
+  },
+  "end": "2026-12-13T13:43:48.927000+00:00"
+}
