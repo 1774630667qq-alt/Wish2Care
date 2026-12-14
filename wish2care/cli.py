@@ -89,12 +89,20 @@ def main() -> int:
     audit_parser.add_argument("--output", "-o", type=Path, required=True)
     workbench_parser = sub.add_parser("build-workbench", help="Build the offline engineering workbench HTML")
     workbench_parser.add_argument("--output", "-o", type=Path, required=True)
-    workbench_parser.add_argument("--pcb", type=Path)
+    review_mode = workbench_parser.add_mutually_exclusive_group()
+    review_mode.add_argument("--pcb", type=Path)
+    review_mode.add_argument("--source", type=Path, help="pinned offline family stage (review only)")
+    workbench_parser.add_argument("--source-sha256", help="SHA-256 of its build-family-eda manifest")
     sub.add_parser("verify-circuits", help="Run the deterministic ngspice circuit verification suite")
     theater_parser = sub.add_parser("run-theater", help="Run the five-act mixed-signal verification theater")
     theater_parser.add_argument("--output", "-o", type=Path, required=True)
-    family_eda_parser = sub.add_parser("build-family-eda", help="Build the disposable live three-board EasyEDA staging project")
+    family_eda_parser = sub.add_parser("build-family-eda", help="Prepare a new offline D: candidate from a sealed native snapshot")
+    family_eda_parser.add_argument("--source", required=True, type=Path, help="sealed 17-file snapshot directory")
+    family_eda_parser.add_argument("--source-sha256", required=True, help="SHA-256 of the sibling manifest.json")
+    family_eda_parser.add_argument("--destination", required=True, type=Path, help="new, never-opened D: work directory")
     family_eda_parser.add_argument("--output", "-o", type=Path)
+    family_eda_parser.add_argument("--orthogonal", action="store_true",
+                                   help="redraw §5.2 motifs and independently verify every physical pin")
     family_plan_parser = sub.add_parser("family-plan", help="Compile a Chinese care wish into the deterministic CareMesh Pro family plan")
     family_plan_parser.add_argument("text")
     family_plan_parser.add_argument("--output", "-o", type=Path)
@@ -158,7 +166,10 @@ def main() -> int:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if not report.get("violations") else 2
     if args.command == "build-workbench":
-        result = build_workbench(args.output, pcb=args.pcb)
+        if (args.source is None) != (args.source_sha256 is None):
+            workbench_parser.error("provide --source and --source-sha256 together")
+        opts = {} if args.source is None else {"source": args.source, "source_sha256": args.source_sha256}
+        result = build_workbench(args.output, pcb=args.pcb, **opts)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     if args.command == "verify-circuits":
@@ -171,11 +182,15 @@ def main() -> int:
         return 0 if result.get("ok") else 2
     if args.command == "build-family-eda":
         from eda_adapter.family_builder import run as run_family_builder
-        result = run_family_builder()
-        if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({"projectUuid": result.get("projectUuid"), "boards": list(result.get("boards", {})), "stagingRoot": result.get("stagingRoot")}, ensure_ascii=False, indent=2))
+        try:
+            result = run_family_builder(source=args.source, source_sha256=args.source_sha256,
+                                        destination=args.destination, output=args.output,
+                                        orthogonal=args.orthogonal)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({"projectUuid": result.get("projectUuid"), "boards": list(result["boards"]),
+                          "stagingRoot": result["stagingRoot"], "native_session": result["native_session"],
+                          "requires": result["requires"], "release": False}, ensure_ascii=False, indent=2))
         return 0
     if args.command == "family-plan":
         try:

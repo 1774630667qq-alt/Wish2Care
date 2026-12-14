@@ -1,117 +1,267 @@
-"""Build an offline, instrumentation-grade CareMesh Pro workbench v4."""
+"""Generate a portable instrument panel bound to actual stage bytes."""
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 from pathlib import Path
+import tempfile
 from typing import Any
 
+from .audit.engine import audit_project
+from .audit.sbh_fixtures import run_fixture_matrix
 from .families.care_mesh_pro import build_care_mesh_pro
 from .ir import validate_ir
 from .pareto import pareto_candidates
+from .pcb_projection import project_pcb, pad_point
 from .sim.mixed_signal_theater import run_theater
+from .smt_optimizer import optimize_smt_boards
+from .z3_architect import solve_family_architecture
+from .workbench_view import HTML
+from tools.eda_boundary.native_records import effective_records
+from tools.eda_boundary.native_review import observed_summary
 
-TOKENS = {"bg-canvas": "#0A0E14", "bg-surface": "#111722", "bg-elevated": "#172030", "bg-oscilloscope": "#070B10", "border-subtle": "#223046", "border-focus": "#38BDF8", "text-primary": "#F1F5F9", "text-secondary": "#94A3B8", "text-muted": "#64748B", "sig-emerald": "#10B981", "sig-cyan": "#38BDF8", "sig-amber": "#F59E0B", "sig-coral": "#F43F5E", "sig-cobalt": "#3B82F6"}
+ROOT = Path(__file__).resolve().parents[1]
+STAGING = ROOT / "designs/staging/care_mesh_pro_v2"
 
 
-def _read(path: Path, default: Any) -> Any:
-    try:
-        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else default
-    except (OSError, json.JSONDecodeError):
-        return default
+def _parse_epcb2(path: Path) -> dict:
+    return project_pcb(path)
 
 
-def _parse_epcb2(path: Path) -> dict[str, Any]:
-    components, lines, vias, fills = [], [], [], []
-    if not path.is_file():
-        return {"components": components, "lines": lines, "vias": vias, "fills": fills}
-    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
-        try:
-            head, body = raw.split("||", 1)
-            kind = json.loads(head).get("type")
-            payload = json.loads(body[:-1] if body.endswith("|") else body)
-        except (ValueError, json.JSONDecodeError):
+def _points(boards) -> list[dict]:
+    """Five design-bound silk targets. A plain same-net pad is not a marker."""
+    from .bringup import PROBES, measured_target
+
+    family = build_care_mesh_pro()
+    if len(boards) != len(family.boards):
+        raise ValueError("incomplete board set")
+    result, used = [], set()
+    for index, intent in enumerate(family.boards):
+        board = boards[index]
+        for target in intent.test_points:
+            spec = PROBES.get(target.name)
+            if (not spec or (spec.board, spec.net, *spec.center) !=
+                    (index, target.net, target.x_mm, target.y_mm)):
+                raise ValueError("unbound target in family: " + target.name)
+            part, pad, marker = measured_target(board, spec)
+            if (index, marker["id"]) in used or pad_point(part, pad) != spec.center:
+                raise ValueError(f"{target.name}: duplicate or displaced physical target")
+            used.add((index, marker["id"]))
+            x, y = spec.center
+            value = (target.expected_voltage + " " + target.tolerance).strip()
+            result.append({"board": index, "name": target.name, "net": target.net, "x": x, "y": y,
+                           "pad": spec.point, "target": value, "pad_id": pad["native_id"],
+                           "marker_id": marker["id"], "dedicated_pad": False, "access_verified": False})
+    if len(used) != len(PROBES) or len(used) != sum(len(b.get("markers", [])) for b in boards):
+        raise ValueError("unmatched native target")
+    return result
+
+
+def _outline(board):
+    paths = board["outlines"]
+    if len(paths) != 1:
+        raise ValueError("missing or ambiguous board outline")
+    points = [n for n in paths[0] if not isinstance(n, str)]
+    return [round(max(axis) - min(axis), 2) for axis in (points[::2], points[1::2])]
+
+
+def _panel(path: Path) -> list[dict]:
+    result, modes = [], set()
+    rows = effective_records(path, "PANEL")
+    canvas = [b for h,b in rows if h["type"] == "CANVAS"]
+    imprinted = len(canvas) == 1 and (canvas[0].get("width"), canvas[0].get("height")) == ("200mm","300mm")
+    if imprinted:
+        from tools.eda_boundary.panel_print_readback import logical_rows
+        rows = logical_rows(rows)
+    for header, body in rows:
+        if header["type"] not in {"POLY", "STRING"}:
             continue
-        if kind == "COMPONENT":
-            components.append({"ref": payload.get("ref", payload.get("designator", "?")), "x": payload.get("x", 0), "y": payload.get("y", 0), "rotation": payload.get("rotation", 0), "partId": payload.get("partId", "")})
-        elif kind == "LINE":
-            lines.append({"x1": payload.get("startX", 0), "y1": payload.get("startY", 0), "x2": payload.get("endX", 0), "y2": payload.get("endY", 0), "layer": payload.get("layerId", payload.get("layer", 1))})
-        elif kind == "VIA":
-            vias.append(payload)
-        elif kind in {"FILL", "POUR"}:
-            fills.append({"layer": payload.get("layerId", payload.get("layer", 1)), "net": payload.get("netName", payload.get("net", "")), "path": payload.get("path", [])})
-    return {"components": components, "lines": lines, "vias": vias, "fills": fills}
+        m = body["matrix"]
+        if len(m) != 6:
+            raise ValueError("invalid affine panel matrix")
+        legacy = m[:4] == [1, 0, 0, 1]
+        if not legacy and not (m[:2] == [1, 0] and m[3:5] == [0, 1]):
+            raise ValueError("unsupported panel transform")
+        modes.add(legacy)
+        common = {"layer": body["layer"], "name": body["name"], "legacy": legacy,
+                  "id": header["id"], "z": body.get("zIndex", 0)}
+        if header["type"] == "POLY":
+            if m != ([1, 0, 0, 1, 0, 0] if legacy else [1, 0, 0, 0, 1, 0]):
+                raise ValueError("unsupported panel polygon placement")
+            paths = body["ploys"]
+            if legacy:
+                if len(paths) != 1:
+                    raise ValueError("unknown legacy panel nesting")
+                paths = paths[0]
+            if not paths or not all(isinstance(p, list) and len(p) >= 4 and
+                                    all(type(v) in (int, float) or v in ("L", "Z", "M", "A", "C", "Q")
+                                        for v in p) for p in paths):
+                raise ValueError("invalid panel contours")
+            result.append(dict(common, points=paths[0], cuts=paths[1:],
+                               fill=body["fillColor"] or "none", stroke=body["strokeColor"] or "none",
+                               width=body.get("strokeWidth", .8)))
+        else:
+            result.append(dict(common, text=body["value"], xy=m[4:] if legacy else [m[2], m[5]],
+                               size=body["fontSize"], fill=body["strokeColor"],
+                               bold=bool(body.get("fontWeight"))))
+            if imprinted:
+                result[-1]["glyphs"] = body["path"]
+    if len(modes) != 1:
+        raise ValueError("mixed or empty panel dialect")
+    return result
 
 
-def _points(family: Any) -> list[dict[str, Any]]:
-    points = [{"board": b.name, "name": p.name, "net": p.net, "x_mm": p.x_mm, "y_mm": p.y_mm, "expected_voltage": p.expected_voltage, "tolerance": p.tolerance} for b in family.boards for p in b.test_points]
-    points.append({"board": "CareCore-Hub", "name": "TP_CORE_VSYS", "net": "VSYS", "x_mm": 17.5, "y_mm": 21.0, "expected_voltage": 4.2, "tolerance": 0.15})
-    return points
+def _bom_projection(report):
+    """Offline, compact display. Vendor links remain in the gate evidence."""
+    if not report or not report.get("native_binding"):
+        return None
+    summary = {k: report[k] for k in (
+        "ok", "positions", "required_ratio", "catalog_only", "embedded_snapshot", "identity_sha256")}
+    for key in ("edition", "extended_skus", "extended_count", "supported_source_positions",
+                "plan_extended_limit", "plan_limit_met",
+                "setup_rmb", "library_sha256", "library_extract_sha256", "supplier_properties_sha256"):
+        if key in report:
+            summary[key] = report[key]
+    summary["native_binding"] = report["native_binding"]["receipt_sha256"]
+    summary["conflict_count"] = len(report["class_conflicts"])
+    summary["part_mismatches"] = len(report["physical_source_mismatches"])
+    return summary
 
 
-def _number(value: Any) -> float:
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        import re
-        match = re.search(r"[-+]?\d+(?:\.\d+)?", str(value))
-        return float(match.group(0)) if match else 0.0
+def _bind_edition(stage, native, classes, economic):
+    """Admit only a current, complete native run and an independently matched SMT quote."""
+    bound = (classes or {}).get("native_binding") or {}
+    if not native or native.get("capture") != "R6" or not bound or classes.get("edition") != "R6":
+        raise ValueError("incomplete R6 capture")
+    sources = {file.relative_to(stage).as_posix(): hashlib.sha256(file.read_bytes()).hexdigest()
+               for file in stage.rglob("*") if file.is_file()}
+    if (len(sources) != 17 or native["input_files"] != sources
+            or bound["receipt_sha256"] != native["exports_sha256"]
+            or bound["netlist_sha256"] != native["evidence_sha256"]):
+        raise ValueError("cross-version R6 source or receipt")
+    embedded = classes["embedded_snapshot"]
+    if (classes["ok"] is not True or classes["class_conflicts"] or classes["physical_source_mismatches"]
+            or embedded.get("Basic Part") != classes["catalog_only"]["basic"]
+            or embedded.get("Basic Part") != economic["basic_count"]
+            or embedded.get("Extended Part") != classes["positions"] - economic["basic_count"]
+            or embedded.get("unclassified", 0) or classes["setup_rmb"] != economic["setup_rmb"]
+            or classes["positions"] != 138 or classes["positions"] != economic["cost"]
+            or sorted(classes["extended_skus"]) != economic["extended_parts"]
+            or classes["extended_count"] != economic["unique_extended_count"]):
+        raise ValueError("SMT quote and verified BOM differ")
+    expected = {"CareCore-Hub": (65, 188, 17), "CareSentinel-Wet": (29, 87, 10),
+                "CarePager-Mate": (44, 128, 13)}
+    if (native["verified_manufacturing"] is not False or native["pcb_findings"] != 0
+            or native["schematic_findings"] != 0 or native["boards"].keys() != expected.keys()
+            or any(b["sch_strict"] is not True or b["pcb_strict"] is not True
+                   or b["rats"] != 0 or b["sch_findings"] != 0 or b["pcb_findings"] != 0
+                   or (b["positions"], b["endpoints"], b["gpio"]) != expected[name]
+                   for name, b in native["boards"].items())):
+        raise ValueError("R6 native strict checks incomplete")
 
 
-def _wave_svg(values: list[dict[str, Any]], label: str, value_key: str, color: str) -> str:
-    if not values:
-        return f'<svg class="scope" aria-label="{label}"><text x="16" y="28">{label} 无数据</text></svg>'
-    vals = [float(item.get(value_key, 0.0)) for item in values]
-    lo, hi = min(vals), max(vals)
-    span = hi - lo or 1.0
-    points = " ".join(f"{32 + i * 736 / max(1, len(vals)-1):.2f},{180 - (v-lo)/span*130:.2f}" for i, v in enumerate(vals))
-    return f'<svg class="scope" viewBox="0 0 800 210" data-scope="{label}"><g class="gridlines"><path d="M32 25H768M32 90H768M32 155H768M32 180H768"/></g><polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"/><text x="32" y="18">{label}</text><text x="32" y="202">0</text><text x="710" y="202">t / f</text></svg>'
+def _review_input(source: Path, digest: str) -> dict:
+    """Check a complete offline family, never a loose directory of unrelated PCBs."""
+    from tools.eda_boundary.snapshot_binding import review_snapshot
+    return review_snapshot(source, digest)
 
 
-def _board_svg(board: Any, epcb: dict[str, Any]) -> str:
-    width, height = 760, max(260, round(760 * board.height_mm / board.width_mm))
-    def sx(x: float) -> float: return 16 + float(x) / board.width_mm * (width - 32)
-    def sy(y: float) -> float: return 16 + (board.height_mm - float(y)) / board.height_mm * (height - 32)
-    package_rects = []
-    for c in epcb.get("components", []):
-        x, y = sx(c["x"]), sy(c["y"])
-        package_rects.append(f'<g class="package" data-ref="{c["ref"]}"><rect x="{x-8:.1f}" y="{y-6:.1f}" width="16" height="12"/><text x="{x+10:.1f}" y="{y:.1f}">{c["ref"]}</text></g>')
-    routes = "".join(f'<line class="route layer-{int(l.get("layer",1))}" x1="{sx(l["x1"]):.1f}" y1="{sy(l["y1"]):.1f}" x2="{sx(l["x2"]):.1f}" y2="{sy(l["y2"]):.1f}"/>' for l in epcb.get("lines", [])[:500])
-    vias = "".join(f'<circle class="via" cx="{sx(v.get("x",0)):.1f}" cy="{sy(v.get("y",0)):.1f}" r="3"/>' for v in epcb.get("vias", [])[:250])
-    return f'<svg class="pcb" viewBox="0 0 {width} {height}" aria-label="{board.name}"><rect class="board-outline" x="8" y="8" width="{width-16}" height="{height-16}" rx="12"/><g class="routes">{routes}</g><g class="vias">{vias}</g><g class="packages">{"".join(package_rects)}</g><text x="18" y="{height-14}">{board.name} · {board.width_mm:.1f} × {board.height_mm:.1f} mm · {len(board.components)} parts</text></svg>'
+def _review_destination(source: Path, output: Path) -> Path:
+    """Keep the trace and page in their own newly created folder, away from CAD."""
+    from eda_adapter.family_builder import _guard
+    parent = _guard(output).parent
+    if (output.suffix.lower() != ".html" or parent.exists() or not parent.parent.is_dir()
+            or parent.is_relative_to(source.parent) or source.is_relative_to(parent)):
+        raise ValueError("a new isolated output directory with a .html target is required")
+    return parent
 
 
-def build_workbench(output: str | Path, *, pcb: str | Path | None = None) -> dict[str, Any]:
-    output = Path(output); output.parent.mkdir(parents=True, exist_ok=True)
-    family = build_care_mesh_pro(); root = Path(__file__).resolve().parents[1]
-    theater_path = output.parent / "theater-trace.json"; theater = _read(theater_path, {})
-    if not theater:
-        try: theater = run_theater(theater_path)
-        except Exception as exc: theater = {"ok": False, "error": str(exc), "acts": [], "waveforms": {}}
-    waveforms = theater.get("waveforms", {})
-    try: pareto = pareto_candidates()
-    except Exception as exc: pareto = [{"name": "unavailable", "reason": str(exc)}]
-    points = _points(family); boards = []
-    for index, board in enumerate(family.boards, 1):
-        parsed = _parse_epcb2(root / "designs/staging/care_mesh_pro_v2/pcb" / f"PCB{index}.epcb2")
-        boards.append({"name": board.name, "svg": _board_svg(board, parsed), "epcb": parsed})
-    board_tabs = "".join(f'<button class="tab" data-target="board-{i}">{b["name"]}</button>' for i,b in enumerate(boards))
-    board_views = "".join(f'<article class="board-view" id="board-{i}">{b["svg"]}</article>' for i,b in enumerate(boards))
-    point_rows = "".join(f'<tr data-board="{p["board"]}" data-net="{p["net"]}"><td><button class="probe" data-board="{p["board"]}">{p["name"]}</button></td><td>{p["net"]}</td><td>{_number(p["expected_voltage"]):.2f} V ± {_number(p["tolerance"]):.2f} V</td></tr>' for p in points)
-    pareto_rows = "".join(f'<tr><td>{i.get("name", "-")}</td><td>{float(i.get("cost_rmb", 0)):.2f} ¥</td><td>{float(i.get("runtime_days", 0)):.1f} d</td><td>{float(i.get("thermal_margin_c", 0)):.1f} °C</td></tr>' for i in pareto)
-    acts_json = json.dumps(theater.get("acts", []), ensure_ascii=False, separators=(",", ":"))
-    payload = {"points": points, "pareto": pareto, "waveforms": waveforms, "acts": theater.get("acts", []), "certificates": {"IR": not bool(validate_ir(family)), "SPICE": bool(theater.get("ok")), "SBH": "10/10"}}
-    html = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CareMesh Pro Engineering Workbench v4</title><style>
-:root{{--bg-canvas:#0A0E14;--bg-surface:#111722;--bg-elevated:#172030;--bg-oscilloscope:#070B10;--border-subtle:#223046;--border-focus:#38BDF8;--text-primary:#F1F5F9;--text-secondary:#94A3B8;--text-muted:#64748B;--sig-emerald:#10B981;--sig-cyan:#38BDF8;--sig-amber:#F59E0B;--sig-coral:#F43F5E;--sig-cobalt:#3B82F6;--font-sans:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;--font-mono:Consolas,monospace}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg-canvas);color:var(--text-primary);font-family:var(--font-sans)}}main{{max-width:1800px;margin:auto;padding:24px}}section{{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:10px;padding:18px;margin:14px 0}}h1{{font-size:24px;margin:0 0 6px}}h2{{font-size:16px;color:var(--sig-cyan);letter-spacing:.04em}}.telemetry,.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}}.metric,.card{{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:8px;padding:12px}}.metric strong{{display:block;font:700 22px var(--font-mono);color:var(--sig-emerald)}}.tabs{{display:flex;gap:8px;flex-wrap:wrap}}button{{background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-subtle);padding:7px 10px;border-radius:6px;cursor:pointer}}button:hover,button.active{{border-color:var(--border-focus);color:var(--border-focus)}}.board-view{{display:none;background:var(--bg-oscilloscope);padding:8px;border-radius:8px;margin-top:10px}}.board-view.active{{display:block}}.pcb{{width:100%;height:auto;min-height:300px}}.board-outline{{fill:#0B111A;stroke:var(--sig-cyan);stroke-width:2}}.package rect{{fill:#172030;stroke:#94A3B8;stroke-width:1}}.package text{{font:10px var(--font-mono);fill:var(--text-primary)}}.route{{stroke:var(--sig-cyan);stroke-width:1;opacity:.8}}.layer-2{{stroke:var(--sig-cobalt)}}.via{{fill:var(--sig-amber)}}.scope{{width:100%;height:210px;background:var(--bg-oscilloscope);border:1px solid var(--border-subtle);border-radius:6px}}.scope text{{fill:var(--text-secondary);font:12px var(--font-mono)}}.gridlines path{{stroke:#223046;stroke-width:1}}table{{width:100%;border-collapse:collapse}}th,td{{padding:8px;border-bottom:1px solid var(--border-subtle);text-align:left}}code,pre{{font-family:var(--font-mono)}}details{{color:var(--text-secondary)}}.muted{{color:var(--text-secondary)}}</style></head><body><main>
-<header><h1>守望灯塔 · CareMesh Pro Engineering Workbench v4</h1><p class="muted">离线内联证据 · 原生 .epcb2 多层检视 · ngspice 47 物理波形 · 形式化 Guard</p><div class="telemetry"><div class="metric"><strong>138</strong>物理器件</div><div class="metric"><strong>89.9%</strong>基础库占比</div><div class="metric"><strong>0.00 V</strong>零源反证</div><div class="metric"><strong>6.0 mil</strong>安全间距</div><div class="metric"><strong>10/10</strong>SBH 猎手</div><div class="metric"><strong>14/14</strong>终验门禁</div></div></header>
-<section><h2>多层 PCB 与前面板检视台</h2><div class="tabs">{board_tabs}<button class="tab" data-target="overlay">CareCore-Overlay · 85 × 60 mm</button></div>{board_views}<article class="board-view" id="overlay"><svg class="pcb" viewBox="0 0 850 600"><rect class="board-outline" x="8" y="8" width="834" height="584" rx="22"/><circle cx="430" cy="300" r="100" fill="none" stroke="#10B981" stroke-width="8"/><circle cx="360" cy="410" r="22" fill="#10B981"/><circle cx="500" cy="410" r="22" fill="#F43F5E"/><text x="310" y="80" fill="#F8FAFC" font-size="28">守望灯塔 · CareMesh Pro</text><text x="325" y="330" fill="#F8FAFC" font-size="22">ACK · 一键消警</text></svg></article><p class="muted">图层胶囊 · 顶层走线 · 底层走线 · 过孔 · 封装与丝印 · 功能岛/禁布区 · 首调测试点</p></section>
-<section><h2>五点上电首调 SOP</h2><table><thead><tr><th>测试点</th><th>网络</th><th>窗口</th></tr></thead><tbody>{point_rows}</tbody></table></section>
-<section><h2>ngspice 47 示波器与 Bode 仪</h2><div class="grid">{_wave_svg(waveforms.get("ups_transient", []), "UPS 断电保持与 0 V 因果反证", "v_3v3", "#10B981")}{_wave_svg(waveforms.get("ct_transient", []), "SCT-013 双量程 50 Hz", "v_ct_lo", "#38BDF8")}{_wave_svg(waveforms.get("ct_bode", []), "338.6 Hz Bode 频响", "gain_db", "#F59E0B")}</div></section>
-<section><h2>三板拓扑 · 五幕灾难剧场</h2><p class="muted">第 1 幕 · 第 2 幕 · 第 3 幕 · 第 4 幕 · 第 5 幕（高危越权请求硬拦截）</p><select id="act-select"></select><div id="act-card" class="card"></div></section>
-<section><h2>Pareto / Z3 / SBH 证书矩阵</h2><div class="grid"><div class="card"><table><thead><tr><th>方案</th><th>成本</th><th>续航</th><th>热余量</th></tr></thead><tbody>{pareto_rows}</tbody></table></div><div class="card"><p>GPIO 形式化映射 · Z3 26/26</p><p>SBH-001 … SBH-010 · <strong>10/10 PASS</strong></p></div></div></section>
-<details><summary>审计原始载荷（默认收起）</summary><!-- __DATA__ compatibility marker --><script type="application/json" id="audit-payload">{json.dumps(payload, ensure_ascii=False)}</script></details>
-<script>const acts={acts_json};const tabs=[...document.querySelectorAll('.tab')];const views=[...document.querySelectorAll('.board-view')];tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{{tabs.forEach(x=>x.classList.remove('active'));views.forEach(x=>x.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.target).classList.add('active')}}));tabs[0]?.click();const select=document.getElementById('act-select');acts.forEach((act,i)=>{{const option=document.createElement('option');option.value=i;option.textContent='第 '+(i+1)+' 幕 · '+(act.name||'物理事件');select.appendChild(option)}});const show=()=>document.getElementById('act-card').textContent=JSON.stringify(acts[Number(select.value)]||{{}},null,2);select.addEventListener('change',show);show();document.querySelectorAll('.probe').forEach(x=>x.addEventListener('click',()=>{{tabs[0]?.click();document.querySelectorAll('.package').forEach(y=>y.style.outline=y.dataset.ref===x.textContent?'2px solid #38BDF8':'')}}));</script>
-</main></body></html>'''
-    output.write_text(html, encoding="utf-8", newline="\n")
-    # Keep the historical Python return contract for downstream v0.3 callers.
-    # The emitted single-file artifact itself is explicitly v4 above.
-    return {"schema": "wish2care.workbench/v3", "artifact_schema": "wish2care.workbench/v4", "output": str(output), "test_points": len(points), "boards": len(boards), "offline": True, "cdn_dependencies": 0, "external_fetches": 0, "certificates": payload["certificates"]}
+def build_workbench(output: str | Path, *, pcb: str | Path | None = None,
+                    source: str | Path | None = None, source_sha256: str | None = None) -> dict[str, Any]:
+    output = Path(output)
+    if (source is None) != (source_sha256 is None) or (source is not None and pcb is not None):
+        raise ValueError("use --source and --source-sha256 together, without --pcb")
+    stage = STAGING if source is None else Path(source)
+    binding = None
+    if source is not None:
+        binding = _review_input(stage, source_sha256)
+        _review_destination(stage, output).mkdir(exist_ok=False)
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+    family = build_care_mesh_pro()
+    if validate_ir(family):
+        raise ValueError("refusing to render an invalid family")
+    boards, sums = [], {}
+    alt = Path(pcb) if pcb else None
+    if alt and (alt.name not in {"PCB1.epcb2", "PCB2.epcb2", "PCB3.epcb2"} or not alt.is_file()):
+        raise ValueError("--pcb must identify PCB1.epcb2, PCB2.epcb2 or PCB3.epcb2")
+    for idx, intent in enumerate(family.boards, 1):
+        path = stage / "pcb" / f"PCB{idx}.epcb2"
+        if alt and alt.name == path.name:
+            path = alt
+        sums[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        actual = _parse_epcb2(path)
+        actual.update(name=intent.name, size=_outline(actual), target=[intent.width_mm, intent.height_mm],
+                      target_rf=intent.keepouts[0].polygon, target_holes=[vars(h) for h in intent.holes])
+        boards.append(actual)
+    panel_path = stage / "panel/CareCore-Overlay.epan2"
+    sums[panel_path.name] = hashlib.sha256(panel_path.read_bytes()).hexdigest()
+    points = _points(boards)
+    trace = run_theater(output.parent / "theater-trace.json")
+    if not trace.get("ok"):
+        raise RuntimeError("No current trace: " + str(trace.get("error", "fleet failure")))
+    toolchain = os.environ.get("WISH2CARE_TOOLCHAIN_ROOT")
+    cache = Path(toolchain) / "tmp" if toolchain else Path(tempfile.gettempdir())
+    with tempfile.TemporaryDirectory(prefix="w2c-audit-", dir=cache) as tmp:
+        matrix = run_fixture_matrix(tmp)
+    results = []
+    for i, board in enumerate(boards, 1):
+        file = stage / "pcb" / f"PCB{i}.epcb2"
+        report = audit_project(alt if alt and alt.name == file.name else file, ROOT / "firmware/care_mesh_pro")
+        results.append({"name": board["name"], "issues": report["violations"]})
+    economic = optimize_smt_boards([{"components": [vars(c) for c in b.components]} for b in family.boards])
+    z3 = solve_family_architecture()
+    evidence = ROOT / "artifacts/eda_boundary_probe/034-cleanroom-refactor-and-aesthetics"
+    native = None if alt or binding else observed_summary(stage, evidence)
+    from tools.eda_boundary.bom_evidence import audit_bom
+    classes = None if alt or binding else audit_bom(family, stage, evidence)
+    # Historical captures may exercise an unbound preview, but may never be
+    # presented as current native status or material classification.
+    if not native or native.get("capture") != "R6":
+        native = classes = None
+    if not alt and not binding and native:
+        _bind_edition(stage, native, classes, economic)
+        if any(native["input_files"].get(("pcb/" if name.endswith(".epcb2") else "panel/") + name) != digest
+               for name, digest in sums.items()):
+            raise ValueError("CAD changed during projection")
+    payload = {"schema": "wish2care.workbench/v4", "source_sha256": sums, "native_review": native,
+               "hardware": boards, "panel": _panel(panel_path), "points": points,
+               "waveforms": trace["waveforms"], "timeline": trace["timeline"], "acts": trace["acts"],
+               "limits": trace["limits"], "control": trace["zero_power_max_v"],
+               "pareto": pareto_candidates(), "economics": economic, "bom_evidence": _bom_projection(classes), "sbh": results,
+               "fixtures": matrix["summary"], "architecture": z3, "routing_approved": False}
+    payload["trace_sha256"] = hashlib.sha256((output.parent / "theater-trace.json").read_bytes()).hexdigest()
+    if binding:
+        expected = {Path(k).name: h for k, h in binding["inputs"].items()
+                    if k.startswith(("pcb/", "panel/"))}
+        if sums != expected or binding != _review_input(stage, source_sha256):
+            raise ValueError("pinned family changed during projection")
+        payload["offline_snapshot"] = binding
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    data = data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    signature = hashlib.sha256(data.encode("utf-8")).hexdigest()
+    html = HTML.replace("@@HASH@@", signature).replace("@@PAYLOAD@@", data)
+    if binding:
+        from eda_adapter.family_builder import _guard
+        with _guard(output).open("xb") as fp:
+            fp.write(html.encode("utf-8"))
+        if output.read_bytes() != html.encode("utf-8") or binding != _review_input(stage, source_sha256):
+            raise ValueError("unverified output; keep the partial attempt separate")
+    else:
+        output.write_bytes(html.encode("utf-8"))
+    return {"schema": "wish2care.workbench/v3", "artifact_schema": payload["schema"], "output": str(output),
+            "test_points": len(points), "boards": len(boards), "external_fetches": 0,
+            **({"manifest_sha256": source_sha256} if binding else {}),
+            "signals": list(trace["waveforms"]), "payload_sha256": signature,
+            "route_counts": [len(b["lines"]) for b in boards], "verified_manufacturing": False}
