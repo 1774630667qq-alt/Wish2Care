@@ -1,0 +1,308 @@
+{
+  "devices": {
+    "C113952": {
+      "666fca66181d46e1b57a878698ded30e": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "SMAJ5.0A",
+        "Supplier Part": "C113952"
+      }
+    },
+    "C128989": {
+      "833d0a230c864ddc8678a55797556ec0": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "PJ-327F-5A",
+        "Supplier Part": "C128989"
+      }
+    },
+    "C146125": {
+      "578ccc1a3107443781f572447f72873a": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "XH-2P立贴",
+        "Supplier Part": "C146125"
+      }
+    },
+    "C146126": {
+      "2498fcb7fd0a4402ba3ec07dc8687921": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "XH-3P立贴",
+        "Supplier Part": "C146126"
+      }
+    },
+    "C146127": {
+      "3349a6baddc94ff69819e1adb49e6379": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "XH-4P立贴",
+        "Supplier Part": "C146127"
+      }
+    },
+    "C14663": {
+      "96b39256cc3f4d80bd3b503deb4f3328": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "CC0603KRX7R9BB104",
+        "Supplier Part": "C14663"
+      }
+    },
+    "C15127": {
+      "96dbfcb23d59420482fe6fc2a046d110": {
+        "Supplier Part": "C15127"
+      },
+      "be56508f80684877b262e15e4d50e175": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "AO3401A",
+        "Supplier Part": "C15127"
+      }
+    },
+    "C16581": {
+      "030d737ed3ea4c3ba2427a65e1c362f7": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "TP4056-42-ESOP8",
+        "Supplier Part": "C16581"
+      }
+    },
+    "C167321": {
+      "20c0c4a9f2cb4545bc02203739c9d8f1": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "918-418K2023S40001",
+        "Supplier Part": "C167321"
+      }
+    },
+    "C207022": {
+      "591508c75ff24f6e9c87a52735308502": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "0805L050WR",
+        "Supplier Part": "C207022"
+      }
+    },
+    "C20917": {
+      "2b6cc05daeb34c16b9e00706a375fc9f": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "AO3400A",
+        "Supplier Part": "C20917"
+      }
+    },
+    "C21190": {
+      "18db11499a04403ba8c98e2f7a687fbc": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF1001T5E",
+        "Supplier Part": "C21190"
+      }
+    },
+    "C22775": {
+      "5303080f43d74b41ae76fc5142aa97e5": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF1000T5E",
+        "Supplier Part": "C22775"
+      }
+    },
+    "C22787": {
+      "70ad7c7d259c46308522db94f14f808c": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF1200T5E",
+        "Supplier Part": "C22787"
+      }
+    },
+    "C22809": {
+      "d0ba2e4f71b148c8988ad726457772ca": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF1502T5E",
+        "Supplier Part": "C22809"
+      }
+    },
+    "C2286": {
+      "044668f4d8a64015bfbf32f95a0f5c4c": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "KT-0603R",
+        "Supplier Part": "C2286"
+      }
+    },
+    "C2290": {
+      "8ffc231b27a1442aa3eb181a5df78c8d": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "KT-0603白灯",
+        "Supplier Part": "C2290"
+      }
+    },
+    "C22978": {
+      "e66f59a8a7ac4591be48aeeea16ed055": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF3301T5E",
+        "Supplier Part": "C22978"
+      }
+    },
+    "C23138": {
+      "7c80abced0d649bab9903f9c239fa540": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF3300T5E",
+        "Supplier Part": "C23138"
+      }
+    },
+    "C23162": {
+      "0f0661658cdd4f45888ea39caf7e9650": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF4701T5E",
+        "Supplier Part": "C23162"
+      }
+    },
+    "C23186": {
+      "b5d09b57bc354a60b86d6a6308651647": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF5101T5E",
+        "Supplier Part": "C23186"
+      }
+    },
+    "C2480": {
+      "aec4ac79b04d4e29a06e43e39bfe1172": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "SS14",
+        "Supplier Part": "C2480"
+      }
+    },
+    "C255327": {
+      "625fecf25bb44c89b763d706fec018cf": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "GSD9605YB-3V2800",
+        "Supplier Part": "C255327"
+      }
+    },
+    "C25803": {
+      "40ff282b3d594c33b798d1707d8406cb": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF1003T5E",
+        "Supplier Part": "C25803"
+      }
+    },
+    "C25804": {
+      "b948db94476e4027ac8953235755ec96": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF1002T5E",
+        "Supplier Part": "C25804"
+      }
+    },
+    "C31850": {
+      "dae1a5d4e3554561babbb6745e7d62d9": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF2202T5E",
+        "Supplier Part": "C31850"
+      }
+    },
+    "C318884": {
+      "9b1d934c3e3a4920af227bab22a915b2": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "TS-1187A-B-A-B",
+        "Supplier Part": "C318884"
+      }
+    },
+    "C328062": {
+      "e0ec1c63ccc14e07af92e26a782bf9e3": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "ESP32-WROOM-32U-N4",
+        "Supplier Part": "C328062"
+      }
+    },
+    "C4190": {
+      "98df714a70bd4b05a6b4009c95d1c8aa": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "0603WAF2201T5E",
+        "Supplier Part": "C4190"
+      }
+    },
+    "C45783": {
+      "159c3da60be9490abf4e97599788a0d5": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "CL21A226MAQNNNE",
+        "Supplier Part": "C45783"
+      }
+    },
+    "C72038": {
+      "024957f8ea0f404f9b1e4594e4e9a116": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "19-213/Y2C-CQ2R2L/3T(CY)",
+        "Supplier Part": "C72038"
+      }
+    },
+    "C72043": {
+      "52fdefd7f63c4d58a4856ea3989e5a74": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "19-217/GHC-YR1S2/3T",
+        "Supplier Part": "C72043"
+      }
+    },
+    "C7377": {
+      "41969e4000bb497b9d08efb730e94134": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "MCP6002T-I/SN",
+        "Supplier Part": "C7377"
+      }
+    },
+    "C77361": {
+      "4fd87cda56704e2085b05f4db0d27ab4": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "SHT30-DIS-B2.5KS",
+        "Supplier Part": "C77361"
+      }
+    },
+    "C81598": {
+      "76ae888fe00d40c59fce4253fc975718": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "1N4148W",
+        "Supplier Part": "C81598"
+      }
+    },
+    "C82942": {
+      "8cc8873679704d30867fa271a1ce3933": {
+        "JLCPCB Part Class": "Extended Part",
+        "Manufacturer Part": "ME6211C33M5G-N",
+        "Supplier Part": "C82942"
+      }
+    },
+    "C8963": {
+      "b117181a324c401c8efb877412bc34c2": {
+        "JLCPCB Part Class": "Basic Part",
+        "Manufacturer Part": "SP3485EN-L/TR",
+        "Supplier Part": "C8963"
+      }
+    }
+  },
+  "library": "lceda-std.elib",
+  "quantities": {
+    "C113952": 1,
+    "C128989": 1,
+    "C146125": 7,
+    "C146126": 3,
+    "C146127": 5,
+    "C14663": 13,
+    "C15127": 2,
+    "C16581": 1,
+    "C167321": 2,
+    "C207022": 1,
+    "C20917": 5,
+    "C21190": 2,
+    "C22775": 1,
+    "C22787": 2,
+    "C22809": 4,
+    "C2286": 2,
+    "C2290": 1,
+    "C22978": 1,
+    "C23138": 7,
+    "C23162": 6,
+    "C23186": 4,
+    "C2480": 2,
+    "C255327": 2,
+    "C25803": 16,
+    "C25804": 14,
+    "C31850": 3,
+    "C318884": 3,
+    "C328062": 3,
+    "C4190": 1,
+    "C45783": 8,
+    "C72038": 1,
+    "C72043": 3,
+    "C7377": 1,
+    "C77361": 1,
+    "C81598": 4,
+    "C82942": 3,
+    "C8963": 2
+  },
+  "schema": "wish2care.elib-bom-r6/v1",
+  "sha256": "61b9c9b73e3d6f613fa15f618c710137b711c7dcef21c253114b2e342f5d84b8"
+}

@@ -229,6 +229,13 @@ def validate_ir(family: FamilyDesignIR | dict[str, Any]) -> list[str]:
                     errors.append(f"{board.name}:{item.ref}: single-pin floating two-terminal")
                 elif len({next(iter(nets)) for nets in connected.values()}) != 2:
                     errors.append(f"{board.name}:{item.ref}: two-terminal pins share one net")
+            if board.name == "CareSentinel-Wet" and item.catalog_id == "temp_hum_sht30":
+                # Plan B: 0x44 requires ADDR low. Neither unused pin may be strapped.
+                expected = {"1": "I2C_SDA", "2": "GND", "3": None, "4": "I2C_SCL",
+                            "5": "3V3", "6": None, "7": "GND", "8": "GND"}
+                for number, required in expected.items():
+                    if assigned_pins.get(f"{item.ref}.{number}") != required:
+                        errors.append(f"{board.name}:{item.ref}.{number}: SHT30 {roles[number]} requires {required or 'NC'}")
             if item.catalog_id in {"pmos_ao3401a", "nmos_ao3400a", "nmos_2n7002"}:
                 if any(not connected.get(pin) for pin in ("1", "2", "3")):
                     errors.append(f"{board.name}:{item.ref}: MOSFET pin floating")

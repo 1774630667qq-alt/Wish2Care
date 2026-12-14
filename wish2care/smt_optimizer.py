@@ -23,79 +23,119 @@ ROLE_BASELINE = {
     "status_indicator": "led_green_0603",
 }
 
+CHANGEOVER_CENTS = 2000
+
 
 def _cost(part: str) -> float:
     return float(CATALOG.get(part, {}).get("cost_rmb", 1.0))
 
 
+def _sku(part: str) -> str | None:
+    entry = CATALOG[part]
+    library_class = entry.get("jlcpcb_class", entry.get("library_class"))
+    if library_class != entry.get("library_class") or library_class not in {"Basic Part", "Extended Part"}:
+        raise ValueError(f"missing or conflicting library class for {part}")
+    if library_class == "Basic Part":
+        return None
+    if not entry.get("lcsc_id"):
+        raise ValueError(f"unbound extended part: {part}")
+    return entry["lcsc_id"]
+
+
+def _cents(part: str) -> int:
+    return round(_cost(part) * 100)
+
+
+def quote_bom(parts: Iterable[str]) -> dict[str, Any]:
+    """Count placements, deduplicate setup fees by supplier ID across role aliases."""
+    count, basic, cents = 0, 0, 0
+    extended = set()
+    for part in parts:
+        count += 1
+        cents += _cents(part)
+        sku = _sku(part)
+        if sku is None:
+            basic += 1
+        else:
+            extended.add(sku)
+    setup = CHANGEOVER_CENTS * len(extended)
+    return {"basic_count": basic, "basic_part_ratio": basic / count if count else 0,
+            "extended_parts": sorted(extended), "unique_extended_count": len(extended),
+            "bom_cost_rmb": cents / 100, "setup_rmb": setup / 100,
+            "total_cents": cents + setup}
+
+
 def optimize_smt_boards(boards: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """Quote hypothetical sourcing options, never change an electrical design.
+
+    Only instances of the exact baseline part are exchangeable. For example
+    the Wet sensor appears once and red indicators must not be counted as
+    replacements for green ones. Charge each extended LCSC SKU once across
+    all boards, including nonexchangeable parts.
+    """
+    from collections import Counter
+
     boards = list(boards)
-    parts = [item.get("catalog_id") for board in boards for item in board.get("components", []) if item.get("catalog_id")]
-    classes = [CATALOG.get(part, {}).get("jlcpcb_class", CATALOG.get(part, {}).get("library_class", "Extended Part")) for part in parts]
-    extended = sorted({part for part, cls in zip(parts, classes) if cls != "Basic Part"})
-    basic_ratio = sum(cls == "Basic Part" for cls in classes) / len(classes) if classes else 0.0
-    independent_extended = sum(len({item.get("catalog_id") for item in board.get("components", []) if item.get("catalog_id") and CATALOG.get(item.get("catalog_id"), {}).get("jlcpcb_class", CATALOG.get(item.get("catalog_id"), {}).get("library_class")) != "Basic Part"}) for board in boards)
-    bom_cost = sum(_cost(part) for part in parts)
-    selected: dict[str, dict[str, str]] = {}
-    objective = bom_cost
-    solver_name = "deterministic-fallback"
-    selected_extended: set[str] = set()
-    if Optimize is not None:
+    population = [Counter(item["catalog_id"] for item in b.get("components", []) if item.get("catalog_id"))
+                  for b in boards]
+    parts = [part for count in population for part in count.elements()]
+    unknown = set(parts) - CATALOG.keys()
+    if unknown:
+        raise ValueError(f"unknown BOM entries: {sorted(unknown)}")
+    baseline = quote_bom(parts)
+    independent = sum(len({sku for part in b if (sku := _sku(part))}) for b in population)
+    active = {(i, role): entries[part] for i, entries in enumerate(population)
+              for role, part in ROLE_BASELINE.items() if entries[part]}
+    fixed = [part for part in parts if part not in ROLE_BASELINE.values()]
+    fixed_extended = {sku for part in fixed if (sku := _sku(part))}
+    selected = {str(i): {} for i in range(len(boards))}
+    solver_name = "baseline-only"
+    if Optimize is not None and active:
         opt = Optimize()
-        choices: dict[tuple[int, str], Any] = {}
-        # ``bom_cost`` already contains the baseline family.  Candidate terms
-        # are deltas from the part they replace, so a selected alternative is
-        # never charged in addition to the original component.
-        terms = [int(round(bom_cost * 100))]
-        for board_index in range(len(boards)):
-            for role, candidates in ROLE_CANDIDATES.items():
-                choice = Int(f"board_{board_index}_{role}")
-                opt.add(choice >= 0, choice < len(candidates))
-                choices[(board_index, role)] = choice
-                baseline = _cost(ROLE_BASELINE[role])
-                terms.append(Sum([If(choice == candidate_index, int(round((_cost(candidate) - baseline) * 100)), 0)
-                                  for candidate_index, candidate in enumerate(candidates)]))
-        # Each distinct Extended Part candidate costs one actual 2000-cent
-        # changeover.  The indicator is linked to every role selection that
-        # uses that exact catalog ID, so the objective is a real BOM cost.
-        candidate_ids = sorted({part for candidates in ROLE_CANDIDATES.values() for part in candidates
-                                if CATALOG.get(part, {}).get("jlcpcb_class", CATALOG.get(part, {}).get("library_class")) != "Basic Part"})
-        indicators = {}
-        for part in candidate_ids:
-            indicator = Bool(f"extended_{part}")
-            uses = [choice == index for (board_index, role), choice in choices.items()
-                    for index, candidate in enumerate(ROLE_CANDIDATES[role]) if candidate == part]
+        indicators: dict[str, list] = {}
+        choices, terms = {}, [sum(_cents(part) for part in fixed) + CHANGEOVER_CENTS * len(fixed_extended)]
+        for (i, role), count in active.items():
+            var = Int(f"board_{i}_{role}")
+            choices[i, role] = var
+            candidates = ROLE_CANDIDATES[role]
+            opt.add(var >= 0, var < len(candidates))
+            if role == "status_indicator":
+                opt.add(var == candidates.index(ROLE_BASELINE[role]))
+            for index, candidate in enumerate(candidates):
+                terms.append(If(var == index, count * _cents(candidate), 0))
+                sku = _sku(candidate)
+                if sku and sku not in fixed_extended:
+                    indicators.setdefault(sku, []).append(var == index)
+        for sku, uses in indicators.items():
+            indicator = Bool("extended_" + sku)
             opt.add(indicator == Or(*uses))
-            indicators[part] = indicator
-            terms.append(If(indicator, 2000, 0))
-        total_cost_cents = Sum(terms)
-        handle = opt.minimize(total_cost_cents)
-        if opt.check().r == 1:
-            model = opt.model()
-            solver_name = "z3.Optimize"
-            selected = {str(index): {role: ROLE_CANDIDATES[role][model.eval(choice).as_long()]
-                       for role in ROLE_CANDIDATES for (board_index, role_name), choice in choices.items()
-                       if board_index == index and role_name == role} for index in range(len(boards))}
-            selected_extended = {part for part, indicator in indicators.items() if bool(model.eval(indicator))}
-            objective = model.eval(total_cost_cents).as_long() / 100.0
-    if not selected:
-        role_delta = 0.0
-        for index, _board in enumerate(boards):
-            selected[str(index)] = {}
-            for role, candidates in ROLE_CANDIDATES.items():
-                choice = min(candidates, key=lambda part: (_cost(part), part))
-                selected[str(index)][role] = choice
-                role_delta += _cost(choice) - _cost(ROLE_BASELINE[role])
-                if CATALOG.get(choice, {}).get("jlcpcb_class", CATALOG.get(choice, {}).get("library_class")) != "Basic Part":
-                    selected_extended.add(choice)
-        objective = bom_cost + role_delta + 20.0 * len(selected_extended)
-    unique_extended = sorted(set(extended) | selected_extended)
-    return {"schema": "wish2care.smt-economics/v2", "board_count": len(boards),
-            "extended_parts": unique_extended, "selected_extended_parts": sorted(selected_extended), "unique_extended_count": len(unique_extended),
-            "basic_part_ratio": basic_ratio, "estimated_changeover_savings_rmb": max(0, (independent_extended - len(unique_extended)) * 20),
-            "independent_extended_count": independent_extended, "bom_cost_rmb": bom_cost,
-            "selected_roles": selected, "cost": len(parts), "solver": solver_name, "objective_cents": int(round(objective * 100)),
-            "objective": round(objective, 4)}
+            terms.append(If(indicator, CHANGEOVER_CENTS, 0))
+        total = Sum(terms)
+        opt.minimize(total)
+        opt.minimize(Sum(list(choices.values())))
+        if opt.check().r != 1:
+            raise ValueError("no feasible SMT cost model")
+        model = opt.model()
+        solver_name = "z3.Optimize"
+        for (i, role), var in choices.items():
+            selected[str(i)][role] = ROLE_CANDIDATES[role][model.eval(var).as_long()]
+    else:
+        for i, role in active:
+            selected[str(i)][role] = ROLE_BASELINE[role]
+    projected = fixed + [selected[str(i)][role] for (i, role), count in active.items() for _ in range(count)]
+    selected_quote = quote_bom(projected)
+    objective = selected_quote["total_cents"]
+    if len(projected) != len(parts) or (solver_name == "z3.Optimize" and model.eval(total).as_long() != objective):
+        raise AssertionError("SMT model and reconstructed BOM disagree")
+    return {"schema": "wish2care.smt-economics/v3", "board_count": len(boards),
+            **baseline, "selected_extended_parts": selected_quote["extended_parts"],
+            "estimated_changeover_savings_rmb": (independent - baseline["unique_extended_count"]) * CHANGEOVER_CENTS / 100,
+            "independent_extended_count": independent,
+            "selected_roles": selected,
+            "role_quantities": {f"{i}:{role}": count for (i, role), count in active.items()},
+            "cost": len(parts), "solver": solver_name, "objective_cents": objective,
+            "objective": objective / 100, "projected_bom_rmb": selected_quote["bom_cost_rmb"],
+            "selected_setup_rmb": selected_quote["setup_rmb"], "scope": "cost study only; no substitution applied"}
 
 
 def optimize(boards: Iterable[dict[str, Any]]) -> dict[str, Any]:

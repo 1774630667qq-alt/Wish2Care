@@ -1,0 +1,349 @@
+{
+  "C113952": {
+    "componentModel": "SMAJ5.0A",
+    "componentBrand": "MDD(辰达半导体)",
+    "componentCode": "C113952",
+    "componentSpecification": "DO-214AC(SMA)",
+    "componentName": "单向TVS 5V截止 峰值脉冲电流：43.5A",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C113952.html",
+    "sha256": "b46514f0b910e4272aef99cfc2ec6cc7118ba9f9bb3868b39ab0e8ba5361d598"
+  },
+  "C128989": {
+    "componentModel": "PJ-327F-5A",
+    "componentBrand": "韩国韩荣",
+    "componentCode": "C128989",
+    "componentSpecification": "SMD",
+    "componentName": "3.5mm耳机座",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C128989.html",
+    "sha256": "d29b43115b8e6497852d8e9cfbc8a78396b8844ba070ed36a15c509cbd3407db"
+  },
+  "C146125": {
+    "componentModel": "XH-2P立贴",
+    "componentBrand": "BOOMELE(博穆精密)",
+    "componentCode": "C146125",
+    "componentSpecification": "SMD,P=2.5mm",
+    "componentName": "1x2P 间距:2.5mm 立贴 系列:XH",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C146125.html",
+    "sha256": "8a2ffbc13457582b0deddaa78dd64fdce19337f31dfc8cbc1f9fdcec20de716f"
+  },
+  "C146126": {
+    "componentModel": "XH-3P立贴",
+    "componentBrand": "BOOMELE(博穆精密)",
+    "componentCode": "C146126",
+    "componentSpecification": "SMD,P=2.5mm",
+    "componentName": "1x3P 间距:2.5mm 立贴 系列:XH",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C146126.html",
+    "sha256": "dc85ff179a48a06dedc3c9a6973b80cf7eeffcbd460168ba8d99f1d32b196b36"
+  },
+  "C146127": {
+    "componentModel": "XH-4P立贴",
+    "componentBrand": "BOOMELE(博穆精密)",
+    "componentCode": "C146127",
+    "componentSpecification": "SMD,P=2.5mm",
+    "componentName": "1x4P 间距:2.5mm 立贴 系列:XH",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C146127.html",
+    "sha256": "ce27d2edb938aa62caabf4b02703797f2e0c0aeda30560435c449fbf0ffac2d6"
+  },
+  "C14663": {
+    "componentModel": "CC0603KRX7R9BB104",
+    "componentBrand": "YAGEO(国巨)",
+    "componentCode": "C14663",
+    "componentSpecification": "0603",
+    "componentName": "100nF ±10% 50V",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C14663.html",
+    "sha256": "096f6a8fc9c4e581b641e8328a0fd4cae0ff9599639bc89a03029f0126eecbd0",
+    "passiveValue": "100nF"
+  },
+  "C15127": {
+    "componentModel": "AO3401A",
+    "componentBrand": "AOS",
+    "componentCode": "C15127",
+    "componentSpecification": "SOT-23",
+    "componentName": "AO3401A",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C15127.html",
+    "sha256": "87727b8b39747ece70003b480fe4dab7c197686c8d096c869697615cb0b7fd5f"
+  },
+  "C16581": {
+    "componentModel": "TP4056-42-ESOP8",
+    "componentBrand": "TOPPOWER(南京拓微)",
+    "componentCode": "C16581",
+    "componentSpecification": "ESOP-8",
+    "componentName": "1A线性锂离子电池充电器",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C16581.html",
+    "sha256": "305ed2992be5eb802fc9018ac7ab4d385e9f9cdad2a823ea338b59202beb19c8"
+  },
+  "C167321": {
+    "componentModel": "918-418K2023S40001",
+    "componentBrand": "精拓金",
+    "componentCode": "C167321",
+    "componentSpecification": "SMD",
+    "componentName": "Type-C 母 卧贴",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C167321.html",
+    "sha256": "46aa5830be77828c39fba6dcb5f9af050feea086d59d92bdbf03b977253d5ea0"
+  },
+  "C207022": {
+    "componentModel": "0805L050WR",
+    "componentBrand": "Littelfuse(美国力特)",
+    "componentCode": "C207022",
+    "componentSpecification": "0805",
+    "componentName": "6V 500mA 0805自恢复",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C207022.html",
+    "sha256": "8a0584f72cb88420af321598117b910fe73d3231045059111b1324ffbd659d73"
+  },
+  "C20917": {
+    "componentModel": "AO3400A",
+    "componentBrand": "AOS",
+    "componentCode": "C20917",
+    "componentSpecification": "SOT-23",
+    "componentName": "AO3400A",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C20917.html",
+    "sha256": "dc9c9f234f32d44643072bba11cfb969b1126c056f6a68cb7629e711315c7e3e"
+  },
+  "C21190": {
+    "componentModel": "0603WAF1001T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C21190",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 1kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C21190.html",
+    "sha256": "ed6687e5de94f6076dbee3100eb09d32b752724c31fbf34d7be524f428c23375",
+    "passiveValue": "1kΩ"
+  },
+  "C22775": {
+    "componentModel": "0603WAF1000T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C22775",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 100Ω ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C22775.html",
+    "sha256": "e54e7c86b8e257c9ce88f501670d355bfe2d94913e78eafe36541dd92f7de2ee",
+    "passiveValue": "100Ω"
+  },
+  "C22787": {
+    "componentModel": "0603WAF1200T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C22787",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 120Ω ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C22787.html",
+    "sha256": "4dfe9e6675c2da0e7a9e08e72e02876a9aff9c4fcde6822572e367f2d529c4ee",
+    "passiveValue": "120Ω"
+  },
+  "C22809": {
+    "componentModel": "0603WAF1502T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C22809",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 15kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C22809.html",
+    "sha256": "c2a3cfc6316c505b1f308e77a7fd5a8c98339a0b110c1484a32156ee6476de4a",
+    "passiveValue": "15kΩ"
+  },
+  "C2286": {
+    "componentModel": "KT-0603R",
+    "componentBrand": "KENTO",
+    "componentCode": "C2286",
+    "componentSpecification": "0603",
+    "componentName": "0603 红灯 高亮",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C2286.html",
+    "sha256": "040c96faeacd1470b7d52ce8ee09700e8dd019a71430cd39fe6a2c81ac537bdf"
+  },
+  "C2290": {
+    "componentModel": "KT-0603W",
+    "componentBrand": "KENTO",
+    "componentCode": "C2290",
+    "componentSpecification": "0603",
+    "componentName": "0603 白灯 高亮",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C2290.html",
+    "sha256": "d8340169e0bffe42cce85f728e0c26b58bbbb2cb242bb375aee9da432e8b46bb"
+  },
+  "C22978": {
+    "componentModel": "0603WAF3301T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C22978",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 3.3kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C22978.html",
+    "sha256": "2ac06c9cfd3ff04abe9ab39c53c1f62bf48db087cd268d67ec6261504eee30c5",
+    "passiveValue": "3.3kΩ"
+  },
+  "C23138": {
+    "componentModel": "0603WAF3300T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C23138",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 330Ω ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C23138.html",
+    "sha256": "efc967c76a8fb7a437ee56721b046a9d8baaf68493eab22b15f67dae14f25e3a",
+    "passiveValue": "330Ω"
+  },
+  "C23162": {
+    "componentModel": "0603WAF4701T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C23162",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 4.7kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C23162.html",
+    "sha256": "27c83e7f16829782dabbe646d6de2f18aa804b048650db63a8174d94288b607f",
+    "passiveValue": "4.7kΩ"
+  },
+  "C23186": {
+    "componentModel": "0603WAF5101T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C23186",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 5.1kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C23186.html",
+    "sha256": "23acda55986bf53b63b21f9a283506d13170215778ef8a955af4c5dbb84374d6",
+    "passiveValue": "5.1kΩ"
+  },
+  "C2480": {
+    "componentModel": "SS14",
+    "componentBrand": "MDD(辰达半导体)",
+    "componentCode": "C2480",
+    "componentSpecification": "SMA(DO-214AC)",
+    "componentName": "SS14",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C2480.html",
+    "sha256": "e942846c331e1a131a7472ec155c5336f9cfb25c2b34a9c89fc32941b9750774"
+  },
+  "C255327": {
+    "componentModel": "GSD9605YB-3V2800",
+    "componentBrand": "INGHAi(赢海)",
+    "componentCode": "C255327",
+    "componentSpecification": "SMD,9.6x9.6mm",
+    "componentName": "9.6*9.6*5mm电磁有源 3V",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C255327.html",
+    "sha256": "76f8a5b0ef05e5dea758df70c03f1548a25198275dc95ecb08d251c5d6bddee0"
+  },
+  "C25803": {
+    "componentModel": "0603WAF1003T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C25803",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 100kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C25803.html",
+    "sha256": "704f20fc6b680f6c94e9a99d4df9b6a9f3d446d19d90196cf9d83c46a15ab51f",
+    "passiveValue": "100kΩ"
+  },
+  "C25804": {
+    "componentModel": "0603WAF1002T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C25804",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 10kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C25804.html",
+    "sha256": "d884c25e4943b3583138c9497e3d868bea411a46c14471370d9b55d240a90459",
+    "passiveValue": "10kΩ"
+  },
+  "C31850": {
+    "componentModel": "0603WAF2202T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C31850",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 22kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C31850.html",
+    "sha256": "6c9271706940706e29e935c163ce5c37a9c1a512ec4a357c544f7a6e021748d5",
+    "passiveValue": "22kΩ"
+  },
+  "C318884": {
+    "componentModel": "TS-1187A-B-A-B",
+    "componentBrand": "XKB Connection(中国星坤)",
+    "componentCode": "C318884",
+    "componentSpecification": "SMD-4P,5.1x5.1mm",
+    "componentName": "5.1*5.1*1.5mm 立贴 轻触开关",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C318884.html",
+    "sha256": "79fe201c6fdf1778c5eebd1c189bf29172ccb9745565472e5d30bc3c92fc7f26"
+  },
+  "C328062": {
+    "componentModel": "ESP32-WROOM-32U-N4",
+    "componentBrand": "ESPRESSIF(乐鑫)",
+    "componentCode": "C328062",
+    "componentSpecification": "SMD,19.2x18mm",
+    "componentName": "不带固件 通用型Wi-Fi+BT+BLE MCU模组",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C328062.html",
+    "sha256": "f864fa82e8bc032bb90ff06a43df26f4ad400e5c6518417a16ba77cc8322ee09"
+  },
+  "C4190": {
+    "componentModel": "0603WAF2201T5E",
+    "componentBrand": "UNI-ROYAL(厚声)",
+    "componentCode": "C4190",
+    "componentSpecification": "0603",
+    "componentName": "厚膜电阻 2.2kΩ ±1% 100mW",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C4190.html",
+    "sha256": "fc7a9b7457796709e3a3476a498b285a1b9397aad072a973d8c806d0fa32b1c3",
+    "passiveValue": "2.2kΩ"
+  },
+  "C45783": {
+    "componentModel": "CL21A226MAQNNNE",
+    "componentBrand": "SAMSUNG(三星)",
+    "componentCode": "C45783",
+    "componentSpecification": "0805",
+    "componentName": "22uF ±20% 25V",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C45783.html",
+    "sha256": "6989bd4ec04136f77e284087bb18807e75ee14123aa1f9780ca4e94fb26bb506",
+    "passiveValue": "22uF"
+  },
+  "C72038": {
+    "componentModel": "19-213/Y2C-CQ2R2L/3T(CY)",
+    "componentBrand": "EVERLIGHT(亿光)",
+    "componentCode": "C72038",
+    "componentSpecification": "0603",
+    "componentName": "黄灯",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C72038.html",
+    "sha256": "4d323616fc22df54a9dae09b4441caaef935afb53d8b2dbfca130b05475f895f"
+  },
+  "C72043": {
+    "componentModel": "19-217/GHC-YR1S2/3T",
+    "componentBrand": "EVERLIGHT(亿光)",
+    "componentCode": "C72043",
+    "componentSpecification": "0603",
+    "componentName": "翠绿 停产",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C72043.html",
+    "sha256": "a58a6f2c261ec13a5f7215151684f9fa34ccf60dbf947fd17df6182c0fe15776"
+  },
+  "C7377": {
+    "componentModel": "MCP6002T-I/SN",
+    "componentBrand": "MICROCHIP(美国微芯)",
+    "componentCode": "C7377",
+    "componentSpecification": "SOIC-8",
+    "componentName": "1 MHz 低功耗运算放大器",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C7377.html",
+    "sha256": "01ddd1c85a81c70cf5c56bbe55754b1192f90ca37ca717d15d51916327a5ae7a"
+  },
+  "C77361": {
+    "componentModel": "SHT30-DIS-B2.5KS",
+    "componentBrand": "Sensirion(瑞士盛思锐)",
+    "componentCode": "C77361",
+    "componentSpecification": "DFN-8-EP(2.5x2.5)",
+    "componentName": "1-101400-01 1-101400-01 ±2%数字温湿度传感器（10-90%RH）",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C77361.html",
+    "sha256": "c54f5581339dbefd1cdf16ba9869bed0032adfbacb62b0e697d29d205f15e69e"
+  },
+  "C81598": {
+    "componentModel": "1N4148W",
+    "componentBrand": "ST(先科)",
+    "componentCode": "C81598",
+    "componentSpecification": "SOD-123",
+    "componentName": "1N4148W",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C81598.html",
+    "sha256": "cab85c97e5fb6f4d07fd3b5b3e2c66ab991b48dccc3a14d185f4760aa3a86124"
+  },
+  "C82942": {
+    "componentModel": "ME6211C33M5G-N",
+    "componentBrand": "MICRONE(南京微盟)",
+    "componentCode": "C82942",
+    "componentSpecification": "SOT-23-5",
+    "componentName": "3.3V 500mA 6V",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C82942.html",
+    "sha256": "243681d90c249bedb0eecfd34dd8d409183e623b529588dda57e249fdfa0ae8a"
+  },
+  "C8963": {
+    "componentModel": "SP3485EN-L/TR",
+    "componentBrand": "MaxLinear(迈凌)",
+    "componentCode": "C8963",
+    "componentSpecification": "SOIC-8",
+    "componentName": "SP3485 +3.3V低功耗半双工RS-485收发器，数据速率10Mbps",
+    "url": "https://www.jlc-smt.com/lcsc/detail/C8963.html",
+    "sha256": "561f85180e48bf7d1de2016fa5edb06b02f972cd858f95a98f0bef60b88c96b4"
+  }
+}

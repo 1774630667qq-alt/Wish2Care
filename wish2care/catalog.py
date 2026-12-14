@@ -95,25 +95,25 @@ CATALOG = {
     },
     "mmwave_presence": {
         "name": "24GHz mmWave presence module interface", "kind": "sensor", "cost_rmb": 45, "voltage": "5V", "power_ma": 80,
-        "lcsc_id": "C146127", "package": "XH-4P vertical connector", "library_class": "Basic Part",
+        "lcsc_id": "C146127", "package": "XH-4P vertical connector", "library_class": "Extended Part",
         "rated_voltage": "module-specific", "rated_current_ma": None, "datasheet": None,
         "selection_status": "exact-offline-library-match",
     },
     "water_leak": {
         "name": "XH-2P water leak probe interface", "kind": "sensor", "cost_rmb": 8, "voltage": "3.3V", "power_ma": 2,
-        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Basic Part",
+        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Extended Part",
         "rated_voltage": "3.3V sensing interface", "rated_current_ma": None, "datasheet": None,
         "selection_status": "exact-offline-library-match",
     },
     "door_contact": {
         "name": "XH-2P magnetic door contact interface", "kind": "sensor", "cost_rmb": 5, "voltage": "3.3V", "power_ma": 0,
-        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Basic Part",
+        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Extended Part",
         "rated_voltage": "3.3V sensing interface", "rated_current_ma": None, "datasheet": None,
         "selection_status": "exact-offline-library-match",
     },
     "panic_button": {
         "name": "XH-2P emergency push button interface", "kind": "input", "cost_rmb": 6, "voltage": "3.3V", "power_ma": 0,
-        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Basic Part",
+        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Extended Part",
         "rated_voltage": "3.3V sensing interface", "rated_current_ma": None, "datasheet": None,
         "selection_status": "exact-offline-library-match",
     },
@@ -133,7 +133,7 @@ CATALOG = {
     },
     "night_light": {
         "name": "XH-2P low-voltage night-light interface", "kind": "output", "cost_rmb": 5, "voltage": "5V", "power_ma": 150,
-        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Basic Part",
+        "lcsc_id": "C146125", "package": "XH-2P vertical connector", "library_class": "Extended Part",
         "rated_voltage": "5V low-voltage output", "rated_current_ma": 150, "datasheet": None,
         "selection_status": "exact-offline-library-match",
     },
@@ -228,50 +228,45 @@ for _record in CATALOG.values():
     _record.setdefault("i2c_addr", None)
     _record.setdefault("spice_model_kind", "behavioral")
 
-# The audited XH connector family is stocked as Basic Part in the local
-# library, which keeps the multi-board BOM within the staged changeover cap.
-for _connector in ("conn_xh_2p", "conn_xh_3p", "conn_xh_4p"):
-    if _connector in CATALOG:
-        CATALOG[_connector]["library_class"] = "Basic Part"
-        CATALOG[_connector]["jlcpcb_class"] = "Basic Part"
-
-# Courtyard body envelopes are kept beside the offline package records so all
-# consumers use the same geometry.  Values include a 0.2 mm manufacturing
-# courtyard allowance around the nominal package body.
+# Nominal body / package envelopes, not pad recommendations or RF keepouts.
+# ESP32-WROOM-32: Espressif module datasheet, p.36 mechanical dimensions.
+# BME280: Bosch BST-BME280-DS002, p.3. Keep the LGA-8 size part-specific.
 _PACKAGE_BODY_MM = {
-    "Module-38P": (18.0, 25.5), "TYPE-C-16P": (9.2, 7.6), "SMD-5P": (12.0, 6.5),
-    "SMD-9.6x5": (9.6, 9.6), "SMD-2.54": (12.5, 5.8), "SMD-4P": (6.0, 6.0),
-    "ESOP-8": (5.2, 6.2), "SOIC-8": (5.2, 6.2), "SOT-23-5": (3.2, 3.0),
-    "SOT-23-3L": (3.2, 3.0), "SOT-23-6": (3.2, 3.0), "SMA": (5.4, 2.9),
-    "SOD-123F": (3.7, 1.8), "R0603": (1.8, 1.1), "C0603": (1.8, 1.1),
-    "C0805": (2.4, 1.6), "0805": (2.4, 1.6), "0603": (1.8, 1.1), "L0603": (1.8, 1.1),
+    "Module-38P": (18.0, 25.5), "ESP32-WROOM-32 38-pin module": (18.0, 25.5),
+    "TYPE-C-16P": (9.2, 7.6), "SMD-5P": (12.0, 6.5), "SMD-4P": (6.0, 6.0),
+    "SMD-9.6x5": (9.6, 9.6), "ESOP-8": (5.2, 6.2), "SOIC-8": (5.2, 6.2),
+    "SOT-23-5": (3.2, 3.0), "SOT-23-3L": (3.2, 3.0), "SOT-23-3": (3.2, 3.0),
+    "SOT-23-6": (3.2, 3.0), "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR": (6.5, 7.0),
+    "SMA": (5.4, 2.9), "SOD-123F": (3.7, 1.8),
+    "C0805": (2.4, 1.6), "0805": (2.4, 1.6),
     "DFN-8_L2.5-W2.5-P0.50-BL-EP": (2.5, 2.5), "PWSON-6": (3.0, 3.0),
-    "SMD-2.54": (12.5, 5.8), "XH-2P": (7.5, 5.8), "XH-3P": (10.0, 5.8), "XH-4P": (12.5, 5.8),
 }
-for _record in CATALOG.values():
-    _package = _record.get("package", "")
-    _dims = next((dims for key, dims in _PACKAGE_BODY_MM.items() if key in _package), (1.8, 1.1))
-    _record.setdefault("body_width_mm", _dims[0])
-    _record.setdefault("body_height_mm", _dims[1])
+# Aliases must share geometry, even if one uses a marketing package name.
+_PART_BODY_MM = {
+    "C328062": (18.0, 19.2),  # ESP32-WROOM-32U, external antenna connector
+    "C146125": (7.5, 5.8), "C146126": (10.0, 5.8), "C146127": (12.5, 5.8),
+    "C167321": _PACKAGE_BODY_MM["TYPE-C-16P"],
+    "C255327": _PACKAGE_BODY_MM["SMD-9.6x5"],
+    "C92489": (2.5, 2.5),
+}
 
-# The connector family shares a library footprint family, but its physical
-# courtyard follows the pin count.  Keep this correction explicit and keyed by
-# the immutable LCSC anchors so a future package alias cannot silently fall
-# back to a 0603 body.
-_CONNECTOR_DIMENSIONS = {
-    "C146125": (7.5, 5.8),
-    "C146126": (10.0, 5.8),
-    "C146127": (12.5, 5.8),
-}
+
+def package_body_mm(lcsc_id: str, package: str) -> tuple[float, float]:
+    if lcsc_id in _PART_BODY_MM:
+        return _PART_BODY_MM[lcsc_id]
+    if package in _PACKAGE_BODY_MM:
+        return _PACKAGE_BODY_MM[package]
+    if package in {"0603", "R0603", "L0603", "C0603", "LED0603-RD_GREEN", "0603-SMD"}:
+        return (1.8, 1.1)
+    raise ValueError(f"Unmapped package for {lcsc_id}: {package}")
+
+
 for _record in CATALOG.values():
-    _dims = _CONNECTOR_DIMENSIONS.get(_record.get("lcsc_id"))
-    if _dims:
+    if _record.get("lcsc_id"):  # Unbound parts must not acquire fictitious geometry.
+        _dims = package_body_mm(_record["lcsc_id"], _record["package"])
         _record["body_width_mm"], _record["body_height_mm"] = _dims
-    if _record.get("lcsc_id") == "C207022":
-        _record["body_width_mm"], _record["body_height_mm"] = (2.4, 1.6)
 
-CATALOG.setdefault("temp_hum_sht30", CATALOG["temp_humidity"])
-CATALOG["temp_hum_sht30"].update({"pin_roles": {"1": "SDA", "2": "SCL", "3": "VDD", "4": "GND"}, "i2c_addr": "0x44", "body_width_mm": 2.5, "body_height_mm": 2.5})
+CATALOG["temp_hum_sht30"] = dict(CATALOG["temp_humidity"], i2c_addr="0x44")
 
 # Exact audited symbol pin domains used by the pin-level family builder.
 for _resistor in ("res_1k_basic", "res_4k7_basic", "res_10k_basic", "cc_pulldown_5k1", "res_100_basic", "res_120_basic", "res_330_basic", "res_2k2_basic", "res_3k3_basic", "res_15k_basic", "res_22k_basic", "res_47k_basic", "res_100k_basic"):
@@ -289,3 +284,5 @@ CATALOG["temp_hum_sht30"]["pin_roles"] = {
 }
 CATALOG["nmos_2n7002"]["pin_roles"] = {"1": "G", "2": "S", "3": "D"}
 CATALOG["diode_1n4148w"]["pin_roles"] = {"1": "K", "2": "A"}
+
+CATALOG["temp_humidity"].update(pin_roles=CATALOG["temp_hum_sht30"]["pin_roles"].copy(), i2c_addr="0x44")

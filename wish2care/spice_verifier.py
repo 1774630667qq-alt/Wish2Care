@@ -62,15 +62,15 @@ RSTATE adc 0 {state_ohm:g}
 """
 
 
-def _netlist_ct() -> str:
-    return """* Dual-range SCT-013 + MCP6002 behavioral front-end
+def _netlist_ct(peak_v: float = 0.1) -> str:
+    return f"""* Dual-range SCT-013 + MCP6002 behavioral front-end
 VREF vref 0 1.32V
 Vac ac_in 0 AC 1V
 Rac ac_in ac_node 100
 Rfilter_ac ac_node n_out 4.7k
 Cfilter_ac n_out 0 100n
 Rload_ac n_out 0 1Meg
-Vct n_in vref SIN(0 0.1 50)
+Vct n_in vref SIN(0 {peak_v:g} 50)
 Rburden n_in sense 100
 Bhi hi_amp 0 V=V(vref)+(V(sense)-V(vref))
 Rhi hi_amp ct_hi_out 4.7k
@@ -81,7 +81,7 @@ Rlo lo_amp ct_lo_out 4.7k
 Clo ct_lo_out 0 100n
 Rlo_load ct_lo_out 0 1Meg
 .ac dec 100 1 10000
-.print ac frequency vm(n_out)
+.print ac frequency vm(n_out) vp(n_out)
 .tran 20u 40m
 .print tran time v(ct_hi_out) v(ct_lo_out)
 .end
@@ -152,9 +152,19 @@ def verify_eolr_scan(*, output_dir: str | Path | None = None) -> dict[str, Any]:
     return {"states_v": measured, "minimum_spacing_mv": spacing, "open_max_v": measured.get("OPEN"), "runs": runs, "ok": ok}
 
 
+def verify_ct_overload() -> dict[str, Any]:
+    """A distinct excitation: the low range clips; HI stays inside ADC limits."""
+    peak = 1.10
+    run = _run("ct-overload", _netlist_ct(peak), None)
+    rows = _parse_table(run.get("stdout", ""), ["time", "v(ct_hi_out)", "v(ct_lo_out)"]) if run.get("ok") else []
+    ok = (bool(rows) and any(not 0.15 <= r["v(ct_lo_out)"] <= 3.10 for r in rows)
+          and all(0.15 <= r["v(ct_hi_out)"] <= 3.10 for r in rows))
+    return {"source_peak_v": peak, "rows": rows, "ok": ok}
+
+
 def verify_ct_frontend(*, output_dir: str | Path | None = None) -> dict[str, Any]:
     result = _run("ct", _netlist_ct(), Path(output_dir) if output_dir else None)
-    rows = _parse_table(result.get("stdout", ""), ["frequency", "vm(n_out)"]) if result.get("ok") else []
+    rows = _parse_table(result.get("stdout", ""), ["frequency", "vm(n_out)", "vp(n_out)"]) if result.get("ok") else []
     if not rows:
         return {"run": result, "rows": [], "ok": False}
     at_50 = min(rows, key=lambda row: abs(row["frequency"] - 50.0))

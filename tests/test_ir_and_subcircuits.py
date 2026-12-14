@@ -30,4 +30,4 @@ def test_family_basic_part_ratio():
     family = build_care_mesh_pro()
     parts = [item for board in family.boards for item in board.components]
     basic = sum(CATALOG[item.catalog_id].get("jlcpcb_class", CATALOG[item.catalog_id].get("library_class")) == "Basic Part" for item in parts)
-    assert basic / len(parts) >= 0.70
+    assert basic == 109 and basic / len(parts) >= 0.77

@@ -54,11 +54,28 @@ def solve_architecture(requirements: dict[str, Any] | None = None, *, gpio_count
     names = analog + digital
     wifi = bool(requirements.get("wifi", True))
     physical = _physical_gpio_domain(gpio_count)
+    fixed = requirements.get("fixed_gpio")
+    if fixed is not None:
+        if set(fixed) != set(names) or any(type(v) is not int for v in fixed.values()):
+            raise ValueError("fixed_gpio must specify exactly one integer for each channel")
+        if Solver is None:
+            invalid = [k for k, v in fixed.items() if v not in physical or not gpio_to_symbol_pin(v)
+                       or k in analog and v not in ADC1_VALID_GPIOS
+                       or k in OUTPUT_FUNCTIONS and v in INPUT_ONLY_GPIOS
+                       or k == requirements.get("door_wakeup") and v not in RTC_WAKE_SAFE_GPIOS]
+            if invalid or len(set(fixed.values())) != len(names):
+                return {"status": "unsat", "unsat_core": invalid or ["unique_gpio_assignments"],
+                        "assignments": {}, "gpio_to_symbol_pin": {}}
+            return {"status": "sat", "assignments": dict(fixed), "solver": "fixed-domain-check",
+                    "gpio_to_symbol_pin": {k: gpio_to_symbol_pin(v) for k, v in fixed.items()},
+                    "forbidden": _forbidden(), "analog_adc": "ADC1"}
     if Solver is None:
         return _fallback(names, analog, physical)
     solver = Solver()
     variables = {name: Int(f"gpio_{index}") for index, name in enumerate(names)}
     for name, variable in variables.items():
+        if fixed is not None:
+            _tracked(solver, variable == fixed[name], f"pcb_gpio_{name}")
         _tracked(solver, Or(*[variable == value for value in physical]), f"physical_domain_{name}")
         if name in analog:
             allowed = sorted(ADC1_VALID_GPIOS & set(physical))
@@ -110,6 +127,32 @@ DEFAULT_FAMILY_REQUIREMENTS = {
     "CareSentinel-Wet": {"analog_channels": ["WATER_ADC", "BAT_ADC"], "digital_channels": ["DOOR_CONTACT", "MMWAVE_PWR_GATE", "MMWAVE_OUT", "I2C_SDA", "I2C_SCL", "BAT_ADC_EN", "STATUS_LED_G", "TEST_BTN"], "door_wakeup": "DOOR_CONTACT"},
     "CarePager-Mate": {"analog_channels": ["VBUS_SENSE_ADC", "BAT_ADC"], "digital_channels": ["BUZZER_PWM", "VIB_DRIVE", "RS485_TX", "RS485_RX", "RS485_DE", "ACK_BTN", "LED_R", "LED_G", "LED_A", "LED_W", "BAT_ADC_EN"]},
 }
+
+
+# Electrical contract read from the three PCB PAD_NET tables (staging 560f418).
+# Solving the generic constraints again, even within one process, may choose
+# another valid model. It must never silently move a net off its actual pad.
+PCB_GPIO = {
+    "CareCore-Hub": {
+        "CT_HI_ADC": 39, "CT_LO_ADC": 36, "EOLR1_ADC": 35, "EOLR2_ADC": 34,
+        "VBUS_SENSE_ADC": 33, "BAT_ADC": 32, "BAT_ADC_EN": 25, "I2C_SDA": 23,
+        "I2C_SCL": 22, "BUZZER_PWM": 21, "NIGHT_LIGHT_PWM": 19, "RS485_TX": 18,
+        "RS485_RX": 17, "RS485_DE": 16, "STATUS_LED_G": 14, "STATUS_LED_R": 13,
+        "LOCAL_ACK_BTN": 4,
+    },
+    "CareSentinel-Wet": {
+        "WATER_ADC": 39, "BAT_ADC": 34, "DOOR_CONTACT": 32, "MMWAVE_PWR_GATE": 27,
+        "MMWAVE_OUT": 19, "I2C_SDA": 16, "I2C_SCL": 4, "BAT_ADC_EN": 33,
+        "STATUS_LED_G": 22, "TEST_BTN": 14,
+    },
+    "CarePager-Mate": {
+        "VBUS_SENSE_ADC": 35, "BAT_ADC": 36, "BUZZER_PWM": 18, "VIB_DRIVE": 27,
+        "RS485_TX": 21, "RS485_RX": 17, "RS485_DE": 13, "ACK_BTN": 14,
+        "LED_R": 16, "LED_G": 4, "LED_A": 26, "LED_W": 23, "BAT_ADC_EN": 32,
+    },
+}
+for _name, _pins in PCB_GPIO.items():
+    DEFAULT_FAMILY_REQUIREMENTS[_name]["fixed_gpio"] = _pins
 
 
 def solve_family_architecture(board_requirements: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
