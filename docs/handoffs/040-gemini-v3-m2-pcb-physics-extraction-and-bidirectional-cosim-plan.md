@@ -3,7 +3,7 @@
 - 文档编号：`040`
 - 阶段名称：Wish2Care 3.0 Phase 3B（`M2` `.epcb2` 物理电路反向提取、多速率虚拟时钟与 `ngspice CLI ↔ 共享 C99` 双向混合信号联合仿真）
 - 交接类型：`audit_and_stage_plan (Gemini 4 -> Codex / GPT)`
-- 状态：`planned`
+- 状态：`in_progress`
 - 创建时间：`2026-12-15 08:25 Asia/Shanghai`
 - 最后更新：`2026-12-15 08:25 Asia/Shanghai`
 - 当前负责人：Codex / GPT（Phase 3B / `M2` 工程实施与物理反例实验取证）

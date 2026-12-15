@@ -150,7 +150,11 @@ def _polygon(ident, row):
 
 def parse_native_epcb2(path: str | Path) -> NativeBoard:
     """Resolve device, footprint and board identities from one saved R6 document."""
-    documents = _documents(Path(path))
+    return board_from_documents(_documents(Path(path)))
+
+
+def board_from_documents(documents: dict) -> NativeBoard:
+    """Project an already reduced log when consumers also need its library records."""
     (pcb_uuid, rows), = [(uid, rows) for (kind, uid), rows in documents.items() if kind == "PCB"]
     meta, = rows["META"].values()
     parts = _parts(rows, documents)
