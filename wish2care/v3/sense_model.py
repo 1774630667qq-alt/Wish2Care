@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from ..runners.ngspice_runner import run_ngspice_batch
 from ..toolchain import toolchain_root
-from .physics_extractor import Circuit
+from .physics_extractor import Blocked, Circuit
 
 
 _LOOPS = {'EOLR1_ADC': '1', 'EOLR2_ADC': '2'}
@@ -25,6 +25,7 @@ class SenseTrace:
     deck: str
     max_abs_v: float
     _values: list[tuple[float, ...]]
+    channels: tuple[str, ...] = ('eolr', 'lo', 'hi', 'vref')
 
     def at(self, time_us: int) -> dict[str, float]:
         """Interpolate the adaptive SPICE time grid at an absolute ADC timestamp."""
@@ -35,7 +36,7 @@ class SenseTrace:
         if self.us[i] != time_us:
             fraction = (time_us - self.us[i-1]) / (self.us[i] - self.us[i-1])
             point = tuple(a + fraction * (b - a) for a, b in zip(self._values[i-1], point))
-        return dict(zip(('eolr', 'lo', 'hi', 'vref'), point))
+        return dict(zip(self.channels, point, strict=True))
 
 
 def _solve(deck, executable):
@@ -54,9 +55,10 @@ def _solve(deck, executable):
                 yield row
 
 
-def _deck(lines, analysis, probes):
+def _deck(lines, analysis, probes, *, currents=()):
+    columns = [*(f'v({n})' for n in probes), *(f'i({n})' for n in currents)]
     return '\n'.join([*lines, '.options reltol=1e-6', analysis, '.control', 'set numdgt=15',
-                      'set wr_singlescale', 'run', 'wrdata sense.dat ' + ' '.join(f'v({n})' for n in probes),
+                      'set wr_singlescale', 'run', 'wrdata sense.dat ' + ' '.join(columns),
                       'quit', '.endc', '.end', ''])
 
 
@@ -68,13 +70,21 @@ def _wire(lines, label, net, ohms):
     return label
 
 
+def _mcu_pad(board, net):
+    mcu = board.one('MCU', {'2': '3V3'})
+    pads = [pin for pin, signal in mcu['pin_nets'].items() if signal == net]
+    if len(pads) != 1:
+        raise Blocked('unresolved_mcu_pad', net=net, matches=len(pads))
+    board.r(mcu, pads[0])
+    return pads[0]
+
+
 def _ct(hub, lines, watts):
     jack = hub.one('CONNECTOR', {'1': 'VREF_DIV', '4': 'CT_SENSE'})
     amp = hub.one('OPAMP', {'1': 'CT_HI', '2': 'CT_HI', '3': 'CT_SENSE', '4': 'GND',
                             '5': 'CT_SENSE', '6': 'CT_FB', '7': 'CT_LO', '8': '3V3'})
-    adc = hub.one('MCU', {'4': 'CT_LO_ADC', '5': 'CT_HI_ADC'})
-    for pin in ('4', '5'):
-        hub.r(adc, pin)  # High-Z ADC probes have no DC copper drop.
+    for net in ('CT_LO_ADC', 'CT_HI_ADC'):
+        _mcu_pad(hub, net)  # High-Z ADC probes have no DC copper drop.
     for pin in ('2', '3', '4', '5', '6', '8'):
         hub.r(amp, pin)
     # 220 V rms, unity PF, 2000:1 clamp. The current source spans the two
@@ -130,11 +140,14 @@ def _stimulus(loops, parallel, offset):
 
 
 def _loops(hub, lines, selected, scales, command, suffix=''):
-    jack = hub.one('CONNECTOR', {'1': 'EOLR1_ADC', '2': 'EOLR2_ADC', '3': 'GND'})
-    adc = hub.one('MCU', {'7': 'EOLR1_ADC', '6': 'EOLR2_ADC'})
-    common = _wire(lines, 'common' + suffix, '0', hub.r(jack, '3'))
-    for net, pin in _LOOPS.items():
-        hub.r(adc, '7' if pin == '1' else '6')
+    if selected in _LOOPS:
+        ports, ground = _LOOPS, '3'
+    else:
+        ports, ground = {selected: '1'}, '2'
+    jack = hub.one('CONNECTOR', {ground: 'GND', **{pin: net for net, pin in ports.items()}})
+    common = _wire(lines, 'common' + suffix, '0', hub.r(jack, ground))
+    for net, pin in ports.items():
+        _mcu_pad(hub, net)
         node = net + suffix
         up, down = scales if net == selected else (1., 1.)
         for rail, scale, name in (('3V3', up, 'up'), ('GND', down, 'down')):
@@ -165,13 +178,19 @@ def sense_trace(hub: Circuit, *, stop_us: int, loops: list[tuple[int, str]], wat
              + ('in parallel' if parallel else 'changeover'), f'Vrail 3V3 0 {supply_v:.15g}']
     _ct(hub, lines, watts)
     _loops(hub, lines, loop_net, scales, _stimulus(loops, parallel, offset))
-    probes = (loop_net, 'CT_LO_ADC', 'CT_HI_ADC', 'VREF_DIV')
+    probes = {'eolr': loop_net, 'lo': 'CT_LO_ADC', 'hi': 'CT_HI_ADC', 'vref': 'VREF_DIV'}
+    return _transient(lines, probes, stop_us, offset, executable)
+
+
+def _transient(lines, channels, stop_us, offset=0, executable=None):
+    probes = tuple(channels.values())
+    end = 1 + len(probes)
     # Include all generated copper and contact nodes in the zero-power test.
     nodes = {n for line in lines if not line.startswith('*') for n in line.split()[1:3]}
     probes += tuple(sorted(nodes.difference(probes, {'0'})))
     # With no CT stimulus the network starts at DC and the only changes are
     # the piecewise-linear contacts, whose breakpoints ngspice visits exactly.
-    step = 25 if watts else 1000
+    step = 25 if offset else 1000
     deck = _deck(lines, f'.tran {step}u {stop_us + offset}u 0 {step}u', probes)
     times, values = [], []
     peak = 0.
@@ -188,14 +207,14 @@ def sense_trace(hub: Circuit, *, stop_us: int, loops: list[tuple[int, str]], wat
         if not times and t > 0 and previous is not None:
             fraction = (offset * 1e-6 - previous[0]) / (row[0] - previous[0])
             times.append(0.)
-            values.append(tuple(previous[i] + fraction * (row[i] - previous[i]) for i in range(1, 5)))
+            values.append(tuple(previous[i] + fraction * (row[i] - previous[i]) for i in range(1, end)))
         times.append(t)
-        values.append(row[1:5])
+        values.append(row[1:end])
         previous = row
     if not times or times[0] != 0 or abs(times[-1] - stop_us) > 1e-6:
         raise ValueError('incomplete ngspice sense transient')
     times[-1] = stop_us
-    return SenseTrace(times, deck, peak, values)
+    return SenseTrace(times, deck, peak, values, tuple(channels))
 
 
 def corner_voltages(hub: Circuit, *, decks: dict[str, str] | None = None, executable=None,

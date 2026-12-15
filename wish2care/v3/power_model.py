@@ -1,4 +1,4 @@
-"""D1 transient fixture for the R6 Hub and Wet boards, with independent reservoirs.
+"""Shared D1 power branches and the combined R6 Hub and Wet bench.
 
 The bench isolates the charger and the reverse-fitted TVS. The PMOS retains
 its native body diode and can backfeed the current-limited reserve supply.
@@ -18,6 +18,7 @@ from .contracts import ActiveBuzzer
 from .modules import module_by_name
 from .ngspice_relay import _pwl
 from .physics_extractor import Blocked, Circuit
+from .sense_model import _deck, _solve as _rows
 
 
 @dataclass
@@ -42,9 +43,13 @@ class PowerTrace:
     max_abs_v: float
 
 
-def _drives(controls, start, stop):
+def _light_period_us():
+    return 1_000_000 // module_by_name('NightLight').resources.ledc_timer[0].frequency_hz
+
+
+def _drives(controls, start, stop, *, selected=None):
     """Expand C actuator changes on the free-running LEDC timebase before clipping."""
-    period = 1_000_000 // module_by_name('NightLight').resources.ledc_timer[0].frequency_hz
+    period = _light_period_us()
     commands = {name: {} for name in ('light', 'buzzer', 'radar', 'bat_en')}
     for i, control in enumerate(controls):
         t = control['time_us']
@@ -70,6 +75,8 @@ def _drives(controls, start, stop):
                 if t < edge + width < end:
                     light[edge + width] = 0
     for name, changes in commands.items():
+        if selected is not None and name not in selected:
+            continue
         # A zero-volt ammeter carries the dimensionless drive command. The
         # GPIO high level and all load currents come from the local rail.
         points = []
@@ -88,7 +95,7 @@ def _pins(c, part):
     return c.r(part, '1') + c.r(part, '2')
 
 
-def _usb(hub, lines, start, stop, vbus):
+def _usb(hub, lines, start, stop, vbus, *, pads=None):
     jack = hub.one('CONNECTOR', {'A4': 'VBUS', 'A9': 'VBUS', 'A1': 'GND', 'A12': 'GND'})
     feed = hub.between('FUSE', 'VBUS', 'VBUS_PROT')
     ri = float(feed['source']['attributes']['Resistance - Initial (Ri) (Min)'].removesuffix('mΩ')) / 1000
@@ -100,9 +107,16 @@ def _usb(hub, lines, start, stop, vbus):
             series += x*y / (x+y)
     diode = hub.one('SS14', {'1': 'VSYS', '2': 'VBUS_PROT'})
     vf = float(diode['source']['attributes']['Forward Voltage (Vf@If)'].removesuffix('V@1A'))
-    switch = hub.one('PMOS', {'1': 'OR_GATE', '2': 'VBAT', '3': 'VSYS'})
+    switch = hub.one('PMOS', {'1': 'OR_GATE'})
     hub.r(switch, '1')  # insulated gate
-    adc = hub.one('MCU', {'2': '3V3', '8': 'BAT_ADC'})
+    if {switch['pin_nets']['2'], switch['pin_nets']['3']} != {'VBAT', 'VSYS'}:
+        raise Blocked('invalid_oring', pins=switch['pin_nets'])
+    source, drain = ('sys_pad', 'h_vbat') if hub.node(switch, '2') == 'VSYS' else ('h_vbat', 'sys_pad')
+    # Only the legacy R6 generic DEVICE lacks the 10 V Rds rating.
+    ron = .08 if pads is None else _logic_ron(switch)
+    threshold = 1.2 if pads is None else _threshold(switch)
+    sense = '9' if pads is None else pads['VBUS_SENSE_ADC']
+    adc = hub.one('MCU', {'2': '3V3', ('8' if pads is None else pads['BAT_ADC']): 'BAT_ADC'})
     lines.extend([
         '* USB-C, cold PPTC minimum, SS14 250 mV knee with fitted 1 A point',
         f'Vusb vbus 0 {_pwl(vbus, start, stop)}', f'Rfuse vbus vbus_prot {series:.15g}',
@@ -110,18 +124,25 @@ def _usb(hub, lines, start, stop, vbus):
         f'Rgate vbus_prot or_gate {hub.resistance("VBUS_PROT", "OR_GATE"):.15g}',
         f'Rgate_down or_gate 0 {hub.resistance("OR_GATE", "GND"):.15g}',
         '* AO3401A: pin 3 drain to pin 2 source body diode, bidirectional channel.',
-        '* First-order 80 mohm at logic drive, 1.2 V threshold, body 0.55 V + 0.2 ohm.',
+        f'* First-order {threshold} V threshold, 0.3 V transition scale, body 0.55 V + 0.2 ohm.',
         'Vreverse vsys probe_d 0',
-        f'Rds_cu probe_d drain {hub.r(switch, "3") + hub.r(switch, "2"):.15g}',
-        'Bbody drain h_vbat I={max(0,v(drain,h_vbat)-.55)/.2}',
-        'Bpmos drain h_vbat I={v(drain,h_vbat)*.5*(1+tanh((max(v(drain),v(h_vbat))-v(or_gate)-1.2)/.3))/.08}',
+        f'Rds_cu probe_d sys_pad {hub.r(switch, "3") + hub.r(switch, "2"):.15g}',
+        f'Bbody {drain} {source} I={{max(0,v({drain},{source})-.55)/.2}}',
+        'Bpmos sys_pad h_vbat I={v(sys_pad,h_vbat)*.5*(1+tanh((max(v(sys_pad),v(h_vbat))-v(or_gate)-'
+        f'{threshold})/.3))/'
+        f'{ron:.15g}}}',
         f'Rusb_hi vbus_prot divider {hub.resistance("VBUS_PROT", "VBUS_SENSE_ADC"):.15g}',
         f'Rusb_lo divider 0 {hub.resistance("VBUS_SENSE_ADC", "GND"):.15g}',
         'Rin sense 0 100meg',
     ])
-    if hub.node(adc, '9'):
-        hub.one('MCU', {'9': 'VBUS_SENSE_ADC'})
-        lines.append(f'Rsense divider sense {hub.r(adc, "9"):.15g}')
+    if pads is not None:
+        clamp = hub.between('TVS', 'GND', 'VBUS_PROT')
+        nodes = {'GND': '0', 'VBUS_PROT': 'vbus_prot'}
+        lines.extend(['.model clamp D(Is=1e-10 N=1.5 Rs=0.05)',
+                      f'Dinput {nodes[hub.node(clamp, "2")]} {nodes[hub.node(clamp, "1")]} clamp'])
+    if hub.node(adc, sense):
+        hub.one('MCU', {sense: 'VBUS_SENSE_ADC'})
+        lines.append(f'Rsense divider sense {hub.r(adc, sense):.15g}')
     else:
         lines.append('* Open MCU pad 9. Only the ADC input leakage remains.')
 
@@ -148,7 +169,22 @@ def _gpio(c, lines, prefix, command, gate, pin):
     return node
 
 
-def _board(c, lines, states, prefix, cell_v, start, stop):
+def _amps(value):
+    return float(value[:-2]) / 1000 if value.endswith('mA') else float(value.removesuffix('A'))
+
+
+def _threshold(fet):
+    rating = fet['source']['attributes']['Gate Threshold Voltage (Vgs(th)@Id)']
+    return float(rating.split('V@')[0])
+
+
+def _logic_ron(fet):
+    # First-order derating for logic drive vs the fitted 10 V test point.
+    rated = fet['source']['attributes']['Drain Source On Resistance (RDS(on)@Vgs,Id)']
+    return 2 * float(rated.split('mΩ')[0]) / 1000
+
+
+def _board(c, lines, states, prefix, cell_v, start, stop, *, pads=None):
     hub = prefix == 'h'
     vin, supply = ('VSYS', 'vsys') if hub else ('VBAT', 'w_vbat')
     cell, rail, load = (f'{prefix}_{n}' for n in ('vbat', 'rail', 'load'))
@@ -157,18 +193,21 @@ def _board(c, lines, states, prefix, cell_v, start, stop):
     c.r(ldo, '3')  # enable tied to VIN
     attrs = ldo['source']['attributes']
     target = float(attrs['Output Voltage'].removesuffix('V'))
-    limit = float(attrs['Output Current'].removesuffix('mA')) / 1000
-    drop, rated = attrs['Dropout Voltage'].removesuffix('mA)').split('mV@(')
-    rpass = float(drop) / float(rated) + c.r(ldo, '1') + c.r(ldo, '5')
+    limit = _amps(attrs['Output Current'])
+    drop, rated = attrs['Dropout Voltage'].removesuffix(')').split('mV@(')
+    rpass = float(drop) / (1000 * _amps(rated)) + c.r(ldo, '1') + c.r(ldo, '5')
     rreg = .08 + c.r(ldo, '5') + c.r(ldo, '2')
-    adc, enable, button = ('8', '10', 'LOCAL_ACK_BTN') if hub else ('6', '9', 'TEST_BTN')
+    if pads is None:
+        adc, enable, button = ('8', '10', 'LOCAL_ACK_BTN') if hub else ('6', '9', 'TEST_BTN')
+    else:
+        adc, enable, button = pads['BAT_ADC'], None, 'ACK_BTN' if 'ACK_BTN' in pads else None
     mcu = c.one('MCU', {'1': 'GND', '2': '3V3', '3': 'EN', adc: 'BAT_ADC'})
     c.r(mcu, '3')
     run_ma = dict(module_by_name('ESP32Controller').physical.parameters)['run_ma']
-    rcell = (4.7 if hub else .2) + _pins(c, conn)
+    rcell = (4.7 if hub and pads is None else .2) + _pins(c, conn)
     source = _pwl([(0, 0.), (200, cell_v)], start, stop)
     lines.extend([
-        f'* {prefix} bench source 200 us turn-on. ME6211 series pass current, load line and dropout.',
+        f'* {prefix} bench source 200 us turn-on. {ldo["lcsc_id"]} series pass current, load line and dropout.',
         f'V{prefix}_cell {prefix}_source 0 {source}', f'R{prefix}_cell {prefix}_source {cell} {rcell:.15g}',
         f'B{prefix}_pass {supply} {rail} I={{max(0,min({limit},min(v({supply},{rail})/{rpass:.15g},'
         f'({target}-v({rail}))/{rreg:.15g})))}}',
@@ -178,8 +217,9 @@ def _board(c, lines, states, prefix, cell_v, start, stop):
         f'R{prefix}_input {prefix}_div {prefix}_adc {c.r(mcu, adc):.15g}',
         f'R{prefix}_leak {prefix}_adc 0 100meg',
     ])
-    _gpio(c, lines, prefix, 'bat_en', 'BAT_ADC_EN', enable)
-    for net in ('EN', button):
+    if enable:
+        _gpio(c, lines, prefix, 'bat_en', 'BAT_ADC_EN', enable)
+    for net in (('EN', button) if button else ('EN',)):
         node = f'{prefix}_{net.lower()}'
         lines.append(f'R{node} {load} {node} {c.resistance("3V3", net):.15g}')
         _capacitors(c, lines, states, prefix, net, node)
@@ -187,13 +227,12 @@ def _board(c, lines, states, prefix, cell_v, start, stop):
         _capacitors(c, lines, states, prefix, net, bus, 'store' if hub else '0')
 
 
-def _switched(c, lines, prefix, command, pin, gate, drain, resistance):
+def _switched(c, lines, prefix, command, pin, gate, drain, resistance, *, fitted=False):
     gpio = _gpio(c, lines, prefix, command, gate, pin)
     fet = c.one('NMOS', {'1': gate, '2': 'GND', '3': drain})
     c.r(fet, '1')
-    attrs = fet['source']['attributes']
-    rds = float(attrs['Drain Source On Resistance (RDS(on)@Vgs,Id)'].split('mΩ')[0]) / 1000
-    ron = 2*rds + c.r(fet, '2') + c.r(fet, '3')  # estimate at 3V3 rather than rated 10 V
+    ron = _logic_ron(fet) + c.r(fet, '2') + c.r(fet, '3')
+    # The R6 radar switches its return only. The V3 dual switch is below.
     if command == 'radar':
         device = c.one('CONNECTOR', {'1': 'VBAT', '2': drain, '4': 'GND'})
         lines.append('Vradar w_vbat radar_feed 0')
@@ -201,10 +240,97 @@ def _switched(c, lines, prefix, command, pin, gate, drain, resistance):
     else:
         device = c.one('BUZZER' if command == 'buzzer' else 'CONNECTOR', {'1': '3V3', '2': drain})
         clamp = c.one('FLYBACK', {'1': '3V3', '2': drain})
-        supply = 'h_load'
+        supply = f'{prefix}_load'
         lines.append(f'Bfly_{command} {drain} {supply} I={{max(0,v({drain},{supply})-.6)/{1+_pins(c, clamp):.15g}}}')
+    threshold = _threshold(fet) if fitted else 1.
     lines.extend([f'Rload_{command} {supply} {drain} {resistance+_pins(c, device):.15g}',
-                  f'Bfet_{command} {drain} 0 I={{v({drain})*min(1,max(0,(v({gpio})-1)/1.5))/{ron:.15g}}}'])
+                  f'Bfet_{command} {drain} 0 I={{v({drain})*min(1,max(0,(v({gpio})-{threshold})/1.5))/{ron:.15g}}}'])
+
+
+def _radar(c, lines, states, prefix, pads, load_ohm):
+    """Fitted high-side PMOS, its NMOS gate driver and isolated NMOS return."""
+    gate = 'MMWAVE_PWR_GATE'
+    jack = c.one('CONNECTOR', {'1': '3V3_RADAR_SW', '2': 'RADAR_RETURN', '3': '', '4': '', '5': 'RADAR_OUT'})
+    high = c.one('PMOS', {'1': 'RADAR_GATE_N', '2': '3V3', '3': '3V3_RADAR_SW'})
+    c.r(high, '1')
+    rg = c.resistance('3V3', 'RADAR_GATE_N')
+    gpio = _gpio(c, lines, prefix, 'radar', gate, pads[gate])
+    for drain in ('RADAR_GATE_N', 'RADAR_RETURN'):
+        fet = c.one('NMOS', {'1': gate, '2': 'GND', '3': drain})
+        c.r(fet, '1')
+        ron = _logic_ron(fet) + c.r(fet, '2') + c.r(fet, '3')
+        lines.append(f'Bn_{drain} {drain} 0 I={{v({drain})*(1e-8+'
+                     f'min(1,max(0,(v({gpio})-{_threshold(fet)})/1.5))/{ron:.15g})}}')
+    ron = _logic_ron(high) + c.r(high, '2') + c.r(high, '3')
+    cap = c.between('C', '3V3_RADAR_SW', 'RADAR_RETURN')
+    # The return floats in the off state. Relay the *difference*, not either
+    # terminal voltage. Model the disconnected radio's OT2 input as high-Z.
+    sense = c.resistance('RADAR_OUT', 'MMWAVE_OUT') + c.r(jack, '5')
+    states.append('radar_cap')
+    lines.extend([
+        '* One reversible logic-level PMOS channel. Assume 100 Mohm off and input impedances.',
+        f'Rpull {prefix}_load radar_gate_n {rg:.15g}',
+        f'Vradar {prefix}_load radar_source 0',
+        'Bhigh radar_source radar_sw I={v(radar_source,radar_sw)*(1e-8+'
+        f'min(1,max(0,(v(radar_source,radar_gate_n)-{_threshold(high)})/1.5))/{ron:.15g})}}',
+        'Bradar_body radar_sw radar_source I={max(0,v(radar_sw,radar_source)-.55)/.2}',
+        f'Rcap radar_sw radar_cap {_pins(c, cap):.15g}',
+        f'Cradar radar_cap radar_return {cap["value_si"]:.15g}',
+        f'Rradar radar_sw radar_return {load_ohm + _pins(c, jack):.15g}',
+        f'Rot2 radar_return mmwave_out {sense:.15g}', 'Rinput mmwave_out 0 100meg',
+    ])
+
+
+def fitted_power(c: Circuit, pads: dict, controls: list, start: int, stop: int, *, vbus: list,
+                 battery_v: float, radar_ohm: float | None, initial: dict | None = None):
+    """Solve only the fitted board, retaining capacitor states across actuator boundaries."""
+    usb = 'VBUS_SENSE_ADC' in pads
+    prefix = 'h' if usb else 'w'
+    lamp = 'NIGHT_LIGHT_PWM' in pads
+    drives = (['light'] if lamp else []) + (['radar'] if radar_ohm else [])
+    lines = ['* M3 D1, 0.2 ohm cell fixture. TVS forward model only. Nonessential loads idle.',
+             *_drives(controls, start, stop, selected=drives)]
+    states = []
+    volts = {'rail': f'{prefix}_rail', 'adc': f'{prefix}_adc', 'cell': f'{prefix}_vbat'}
+    currents = {'load_a': f'V{prefix}_load'}
+    if usb:
+        _usb(c, lines, start, stop, vbus, pads=pads)
+        lines.append('Vstorage 0 store 0')
+        volts.update(vsys='vsys', sense='sense', vbus='vbus', protected='vbus_prot')
+        currents.update(reverse_a='Vreverse', usb_a='Vusb')
+    _board(c, lines, states, prefix, battery_v, start, stop, pads=pads)
+    if lamp:
+        load = module_by_name('NightLight').electrical.external_load
+        _switched(c, lines, prefix, 'light', pads['NIGHT_LIGHT_PWM'], 'NIGHT_LIGHT_PWM',
+                  'NIGHT_LIGHT_LOW', 3300 / load.steady_current_ma, fitted=True)
+    if radar_ohm:
+        _radar(c, lines, states, prefix, pads, radar_ohm)
+        volts.update(high='radar_sw', low='radar_return', gate='radar_gate_n')
+        currents.update(radar_a='Vradar')
+    if initial is not None and initial.keys() != set(states):
+        raise ValueError('missing capacitor state')
+    ic = [f'v({n})={initial[n] if initial is not None else 0:.17g}' for n in states]
+    if radar_ohm:
+        ic.append('v(radar_return)=0')
+    lines.extend(['.ic ' + ' '.join(ic), '.options method=gear'])
+    deck = _deck(lines, f'.tran 4u {stop-start}u 0 4u uic', [*volts.values(), *states], currents=currents.values())
+    keys = [*volts, *states, *currents]
+    samples = {key: [] for key in ('us', *volts, *currents)}
+    for time, *values in _rows(deck, None):
+        t = start + time * 1e6
+        previous = samples['us'][-1] if samples['us'] else start
+        if not 0 < t - previous <= 4.001:
+            raise ValueError('invalid power time grid')
+        samples['us'].append(t)
+        for name, value in zip(keys, values, strict=True):
+            if name in samples:
+                samples[name].append(value)
+    if not samples['us'] or abs(samples['us'][-1] - stop) > 1e-6:
+        raise ValueError('incomplete power transient')
+    final = dict(zip(states, values[len(volts):len(volts) + len(states)], strict=True))
+    if radar_ohm:
+        final['radar_cap'] -= samples['low'][-1]
+    return samples, final, deck
 
 
 def _solve(lines, states, initial, start, stop, executable):

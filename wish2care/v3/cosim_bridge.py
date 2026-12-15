@@ -10,7 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from wish2care.toolchain import assert_non_c_drive, toolchain_root
 from .core_build import CORE, ROOT
@@ -41,6 +41,12 @@ def _mv(value: int) -> str:
     if type(value) is not int or not 0 <= value <= 65535:
         raise ValueError("expected an unsigned 16-bit integer in mV")
     return str(value)
+
+
+# Wire order shared with reset() in cosim_bridge.c. The historical combined
+# fixture has virtual pins, while a single fitted board supplies actual GPIOs.
+_PORTS = ("EOLR_ADC", "VBUS_SENSE_ADC", "BAT_ADC", "BAT_ADC_EN", "MMWAVE_OUT",
+          "MMWAVE_PWR_GATE", "NIGHT_LIGHT_PWM", "BUZZER_PWM", "CT_LO_ADC", "CT_HI_ADC", "WATER_ADC")
 
 
 class Host:
@@ -110,12 +116,21 @@ class Host:
         return self._response()
 
     def reset(self, *, eolr: bool = False, power: bool = False, ct: str = "off",
-              calibrated: bool = False) -> None:
-        """Enable calibrated for the physical PCB1 unbuffered VREF network."""
+              calibrated: bool = False, pins: Mapping[str, int] | None = None) -> None:
+        """Select the combined M2 fixture or a subset of real single-board GPIOs."""
         mode = ("off", "sync", "async").index(ct)
         if any(type(v) is not bool for v in (eolr, power, calibrated)):
             raise ValueError("expected boolean lab settings")
-        self._send(f"R {int(eolr)} {int(power)} {mode} {int(calibrated)}")
+        if pins is None:
+            pins = {name: i for i, name in enumerate(_PORTS[:10])
+                    if (eolr if i == 0 else power if i < 8 else mode != 0)}
+        elif (eolr or power or pins.keys() - set(_PORTS)
+              or any(type(v) is not int or not 0 <= v <= 39 for v in pins.values())
+              or len(set(pins.values())) != len(pins)
+              or any((p in pins) != (mode != 0) for p in ("CT_LO_ADC", "CT_HI_ADC"))):
+            raise ValueError("invalid fitted GPIO binding")
+        ports = " ".join(str(pins.get(name, -1)) for name in _PORTS)
+        self._send(f"R {mode} {int(calibrated)} {ports}")
         self._ct = ct
         self._time_us = 0
 
@@ -134,9 +149,9 @@ class Host:
         self._time_us = now_us
 
     def tick(self, now_us: int, *, eolr_mv: int = 0, vbus_mv: int = 0, battery_mv: int = 0,
-             lo: Sequence[int] | None = None, hi: Sequence[int] | None = None) -> dict:
+             water_mv: int = 0, lo: Sequence[int] | None = None, hi: Sequence[int] | None = None) -> dict:
         self._check_time(now_us)
-        command = f"T {(now_us // 1000) & 0xffffffff} {_mv(eolr_mv)} {_mv(vbus_mv)} {_mv(battery_mv)}"
+        command = f"T {(now_us // 1000) & 0xffffffff} {_mv(eolr_mv)} {_mv(vbus_mv)} {_mv(battery_mv)} {_mv(water_mv)}"
         if self._ct == "sync":
             count = self.proof["ct_samples"]
             if lo is None or hi is None or len(lo) != count or len(hi) != count:

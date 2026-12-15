@@ -16,3 +16,4 @@ artifacts/eda_boundary_probe/035-gemini-audit-of-034/** -text
 artifacts/v3/** -text
 docs/handoffs/039-v3-m0-m1-foundation-and-multiboard-synthesis-review.md text eol=lf
 docs/handoffs/041-v3-m2-pcb-physics-and-bidirectional-cosim-review.md text eol=lf
+docs/handoffs/043-v3-m3-native-macro-cad-and-greenfield-synthesis-review.md text eol=lf

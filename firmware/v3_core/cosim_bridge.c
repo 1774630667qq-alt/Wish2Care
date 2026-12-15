@@ -5,12 +5,11 @@
 #include <stdio.h>
 #include <string.h>
 
-/* Distinct virtual pins for the combined hub and wet-board lab fixture. */
-enum { EOLR, VBUS, BATTERY, BATTERY_GATE, RADAR, RADAR_GATE, LIGHT, BUZZER, LO, HI };
 enum { CT_OFF, CT_SYNC, CT_ASYNC };
 
 typedef struct {
-    uint16_t eolr, vbus, battery, lo[CARE_V3_CT_SAMPLES], hi[CARE_V3_CT_SAMPLES];
+    const care_v3_config_t *pins;
+    uint16_t eolr, vbus, battery, water, lo[CARE_V3_CT_SAMPLES], hi[CARE_V3_CT_SAMPLES];
     uint16_t duty;
     bool battery_gate, battery_pulse, radar_gate, buzzer;
     unsigned blocked_us;
@@ -27,26 +26,29 @@ static bool gpio_read(void *ctx, int pin) {
 
 static uint16_t adc_mv(void *ctx, int pin) {
     const lab_t *lab = ctx;
-    return pin == EOLR ? lab->eolr : pin == VBUS ? lab->vbus : lab->battery;
+    if (pin == lab->pins->eolr[0]) return lab->eolr;
+    if (pin == lab->pins->vbus) return lab->vbus;
+    if (pin == lab->pins->water) return lab->water;
+    return lab->battery;
 }
 
 static void gpio_write(void *ctx, int pin, bool level) {
     lab_t *lab = ctx;
-    if (pin == BATTERY_GATE) {
+    if (pin == lab->pins->battery_gate) {
         if (lab->battery_gate && !level) lab->battery_pulse = true;
         lab->battery_gate = level;
-    } else if (pin == RADAR_GATE) lab->radar_gate = level;
-    else if (pin == BUZZER) lab->buzzer = level;
+    } else if (pin == lab->pins->radar_gate) lab->radar_gate = level;
+    else if (pin == lab->pins->buzzer) lab->buzzer = level;
 }
 
 static void pwm_write(void *ctx, int pin, uint16_t duty) {
     lab_t *lab = ctx;
-    if (pin == LIGHT) lab->duty = duty;
+    if (pin == lab->pins->light) lab->duty = duty;
 }
 
 static bool window(void *ctx, int pin, uint16_t *mv) {
     lab_t *lab = ctx;
-    memcpy(mv, pin == LO ? lab->lo : lab->hi, sizeof lab->lo);
+    memcpy(mv, pin == lab->pins->ct_lo[0] ? lab->lo : lab->hi, sizeof lab->lo);
     lab->blocked_us += CARE_V3_CT_SAMPLES * CARE_V3_CT_STEP_US;
     return true;
 }
@@ -58,25 +60,15 @@ static void broadcast(void *ctx, const uint8_t *bytes, size_t length) {
 }
 
 static bool reset(care_v3_node_t *node, care_v3_hal_t *hal) {
-    unsigned eolr, power, ct, calibrated;
-    if (scanf("%u%u%u%u", &eolr, &power, &ct, &calibrated) != 4) return false;
+    unsigned ct, calibrated;
     care_v3_config_t c = care_v3_config_default(1, 1);
     c.peer_mask = CARE_V3_BIT(2); /* Passive listener for the emitted wire bytes. */
-    if (eolr) c.eolr[0] = EOLR;
-    if (power) {
-        c.vbus = VBUS;
-        c.battery = BATTERY;
-        c.battery_gate = BATTERY_GATE;
-        c.radar = RADAR;
-        c.radar_gate = RADAR_GATE;
-        c.light = LIGHT;
-        c.buzzer = BUZZER;
-    }
-    if (ct != CT_OFF) {
-        c.ct_lo[0] = LO;
-        c.ct_hi[0] = HI;
-        c.ct_unbuffered_vref = calibrated;
-    }
+    if (scanf("%u%u%d%d%d%d%d%d%d%d%d%d%d", &ct, &calibrated, &c.eolr[0], &c.vbus,
+              &c.battery, &c.battery_gate, &c.radar, &c.radar_gate, &c.light, &c.buzzer,
+              &c.ct_lo[0], &c.ct_hi[0], &c.water) != 13) return false;
+    c.ct_unbuffered_vref = calibrated;
+    lab_t *lab = hal->ctx;
+    lab->pins = &node->config;
     hal->ct_window = ct == CT_SYNC ? window : NULL;
     return care_v3_node_init(node, &c);
 }
@@ -101,6 +93,7 @@ static void report(const care_v3_node_t *node, const lab_t *lab) {
            states[loop->state], boolean(loop->confirmed), (unsigned)loop->stable_frames,
            (unsigned)node->active_events, (unsigned)node->pending_events, boolean(node->alarm),
            occupancy[node->governor.state]);
+    printf("\"battery_mv\":%u,", (unsigned)node->battery_mv);
     printf("\"duty_permille\":%u,\"buzzer\":%s,\"radar_gate\":%s,\"battery_gate\":%s,"
            "\"battery_pulse\":%s,\"peripherals_shed\":%s,",
            (unsigned)lab->duty, boolean(lab->buzzer), boolean(lab->radar_gate),
@@ -128,8 +121,9 @@ static bool read_window(uint16_t *mv) {
 }
 
 static bool tick(care_v3_node_t *node, const care_v3_hal_t *hal, lab_t *lab) {
-    unsigned now_ms, eolr, vbus, battery;
-    if (scanf("%u%u%u%u", &now_ms, &eolr, &vbus, &battery) != 4) return false;
+    unsigned now_ms, eolr, vbus, battery, water;
+    if (scanf("%u%u%u%u%u", &now_ms, &eolr, &vbus, &battery, &water) != 5) return false;
+    lab->water = (uint16_t)water;
     lab->eolr = (uint16_t)eolr;
     lab->vbus = (uint16_t)vbus;
     lab->battery = (uint16_t)battery;
@@ -151,11 +145,12 @@ int main(void) {
     printf("{\"thresholds_mv\":{\"SHORT\":%u,\"PANIC\":%u,\"ARMED\":%u,\"VBUS\":%u},"
            "\"hysteresis_mv\":{\"SHORT\":%u,\"PANIC\":%u,\"ARMED\":%u},"
            "\"loop_events\":{\"ARMED\":0,\"PANIC\":%lu,\"SHORT\":%lu,\"OPEN\":%lu},"
-           "\"ct_samples\":%u,\"ct_step_us\":%u}\n",
+           "\"water_event\":%lu,\"ct_samples\":%u,\"ct_step_us\":%u}\n",
            CARE_V3_SHORT_MV, CARE_V3_PANIC_MV, CARE_V3_ARMED_MV, CARE_V3_VBUS_MV,
            CARE_V3_SHORT_HOLD_MV, CARE_V3_PANIC_HOLD_MV, CARE_V3_ARMED_HOLD_MV,
            CARE_V3_LOOP_EVENT(0, CARE_V3_PANIC), CARE_V3_LOOP_EVENT(0, CARE_V3_SHORT),
-           CARE_V3_LOOP_EVENT(0, CARE_V3_OPEN), (unsigned)CARE_V3_CT_SAMPLES, CARE_V3_CT_STEP_US);
+           CARE_V3_LOOP_EVENT(0, CARE_V3_OPEN), CARE_V3_WATER,
+           (unsigned)CARE_V3_CT_SAMPLES, CARE_V3_CT_STEP_US);
     char command;
     bool ready = false;
     while (fflush(stdout) == 0 && scanf(" %c", &command) == 1) {

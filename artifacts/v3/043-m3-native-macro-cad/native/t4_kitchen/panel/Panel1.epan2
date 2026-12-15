@@ -1,0 +1,3 @@
+{"type":"DOCHEAD","ticket":153}||{"docType":"PANEL","client":"9825440d77995988","uuid":"e3ddd26972af38d4","updateTime":1797308369188,"version":"1797308369188","editVersion":"4.1.126","user":{}}|
+{"type":"META","ticket":153,"id":"META"}||{"title":"Panel1","zIndex":null}|
+{"type": "CANVAS", "id": "CANVAS", "ticket": 154}||{"originX": 0, "originY": 0, "snapXSize": 1, "snapYSize": 1, "material": "acrylic", "thickness": "0.8mm", "print": "Bottom Side", "craft": "Transparent", "desc": "", "coverColor": "#FFFFFF", "width": "200mm", "height": "300mm", "orderWidth": "200mm", "orderHeight": "300mm"}|
