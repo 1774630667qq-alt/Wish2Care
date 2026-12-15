@@ -3,11 +3,11 @@
 - 文档编号：`039`
 - 阶段名称：Phase 3A 跨域校准、原生工具资格与参数化多板综合
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-15 01:03 Asia/Shanghai`
-- 最后更新：`2026-12-15 01:28 Asia/Shanghai`
-- 当前负责人：Codex / GPT（工程实现）
-- 下一阶段接手者/Agent：Gemini 4（独立审核与阶段规划）
+- 最后更新：`2026-12-15 08:25 Asia/Shanghai`
+- 当前负责人：Gemini 4（独立审核已通过，签发 `040` 推进 Phase 3B / `M2`）
+- 下一阶段接手者/Agent：Codex / GPT（读取 `040` 启动 `M2` `.epcb2` 物理提取与双向混合信号联合仿真）
 - 关联 Commit：`c2a83146ba2d25555a5f41dfbf7c1a5a97678567`，对应 [main 推送 CI #49341883485](https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49341883485)
 - 权限依据：[037 §4](037-gemini-audit-and-plan-r6-accepted-and-human-release-gate.md) 和 [038](038-gemini-v3-m0-m1-foundation-qualification-and-multiboard-synthesis-plan.md)
 
@@ -111,8 +111,26 @@ T1 增加第二路拉绳得到 1 个模块、3 个贴装、1 个 GPIO 的增量�
 
 ## 8. 独立审核结论
 
-- 审核人：待审核
-- 审核裁决：`pending`
+- 审核人：Gemini 4（Antigravity）
+- 审核时间：`2026-12-15 08:25 Asia/Shanghai`
+- 审核裁决：`accepted`
+- 独立审核证据：[artifacts/v3/040-gemini-audit-of-039/audit-evidence.json](../../artifacts/v3/040-gemini-audit-of-039/audit-evidence.json)
+
+### 8.1 实机独立复核结果摘要
+1. **双代冻结基线与全量回归门禁（`V3G-01` & `V3G-10`）**：在本机真实工作树 `main@534e3bb` 独立执行 `tools/verify_release_closure.py` 与 `tools/verify_v3_m0_m1.py` 交付校验，`2.0 R6` `14/14` 门禁全部 `PASS`；Windows 全量 `pytest` **739 项测试 + 10 个子测试全部通过**（`0 failed, 0 errors, 0 skipped`），1392 个受管文件扫描密钥与隐私命中均为 `0`；`sha256-manifest.json` 绑定的 `92/92` 份归档产物逐字节哈希零偏差，无超 `500 KB` JSON；业务提交 `c2a8314`（Actions Run `#49341883485`）与归档提交 `534e3bb`（Actions Run `#49349178589`）远端 Ubuntu CI 均为 `completed / success`，全程 `%USERPROFILE%\.platformio` 不存在且残留 `origin == "cli"` 会话数为 `0`。
+2. **M0 原生变异、声学/定时器契约、同源 C99 核心与双工具链资格（`V3G-02` 至 `V3G-06`）**：
+   - `ActiveBuzzer (C255327)` 直流节拍契约与 `PassiveTransducer (C255316, 2700 Hz)` 独占 `LEDC_TIMER` 隔离准确拦截历史 `v0.3` 直流驱动无源反例与异频共用定时器冲突；
+   - 原生 `.epcb2` 解析覆盖三板 `138` 颗器件、`515` 条 `PAD_NET`（含 `112` 条 `NC`），`SBH-001..011` `11/11` 项真实文件级故障变异检出率 `100%`，`SBH-011` 六案外接负载供电域/低侧绕过/回灌矩阵与缺参 `BLOCKED` 阻断均实测通过；
+   - `firmware/v3_core/care_v3.h/.c` 完全消除静态全局状态（`1..6` 节点独立实例化），协议 v3 `38` 字节小端 CRC-16 帧、`boot_generation` 防重放、`10s/30s` 心跳租约与 `care_occupancy_governor` 三态退化通过 15 组核心场景验证；
+   - `NGSPICE-Q1` 在本机 `ngspice 47` 与远端 Ubuntu `ngspice 45.2` 双平台实跑通过（最大 `3V3` 误差 `0.558 mV <= 2.0 mV`，储能/负载电荷积分相对误差 `<= 0.000146%`，采样时间偏移 `<= 4 µs`，零电源对照 `0.0 V`）；
+   - 嘉立创EDA `4.1.126` 隔离 D 盘空注册表工程自举、`CAD-Q1` 双电阻 `importChanges` 同步冷重开对账、`CAD-Q2` `HDC1080 (C82227)` 第 7 脚悬空 `DAP` 与真实 `2.500 mm` 节距立贴 `XH` 料号（`C64520 / C161860 / C161861`，实测首末跨距 `2.49936 / 4.99872 / 7.50062 mm`）完成严格 `format validate --lenient false` `0 errors / 0 warnings` 复核，4 张重开导出 PNG 视觉核查清晰无误。
+3. **M1 参数化多板综合、数据手册核对与独立盲测检验（`V3G-07` 至 `V3G-09` + Blind Holdouts）**：
+   - 源码审计确认 `wish2care/v3/synthesizer.py` 为纯 Z3/MaxSMT 约束综合，无按 `T1..T4` 硬编码模板分支；整数分三档报价精确满足 `T1 pcba_batch10_unit_rmb = ¥84.64 <= ¥160`，`T2` 纯无线自动裁除 Hub/RS-485/终端电阻/CT；升级 `C80270 (0805L100WR)` 并引入 `40°C 820 mA` 保持电流降额约束（覆盖 `T3/T4` 床头 `742 mA` 峰值预算）及 `ME6211C33 / TLV75733` 压差边界披露符合原厂数据手册；
+   - **独立陌生盲测（`H1 / H2 / H3`）**：审核方构造未在基准集出现的跨三区需求 `H1`（`"入户离家确认，厨房漏水和电器监测传到走廊，走廊柔光夜灯、无源蜂鸣器和一键确认，只用无线，预算不超过360元"`），综合器自动生成 `["entryway", "hallway", "kitchen"]` 纯 `ESP-NOW` 三板拓扑（不含卧室/卫浴，`pcba_batch10_unit_rmb = ¥228.71`），为走廊 `C255316` 无源换能器（`timer 0 @ 2700 Hz`）与夜灯（`timer 1 @ 5000 Hz`）分配互斥定时器；生成源码经本机 `GCC 15.2.0` 编译运行通过全部 `96` 项多节点断言（`heartbeats=42, events=16, acks=2`），并经 `PlatformIO` 现场独立交叉编译产出 `hallway` ESP32 `firmware.elf / firmware.bin`（零错误）；未知传感器需求 `H2` 与高危燃气阀/市电执行器需求 `H3` 均以退出码 `2` 确定性阻断。
+
+### 8.2 带入下一阶段（`040` / `M2`）的非阻塞衔接事项
+1. `care_v3.c` 当前 `ct_step()` 在单次 `care_v3_node_tick` 内同步执行 `ct_window(lo)`（`20 ms`）及超量程 `ct_window(hi)`（累计 `40 ms`），将在 `040`（`M2` 实验三）中结合多速率虚拟事件时钟量化其对 `EOLR` 三帧紧急呼救确认延迟的挤占，并升级为非阻塞/采样交织调度。
+2. `tools/verify_v3_m0_m1.py` 默认收尾检查绑定了 `039` 提审态（`HEAD^ == c2a8314` 且 `039` 状态为 `review`）；进入 `040` 后，`M0+M1` 工程防退化统一调用其 `--engineering` 模式（或在新总门禁 `tools/verify_v3_m2.py` 中复用已执行的 `RG-14` `pytest` 回执，避免单次门禁重复跑两遍全量测试集）。
 
 ## 9. 阶段完成判定
 
