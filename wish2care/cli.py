@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from subprocess import SubprocessError
 from typing import Any
 
 from .planner import plan_wish
@@ -48,6 +49,34 @@ def _write_natural_language_wish(wish: dict[str, Any], plan: dict[str, Any], out
         _write_plan(plan, output)
     else:
         print(json.dumps({"wish": wish, "plan": plan}, ensure_ascii=False, indent=2))
+
+
+def _native_cad(args: argparse.Namespace) -> dict[str, Any]:
+    if args.verify_archive is not None:
+        if any(value is not None for value in (args.source, args.output, args.board, args.name)):
+            raise ValueError("--verify-archive cannot be combined with a build input, --output, --board or --name")
+        from eda_adapter.v3.archive import verify_archive
+
+        return verify_archive(args.verify_archive)
+
+    if not args.source or not args.source.strip():
+        raise ValueError("Provide a Chinese care wish, a compile-system family.json or --verify-archive")
+    if args.output is None:
+        raise ValueError("Building native CAD requires --output")
+    if args.source.lower().endswith(".json"):
+        ir = json.loads(Path(args.source).read_text(encoding="utf-8-sig"))
+        if not isinstance(ir, dict) or ir.get("status") != "sat":
+            raise ValueError("Expected a solved family.json from compile-system")
+    else:
+        from .v3.synthesizer import synthesize_family
+
+        ir = synthesize_family(args.source)
+        if ir["status"] != "sat":
+            return {"ok": False, **ir}
+
+    from eda_adapter.v3.build import build_native
+
+    return build_native(ir, args.output, name=args.name, boards=args.board)
 
 
 def main() -> int:
@@ -114,7 +143,23 @@ def main() -> int:
     system.add_argument("text", help="Chinese care requirements, or a JSON file in structured mode")
     system.add_argument("--mode", choices=("offline", "structured", "llm"), default="offline")
     system.add_argument("--output", "-o", type=Path, help="New directory for family.json and firmware/")
+    native = sub.add_parser("build-native-cad", help="Build native V3 CAD or verify an archive offline")
+    native.add_argument("source", nargs="?", help="Chinese care wish or path to compile-system family.json")
+    native.add_argument("--output", "-o", type=Path, metavar="PATH",
+                        help="Required for builds: new directory under D:/Wish2Care_Toolchains/tmp/")
+    native.add_argument("--board", action="append", metavar="BOARD_ID", help="Select a board (repeat for a subset)")
+    native.add_argument("--name", metavar="PROJECT", help="Native project name")
+    native.add_argument("--verify-archive", nargs="?", type=Path, metavar="PATH",
+                        const=Path(__file__).resolve().parents[1] / "artifacts/v3/043-m3-native-macro-cad",
+                        help="Verify offline without build arguments (default archive: 043)")
     args = parser.parse_args()
+    if args.command == "build-native-cad":
+        try:
+            result = _native_cad(args)
+        except (OSError, RuntimeError, SubprocessError, ValueError) as exc:
+            result = {"ok": False, "status": "blocked", "reason": str(exc)}
+        print(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
+        return 0 if result["ok"] else 2
     if args.command == "cosim-verify":
         from .v3.experiments_m2 import verify_experiments
 
