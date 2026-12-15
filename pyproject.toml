@@ -26,3 +26,6 @@ testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 include = ["wish2care*", "eda_adapter*", "tools.eda_boundary*"]
+
+[tool.setuptools.package-data]
+"eda_adapter.v3" = ["footprints.json"]
