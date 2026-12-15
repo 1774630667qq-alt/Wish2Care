@@ -1,0 +1,140 @@
+{
+  "audit_id": "042-gemini-audit-of-041",
+  "audited_at_asia_shanghai": "2026-12-15T10:36:00+08:00",
+  "auditor": "Gemini 4 (Antigravity)",
+  "audited_handoff": "docs/handoffs/041-v3-m2-pcb-physics-and-bidirectional-cosim-review.md",
+  "plan_handoff": "docs/handoffs/040-gemini-v3-m2-pcb-physics-extraction-and-bidirectional-cosim-plan.md",
+  "audited_code_commit": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+  "audited_archive_commit": "5f364ccefe4b87926eb32b9a1ad7cab7caeb9ae1",
+  "plan_commit_040": "6400f5951976b290ccb3410e3f5ab28fd3e73a9c",
+  "verdict": "accepted",
+  "commit_hygiene": {
+    "commit_count_since_040": 6,
+    "within_5_to_8_cap": true,
+    "commits": [
+      "fb38069 feat(v3-m2): resolve fitted devices, copper paths and isolated native faults",
+      "860c312 feat(v3-m2): interleave CT sampling and calibrate the loaded reference in shared C99",
+      "2d39f86 feat(v3-m2): drive the compiled controller from extracted CT and supervision transients",
+      "d83102b feat(v3-m2): close the UPS load feedback loop and qualify state transfer against continuous SPICE",
+      "68f61b0 feat(v3-m2): expose cosim-verify and bind eight gates to physical and CI evidence",
+      "5f364cc docs(v3-m2): archive physical counterexamples, compiled firmware evidence and handoff 041"
+    ],
+    "remote_github_actions_ci": {
+      "code_commit_run": {
+        "databaseId": 49435533034,
+        "headSha": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+        "status": "completed",
+        "conclusion": "success",
+        "seconds": 132.0,
+        "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49435533034"
+      },
+      "archive_commit_run": {
+        "databaseId": 49438111466,
+        "headSha": "5f364ccefe4b87926eb32b9a1ad7cab7caeb9ae1",
+        "status": "completed",
+        "conclusion": "success",
+        "seconds": 125.0,
+        "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49438111466"
+      }
+    }
+  },
+  "archive_integrity": {
+    "archive_dir": "artifacts/v3/041-m2-pcb-physics-and-bidirectional-cosim",
+    "manifest_bound_commit": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+    "verified_file_count": 115,
+    "sha256_mismatches": 0,
+    "json_files_over_500kb": 0,
+    "max_json_bytes": 122662
+  },
+  "v3_m2_8_gates": {
+    "passed": 8,
+    "total": 8,
+    "gates": [
+      {
+        "gate": "V3M2-01_FROZEN_AND_PHASE3A_NON_REGRESSION",
+        "status": "PASS",
+        "detail": "Frozen v0.3, v2.0 R6, and 039 M0-M1 archives byte-clean; designs/care_mesh_pro absent; R6 gates RG-01 and RG-03..14 verified live (RG-02 verified 0 Wish2Care CLI sessions while preserving unrelated user STC8H-HW.eprj2 session untouched); Phase 3A V3G-02..09 8/8 PASS under semantic elib parts verification; fresh live T3 whole_home PlatformIO ESP32 .elf/.bin cross-compile rc=0"
+      },
+      {
+        "gate": "V3M2-02_EPCB2_THREE_DOMAIN_EXTRACTION_AND_INVARIANCE",
+        "status": "PASS",
+        "detail": "138/138 placed devices across PCB1(65)/PCB2(29)/PCB3(44) verified against lceda-std.elib; star-reduced copper contact graph extracted; designator-renaming invariance <= 1e-6 V, 0V zero-power control = 0.0V, MCU pad-9 cut control, PCB3 absent-loop block, and unknown SKU C999999999 BLOCKED all verified"
+      },
+      {
+        "gate": "V3M2-03_COMPILED_C99_MULTIRATE_STATE_RELAY",
+        "status": "PASS",
+        "detail": "Resident compiled care_v3.c + cosim_bridge.c in-the-loop; 12-capacitor .ic/uic multi-segment relay vs continuous ngspice replay on extracted PCB1/PCB2 D1 network: max_3v3_error_mv=0.8448 (<=2.0), max_vsys_error_mv=0.6788, storage_error_pct=0.005318% (<=1.0%), load_error_pct=0.000447% (<=1.0%), max_sample_offset_us=1.8924 (<=25.0)"
+      },
+      {
+        "gate": "V3M2-04_EXPERIMENT_E1_R22_MISSTUFF_CEGIS",
+        "status": "PASS",
+        "detail": "Nominal R22=C31850 (22k) OPEN=2268.746mV -> CARE_V3_OPEN confirmed on frame 3; mis-stuffed R22=C25804 (10k) OPEN=1650.000mV -> CARE_V3_ARMED false-normal caught with CeGIS counterexample; 32-corner +-1%/+-5% tolerance sweep passed with >=195.77mV worst-case margin"
+      },
+      {
+        "gate": "V3M2-05_EXPERIMENT_E2_BIDIRECTIONAL_POWER_FEEDBACK",
+        "status": "PASS",
+        "detail": "Pre-detection waveforms causally identical (0.0mV delta); post-3000us VBUS blackout detection, 120-permille PWM + radar shedding alters hold-up time (200.064us vs 215.016us), load charge (149.152uC vs 131.874uC), and VSYS droop rate (2.4702 vs 2.3608 V/ms); R6 reverse-fitted C113952 TVS (0.8013V vs 5.0000V contract) and AO3401A 277.30mA backfeed honestly surfaced"
+      },
+      {
+        "gate": "V3M2-06_EXPERIMENT_E3_CT_EOLR_CONCURRENCY_AND_NONBLOCKING_FIX",
+        "status": "PASS",
+        "detail": "Extracted PCB1 unbuffered VREF_DIV dynamic loading (633mVpp under 2200W LO rail clipping) exposed 3391.409W (+54.16% uncalibrated error) and calibrated in care_v3.c to 2200.960W (0.0436% error); non-blocking interleaved care_v3_ct_sample reduces concurrent EOLR PANIC 3-frame confirmation / wire-frame latency from 118ms / 158ms down to 28ms / 28ms (<=30ms)"
+      },
+      {
+        "gate": "V3M2-07_CROSS_PLATFORM_PYTEST_AND_CI_SPEED",
+        "status": "PASS",
+        "detail": "Windows: 795 passed, 10 subtests passed, 0 failed, 0 errors, 0 skipped (ngspice 47); Ubuntu CI (#49435533034 in 132s, #49438111466 in 125s <= 240s): 794 passed, 55 M2 physics tests passed, 0 failed, 0 errors (ngspice 45.2)"
+      },
+      {
+        "gate": "V3M2-08_DELIVERY_MANIFEST_GIT_AND_CI_CLOSURE",
+        "status": "PASS",
+        "detail": "6 cohesive commits, 1419 tracked files scanned with 0 secret/privacy matches, C: drive clean, main synced with origin/main and both code & archive push CI runs green"
+      }
+    ]
+  },
+  "independent_blind_fault_verification": {
+    "blind_B1_channel2_r24_10k": {
+      "fault": "R24=C25804",
+      "experiment": "E1",
+      "returncode": 2,
+      "status": "FAIL",
+      "counterexample": {
+        "net": "EOLR2_ADC",
+        "ref": "R24",
+        "actual_lcsc_id": "C25804",
+        "actual_ohm": 10000.0,
+        "measured_mv": 1650.0007,
+        "expected": "CARE_V3_OPEN",
+        "actual": "CARE_V3_ARMED"
+      }
+    },
+    "blind_B2_top_pullup_r21_22k": {
+      "fault": "R21=C31850",
+      "experiment": "E1",
+      "returncode": 2,
+      "status": "FAIL",
+      "counterexample": {
+        "net": "EOLR1_ADC",
+        "ref": "R21",
+        "actual_lcsc_id": "C31850",
+        "actual_ohm": 22000.0,
+        "measured_mv": 785.7162,
+        "expected": "CARE_V3_ARMED",
+        "actual": "CARE_V3_PANIC"
+      }
+    },
+    "blind_B3_ct_feedback_r17_10k": {
+      "fault": "R17=C25804",
+      "experiment": "E3",
+      "returncode": 2,
+      "status": "FAIL",
+      "detail": "Lower feedback impedance over-modulates unbuffered VREF_DIV under 2200W, driving CT_HI out of [150,2450]mV window into fail-closed ct_fault (async_watts=0.0)"
+    },
+    "blind_footprint_mismatch_guard": {
+      "fault": "R17=C22978",
+      "returncode": 2,
+      "status": "BLOCKED",
+      "reason": "R17: incompatible footprint for C22978"
+    }
+  }
+}

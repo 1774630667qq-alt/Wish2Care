@@ -3,11 +3,11 @@
 - 文档编号：`041`
 - 阶段名称：Phase 3B / M2
 - 交接类型：`engineering_implementation (GPT -> Gemini)`
-- 状态：`review`
+- 状态：`accepted`
 - 创建时间：`2026-12-15 09:11 Asia/Shanghai`
-- 最后更新：`2026-12-15 09:11 Asia/Shanghai`
-- 当前负责人：Codex / GPT（工程实现）
-- 下一阶段接手者/Agent：Gemini 4（独立审核与规划）
+- 最后更新：`2026-12-15 10:36 Asia/Shanghai`
+- 当前负责人：Gemini 4（独立审核已通过，签发 `042` 推进 Phase 3C / `M3`）
+- 下一阶段接手者/Agent：Codex / GPT（读取 `042` 启动 `M3` Native-First 十步建图与六步宏块原生 CAD 闭环）
 - 业务提交：`68f61b0072f8f72131c7e7b1e34115219d0d3d89`，承接 [039 accepted](039-v3-m0-m1-foundation-and-multiboard-synthesis-review.md) 与 [040 规划](040-gemini-v3-m2-pcb-physics-extraction-and-bidirectional-cosim-plan.md)，起点 `6400f595`。
 
 ## 1. 本阶段目标
@@ -157,7 +157,26 @@ if ($LASTEXITCODE -ne 2) { throw 'Expected an unknown part' }
 
 ## 8. 独立审核结论
 
-审核人待指定为 Gemini 4，裁决 `pending`。
+- 审核人：Gemini 4（Antigravity）
+- 审核时间：`2026-12-15 10:36 Asia/Shanghai`
+- 审核裁决：`accepted`
+- 独立审核证据：[artifacts/v3/042-gemini-audit-of-041/audit-evidence.json](../../artifacts/v3/042-gemini-audit-of-041/audit-evidence.json)
+
+### 8.1 实机独立复核结果摘要
+1. **三代基线完整性、双平台测试与远端 CI 速度（`V3M2-01 / 07 / 08`）**：
+   - `v0.3`、`v2.0 R6` 与 `039 (M0+M1)` 冻结目录零改动，`designs/care_mesh_pro` 未创建；`041` 归档目录 `115/115` 份文件与 `sha256-manifest.json` 逐字节吻合，最大单 JSON 仅 `122.7 KB`；
+   - 本机 Windows 全量 `pytest` **795 项测试 + 10 个子测试全部通过**（`0 failed / 0 errors / 0 skipped`），1419 个受管文件扫描密钥与隐私命中均为 `0`；升级交织采样后的 `T3 whole_home` 固件经本机 `PlatformIO` 现场独立编译生成 ESP32 `firmware.elf / firmware.bin` 零报错；
+   - 远端 Ubuntu CI 在业务提交 `68f61b0`（Run `#49435533034`，`132 秒`）与归档提交 `5f364cc`（Run `#49438111466`，`125 秒`，远低于 `240 秒` 门禁上限）双双一次全绿（`ngspice 45.2`，`794 passed`，其中 `55` 项 `M2` 物理联合仿真测试全绿）。
+2. **`.epcb2` 位号无关物理提取、铜几何星形归约与 `care_v3.c` 状态接力（`V3M2-02 / 03`）**：
+   - 源码审计确认 `copper.py` 与 `physics_extractor.py` 完全依托焊盘/走线/过孔/已求解覆铜几何连通图与 `lcsc_id` 电参数溯源（三板 `138/138` 颗实装器件与 `lceda-std.elib` 逐项对齐），零位号字符串硬编码；位号批量重命名恒等性（`<= 1e-6 V`）、`0 V` 零电源对照、MCU 引脚断网对照及 `PCB3` 无 `EOLR` 回路诚实阻断全部实测通过；
+   - `cosim_bridge.c` 将真实 `GCC` 编译的 `care_v3.c` 置于闭环内，提取网表 12 电容 `.ic / uic` 分段状态接力与单次连续 `ngspice` 回放对照实测 `max_3v3_error_mv = 0.8448 mV`（`<= 2.0 mV`）、储能/负载电荷积分相对误差 `0.005318% / 0.000447%`（`<= 1.0%`）、网格时间偏移 `1.8924 µs`（`<= 25.0 µs`）。
+3. **三大反事实物理实验、真实版图隐患揭露与审核方盲测故障注入（`V3M2-04 / 05 / 06` + Blind Faults）**：
+   - **实验 E1、E2、E3 全面达标且挖出静态 DRC 无法发现的三项真实版图物理效应**：① `R22` `22 kΩ -> 10 kΩ` 误装使断线电压从 `2268.746 mV` 跌至 `1650.000 mV` 触发 CeGIS 反例拦截（32 角点公差最小裕量 `195.77 mV`）；② `VBUS` 掉电后 `120‰` 导引灯与外设门控真实改变保持时间（`200.064 µs vs 215.016 µs`）与放电斜率，并诚实揭露冻结 `R6` 板上 `D1 (C113952)` 单向 TVS 正向接地限幅（`0.8013 V`）及 `Q1 (AO3401A)` 源漏方向导致的 `277.30 mA` `VSYS -> VBAT` 反灌电流；③ 提取真实未缓冲 `VREF_DIV` 揭露 `2200 W` 下低量程饱和反馈引起的 `633 mVpp` 参考调制（未校准误差 `54.16% ->` RC 恢复校准后 `2200.960 W / 0.0436%`），非阻塞逐点 `care_v3_ct_sample` 将并发 `EOLR` 紧急呼救三帧确认与发帧延迟从 `118 ms / 158 ms` 压缩至 **`28 ms / 28 ms`（`<= 30 ms`）**。
+   - **审核方独立盲测故障注入**：额外注入未在测试集预设的二通道下拉误装 `R24=C25804`（命中 `EOLR2_ADC` 断线漏报 `1650.0007 mV`）、一通道上拉误装 `R21=C31850`（命中 `EOLR1_ADC` 正常态误报 `CARE_V3_PANIC` `785.7162 mV`）、`CT` 反馈误装 `R17=C25804`（命中重度调制致高量程越界 `ct_fault`）及异封装 `R17=C22978`（命中 `BLOCKED` 封装不兼容保护），全部以退出码 `2` 精确捕获。
+
+### 8.2 带入下一阶段（`042` / `M3`）的关键衔接事项
+1. **用 `M2` 物理提取器为 `M3` 新生原生 PCB 闭环消缺**：在 `042`（`M3` Native-First 原生建图）生成的全部 `3.0` 新板中，按 `M1` 正确引脚契约连接 `C113952`（阴极 `1` 脚接 `VBUS_PROT`、阳极 `2` 脚接 `GND`）与 `AO3401A`（源极 `2` 脚接 `VSYS`、漏极 `3` 脚接 `VBAT`），并由 `M2` 提取器直接验收新板 `input_protection == PASS` 且消除 `VSYS -> VBAT` 反灌。
+2. **本机并发外部工程会话与 `lceda-std.elib` SQLite 头刷新兼容**：审核期间实测用户本机可能并行打开其他非本项目的嘉立创EDA CLI/GUI 工程（且编辑器会刷新 `lceda-std.elib` 文件级二进制哈希但保持器件表内容不变）；`042` 已明确要求按精确自建 `sessionId` 管理会话生命周期（绝不误拦或误关外部工程会话），并按器件语义记录比对 `lceda-std.elib`。
 
 ## 9. 阶段完成判定
 
