@@ -17,12 +17,14 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Install native tools
-        run: sudo apt-get update && sudo apt-get install -y ngspice gcc openjdk-17-jdk build-essential
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ngspice gcc build-essential
       - name: Bootstrap external toolchain cache
         run: python tools/bootstrap_external_tools.py --ci
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[dev]"
       - name: Probe toolchain
         run: python -m wish2care.cli doctor-toolchain --ci --strict --output artifacts/toolchain-doctor.json
-      - run: python -m pytest -q
+      - run: python -m pytest -q --junitxml="$RUNNER_TEMP/tests.xml"
+      - name: Record M2 physics coverage
+        run: python tools/verify_v3_m2.py --ci-receipt "$RUNNER_TEMP/tests.xml"
       - run: python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care

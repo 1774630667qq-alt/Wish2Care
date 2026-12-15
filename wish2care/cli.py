@@ -94,6 +94,10 @@ def main() -> int:
     review_mode.add_argument("--source", type=Path, help="pinned offline family stage (review only)")
     workbench_parser.add_argument("--source-sha256", help="SHA-256 of its build-family-eda manifest")
     sub.add_parser("verify-circuits", help="Run the deterministic ngspice circuit verification suite")
+    cosim = sub.add_parser("cosim-verify", help="Verify physical PCB experiments with ngspice and the C99 core")
+    cosim.add_argument("--experiment", choices=("all", "E1", "E2", "E3"), default="all")
+    cosim.add_argument("--output-dir", "-o", type=Path, help="New directory for JSON and runnable SPICE decks")
+    cosim.add_argument("--fault", help="Substitute one embedded PCB1 device on a temporary copy, e.g. R22=C25804")
     theater_parser = sub.add_parser("run-theater", help="Run the five-act mixed-signal verification theater")
     theater_parser.add_argument("--output", "-o", type=Path, required=True)
     family_eda_parser = sub.add_parser("build-family-eda", help="Prepare a new offline D: candidate from a sealed native snapshot")
@@ -111,6 +115,12 @@ def main() -> int:
     system.add_argument("--mode", choices=("offline", "structured", "llm"), default="offline")
     system.add_argument("--output", "-o", type=Path, help="New directory for family.json and firmware/")
     args = parser.parse_args()
+    if args.command == "cosim-verify":
+        from .v3.experiments_m2 import verify_experiments
+
+        result = verify_experiments(args.experiment, fault=args.fault, output_dir=args.output_dir)
+        print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
+        return 0 if result["ok"] else 2
     if args.command == "compile-system":
         from .v3.firmware_gen_v3 import generate_family_firmware
         from .v3.intent import compile_intent
