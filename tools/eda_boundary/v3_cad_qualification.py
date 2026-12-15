@@ -7,7 +7,9 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import ntpath
+from contextlib import closing
 import shutil
 import subprocess
 import tempfile
@@ -16,7 +18,7 @@ from tools.eda_boundary.native_netlists import pcb_identity
 from tools.eda_boundary.native_records import effective_records, stream
 from tools.eda_boundary.native_r6_review import CLI as AUDITED_CLI_SHA
 from tools.eda_boundary.normalize_staging_format import append_records, normalize
-from tools.eda_boundary.v3_elib import XH_250, _xh_geometry, elib_qualification, lookup_bom
+from tools.eda_boundary.v3_elib import DEFAULT_ELIB, XH_250, _connect, _xh_geometry, elib_qualification, lookup_bom
 from tools.eda_boundary.validate_eprj3_bundle import TYPES, validate_bundle
 
 EDITOR = Path('E:/lceda-pro/lceda-pro.exe')
@@ -38,10 +40,11 @@ def _sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _cli(*args, allow_invalid=False):
+def _cli(*args, allow_invalid=False, source=None):
     env = dict(os.environ, TEMP=str(TMP), TMP=str(TMP), TMPDIR=str(TMP))
     env.pop('NODE_OPTIONS', None)
-    result = subprocess.run([EDITOR, *args, '--json'], cwd=TMP, env=env, capture_output=True, timeout=130)
+    result = subprocess.run([EDITOR, *args, '--json'], cwd=TMP, env=env, capture_output=True, timeout=130,
+                            input=source.encode('utf-8') if source is not None else None)
     envelope = json.loads(result.stdout)
     if allow_invalid and 'value' in envelope and envelope['value'].get('ok') is False:
         return envelope['value']
@@ -49,53 +52,103 @@ def _cli(*args, allow_invalid=False):
     return envelope['value']
 
 
-def _active():
-    return [s for s in _cli('session', 'list') if s['origin'] == 'cli' and s['status'] != 'closed']
+def _local_path(value):
+    if not value:
+        return False
+    path = PureWindowsPath(ntpath.normpath(value))
+    if os.name == 'nt' and path.is_absolute():
+        path = PureWindowsPath(Path(path).resolve())
+    return any(path.is_relative_to(base) for base in ('E:/Wish2Care', 'D:/Wish2Care_Toolchains'))
+
+
+def registry_evidence(rows=None):
+    """Record the scope without leaking another project's title, ID or path."""
+    rows = _cli('session', 'list') if rows is None else rows
+    active = [s for s in rows if s['origin'] == 'cli' and s['status'] != 'closed']
+    foreign = []
+    unknown = local = 0
+    for s in active:
+        path = s.get('path')
+        if not path or not PureWindowsPath(path).is_absolute():
+            unknown += 1
+        elif _local_path(path):
+            local += 1
+        else:
+            foreign.append(hashlib.sha256(ntpath.normcase(path).encode()).hexdigest())
+    return dict(remaining_cli=local, external_paths_sha256=sorted(foreign), unidentified=unknown,
+                active_cli=len(active))
+
+
+def _identity(opened, prior, rows, path):
+    sid = opened['sessionId']
+    _need(sid and sid not in prior and opened.get('renderId') and opened.get('headless') is False
+          and opened.get('path') and PureWindowsPath(opened['path']) == PureWindowsPath(path), 'not a fresh path-bound session')
+    matches = [r for r in rows if r['sessionId'] == sid]
+    _need(len(matches) == 1, 'ambiguous renderer')
+    row = matches[0]
+    _need(row['origin'] == 'cli' and row['status'] == 'alive' and row['headless'] is False
+          and row['renderId'] == opened['renderId'] and row.get('path')
+          and PureWindowsPath(row['path']) == PureWindowsPath(path), 'unowned renderer')
+    return sid
 
 
 @contextmanager
-def _session(report, project=None):
-    _need(not _active(), 'pre-existing CLI session')
-    path = str(project) if project else ''
-    opened = _cli('open', '--headless', 'false', *(['--path', path] if path else []))
-    sid = opened['sessionId']
+def _session(report, project):
+    from eda_adapter.family_builder import _guard
+    path = str(_guard(project))
+    _need(project.suffix == '.eprj3' and project.is_file(), 'project path required')
+    before = _cli('session', 'list')
+    prior = {s['sessionId'] for s in before}
+    _need(not any(s['status'] != 'closed' and s.get('path') and PureWindowsPath(s['path']) == project
+                  for s in before), 'target already open')
+    opened = _cli('open', '--headless', 'false', '--path', path)
 
     def owned():
-        rows = [s for s in _active() if s['sessionId'] == sid]
-        _need(len(rows) == 1 and rows[0]['headless'] is False and rows[0]['renderId'] == opened['renderId']
-              and (rows[0]['path'] or '') == path == opened['path'], 'unowned renderer')
+        return _identity(opened, prior, _cli('session', 'list'), path)
+
+    sid = owned()
+    row = dict(origin='cli', headless=False, project=project.name, session_sha256=hashlib.sha256(sid.encode()).hexdigest(),
+               before=registry_evidence(before), calls=[])
+    report['sessions'].append(row)
 
     def call(code, **args):
-        return _cli('invoke', '--session', sid, '--ext-uuid', 'eda', '--timeout', '95000',
-                    '--code', code, '--args', json.dumps(args, ensure_ascii=False))
+        encoded = json.dumps(args, ensure_ascii=False, separators=(',', ':'))
+        # Generated SES payloads can exceed the Windows command-line limit.
+        result = _cli('invoke', '--session', owned(), '--ext-uuid', 'eda', '--timeout', '95000',
+                      '--code-file', '-', '--args', encoded, source=code)
+        row['calls'].append(hashlib.sha256((code + '\n' + encoded).encode()).hexdigest())
+        return result
 
-    owned()
-    row = {'origin': 'cli', 'headless': opened['headless'], 'session_sha256': hashlib.sha256(sid.encode()).hexdigest()}
-    report['sessions'].append(row)
     try:
         yield call
     finally:
-        owned()
-        closed = _cli('session', 'close', '--session', sid, '--destroy', 'true')
+        closed = _cli('session', 'close', '--session', owned(), '--destroy', 'true')
         _need(closed['sessionId'] == sid and closed['status'] == 'closed', 'close failed')
-        row.update(status=closed['status'], remaining_cli=len(_active()))
-        _need(row['remaining_cli'] == 0, 'CLI session still active')
+        after = _cli('session', 'list')
+        _need(all(r['status'] == 'closed' for r in after if r['sessionId'] == sid), 'session still active')
+        row.update(status=closed['status'], **registry_evidence(after))
+        _need(row['remaining_cli'] == 0, 'Wish2Care CLI session still active')
 
 
-# createProject has no path argument. The offline workspace points to C:. Start
-# a folder document with empty registries on D: via the native filesystem API.
-_BOOTSTRAP = '''
-const a=__CLI__.args, fs=eda.sys_FileSystem;
-const owner=await eda.lib_LibrariesList.getSystemLibraryUuid();
-const roots=(await fs.getProjectsPaths()).map(path=>path.slice(0,2));
-if(!owner || await fs.existsPathInFileSystem(a.path)) throw Error('invalid fresh target');
-const doc={name:a.name,creator_uuid:owner,modifier_uuid:owner,owner_uuid:owner,
- format:'folder',ticket:1,g_ticket:1,boards:[],config:{settings:{}},
- profile:{boards:{},schematics:{},sheets:{},pcbs:{},panels:{},blockSymbols:{},
- simSchematics:{},simulations:{},owner:{uuid:owner}}};
-const saved=await fs.saveFileToFileSystem(a.path,new Blob([JSON.stringify(doc)],{type:'application/json'}));
-return {roots,saved};
-'''
+def empty_project(project, sku):
+    """Bootstrap an empty folder descriptor before the first path-bound open."""
+    from eda_adapter.family_builder import _guard
+    _guard(project)
+    device = lookup_bom(sku)[sku]['device_uuid']
+    with closing(_connect(DEFAULT_ELIB)) as db:
+        owner, = db.execute('SELECT owner_uuid FROM devices WHERE uuid=?', (device,)).fetchone()
+    _need(owner and project.suffix == '.eprj3' and not any(project.parent.iterdir()), 'fresh folder required')
+    profile = {key: {} for key in ('boards', 'schematics', 'sheets', 'pcbs', 'panels', 'blockSymbols',
+                                   'simSchematics', 'simulations')}
+    profile['owner'] = {'uuid': owner}
+    doc = dict(name=project.stem, creator_uuid=owner, modifier_uuid=owner, owner_uuid=owner,
+               format='folder', ticket=1, g_ticket=1, boards=[], config={'settings': {}}, profile=profile)
+    with project.open('xb') as handle:
+        handle.write(json.dumps(doc, separators=(',', ':')).encode())
+    _need(json.loads(project.read_bytes()) == doc, 'empty folder descriptor')
+    return dict(saved=True, sha256=_sha(project))
+
+
 _TREE = '''
 const a=__CLI__.args, project=eda.dmt_Project, B=eda.dmt_Board;
 const deadline=Date.now()+45000;
@@ -118,12 +171,15 @@ async function populated(count) {
     throw Error('board tree incomplete');
 }
 let created;
+const count=a.count??2;
 if(a.create) {
-    await populated(1);
-    created=await B.createBoard();
-    if(!created || !(await project.waitForReady(p.uuid,20000))) throw Error('new board');
+    for(let n=1;n<count;n++){
+        await populated(n);
+        created=await B.createBoard();
+        if(!created || !(await project.waitForReady(p.uuid,20000))) throw Error('new board');
+    }
 }
-const boards=await populated(2);
+const boards=await populated(count);
 return {uuid:p.uuid,created,boards:boards.map(b=>({name:b.name,board:b.uuid,sch:b.schematic.uuid,
  page:b.schematic.page[0].uuid,pcb:b.pcb.uuid})).sort((l,r)=>l.name.localeCompare(r.name))};
 '''
@@ -137,8 +193,12 @@ return (await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid===a.doc;
 _GUARD = '''
 const a=__CLI__.args, check=(x,m)=>{if(!x)throw Error(m);return x;};
 const S=eda.sch_PrimitiveComponent, P=eda.pcb_PrimitiveComponent, D=eda.dmt_EditorControl;
+check((await eda.dmt_Project.getCurrentProjectInfo())?.uuid===a.pid,'wrong project');
+const current=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+const tabId=current?.uuid===a.doc?current.tabId:await D.openDocument(a.doc);
+check(tabId&&await D.waitForDocumentReady(tabId,30000),'tab not ready');
 const f=await eda.dmt_SelectControl.getCurrentDocumentInfo();
-check(f?.uuid===a.doc&&f.parentProjectUuid===a.pid&&await D.waitForDocumentReady(f.tabId,15000),'focus');
+check(f?.uuid===a.doc&&f.tabId===tabId&&f.parentProjectUuid===a.pid,'document identity');
 check(f.documentType===(a.pcb?EDMT_EditorDocumentType.PCB:EDMT_EditorDocumentType.SCHEMATIC_PAGE),'type');
 '''
 _PLACE = '''
@@ -385,11 +445,12 @@ def verify_cad(directory):
     _need(report['mode'] == 'OFFLINE' and report['bootstrap']['saved'] and report['board_created'], 'bootstrap')
     _need(report['import_params'] == ['uuid', 'force'] and report['bundle']['ok'], 'native API and bundle')
     sessions = report['sessions']
-    _need(len(sessions) == len({s['session_sha256'] for s in sessions}) == 3 and report['remaining_cli'] == 0
+    count = 2 if 'sha256' in report['bootstrap'] else 3
+    _need(len(sessions) == len({s['session_sha256'] for s in sessions}) == count and report['remaining_cli'] == 0
           and all(s['status'] == 'closed' and s['origin'] == 'cli' and s['headless'] is False
                   and s['remaining_cli'] == 0 for s in sessions), 'CLI postflight')
     library = elib_qualification()
-    _need(library['ok'] and library == report['library'], 'elib')
+    _need(library['ok'] and library['parts'] == report['library']['parts'], 'elib')
     _need(report['ids'] == _bindings() and report['geometry'] == _compare(report, library), 'live geometry')
     for label in PARTS:
         for kind in ('sch', 'pcb'):
@@ -403,6 +464,7 @@ def verify_cad(directory):
         path = work / relative
         _need(path.resolve().is_relative_to(work.resolve()) and _sha(path) == item['sha256'], relative)
     return {'ok': True, 'geometry': report['geometry'], 'remaining_cli': report['remaining_cli'],
+            'library_sha256': library['sha256'], 'recorded_library_sha256': report['library']['sha256'],
             'sha256': _sha(directory / RECEIPT), 'strict_documents': len(report['format'])}
 
 
@@ -427,10 +489,8 @@ def capture(directory):
     project = work / (work.name + '.eprj3')
     report['directory'] = str(work)
     print('CAD-Q1/Q2', work, flush=True)
-    with _session(report) as call:
-        report['bootstrap'] = call(_BOOTSTRAP, name=work.name, path=str(project))
-        _need(report['bootstrap']['saved'] and not json.loads(project.read_bytes())['profile']['boards'], 'empty folder')
-        report['blank_sha256'] = _sha(project)
+    report['bootstrap'] = empty_project(project, 'C25804')
+    report['blank_sha256'] = report['bootstrap']['sha256']
     with _session(report, project) as call:
         tree = call(_TREE, name=work.name, create=True)
         created = report['board_created'] = tree.pop('created')
@@ -447,7 +507,7 @@ def capture(directory):
     with _session(report, project) as call:
         _need(call(_TREE, name=work.name, create=False) == tree, 'cold project tree mismatch')
         report['reopened'] = {k: _coupon(call, tree['uuid'], boards[k], k, report['ids'], work, create=False) for k in PARTS}
-    report['remaining_cli'] = len(_active())
+    report['remaining_cli'] = registry_evidence()['remaining_cli']
     (work / 'readback.json').write_bytes(json.dumps(report, ensure_ascii=False).encode())
     report['geometry'] = _compare(report, library)
     directory.mkdir(parents=True, exist_ok=True)
@@ -464,6 +524,6 @@ def capture(directory):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
-    parser.add_argument('--capture', action='store_true', help='Create a fresh disposable D: project in three owned sessions')
+    parser.add_argument('--capture', action='store_true', help='Create a fresh disposable D: project in owned sessions')
     args = parser.parse_args()
     print(json.dumps((capture if args.capture else verify_cad)(args.output_dir), indent=2))

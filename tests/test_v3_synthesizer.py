@@ -74,6 +74,17 @@ def test_recomputable_shared_sku_pricing(report):
         assert p['batch10_estimate'] is True
 
 
+def test_xh_offer_tiers_and_harness_variants_across_nodes(report):
+    for label, ir in report['families'].items():
+        rows = ir['bom']
+        assert not {'C146125', 'C146126', 'C146127'} & {row['lcsc_id'] for row in rows}
+        headers = [r for r in rows if r['lcsc_id'] == 'C161861']
+        assert [(r['board_id'], r['quantity']) for r in headers] == [(b['board_id'], 1) for b in ir['boards']]
+        assert all((r['unit_fen'], r['batch10_fen']) == (120, 96) for r in headers)
+        assert sum(r['quantity'] for r in rows if r['lcsc_id'] == 'C161860') == (2 if label in ('T3', 'T4') else 0)
+        assert sum(r['quantity'] for r in rows if r['lcsc_id'] == 'C146128') == (0 if label == 'T1' else 1)
+
+
 def test_functional_deltas_reach_all_outputs(report):
     for base, variant, pin, delta in [('T1', 'T1_second_loop', 'EOLR_ADC_2', 1),
                                       ('T2', 'T2_no_vibration', 'VIB_DRIVE', -1)]:

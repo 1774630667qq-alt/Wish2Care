@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 import re
@@ -12,12 +12,17 @@ from shapely.geometry import Polygon
 from tools.eda_boundary.native_records import stream
 from ..catalog import CATALOG
 from ..pcb_projection import _path
+from .contracts import ExternalLoadContract
+from .modules import _ELIB
 from .native_contracts import bind_connectors
 
 # Catalog aliases for use cases (e.g. water detector) do not identify a part.
 _PHYSICAL = {"C146125": "conn_xh_2p", "C146127": "conn_xh_4p", "C167321": "usb_c_16p",
              "C255327": "buzzer_2k7_smd", "C77361": "temp_hum_sht30"}
 CATALOG_TO_LCSC = {key: item["lcsc_id"] for key, item in CATALOG.items() if item.get("lcsc_id")}
+# The v3 BOM includes parts without a v2 catalog entry. Keep both identities
+# for each XH size so a legacy board never appears to have a 2.50 mm header.
+CATALOG_TO_LCSC.update((key, entry[0]) for key, entry in _ELIB.items())
 LCSC_TO_CATALOG = {sku: _PHYSICAL.get(sku, key) for key, sku in CATALOG_TO_LCSC.items()}
 
 
@@ -49,8 +54,9 @@ def _documents(path: Path) -> dict:
             active = docs[doc] = {}
         elif active is None:
             raise ValueError("missing document header")
-        elif kind in {"META", "DEVICE", "ATTR", "COMPONENT", "PAD_NET", "NET", "PAD", "REGION",
-                      "POLY", "FILL", "POUR", "POURED", "LINE", "VIA", "DELETE_DOC"}:
+        elif kind in {"META", "DEVICE", "ATTR", "COMPONENT", "PART", "PIN", "WIRE", "PAD_NET", "NET", "PAD", "REGION",
+                      "POLY", "FILL", "POUR", "POURED", "LINE", "ARC", "CARC", "VIA", "DELETE_DOC",
+                      "RULE", "RULE_SELECTOR", "CANVAS", "LAYER"}:
             key = kind, head.get("id", "")
             ticket = head["ticket"]
             if key not in active or ticket > active[key][0]:
@@ -121,9 +127,14 @@ def _bind_pads(rows, documents, parts):
     records = {}
     for ident, row in rows["PAD_NET"].items():
         component, pin, pad = _record_key(ident, "PAD_NET", 4)
+        if (component, pad) not in expected:
+            raise ValueError(f"unexpected or duplicate PAD_NET {ident}")
         part, number = expected.pop((component, pad))
         net = row["padNet"]
-        if number != pin or net not in nets or part["pin_nets"].setdefault(pin, net) != net:
+        # The empty NC value is a sentinel, not a routed NET. Retain each
+        # physical land even when its printed pin number is shared.
+        if (number != pin or not isinstance(net, str) or (net and net not in nets)
+                or part["pin_nets"].setdefault(pin, net) != net):
             raise ValueError(f"invalid or conflicting PAD_NET {ident}")
         records[ident] = {"ref": part["ref"], "component_id": component, "pin": pin, "pad_id": pad, "net": net}
     if expected or not records:
@@ -149,7 +160,7 @@ def _polygon(ident, row):
 
 
 def parse_native_epcb2(path: str | Path) -> NativeBoard:
-    """Resolve device, footprint and board identities from one saved R6 document."""
+    """Resolve device, footprint and board identities from one saved 4.1 board."""
     return board_from_documents(_documents(Path(path)))
 
 
@@ -179,4 +190,10 @@ def board_from_documents(documents: dict) -> NativeBoard:
     tracks = [dict(row, id=i) for i, row in rows["LINE"].items() if row["layerId"] in (1, 2)]
     vias = [dict(row, id=i) for i, row in rows["VIA"].items()]
     connectors, loads = bind_connectors(parts, meta["board"])
+    # Only the new five-pole harness specifies the switched Rd-03L_V2.
+    # Preserve the actual connector wiring, including its two NC UART pins.
+    for ref, connector in connectors.items():
+        if parts[ref]["lcsc_id"] == "C146128" and "RADAR_OUT" in connector.signal_nets:
+            loads[ref] = replace(ExternalLoadContract.radar_rd_03l_v2(ref), connector=connector,
+                                 supply_net=connector.supply_net, return_net=connector.return_net)
     return NativeBoard(pcb_uuid, meta["board"], parts, records, keepouts, pours, fills, tracks, vias, connectors, loads)

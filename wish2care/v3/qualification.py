@@ -108,12 +108,14 @@ def _price_evidence(part, device):
         ten = tiers[max(q for q in tiers if q <= 10)]
         unit = int((Decimal(offer['price_rmb']) * 100).to_integral_value(rounding=ROUND_HALF_UP))
         batch = (unit * ten + tiers[1] // 2) // tiers[1]
-        _require(offer['min_buy'] == 1 and unit == part.unit_fen and batch == part.batch10_fen,
+        _require(type(offer['min_buy']) is int and offer['min_buy'] > 0
+                 and unit == part.unit_fen and batch == part.batch10_fen,
                  f'{sku}: advertised or tier-derived price')
     else:
         _require(part.unit_fen == part.batch10_fen > 0, f'{sku}: unsupported discount')
     return {'class': device['jlcpcb_class'], 'device_uuid': device['device_uuid'],
             'unit_fen': part.unit_fen, 'batch10_fen': part.batch10_fen,
+            'min_buy': offer['min_buy'] if offer else None, 'in_stock': offer['in_stock'] if offer else None,
             'basis': 'allowance' if not offer else 'CNY offer / JLCPCB tier ratio'}
 
 
@@ -127,6 +129,7 @@ def _quote(ir, library, evidence, quantity):
                  'round up to whole fen')), 'incomplete estimate scope')
     single = batch = placements = 0
     extended = set()
+    ordered = Counter()
     for part in _bom(ir):
         sku = part.lcsc_id
         if sku not in evidence:
@@ -139,6 +142,10 @@ def _quote(ir, library, evidence, quantity):
         single += part.quantity * record['unit_fen']
         batch += part.quantity * record['batch10_fen']
         placements += part.quantity
+        ordered[sku] += part.quantity * quantity
+    for sku, count in ordered.items():
+        minimum = evidence[sku]['min_buy']
+        _require(minimum is None or count >= minimum, f'{sku}: order below observed minimum')
     amounts = _amounts(pricing, len(ir['boards']), quantity, single, batch, extended)
     return {**amounts, 'placements': placements, 'extended_skus': sorted(extended)}
 
@@ -368,7 +375,7 @@ def _delta(base, changed, before, after, role, direction):
     def rows(ir):
         return Counter((r['board_id'], r['instance_id'], r['lcsc_id'], r['quantity']) for r in ir['bom'])
 
-    expected = {'C146125', 'C25804', 'C31850'} if loop else {'C146125', 'C20917', 'C25803', 'C81598'}
+    expected = {'C64520', 'C25804', 'C31850'} if loop else {'C64520', 'C20917', 'C25803', 'C81598'}
     _require(rows(large) == rows(small) + Counter(('bedside', added, sku, 1) for sku in expected), 'BOM delta')
     field = 'eolr[1]' if loop else 'vibration'
     binding = f'cfg.{field} = PIN_{role};'

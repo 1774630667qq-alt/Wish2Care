@@ -102,15 +102,27 @@ class Circuit:
         for signal, module in (('VBUS', 'PowerInputUSB'), ('VBAT', 'BatterySupply'), ('OR_GATE', 'PowerORing'),
                                ('3V3', 'LowDropoutRail'), ('NIGHT_LIGHT_LOW', 'NightLight'),
                                ('BUZZER_LOW', 'AlertOutput'), ('MMWAVE_PWR_GATE', 'RadarPresence'),
-                               ('CT_SENSE', 'DualRangeCT')):
+                               ('EN', 'ESP32Controller'), ('I2C_SDA', 'EnvironmentalI2C'),
+                               ('WATER_ADC', 'WaterSense'), ('DOOR_CONTACT', 'DoorContact'),
+                               ('RS485_A', 'RS485Endpoint'), ('ACK_BTN', 'HumanAck')):
             if signal in nets:
-                instances.append((module, {}))
+                instances.append((module, None, {}))
+        for signal, variant in (('VIB_LOW', 'vibration'), ('LED_ANODE', 'indicator')):
+            if signal in nets:
+                instances.append(('AlertOutput', variant, {}))
         for net in sorted(nets):
-            if re.fullmatch(r'EOLR\d+_ADC', net):
-                instances.append(('SupervisedLoop', {'EOLR_ADC': net}))
+            # Frozen R6 uses EOLR1_ADC. M3 suffixes all local nets of a
+            # repeated module and leaves shared rails untouched.
+            if re.fullmatch(r'EOLR(?:\d+_ADC|_ADC(?:_\d+)?)', net):
+                instances.append(('SupervisedLoop', None, {'EOLR_ADC': net}))
+            elif re.fullmatch(r'CT_SENSE(?:_\d+)?', net):
+                suffix = net.removeprefix('CT_SENSE')
+                aliases = {p: p + suffix for p in module_by_name('DualRangeCT').physical.pins
+                           if p not in ('3V3', 'GND')}
+                instances.append(('DualRangeCT', None, aliases))
         result = []
-        for name, aliases in instances:
-            model = module_by_name(name).physical
+        for name, variant, aliases in instances:
+            model = module_by_name(name, variant).physical
             if name == 'LowDropoutRail':
                 aliases['VIN'] = self.node(self.one('LDO', {'5': '3V3'}), '1')
             if 'VBUS_PROT' not in nets and 'VBUS' in nets:
@@ -144,4 +156,8 @@ def extract(path: Path) -> Circuit:
         parts = resolve_parts(documents, board)
     except (KeyError, ValueError) as exc:
         raise Blocked('unknown_part_parameter', board=path.name, error=str(exc)) from exc
-    return Circuit(path, board, parts, extract_copper(documents, board))
+    try:
+        copper = extract_copper(documents, board)
+    except (KeyError, ValueError) as exc:
+        raise Blocked('invalid_native_copper', board=path.name, error=str(exc)) from exc
+    return Circuit(path, board, parts, copper)

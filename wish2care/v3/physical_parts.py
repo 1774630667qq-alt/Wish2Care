@@ -1,4 +1,4 @@
-"""Resolve the fitted R6 devices and independently check the read-only LCSC library."""
+"""Resolve fitted R6 and greenfield devices against the read-only LCSC library."""
 from __future__ import annotations
 
 from contextlib import closing
@@ -33,17 +33,31 @@ _MODELS = {
     "C72043": ("LED", "19-217/GHC-YR1S2/3T"), "C2286": ("LED", "KT-0603R"),
     "C72038": ("LED", "19-213/Y2C-CQ2R2L/3T(CY)"), "C2290": ("LED", "KT-0603W"),
     "C318884": ("BUTTON", "TS-1187A-B-A-B"),
+    "C80270": ("FUSE", "0805L100WR"), "C485517": ("LDO", "TLV75733PDBVR"),
+    "C82227": ("SENSOR", "HDC1080DMBR"), "C255316": ("PASSIVE_TRANSDUCER", "GSC8530YA-16R2700"),
+    "C64520": ("CONNECTOR", "XH-2PWB"), "C146128": ("CONNECTOR", "XH-5P立贴"),
+    "C161860": ("CONNECTOR", "S3B-XH-SM4-TB(LF)(SN)"), "C161861": ("CONNECTOR", "S4B-XH-SM4-TB(LF)(SN)"),
 }
 
-# Preserve the conditions attached to ratings. In particular C15127's embedded
-# generic device does not carry an Rds(on) measurement.
+# Conditions are specific to each manufacturer part. Only the generic R6
+# AO3401A_P device lacks both Rds(on) and gate threshold measurements.
+_GENERIC_PMOS = "96dbfcb23d59420482fe6fc2a046d110"
+_LABEL_ONLY = {"C21190", "C22775", "C22809", "C23138", "C23162"}
 _RATINGS = {
-    "FUSE": {"Resistance - Initial (Ri) (Min)": "150mΩ", "Hold Current": "500mA", "Trip Current": "1A"},
-    "SS14": {"Forward Voltage (Vf@If)": "0.55V@1A"},
-    "NMOS": {"Type": "N沟道", "Drain Source On Resistance (RDS(on)@Vgs,Id)": "26.5mΩ@10V,5.7A"},
-    "LDO": {"Output Voltage": "3.3V", "Dropout Voltage": "260mV@(200mA)", "Output Current": "500mA"},
-    "OPAMP": {"Number of Circuits": "2", "Gain Bandwidth Product（GBP）": "1MHz", "Slew Rate（SR）": "0.6 V/us"},
-    "BUZZER": {"Oscillator Circuit": "有源(内含驱动线路)", "Rated Voltage": "3.3V", "Value": "2700Hz"},
+    "C207022": {"Resistance - Initial (Ri) (Min)": "150mΩ", "Hold Current": "500mA", "Trip Current": "1A"},
+    "C80270": {"Resistance - Initial (Ri) (Min)": "60mΩ", "Resistance - Post Trip (R1) (Max)": "210mΩ",
+               "Hold Current": "1A", "Trip Current": "1.95A", "Operating Voltage (Max)": "6V"},
+    "C2480": {"Forward Voltage (Vf@If)": "0.55V@1A"},
+    "C20917": {"Type": "N沟道", "Drain Source On Resistance (RDS(on)@Vgs,Id)": "26.5mΩ@10V,5.7A",
+               "Gate Threshold Voltage (Vgs(th)@Id)": "1.5V@250μA"},
+    "C15127": {"Type": "P沟道", "Drain Source On Resistance (RDS(on)@Vgs,Id)": "44mΩ@10V,4.3A",
+               "Gate Threshold Voltage (Vgs(th)@Id)": "1.3V@250μA"},
+    "C82942": {"Output Voltage": "3.3V", "Dropout Voltage": "260mV@(200mA)", "Output Current": "500mA"},
+    "C485517": {"Output Voltage": "3.3V", "Dropout Voltage": "475mV@(1A)", "Output Current": "1A"},
+    "C7377": {"Number of Circuits": "2", "Gain Bandwidth Product（GBP）": "1MHz", "Slew Rate（SR）": "0.6 V/us"},
+    "C82227": {"Output Type": "I²C", "Voltage-Supply": "2.7 V ~ 5.5 V", "Accuracy": "±2% RH"},
+    "C255327": {"Oscillator Circuit": "有源(内含驱动线路)", "Rated Voltage": "3.3V", "Value": "2700Hz"},
+    "C255316": {"Oscillator Circuit": "无源(外部驱动)", "Rated Voltage": "3V", "Value": "2700Hz"},
 }
 _FIELDS = ("Supplier", "Supplier Part", "Manufacturer Part", "Supplier Footprint", "LCSC Part Name",
            "Value", "Tolerance", "JLCPCB Part Class")
@@ -57,27 +71,31 @@ def _passive(kind: str, value: str) -> float:
     return float(f"{match[1]}e{_UNITS[kind][match[2]]}")
 
 
-def _parameters(sku: str, attrs: dict) -> tuple[str, float | None]:
+def _parameters(sku: str, attrs: dict, source_uuid: str = "") -> tuple[str, float | None]:
     if sku not in _MODELS:
         raise ValueError(f"unqualified LCSC part {sku}")
     kind, mpn = _MODELS[sku]
+    ratings = _RATINGS.get(sku, {})
+    if sku == "C15127" and source_uuid == _GENERIC_PMOS and not (attrs.keys() & ratings.keys()):
+        ratings = {}
     expected = {"Supplier": "LCSC", "Supplier Part": sku, "Manufacturer Part": mpn,
-                "Add into BOM": "yes", "Convert to PCB": "yes", **_RATINGS.get(kind, {})}
+                "Add into BOM": "yes", "Convert to PCB": "yes", **ratings}
     for key, value in expected.items():
         if attrs.get(key) != value:
             raise ValueError(f"{sku}: missing or conflicting {key} {attrs.get(key)!r}")
     if kind in _UNITS:
-        # DEVICE.Value is the input. Both the LCSC label and the exact-SKU
-        # catalog contract must agree with it, even without a local elib.
+        # Five library resistors state the resistance only in the LCSC name.
+        # Validate every available source, including any explicit Value.
         nominal = CATALOG[LCSC_TO_CATALOG[sku]]["name"].split()[0].replace("R", "Ω")
         name = attrs.get("LCSC Part Name")
         if not isinstance(name, str):
             raise ValueError(f"{sku}: missing LCSC Part Name")
-        value = _passive(kind, attrs.get("Value"))
-        if value != _passive(kind, nominal) or value != _passive(kind, re.split(r"[ (]", name, 1)[0]):
-            raise ValueError(f"{sku}: conflicting {kind} value {attrs['Value']!r}")
+        value = _passive(kind, re.split(r"[ (]", name, 1)[0])
+        if value != _passive(kind, nominal) or (("Value" in attrs or sku not in _LABEL_ONLY)
+                                                 and value != _passive(kind, attrs.get("Value"))):
+            raise ValueError(f"{sku}: conflicting {kind} value {attrs.get('Value')!r}")
         return kind, value
-    if kind == "BUZZER":
+    if kind in ("BUZZER", "PASSIVE_TRANSDUCER"):
         return kind, float(attrs["Value"].removesuffix("Hz"))
     if "Value" in attrs:
         raise ValueError(f"{sku}: unexpected {kind} Value")
@@ -95,8 +113,14 @@ def resolve_parts(documents: dict, board: NativeBoard) -> dict[str, dict]:
         uid, ident, sku = part["device_uuid"], part["id"], part["lcsc_id"]
         meta, = documents["DEVICE", uid]["META"].values()
         a = meta["attributes"]
-        kind, value = _parameters(sku, a)
-        fields = {key: a[key] for key in (*_FIELDS, *_RATINGS.get(kind, {})) if key in a}
+        kind, value = _parameters(sku, a, meta["source"].partition("|")[0])
+        fields = {key: a[key] for key in (*_FIELDS, *_RATINGS.get(sku, {})) if key in a}
+        footprint, = documents["FOOTPRINT", part["footprint_uuid"]]["META"].values()
+        package = a["FootprintName"]
+        if isinstance(package, str):
+            package = json.loads(package)
+        if package.get("uuid") != part["footprint_uuid"] or package.get("name") != footprint["title"]:
+            raise ValueError(f"{ref}: conflicting FOOTPRINT for {sku}")
         inline = rows["COMPONENT"][ident]["attrs"]
         descriptor = inline["DeviceName"]
         if isinstance(descriptor, str):
@@ -109,7 +133,8 @@ def resolve_parts(documents: dict, board: NativeBoard) -> dict[str, dict]:
             for key in instance.keys() & (fields.keys() | {"Value", "Footprint", "Add into BOM", "Convert to PCB"}):
                 if instance[key] != a.get(key):
                     raise ValueError(f"{ref}: conflicting {key} for {sku}")
-        source = {"record": "DEVICE.META", "title": meta["title"], "source": meta["source"], "attributes": fields}
+        source = {"record": "DEVICE.META", "title": meta["title"], "source": meta["source"], "attributes": fields,
+                  "footprint_source": footprint["source"], "footprint_name": footprint["title"]}
         result[ref] = dict(part, kind=kind, value_si=value, source=source)
     return result
 
@@ -120,10 +145,7 @@ def _cross_check(con: sqlite3.Connection, parts: dict, report: dict) -> None:
     for sku, device in devices.items():
         uuid = device["device_uuid"]
         attrs = dict(con.execute("SELECT key,value FROM attributes WHERE device_uuid=?", (uuid,)))
-        # Several legacy resistor records only state resistance in the LCSC name.
         key = "Value" if "Value" in attrs else "LCSC Part Name"
-        if _MODELS[sku][0] == "R" and key == "LCSC Part Name":
-            attrs["Value"] = re.split(r"[ (]", attrs[key], 1)[0]
         if sku == "C2290" and attrs["Manufacturer Part"] == "KT-0603白灯":
             report["aliases"][sku] = {"elib_mpn": attrs["Manufacturer Part"], "native_mpn": "KT-0603W"}
             attrs["Manufacturer Part"] = "KT-0603W"
@@ -138,14 +160,18 @@ def _cross_check(con: sqlite3.Connection, parts: dict, report: dict) -> None:
         sku, source = part["lcsc_id"], part["source"]
         attrs, kind, value = library[sku]
         native_uuid = source["source"].partition("|")[0]
+        footprint_uuid = devices[sku]["footprint_uuid"]
         if native_uuid != devices[sku]["device_uuid"]:
             # C15127 was placed from the generic AO3401A_P symbol. Require its
             # own database record to point to the same SKU and package.
             alias = dict(con.execute("SELECT key,value FROM attributes WHERE device_uuid=?", (native_uuid,)))
-            if (sku != "C15127" or alias.get("Supplier Part") != sku
+            if (sku != "C15127" or native_uuid != _GENERIC_PMOS or alias.get("Supplier Part") != sku
                     or alias.get("Supplier Footprint") != attrs["Supplier Footprint"]):
                 raise ValueError(f"{label}: conflicting library source for {sku}")
             report["aliases"][sku] = {"native_source_uuid": native_uuid}
+            footprint_uuid = alias["Footprint"]
+        if source["footprint_source"].partition("|")[0] != footprint_uuid:
+            raise ValueError(f"{label}: conflicting library footprint for {sku}")
         if (part["kind"], part["value_si"], part["device_name"]) != (kind, value, attrs["Manufacturer Part"]):
             raise ValueError(f"{label}: conflicting library parameters for {sku}")
         for key, actual in source["attributes"].items():

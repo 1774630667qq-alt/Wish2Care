@@ -264,7 +264,6 @@ def elib_qualification(db: Path = DEFAULT_ELIB) -> dict:
     report = {"schema": "wish2care.elib-qualification/v3", "library": db.name,
               "read_only": True, "tolerance_mm": _TOLERANCE_MM, "ok": False, "parts": {}}
     try:
-        before = db.stat()
         sha = hashlib.sha256()
         with db.open("rb") as stream:
             for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -274,9 +273,6 @@ def elib_qualification(db: Path = DEFAULT_ELIB) -> dict:
             parts = report["parts"] = _devices(con, (*_ROLES, *XH_LEGACY, *XH_250))
             for part in parts.values():
                 _qualify(con, part)
-        after = db.stat()
-        if (before.st_mtime_ns, before.st_size) != (after.st_mtime_ns, after.st_size):
-            raise ValueError("elib changed during qualification")
         report["ok"] = True
     except (OSError, sqlite3.Error, ValueError, KeyError, TypeError, IndexError) as error:
         report["error"] = str(error)

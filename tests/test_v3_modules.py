@@ -40,6 +40,49 @@ def test_power_path_does_not_forward_bias_tvs_or_backfeed_cell():
     assert dict(switch.pin_maps[0]) == {'1': 'OR_GATE', '2': 'VSYS', '3': 'VBAT'}
 
 
+@pytest.mark.parametrize(('module', 'sku', 'violation'), [
+    ('PowerInputUSB', 'C113952', 'usb_protection'),
+    ('PowerORing', 'C15127', 'source_isolation'),
+    ('PowerORing', 'C2480', 'source_isolation'),
+    ('LowDropoutRail', 'C485517', 'ldo_binding'),
+])
+def test_supply_rejects_pin_swaps_even_when_all_nets_are_present(module, sku, violation):
+    block = module_by_name(module)
+    group = 'candidates' if any(p.lcsc_id == sku for p in block.candidates) else 'support_parts'
+    parts = list(getattr(block, group))
+    index = next(i for i, p in enumerate(parts) if p.lcsc_id == sku)
+    part = parts[index]
+    pins = list(part.pin_maps[0])
+    (a, first), (b, second) = pins[-2:]
+    pins[-2:] = [(a, second), (b, first)]
+    parts[index] = replace(part, pin_maps=(tuple(pins),))
+    assert violation in _violations(replace(block, **{group: tuple(parts)}))
+
+
+@pytest.mark.parametrize(('module', 'sku', 'conductors'), [
+    ('BatterySupply', 'C64520', ('VBAT', 'GND')),
+    ('SupervisedLoop', 'C64520', ('EOLR_ADC', 'GND')),
+    ('RS485Endpoint', 'C161860', ('RS485_A', 'RS485_B', 'GND')),
+    ('ESP32Controller', 'C161861', ('3V3', 'GND', 'TXD0', 'RXD0')),
+])
+def test_harness_order_pitch_and_isolated_mounts(module, sku, conductors):
+    block = module_by_name(module)
+    connector, = (p for p in block.candidates + block.support_parts if p.lcsc_id == sku)
+    assert dict(connector.pin_maps[0]) == {str(i): net for i, net in enumerate((*conductors, None, None), 1)}
+    assert block.evidence.conductor_pitch_mm == 2.50
+    assert block.evidence.conductor_span_mm == 2.50 * (len(conductors) - 1)
+    wrong = replace(block.evidence, conductor_pitch_mm=2.54)
+    assert 'xh_harness' in _violations(replace(block, evidence=wrong))
+
+
+def test_controller_exposed_ground_and_reserved_console_have_no_floating_pads():
+    controller = module_by_name('ESP32Controller')
+    pins = dict(controller.candidates[0].pin_maps[0])
+    assert pins.keys() == {str(i) for i in range(1, 40)}
+    assert {k: v for k, v in pins.items() if v} == {
+        '1': 'GND', '2': '3V3', '3': 'EN', '15': 'GND', '34': 'RXD0', '35': 'TXD0', '38': 'GND', '39': 'GND'}
+
+
 def test_i2c_candidates_have_distinct_addresses_and_noninterchangeable_pinouts():
     block = module_by_name('EnvironmentalI2C')
     parts = {p.lcsc_id: p for p in block.candidates}
@@ -112,6 +155,6 @@ def test_resources_preserve_physical_channels_and_shared_radio_cost():
     assert module_by_name('HumanAck').resources.rtc == ('ACK_BTN',)
     assert module_by_name('DualRangeCT').resources.adc1 == ('CT_HI_ADC', 'CT_LO_ADC')
     assert module_by_name('SupervisedLoop').resources.adc1 == ('EOLR_ADC',)
-    assert {p.lcsc_id for p in module_by_name('RS485Endpoint').support_parts} >= {'C22787', 'C146126'}
+    assert {p.lcsc_id for p in module_by_name('RS485Endpoint').support_parts} >= {'C22787', 'C161860'}
     ldos = {p.lcsc_id: (p.max_ma, p.v_dropout_mv) for p in module_by_name('LowDropoutRail').candidates}
     assert ldos == {'C82942': (500, 260), 'C485517': (1000, 475)}

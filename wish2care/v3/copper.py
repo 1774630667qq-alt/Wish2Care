@@ -15,6 +15,7 @@ import math
 
 import networkx as nx
 from shapely import STRtree, prepare
+from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points
 
@@ -48,30 +49,76 @@ def _oval(x, y, w, h):
     return axis.buffer(radius)
 
 
+def _polygon(path):
+    """Straight-sided native copper, kept in mil without display rounding."""
+    rings = []
+    for contour in path if path and isinstance(path[0], list) else (path,):
+        coords = [n for n in contour if n not in ('L', 'Z')]
+        if (len(coords) < 6 or len(coords) % 2
+                or not all(type(n) in (float, int) and math.isfinite(n) for n in coords)):
+            raise ValueError('unsupported copper polygon')
+        rings.append(list(zip(coords[::2], coords[1::2])))
+    surface = Polygon(rings[0], rings[1:])
+    if not surface.is_valid or not surface.area:
+        raise ValueError('invalid copper polygon')
+    return surface
+
+
+def _surface(x, y, shape, angle, kind):
+    w, h = shape['width'], shape['height']
+    if not all(math.isfinite(d) and d > 0 for d in (w, h)):
+        raise ValueError('invalid pad dimensions')
+    angle %= 180
+    if angle == 90:
+        w, h, angle = h, w, 0
+    if kind == 'RECT':
+        radius = shape.get('radius', 0)
+        if not 0 <= radius <= min(w, h)/2:
+            raise ValueError('invalid pad corner radius')
+        if radius == min(w, h)/2:
+            geom = _oval(x, y, w, h)
+        else:
+            dx, dy = w/2 - radius, h/2 - radius
+            geom = box(x-dx, y-dy, x+dx, y+dy)
+            if radius:
+                geom = geom.buffer(radius)
+    elif kind in ('OVAL', 'SLOT'):
+        geom = _oval(x, y, w, h)
+    else:
+        raise ValueError(f'unsupported native pad shape {kind}')
+    return rotate(geom, angle, origin=(x, y)) if angle else geom
+
+
 def _pad(part, pad):
+    """Apply a top-side footprint transform once, then the local land and drill angles."""
     shape = pad['defaultPad']
     angle = part['angle']
-    if (part['layer'] != 1 or pad['layerId'] not in (1, 12) or pad['specialPad']
-            or angle % 90 or pad['padAngle'] % 90 or shape.get('radius')
-            or shape['padType'] not in ('RECT', 'OVAL')):
+    if part['layer'] != 1 or pad['layerId'] not in (1, 12) or pad['specialPad']:
         raise ValueError('unsupported native pad transform')
     theta = math.radians(angle)
     u, v = pad['centerX'], pad['centerY']
     x = round(part['x_mm']/MIL + math.cos(theta)*u - math.sin(theta)*v, 6)
     y = round(part['y_mm']/MIL + math.sin(theta)*u + math.cos(theta)*v, 6)
-    w, h = shape['width'], shape['height']
-    if (angle + pad['padAngle']) % 180:
-        w, h = h, w
-    surface = box(x-w/2, y-h/2, x+w/2, y+h/2) if shape['padType'] == 'RECT' else _oval(x, y, w, h)
+    rotation = angle + pad['padAngle']
+    if not all(math.isfinite(n) for n in (x, y, rotation)):
+        raise ValueError('invalid pad transform')
+    if shape['padType'] == 'POLYGON':
+        # Native 4.1 stores vertices in footprint space (e.g. C255316.4),
+        # so rotate around the local land origin before moving it to the PCB.
+        surface = _polygon(shape['path'])
+        if rotation:
+            surface = rotate(surface, rotation, origin=(u, v))
+        surface = translate(surface, x-u, y-v)
+    else:
+        surface = _surface(x, y, shape, rotation, shape['padType'])
     if pad['layerId'] == 12:
         hole = pad['hole']
-        if (not pad['plated'] or hole['holeType'] != 'SLOT' or pad['padOffsetX'] or pad['padOffsetY']
-                or pad['relativeAngle'] % 90):
+        if not pad['plated'] or not hole or pad['padOffsetX'] or pad['padOffsetY']:
             raise ValueError('unsupported through pad')
-        w, h = hole['width'], hole['height']
-        if (angle + pad['padAngle'] + pad['relativeAngle']) % 180:
-            w, h = h, w
-        surface = surface.difference(_oval(x, y, w, h))
+        drill = _surface(x, y, hole, rotation + pad['relativeAngle'], hole['holeType'])
+        if not surface.contains_properly(drill):
+            raise ValueError('drill outside plated land')
+        surface = surface.difference(drill)
     return _Metal(pad['layerId'], surface, Point(x, y))
 
 
@@ -183,6 +230,9 @@ def _route(terminals, traces, vias, islands):
 
 def extract_copper(documents: dict, board: NativeBoard) -> list[dict]:
     """Return one series branch per physical pad, with None for NC or open."""
+    rows = documents['PCB', board.pcb_uuid]
+    if any(row['layerId'] in (1, 2) for kind in ('ARC', 'CARC') for row in rows[kind].values()):
+        raise ValueError('unsupported copper arc')
     footprints = {uid: doc['PAD'] for (kind, uid), doc in documents.items() if kind == 'FOOTPRINT'}
     terminals, traces, vias, islands = (defaultdict(list) for _ in range(4))
     for record in board.pad_net_records.values():
@@ -190,7 +240,8 @@ def extract_copper(documents: dict, board: NativeBoard) -> list[dict]:
         part = board.components[ref]
         pad = footprints[part['footprint_uuid']][record['pad_id']]
         metal = _pad(part, pad)
-        row = dict(ref=ref, pin=pin, net=net, x_mm=metal.center.x * MIL, y_mm=metal.center.y * MIL,
+        row = dict(ref=ref, pin=pin, pad_id=record['pad_id'], net=net,
+                   x_mm=metal.center.x * MIL, y_mm=metal.center.y * MIL,
                    ohm=None, length_mm=0.0, vias=0, pour=False)
         terminals[net].append((metal, row))
     for track in board.tracks:
@@ -198,6 +249,11 @@ def extract_copper(documents: dict, board: NativeBoard) -> list[dict]:
         traces[track['netName']].append(_trace(track['layerId'], line, track['width']))
     for via in board.vias:
         vias[via['netName']].append(via)
+    for fill in board.fills:
+        if fill['layerId'] in (1, 2):
+            if fill['fillStyle'] not in (0, 'SOLID') or fill['width']:
+                raise ValueError('unsupported copper fill')
+            islands[fill['net']].append(_Metal(fill['layerId'], _polygon(fill['path'])))
     for pour in board.pours:
         layer, net = pour['layer'], pour['net']
         bodies, spokes = _copper(pour['pour_fill'])  # arcs, holes and 10 mil units

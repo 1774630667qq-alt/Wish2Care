@@ -67,7 +67,8 @@ def _quote(bom: list[dict], boards: int, quantity: int, skus: list[str]) -> dict
         'currency': 'CNY', 'estimate': True, 'batch10_estimate': True,
         'basis': 'Per family. 1–9 use unit_fen, >=10 use batch10_fen. Available CNY offers scaled by '
                  'JLCPCB 10:1 USD tier ratios, otherwise flat engineering allowances. Excludes off-board '
-                 'loads, battery cells, shipping and taxes. Unit estimates round up to whole fen.',
+                 'loads, battery cells, shipping and taxes. Unit estimates round up to whole fen. '
+                 'Fitted quantities only. Excludes minimum-order surplus and does not guarantee availability.',
         'order_quantity': quantity, 'order_total_fen': order, 'order_unit_fen': unit,
         'order_unit_rmb': _rmb(unit), 'extended_skus': skus,
         'changeovers': [{'lcsc_id': sku, 'fee_fen': CHANGEOVER_CENTS} for sku in skus],

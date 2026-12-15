@@ -5,6 +5,7 @@ its cable. Prices are PCBA planning estimates in fen, excluding external loads.
 """
 from __future__ import annotations
 
+from contextlib import closing
 from dataclasses import dataclass
 from functools import cache
 from math import ceil
@@ -164,8 +165,9 @@ _ELIB = {
     'mcu_esp32_wroom_32u': ('C328062', _EXTENDED, '12ff1dd6b59848478cd90f6abf60c638', 2400, 2400),
     'temp_hum_sht30': ('C77361', _EXTENDED, '9c7a485831714821b0e033d23f6f15d4', 1014, 859),
     'temp_hum_hdc1080': ('C82227', _EXTENDED, '74797be532144dca96c3c6a245040126', 1200, 1056),
-    'conn_xh_2p': ('C146125', _EXTENDED, '905e88af8fca4263a95b1b3c5d1a5e08', 24, 24),
-    'conn_xh_3p': ('C146126', _EXTENDED, 'ca1820104be941dda3228ca4cfb26d84', 28, 28),
+    'conn_xh_2p_250': ('C64520', _EXTENDED, '4b008009507040acac4b695d3c75ac3d', 20, 20),
+    'conn_xh_3p_250': ('C161860', _EXTENDED, '2450627a323f4dd3a4d29ee19258ceaf', 124, 124),
+    'conn_xh_4p_250': ('C161861', _EXTENDED, 'b4909ab2fbda46e0b7fac7181f036a3c', 120, 96),
     'conn_xh_5p': ('C146128', _EXTENDED, 'ae2fe447e8c1476993bc7488ea2d93ab', 200, 200),
     'jack_ct_3p5mm': ('C128989', _EXTENDED, '3a3277b9d0cb4dbab2217bda8b98f1ee', 200, 200),
     'opamp_mcp6002': ('C7377', _BASIC, '016abd12419d4cee9c6143223b453b14', 20, 20),
@@ -189,21 +191,26 @@ _ELIB = {
     'res_100k_basic': ('C25803', _BASIC, '6d3562bdc96243ae97feaf073d2c8f4e', 20, 20),
 }
 
+# Only the five-wire Rd-03L_V2 harness mates at 100 mil. Keep the new
+# identifiers distinct from the 2.54 mm parts in the frozen V2 catalog.
+_XH = {
+    2: ('conn_xh_2p_250', 'XH-2PWB', 2.50),
+    3: ('conn_xh_3p_250', 'S3B-XH-SM4-TB(LF)(SN)', 2.50),
+    4: ('conn_xh_4p_250', 'S4B-XH-SM4-TB(LF)(SN)', 2.50),
+    5: ('conn_xh_5p', 'XH-5P立贴', 2.54),
+}
+
 
 def _pins(*nets: str | None) -> PinMap:
     return tuple((str(i), net) for i, net in enumerate(nets, 1))
 
 
 def _part(key: str, *maps: PinMap, iq_ua: int = 0, max_ma: int = 0,
-          v_dropout_mv: int = 0, transducer: Acoustic | None = None) -> PartCandidate:
+          v_dropout_mv: int = 0, transducer: Acoustic | None = None, name: str | None = None) -> PartCandidate:
     sku, library_class, symbol, single, batch = _ELIB[key]
     if transducer:
         name = transducer.part_number
-    elif key == 'conn_xh_5p':
-        name = 'XH-5P立贴'
-    elif key == 'pptc_1a_0805':
-        name = '0805L100WR'
-    else:
+    if name is None:
         name = CATALOG[key]['name']
     record = CATALOG.get(key, {})
     return PartCandidate(key, name, sku, library_class, symbol, single, batch, maps,
@@ -213,7 +220,8 @@ def _part(key: str, *maps: PinMap, iq_ua: int = 0, max_ma: int = 0,
 
 def _xh(*nets: str | None) -> PartCandidate:
     # Two additional mechanical hold-down lands are not harness conductors.
-    return _part(f'conn_xh_{len(nets)}p', _pins(*nets, None, None))
+    key, name, _ = _XH[len(nets)]
+    return _part(key, _pins(*nets, None, None), name=name)
 
 
 def _r(value: str, *pairs: tuple[str, str]) -> PartCandidate:
@@ -235,10 +243,12 @@ def _block(name: str, electrical: ElectricalContract, resources: ResourceContrac
     roles = tuple(pin.role for pin in resources.gpio)
     parts = candidates + support
     xh = next((p for p in parts if p.catalog_id.startswith('conn_xh_')), None)
-    # C146128: footprint 6be9273eb71942de8413d7e7fea7b3f1, pads 1..5 at
-    # -199.98..200.02 mil, 100 mil steps. The text Pitch=2.5mm is misleading.
-    evidence = EvidenceBinding('lceda-std.elib', tuple(p.lcsc_id for p in parts), sources,
-                               2.54 if xh else None, (len(xh.pin_maps[0]) - 3) * 2.54 if xh else None)
+    pitch = span = None
+    if xh:
+        count = len(xh.pin_maps[0]) - 2
+        pitch = _XH[count][2]
+        span = (count - 1) * pitch
+    evidence = EvidenceBinding('lceda-std.elib', tuple(p.lcsc_id for p in parts), sources, pitch, span)
     return TypedModuleBlock(name, electrical, resources, SchematicMotif(physical.pins, topology),
                             placement, physical, FirmwareBinding(plugin, roles), behavior,
                             evidence, candidates, support)
@@ -253,9 +263,10 @@ def _power_blocks() -> tuple[TypedModuleBlock, ...]:
            ('A5', 'CC1'), ('B5', 'CC2'), ('A6', None), ('A7', None), ('A8', None),
            ('B6', None), ('B7', None), ('B8', None))
     ldo = _pins('VIN', 'GND', 'VIN', None, '3V3')
-    # The solver fills the GPIO pad numbers after selecting a board instance.
-    controller = (('1', 'GND'), ('2', '3V3'), ('3', 'EN'), ('15', 'GND'), ('34', 'RXD0'),
-                  ('35', 'TXD0'), ('38', 'GND'), ('39', 'GND'))
+    # GPIO assignments replace only vacant pads. The flash bus, straps, pad 32
+    # and unassigned GPIOs remain explicit NCs. Pad 39 is the exposed ground.
+    fixed = {1: 'GND', 2: '3V3', 3: 'EN', 15: 'GND', 34: 'RXD0', 35: 'TXD0', 38: 'GND', 39: 'GND'}
+    controller = _pins(*(fixed.get(i) for i in range(1, 40)))
     return (
         _block('PowerInputUSB', ElectricalContract('VBUS', (4.75, 5.25), 0,
                connector=ConnectorContract('USB', 'VBUS', 'GND', ('CC1', 'CC2'))),
@@ -268,7 +279,7 @@ def _power_blocks() -> tuple[TypedModuleBlock, ...]:
                'care_ups_blackout', BehaviorContract('VBUS loss', 25, 'request battery guide light'),
                (_part('usb_c_16p', usb),),
                (_part('cc_pulldown_5k1', _pins('CC1', 'GND'), _pins('CC2', 'GND')),
-                _part('pptc_1a_0805', _pins('VBUS', 'VBUS_PROT')),
+                _part('pptc_1a_0805', _pins('VBUS', 'VBUS_PROT'), name='0805L100WR'),
                 # C113952 symbol cathode and footprint band are both on pad 1.
                 _part('tvs_5v_smaj', _pins('VBUS_PROT', 'GND')),
                 _r('15k', ('VBUS_PROT', 'VBUS_SENSE_ADC')), _r('10k', ('VBUS_SENSE_ADC', 'GND'))),
@@ -300,14 +311,16 @@ def _power_blocks() -> tuple[TypedModuleBlock, ...]:
                (_part('cap_22uf_basic', _pins('VIN', 'GND'), _pins('3V3', 'GND')),),
                sources=('https://atta.szlcsc.com/upload/public/pdf/source/20170918/C82942_1505727073070976520.pdf#page=8',
                         'https://www.ti.com/lit/ds/symlink/tlv757p.pdf#page=6')),
-        _block('ESP32Controller', ElectricalContract('3V3', _LOGIC, 240, 10), ResourceContract(),
-               'ESP32-WROOM-32U reset RC, UART0 reserved',
-               PlacementMacro(23, 26, 'preferred', 'clear antenna coax exit and programming pads'),
+        _block('ESP32Controller', ElectricalContract('3V3', _LOGIC, 240, 10,
+               ConnectorContract('UART0', '3V3', 'GND', ('TXD0', 'RXD0'))), ResourceContract(),
+               'ESP32-WROOM-32U reset RC, UART0 with 3V3 reference',
+               PlacementMacro(23, 39, 'required', 'clear antenna coax exit and edge-facing UART0 header'),
                PhysicalModel('esp32_dynamic_load', ('3V3', 'EN', 'TXD0', 'RXD0', 'GND'),
                              (('run_ma', 80), ('deep_sleep_ua', 10))),
                'care_v3_node_tick', BehaviorContract('node tick', 10, 'enter failsafe on reset'),
                (_part(_MCU, controller),), (_r('10k', ('3V3', 'EN')), _decouple('EN', '3V3'),
-                                           _part('cap_22uf_basic', _pins('3V3', 'GND')))),
+                                           _part('cap_22uf_basic', _pins('3V3', 'GND')),
+                                           _xh('3V3', 'GND', 'TXD0', 'RXD0'))),
     )
 
 
@@ -482,8 +495,53 @@ def module_by_name(name: str, variant: str | None = None) -> TypedModuleBlock:
     raise KeyError((name, variant))
 
 
-def _violations(block: TypedModuleBlock) -> list[str]:
+def _supply_violations(block: TypedModuleBlock) -> list[str]:
+    """Protect the source path independently of port membership and SKU identity."""
     issues = []
+    if block.name == 'PowerInputUSB':
+        parts = {part.lcsc_id: part.pin_maps for part in block.support_parts}
+        if (parts.get('C80270') != (_pins('VBUS', 'VBUS_PROT'),)
+                or parts.get('C113952') != (_pins('VBUS_PROT', 'GND'),)
+                or parts.get('C23186') != (_pins('CC1', 'GND'), _pins('CC2', 'GND'))
+                or parts.get('C22809') != (_pins('VBUS_PROT', 'VBUS_SENSE_ADC'),)
+                or parts.get('C25804') != (_pins('VBUS_SENSE_ADC', 'GND'),)
+                or dict(block.physical.parameters).get('hold_ma_at_40c') != 820):
+            issues.append('usb_protection')
+    elif block.name == 'PowerORing':
+        parts = {part.lcsc_id: part.pin_maps for part in block.candidates + block.support_parts}
+        if (parts.get('C15127') != (_pins('OR_GATE', 'VSYS', 'VBAT'),)
+                or parts.get('C2480') != (_pins('VSYS', 'VBUS_PROT'),)
+                or parts.get('C21190') != (_pins('VBUS_PROT', 'OR_GATE'),)
+                or parts.get('C25803') != (_pins('OR_GATE', 'GND'),)):
+            issues.append('source_isolation')
+    elif block.name == 'LowDropoutRail':
+        ratings = {'C82942': (500, 260), 'C485517': (1000, 475)}
+        if any(p.pin_maps != (_pins('VIN', 'GND', 'VIN', None, '3V3'),)
+               or (p.max_ma, p.v_dropout_mv) != ratings.get(p.lcsc_id) for p in block.candidates):
+            issues.append('ldo_binding')
+    return issues
+
+
+def _harness_ok(block: TypedModuleBlock, part: PartCandidate) -> bool:
+    connector = block.electrical.connector
+    if not connector:
+        return False
+    if block.name == 'RadarPresence':
+        conductors = ('3V3_RADAR_SW', 'RADAR_RETURN', None, None, 'RADAR_OUT')
+    elif connector.ref == 'UART0':
+        conductors = ('3V3', 'GND', 'TXD0', 'RXD0')
+    else:
+        conductors = tuple(net for net in (connector.supply_net, *connector.signal_nets, connector.return_net) if net)
+    count = len(conductors)
+    if count not in _XH or (count == 5 and block.name != 'RadarPresence'):
+        return False
+    key, name, pitch = _XH[count]
+    return (part.catalog_id == key and part.name == name and part.pin_maps == (_pins(*conductors, None, None),)
+            and block.evidence.conductor_pitch_mm == pitch and block.evidence.conductor_span_mm == (count - 1) * pitch)
+
+
+def _violations(block: TypedModuleBlock) -> list[str]:
+    issues = _supply_violations(block)
     resources = block.resources
     roles = {p.role for p in resources.gpio}
     if len(roles) != len(resources.gpio) or roles != set(block.firmware.roles) or not roles.issubset(block.schematic.ports):
@@ -498,6 +556,12 @@ def _violations(block: TypedModuleBlock) -> list[str]:
                 (timer.candidate_id is not None and timer.candidate_id not in candidates)):
             issues.append('ledc_binding')
     parts = block.candidates + block.support_parts
+    harnesses = [p for p in parts if p.catalog_id.startswith('conn_xh_')]
+    if block.electrical.connector and block.electrical.connector.ref not in ('CT', 'USB'):
+        if len(harnesses) != 1 or not _harness_ok(block, harnesses[0]):
+            issues.append('xh_harness')
+    elif harnesses:
+        issues.append('xh_harness')
     for candidate in block.candidates:
         device = candidate.transducer
         if device:
@@ -555,9 +619,29 @@ def _violations(block: TypedModuleBlock) -> list[str]:
                            for p in block.support_parts)
                 or _pins('MMWAVE_PWR_GATE', 'GND', 'RADAR_GATE_N') not in switches
                 or len(block.candidates) != 1 or block.candidates[0].lcsc_id != 'C146128'
-                or block.candidates[0].pin_maps != (_pins('3V3_RADAR_SW', 'RADAR_RETURN', None, None, 'RADAR_OUT', None, None),)):
+                or 'xh_harness' in issues):
             issues.append('radar_harness')
     return issues
+
+
+def _harness_evidence(db: Path, found: dict) -> dict:
+    from tools.eda_boundary.v3_elib import _component, _connect, _pads, _pins as symbol_pins, _xh_geometry
+
+    geometry = {}
+    with closing(_connect(db)) as con:
+        for count, (key, name, pitch) in _XH.items():
+            sku = _ELIB[key][0]
+            device = found[sku]
+            pins = symbol_pins(_component(con, device['symbol_uuid'], 2)[1])
+            pads = _pads(_component(con, device['footprint_uuid'], 4)[1])
+            if (device['manufacturer_part'] != name or pins != {str(i): str(i) for i in range(1, count + 3)}
+                    or pins.keys() != pads.keys()):
+                raise ValueError(f'{sku}: wrong harness identity or terminal numbers')
+            measured = _xh_geometry(pads, count)
+            if not measured['pitch_250_ok' if pitch == 2.50 else 'pitch_254_ok']:
+                raise ValueError(f'{sku}: expected {pitch:.2f} mm conductor spacing')
+            geometry[sku] = measured
+    return geometry
 
 
 def module_qualification(*, db: Path | None = None) -> dict:
@@ -574,6 +658,7 @@ def module_qualification(*, db: Path | None = None) -> dict:
         from tools.eda_boundary.v3_elib import lookup_bom
         try:
             found = lookup_bom(parts, db=db)
+            library['xh_geometry'] = _harness_evidence(db, found)
         except (sqlite3.Error, OSError, ValueError) as exc:
             library['error'] = str(exc)
         else:
