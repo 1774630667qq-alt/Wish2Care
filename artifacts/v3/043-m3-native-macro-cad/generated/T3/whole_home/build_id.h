@@ -1,0 +1,2 @@
+#pragma once
+#define CARE_BUILD_ID "W2C_V3_BUILD_ID=6e6adeafedb14bd9a3a178bebd93129478622c36832c7d1aef4fe2f493079fae"

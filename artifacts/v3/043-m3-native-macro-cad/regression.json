@@ -1,0 +1,232 @@
+{
+  "ok": true,
+  "base": "da8d271cea0c61fcdcdacfb14538376f7ea772e3",
+  "archives": {
+    "039": {
+      "path": "artifacts/v3/039-m0-m1-foundation-and-synthesis",
+      "git_commit": "c2a83146ba2d25555a5f41dfbf7c1a5a97678567",
+      "files": 92,
+      "manifest_sha256": "17c22acbcdc9522ff9da10454bc684b6ae0b11b6c1e4550b7eb6ae8244ad7867"
+    },
+    "041": {
+      "path": "artifacts/v3/041-m2-pcb-physics-and-bidirectional-cosim",
+      "git_commit": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+      "files": 115,
+      "manifest_sha256": "ce1b627811511511055dc0d9c2c20c959e2a2d368705179a2489c01673c26ab5"
+    }
+  },
+  "r6": {
+    "ok": true,
+    "raw_ok": false,
+    "passed": 13,
+    "total": 14,
+    "returncode": 1,
+    "external_only_exception": true,
+    "rg02": {
+      "gate": "RG-02_BOUNDARY_SAFETY",
+      "ok": false,
+      "detail": {
+        "ok": false,
+        "git_exit": 0,
+        "protected_git_changes": 0,
+        "formal_exists": false,
+        "last_registry_active": 1,
+        "last_registry_utc": "2026-12-15T05:04:01.828456+00:00",
+        "registry_source": "session list --json",
+        "exit": 0,
+        "stdout_sha256": "760043d2e97424ef84a8361461d527d35450399bb50651aea09bfb8cae3ddb3b",
+        "postflight_utc": "2026-12-14T09:08:04.779459+00:00",
+        "fresh_registry": true
+      }
+    },
+    "registry": {
+      "remaining_cli": 0,
+      "external_paths_sha256": [
+        "6ed50fb7137a7f9ab95cef056977cea0aa95d3e9eada0d8df74c3dfcbee1b2ca"
+      ],
+      "unidentified": 0,
+      "active_cli": 1,
+      "stdout_sha256": "760043d2e97424ef84a8361461d527d35450399bb50651aea09bfb8cae3ddb3b"
+    },
+    "after": {
+      "remaining_cli": 0,
+      "external_paths_sha256": [
+        "6ed50fb7137a7f9ab95cef056977cea0aa95d3e9eada0d8df74c3dfcbee1b2ca"
+      ],
+      "unidentified": 0,
+      "active_cli": 1,
+      "stdout_sha256": "d04202fa56bf18e00aa75608126828a1ac8b184e1ae8a95b0d45bdba0e12aed6"
+    },
+    "evidence": "r6-14-gates.json",
+    "sha256": "8783f8d907df43eee6c5cd65115770fbdfb4160abd2ebd7447c43d6bc7922c26"
+  },
+  "phase_a": {
+    "ok": true,
+    "r6_passed": 13,
+    "engineering": [
+      {
+        "gate": "V3G-02_ACOUSTIC_AND_TIMER_CONTRACT",
+        "status": "PASS",
+        "evidence": "acoustic-ledc.json"
+      },
+      {
+        "gate": "V3G-03_NATIVE_MUTATION_SBH_011",
+        "status": "PASS",
+        "evidence": "native-mutation.json"
+      },
+      {
+        "gate": "V3G-04_OCCUPANCY_AND_SHARED_C99_CORE",
+        "status": "PASS",
+        "evidence": "core-scenarios.json"
+      },
+      {
+        "gate": "V3G-05_NGSPICE_RELAY_QUALIFICATION",
+        "status": "PASS",
+        "evidence": "ngspice-q1.json"
+      },
+      {
+        "gate": "V3G-06_NATIVE_CAD_GREENFIELD_QUALIFICATION",
+        "status": "PASS",
+        "evidence": "cad-q1-q2.json",
+        "sha256": "dc6559c9e90e8dfded147f1cd1890928b4b902f62dcd03314fcdd4427a2a02e9"
+      },
+      {
+        "gate": "V3G-07_UNIFIED_Z3_MULTIBOARD_SYNTHESIS",
+        "status": "PASS",
+        "evidence": "synthesis.json"
+      },
+      {
+        "gate": "V3G-08_THREE_TIER_QUOTE_INTEGRITY",
+        "status": "PASS",
+        "evidence": "quote-integrity.json"
+      },
+      {
+        "gate": "V3G-09_MULTI_TOPOLOGY_ESP32_AND_HOST_BUILDS",
+        "status": "PASS",
+        "evidence": "image-verification.json"
+      }
+    ],
+    "core_scenarios": 15,
+    "images": {
+      "T1": {
+        "boards": [
+          "bedside"
+        ],
+        "counts": {
+          "nodes": 1,
+          "cases": 1,
+          "checks": 9,
+          "heartbeats": 0,
+          "events": 0,
+          "acks": 0
+        },
+        "warnings": 0,
+        "image_pairs": 1
+      },
+      "T2": {
+        "boards": [
+          "bathroom",
+          "bedside"
+        ],
+        "counts": {
+          "nodes": 2,
+          "cases": 1,
+          "checks": 141,
+          "heartbeats": 14,
+          "events": 5,
+          "acks": 1
+        },
+        "warnings": 0,
+        "image_pairs": 2
+      },
+      "T3": {
+        "boards": [
+          "bathroom",
+          "bedside",
+          "whole_home"
+        ],
+        "counts": {
+          "nodes": 3,
+          "cases": 3,
+          "checks": 227,
+          "heartbeats": 42,
+          "events": 24,
+          "acks": 6
+        },
+        "warnings": 0,
+        "image_pairs": 3
+      },
+      "T4": {
+        "boards": [
+          "bathroom",
+          "bedside",
+          "kitchen",
+          "whole_home"
+        ],
+        "counts": {
+          "nodes": 4,
+          "cases": 4,
+          "checks": 279,
+          "heartbeats": 70,
+          "events": 37,
+          "acks": 12
+        },
+        "warnings": 0,
+        "image_pairs": 4
+      }
+    },
+    "cad_receipt_sha256": "42e40de15123f7de866f0bbce740c70747660c44b765aab02311c2c6bdb2bc98",
+    "modules": {
+      "evidence": "typed-modules.json",
+      "sku_count": 36,
+      "extended": [
+        "C146128",
+        "C161860",
+        "C161861",
+        "C255316",
+        "C485517",
+        "C64520",
+        "C80270",
+        "C82227"
+      ],
+      "library_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe"
+    },
+    "builds": "v3-firmware-builds.json",
+    "revalidated_retained_builds": true
+  },
+  "phase_b": {
+    "ok": true,
+    "engineering": [
+      {
+        "gate": "V3M2-02_EPCB2_THREE_DOMAIN_EXTRACTION_AND_INVARIANCE",
+        "status": "PASS",
+        "evidence": "extraction.json",
+        "sha256": "4f67a6477c487086e6e83b7e1ee271a2a32a2163b75ad9017626dfd3b4a78faf"
+      },
+      {
+        "gate": "V3M2-03_COMPILED_C99_MULTIRATE_STATE_RELAY",
+        "status": "PASS",
+        "evidence": "state-relay.json",
+        "sha256": "c7b8b434aec8d136cc55e9b2fde59c3fb42ee7d51fc519d89451a6e5c9709083"
+      },
+      {
+        "gate": "V3M2-04_EXPERIMENT_E1_R22_MISSTUFF_CEGIS",
+        "status": "PASS",
+        "evidence": "E1.json",
+        "sha256": "119c98b379072f54cf332dc2b2bdbf30461517cc8ace8e3db41f15896126acb4"
+      },
+      {
+        "gate": "V3M2-05_EXPERIMENT_E2_BIDIRECTIONAL_POWER_FEEDBACK",
+        "status": "PASS",
+        "evidence": "E2.json",
+        "sha256": "756bfc886fe14a5f48381983f97c084bc3b8931693bdeb656778a798884d2164"
+      },
+      {
+        "gate": "V3M2-06_EXPERIMENT_E3_CT_EOLR_CONCURRENCY_AND_NONBLOCKING_FIX",
+        "status": "PASS",
+        "evidence": "E3.json",
+        "sha256": "75520f34a7846b6f5f0041d1aa8257841528bad59caf0e4c0087185a81e3bee8"
+      }
+    ]
+  }
+}

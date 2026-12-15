@@ -1,0 +1,2223 @@
+{
+  "ok": true,
+  "boards": {
+    "t1_bedside/bedside": {
+      "source_sha256": "de243385d6e9c4d22ecbcba498d8481a1c9f653cf93506984e300235125e8f24",
+      "electrical_sha256": "870f5d33b559874d4797cc61dc2e4b610495668124e7d9ff460a9e43774e3759",
+      "pcb_uuid": "11b0836eca195434",
+      "components": 40,
+      "connectors": [
+        {
+          "ref": "J2",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J3",
+          "lcsc_id": "C161861",
+          "pitch_mm": [
+            2.4999949999999984,
+            2.500020399999997,
+            2.4999949999999984
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J4",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J5",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        }
+      ],
+      "pads": {
+        "ACK_BTN": "7",
+        "BAT_ADC": "5",
+        "EOLR_ADC": "4",
+        "NIGHT_LIGHT_PWM": "28",
+        "VBUS_SENSE_ADC": "6"
+      },
+      "gpios": {
+        "ACK_BTN": 35,
+        "BAT_ADC": 39,
+        "EOLR_ADC": 36,
+        "NIGHT_LIGHT_PWM": 17,
+        "VBUS_SENSE_ADC": 34
+      },
+      "input_protection": {
+        "ref": "D1",
+        "lcsc_id": "C113952",
+        "pad_1_cathode": "VBUS_PROT",
+        "pad_2_anode": "GND",
+        "expected_cathode": "VBUS_PROT",
+        "fitted_v": 4.999999994741565,
+        "contract_v": 4.999999994741565,
+        "source_series_ohm": 50,
+        "status": "PASS",
+        "ok": true
+      },
+      "ptc": {
+        "ok": true,
+        "lcsc_id": "C80270",
+        "ref": "F1",
+        "part": "0805L100WR",
+        "hold_a": 1.0,
+        "trip_a": 1.95,
+        "ri_min_ohm": 0.06
+      },
+      "host": {
+        "sources_sha256_lf": {
+          "firmware/v3_core/care_v3.c": "4d1ef63e4017391b77dbc2e06daf4ad1358cce0df10807cac15abf808ded9ce5",
+          "firmware/v3_core/cosim_bridge.c": "1a92e89475a07c21f58044e7de52b35a2e0c18e2332ee57747d905ee1cf389ed",
+          "firmware/v3_core/care_v3.h": "74c8fffc26c473373c42be12048d8d4534ef2b758f2df818e3c113834c072066"
+        },
+        "executable_sha256": "e67ea94bf4fb14725c7e88170ab1a07b1296409084d5a8533f952c5bd1e8531b",
+        "gcc_version": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-Wl,--no-insert-timestamp"
+        ],
+        "thresholds_mv": {
+          "SHORT": 300,
+          "PANIC": 965,
+          "ARMED": 1800,
+          "VBUS": 1740
+        },
+        "hysteresis_mv": {
+          "SHORT": 380,
+          "PANIC": 1020,
+          "ARMED": 1860
+        },
+        "loop_events": {
+          "ARMED": 0,
+          "PANIC": 1,
+          "SHORT": 2,
+          "OPEN": 4
+        },
+        "water_event": 16777216,
+        "ct_samples": 16,
+        "ct_step_us": 1250
+      },
+      "safety_risks": [
+        "On unplug, reservoir discharge through the enabled PMOS drives current into the cell. Verify reverse blocking and cell limits before hardware use."
+      ],
+      "oring": {
+        "ok": true,
+        "ref": "Q1",
+        "lcsc_id": "C15127",
+        "source": "VSYS",
+        "drain": "VBAT",
+        "peak_vsys_to_vbat_ma": 0.3964247581116354,
+        "samples_at_5v": 597,
+        "powered_window_us": [
+          500,
+          2825
+        ],
+        "unplug_window_us": [
+          2825,
+          3000
+        ],
+        "unplug_peak_ma": 1120.9985519880381,
+        "unplug_peak_us": 2861.7247400091323,
+        "unplug_above_1ma_us": 80.4032924827877,
+        "unplug_reverse_uc": 33.65854761388049,
+        "unplug_min_rail_v": 3.292113373691103,
+        "unplug_below_3v_us": 0.0,
+        "vsys_v": 4.717131931352403,
+        "protected_v": 4.993108949317483,
+        "usb_ma": 80.4365932057749
+      },
+      "ups": {
+        "detected_us": 3000,
+        "ticks": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1899,
+            "battery_mv": 3798,
+            "cell_v": 3.800080840776565,
+            "rail_v": 3.292107099281861,
+            "vbus_mv": 1997,
+            "shed": false,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 3000,
+            "independent_restart": false,
+            "adc_mv": 1891,
+            "battery_mv": 3782,
+            "cell_v": 3.782942365284602,
+            "rail_v": 3.292114159410916,
+            "vbus_mv": 0,
+            "shed": true,
+            "pwm": 120,
+            "radar": false,
+            "battery_pulse": false
+          }
+        ],
+        "checks": {
+          "usb": true,
+          "loss": true,
+          "alive": true,
+          "discharging": true,
+          "pwm": true,
+          "load": true,
+          "feedback": true
+        },
+        "backup_vsys_v": 3.77453109795383,
+        "backup_rail_v": 3.292117693768668,
+        "backup_min_rail_v": 3.282357362682077,
+        "backup_below_3v_us": 0.0,
+        "load_uc": 183.1707093517583,
+        "dark_load_uc": 159.38474688135582,
+        "min_rail_v": 3.282359962466993,
+        "dark_min_rail_v": 3.292117591765406,
+        "feedback_window_us": [
+          4800,
+          5000
+        ],
+        "ok": true
+      },
+      "battery": {
+        "ok": true,
+        "cell_source_v": 3.8,
+        "top_ohm": 100000.04418235995,
+        "bottom_ohm": 100000.03729884149,
+        "readings": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1899,
+            "battery_mv": 3798,
+            "cell_v": 3.800080840776565,
+            "rail_v": 3.292107099281861,
+            "vbus_mv": 1997,
+            "shed": false,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 3000,
+            "independent_restart": false,
+            "adc_mv": 1891,
+            "battery_mv": 3782,
+            "cell_v": 3.782942365284602,
+            "rail_v": 3.292114159410916,
+            "vbus_mv": 0,
+            "shed": true,
+            "pwm": 120,
+            "radar": false,
+            "battery_pulse": false
+          }
+        ]
+      },
+      "power_segments": [
+        {
+          "name": "initial",
+          "start_us": 0,
+          "stop_us": 2000,
+          "samples": 838,
+          "initial": null,
+          "final": {
+            "h_en_c0": 2.728676921554651,
+            "h_ack_btn_c0": 2.728671728909517,
+            "h_vsys_c0": 4.717131915441201,
+            "h_vsys_c1": 4.717131913254603,
+            "h_3v3_c0": 3.292107099205498,
+            "h_3v3_c1": 3.292107095134319,
+            "h_3v3_c2": 3.292107081737386
+          },
+          "min_rail_v": 1.449784784177315e-10,
+          "rail_v": 3.292107099281861
+        },
+        {
+          "name": "steady",
+          "start_us": 2000,
+          "stop_us": 2825,
+          "samples": 217,
+          "initial": {
+            "h_en_c0": 2.728676921554651,
+            "h_ack_btn_c0": 2.728671728909517,
+            "h_vsys_c0": 4.717131915441201,
+            "h_vsys_c1": 4.717131913254603,
+            "h_3v3_c0": 3.292107099205498,
+            "h_3v3_c1": 3.292107095134319,
+            "h_3v3_c2": 3.292107081737386
+          },
+          "final": {
+            "h_en_c0": 3.045194132273396,
+            "h_ack_btn_c0": 3.045190789616496,
+            "h_vsys_c0": 4.717158354710037,
+            "h_vsys_c1": 4.717158353751772,
+            "h_3v3_c0": 3.292113373571983,
+            "h_3v3_c1": 3.292113371787814,
+            "h_3v3_c2": 3.292113365916691
+          },
+          "min_rail_v": 3.292107099728595,
+          "rail_v": 3.292113373605448
+        },
+        {
+          "name": "transfer",
+          "start_us": 2825,
+          "stop_us": 3000,
+          "samples": 76,
+          "initial": {
+            "h_en_c0": 3.045194132273396,
+            "h_ack_btn_c0": 3.045190789616496,
+            "h_vsys_c0": 4.717158354710037,
+            "h_vsys_c1": 4.717158353751772,
+            "h_3v3_c0": 3.292113373571983,
+            "h_3v3_c1": 3.292113371787814,
+            "h_3v3_c2": 3.292113365916691
+          },
+          "final": {
+            "h_en_c0": 3.08483515343622,
+            "h_ack_btn_c0": 3.084832157413277,
+            "h_vsys_c0": 3.774557475680342,
+            "h_vsys_c1": 3.774557600229422,
+            "h_3v3_c0": 3.292114159382824,
+            "h_3v3_c1": 3.292114157885083,
+            "h_3v3_c2": 3.292114152956503
+          },
+          "min_rail_v": 3.292113373691103,
+          "rail_v": 3.292114159410916
+        },
+        {
+          "name": "backup",
+          "start_us": 3000,
+          "stop_us": 5000,
+          "samples": 887,
+          "initial": {
+            "h_en_c0": 3.08483515343622,
+            "h_ack_btn_c0": 3.084832157413277,
+            "h_vsys_c0": 3.774557475680342,
+            "h_vsys_c1": 3.774557600229422,
+            "h_3v3_c0": 3.292114159382824,
+            "h_3v3_c1": 3.292114157885083,
+            "h_3v3_c2": 3.292114152956503
+          },
+          "final": {
+            "h_en_c0": 3.263130248483534,
+            "h_ack_btn_c0": 3.26312954979788,
+            "h_vsys_c0": 3.774531094288295,
+            "h_vsys_c1": 3.774531093773323,
+            "h_3v3_c0": 3.292117693764739,
+            "h_3v3_c1": 3.292117693555283,
+            "h_3v3_c2": 3.292117692866031
+          },
+          "min_rail_v": 3.282357362682077,
+          "rail_v": 3.292117693768668
+        },
+        {
+          "name": "dark",
+          "start_us": 3000,
+          "stop_us": 5000,
+          "samples": 511,
+          "initial": {
+            "h_en_c0": 3.08483515343622,
+            "h_ack_btn_c0": 3.084832157413277,
+            "h_vsys_c0": 3.774557475680342,
+            "h_vsys_c1": 3.774557600229422,
+            "h_3v3_c0": 3.292114159382824,
+            "h_3v3_c1": 3.292114157885083,
+            "h_3v3_c2": 3.292114152956503
+          },
+          "final": {
+            "h_en_c0": 3.264064339441638,
+            "h_ack_btn_c0": 3.264063639525158,
+            "h_vsys_c0": 3.774531284193586,
+            "h_vsys_c1": 3.774531284108898,
+            "h_3v3_c0": 3.292117712281295,
+            "h_3v3_c1": 3.292117712078588,
+            "h_3v3_c2": 3.292117711411545
+          },
+          "min_rail_v": 3.292114159575265,
+          "rail_v": 3.292117712285097
+        }
+      ],
+      "eolr": {
+        "ok": true,
+        "channels": [
+          {
+            "ok": true,
+            "net": "EOLR_ADC",
+            "gpio": 36,
+            "samples": [
+              {
+                "ok": true,
+                "stimulus": "ARMED",
+                "time_us": 5000,
+                "adc_mv": 1341,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 1,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "ARMED",
+                "time_us": 15000,
+                "adc_mv": 1341,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 2,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "ARMED",
+                "time_us": 25000,
+                "adc_mv": 1341,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 3,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "PANIC",
+                "time_us": 35000,
+                "adc_mv": 734,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 1,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "PANIC",
+                "time_us": 45000,
+                "adc_mv": 734,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 2,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "PANIC",
+                "time_us": 55000,
+                "adc_mv": 734,
+                "state": "CARE_V3_PANIC",
+                "stable_frames": 3,
+                "events": 1
+              },
+              {
+                "ok": true,
+                "stimulus": "OPEN",
+                "time_us": 65000,
+                "adc_mv": 2263,
+                "state": "CARE_V3_PANIC",
+                "stable_frames": 1,
+                "events": 1
+              },
+              {
+                "ok": true,
+                "stimulus": "OPEN",
+                "time_us": 75000,
+                "adc_mv": 2263,
+                "state": "CARE_V3_PANIC",
+                "stable_frames": 2,
+                "events": 1
+              },
+              {
+                "ok": true,
+                "stimulus": "OPEN",
+                "time_us": 85000,
+                "adc_mv": 2263,
+                "state": "CARE_V3_OPEN",
+                "stable_frames": 3,
+                "events": 4
+              },
+              {
+                "ok": true,
+                "stimulus": "SHORT",
+                "time_us": 95000,
+                "adc_mv": 0,
+                "state": "CARE_V3_OPEN",
+                "stable_frames": 1,
+                "events": 4
+              },
+              {
+                "ok": true,
+                "stimulus": "SHORT",
+                "time_us": 105000,
+                "adc_mv": 0,
+                "state": "CARE_V3_OPEN",
+                "stable_frames": 2,
+                "events": 4
+              },
+              {
+                "ok": true,
+                "stimulus": "SHORT",
+                "time_us": 115000,
+                "adc_mv": 0,
+                "state": "CARE_V3_SHORT",
+                "stable_frames": 3,
+                "events": 2
+              }
+            ],
+            "top_ohm": 10000.056102457724,
+            "bottom_ohm": 22000.017617460973
+          }
+        ]
+      },
+      "ok": true,
+      "status": "PASS",
+      "scope": "042 functional checks. First-order switches and load steps. No battery, inrush, thermal, brownout recovery or hardware safety qualification.",
+      "deck_sha256": {
+        "11b0836eca195434-D1-input-polarity.cir": "597729b48d52009c25f31f69fb03f388240480451532ea5aee02466fef4e4950",
+        "11b0836eca195434-D1-initial.cir": "66506c51fad24765fd408aba779e1dca95a0f974445573a94333aec6b04bb88a",
+        "11b0836eca195434-D1-steady.cir": "fd21d4fc3a2e758f88df717b1bd569547eb2fda08846957636199280f73399de",
+        "11b0836eca195434-D1-transfer.cir": "6b50e1d4cc2a93a66eecdfba99949c95fb516fb21e28cbd3406da7d75b178d40",
+        "11b0836eca195434-D1-backup.cir": "66c89be97c9319c6664674f7b0ba6bb5079c3ef7949816ab5fb6da551b69f665",
+        "11b0836eca195434-D1-dark.cir": "7b5d928c0bad31735a04f46d9a82a5c57dfe7f00061dd2ee3c38a571f52ac5bf",
+        "11b0836eca195434-D3-EOLR_ADC.cir": "212baabc312c3b2c99c0c0d7ebeeb8975ec3f1dcdf963f5cc7c7a918b76a3e16"
+      }
+    },
+    "t2_wireless/bathroom": {
+      "source_sha256": "df4711bedfb90288eb0843dbb40bdd9bc2f46e67ce252482d2df533596f83e70",
+      "electrical_sha256": "0ae1e5689bfb0e9b7bf097b3a440f08d56885fb8db227caa86fb102b86513652",
+      "pcb_uuid": "9e20e10bb5eb805c",
+      "components": 28,
+      "connectors": [
+        {
+          "ref": "J1",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000001
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J2",
+          "lcsc_id": "C161861",
+          "pitch_mm": [
+            2.4999949999999984,
+            2.500020399999997,
+            2.4999949999999984
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J3",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J4",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.4993599999999887
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J5",
+          "lcsc_id": "C146128",
+          "pitch_mm": [
+            2.539999999999999,
+            2.539999999999999,
+            2.539999999999999,
+            2.5400000000000027
+          ],
+          "expected_mm": 2.54,
+          "ok": true
+        }
+      ],
+      "pads": {
+        "BAT_ADC": "5",
+        "MMWAVE_OUT": "7",
+        "MMWAVE_PWR_GATE": "28",
+        "WATER_ADC": "4"
+      },
+      "gpios": {
+        "BAT_ADC": 39,
+        "MMWAVE_OUT": 35,
+        "MMWAVE_PWR_GATE": 17,
+        "WATER_ADC": 36
+      },
+      "host": {
+        "sources_sha256_lf": {
+          "firmware/v3_core/care_v3.c": "4d1ef63e4017391b77dbc2e06daf4ad1358cce0df10807cac15abf808ded9ce5",
+          "firmware/v3_core/cosim_bridge.c": "1a92e89475a07c21f58044e7de52b35a2e0c18e2332ee57747d905ee1cf389ed",
+          "firmware/v3_core/care_v3.h": "74c8fffc26c473373c42be12048d8d4534ef2b758f2df818e3c113834c072066"
+        },
+        "executable_sha256": "e67ea94bf4fb14725c7e88170ab1a07b1296409084d5a8533f952c5bd1e8531b",
+        "gcc_version": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-Wl,--no-insert-timestamp"
+        ],
+        "thresholds_mv": {
+          "SHORT": 300,
+          "PANIC": 965,
+          "ARMED": 1800,
+          "VBUS": 1740
+        },
+        "hysteresis_mv": {
+          "SHORT": 380,
+          "PANIC": 1020,
+          "ARMED": 1860
+        },
+        "loop_events": {
+          "ARMED": 0,
+          "PANIC": 1,
+          "SHORT": 2,
+          "OPEN": 4
+        },
+        "water_event": 16777216,
+        "ct_samples": 16,
+        "ct_step_us": 1250
+      },
+      "safety_risks": [
+        "Radar inrush pulls the MCU supply below 3 V. Gate held by bench. Verify a slew-limited switch and power integrity before hardware use."
+      ],
+      "radar": {
+        "ok": true,
+        "supply": "3V3_RADAR_SW",
+        "return_net": "RADAR_RETURN",
+        "test_load_ohm": 16.5,
+        "on_v": 3.22559665746754,
+        "off_v": 0.0008348058119100887,
+        "on_ma": 195.4907255837064,
+        "off_ua": 0.02192866222735501,
+        "enable_min_rail_v": 2.435687570682965,
+        "enable_below_3v_us": 64.25591500762062,
+        "enable_us": 2000,
+        "enable_peak_ma": 14408.008947284721,
+        "enable_peak_us": 2000.2,
+        "rail_min_us": 2010.6861579178212,
+        "ticks": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1890,
+            "battery_mv": 3780,
+            "cell_v": 3.782867599491337,
+            "rail_v": 3.290139115240728,
+            "vbus_mv": 0,
+            "shed": false,
+            "pwm": 0,
+            "radar": true,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 4000,
+            "independent_restart": true,
+            "adc_mv": 1870,
+            "battery_mv": 3740,
+            "cell_v": 3.740981730434856,
+            "rail_v": 3.266025045116311,
+            "vbus_mv": 0,
+            "shed": false,
+            "pwm": 0,
+            "radar": true,
+            "battery_pulse": false
+          }
+        ],
+        "control": "C enables radar on battery. Forced GPIO low tests hardware isolation."
+      },
+      "battery": {
+        "ok": true,
+        "cell_source_v": 3.8,
+        "top_ohm": 100000.06008061237,
+        "bottom_ohm": 100000.05355260774,
+        "readings": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1890,
+            "battery_mv": 3780,
+            "cell_v": 3.782867599491337,
+            "rail_v": 3.290139115240728,
+            "vbus_mv": 0,
+            "shed": false,
+            "pwm": 0,
+            "radar": true,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 4000,
+            "independent_restart": true,
+            "adc_mv": 1870,
+            "battery_mv": 3740,
+            "cell_v": 3.740981730434856,
+            "rail_v": 3.266025045116311,
+            "vbus_mv": 0,
+            "shed": false,
+            "pwm": 0,
+            "radar": true,
+            "battery_pulse": false
+          }
+        ]
+      },
+      "power_segments": [
+        {
+          "name": "initial",
+          "start_us": 0,
+          "stop_us": 2000,
+          "samples": 708,
+          "initial": null,
+          "final": {
+            "w_en_c0": 2.786464038457341,
+            "w_vbat_c0": 3.78286759711071,
+            "w_3v3_c0": 3.290139115224969,
+            "w_3v3_c1": 3.290139115210549,
+            "w_3v3_c2": 3.290139108192203,
+            "w_3v3_c3": 3.290139109537966,
+            "radar_cap": 3.5999759995242187e-07
+          },
+          "min_rail_v": 1.516086930690828e-06,
+          "rail_v": 3.290139115240728
+        },
+        {
+          "name": "radar",
+          "start_us": 2000,
+          "stop_us": 4000,
+          "samples": 706,
+          "initial": {
+            "w_en_c0": 2.786464038457341,
+            "w_vbat_c0": 3.78286759711071,
+            "w_3v3_c0": 3.290139115224969,
+            "w_3v3_c1": 3.290139115210549,
+            "w_3v3_c2": 3.290139108192203,
+            "w_3v3_c3": 3.290139109537966,
+            "radar_cap": 3.5999759995242187e-07
+          },
+          "final": {
+            "w_en_c0": 3.195254142517501,
+            "w_vbat_c0": 3.740981730101938,
+            "w_3v3_c0": 3.266025045114107,
+            "w_3v3_c1": 3.26602504511209,
+            "w_3v3_c2": 3.266025044130607,
+            "w_3v3_c3": 3.266025044318806,
+            "radar_cap": 3.227036991330437
+          },
+          "min_rail_v": 2.435687570682965,
+          "rail_v": 3.266025045116311
+        },
+        {
+          "name": "gate-low",
+          "start_us": 4000,
+          "stop_us": 7000,
+          "samples": 777,
+          "initial": {
+            "w_en_c0": 3.195254142517501,
+            "w_vbat_c0": 3.740981730101938,
+            "w_3v3_c0": 3.266025045114107,
+            "w_3v3_c1": 3.26602504511209,
+            "w_3v3_c2": 3.266025044130607,
+            "w_3v3_c3": 3.266025044318806,
+            "radar_cap": 3.227036991330437
+          },
+          "final": {
+            "w_en_c0": 3.28541414363825,
+            "w_vbat_c0": 3.782878398326494,
+            "w_3v3_c0": 3.290145302837416,
+            "w_3v3_c1": 3.290145302837281,
+            "w_3v3_c2": 3.290145302771356,
+            "w_3v3_c3": 3.290145302783997,
+            "radar_cap": 0.0008348719148840722
+          },
+          "min_rail_v": 3.266025048614649,
+          "rail_v": 3.290145302837564
+        }
+      ],
+      "water": {
+        "ok": true,
+        "pulldown_ohm": 10000.040801264035,
+        "probe_ohm": 10000,
+        "ticks": [
+          {
+            "time_us": 0,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": false,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 0
+          },
+          {
+            "time_us": 10000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": false,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 0
+          },
+          {
+            "time_us": 20000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": false,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 0
+          },
+          {
+            "time_us": 30000,
+            "blocked_us": 0,
+            "adc_mv": 1645,
+            "wet": true,
+            "latched": true,
+            "sent": true,
+            "ct_pending_high": false,
+            "sample_count": 0
+          },
+          {
+            "time_us": 40000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": true,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 0
+          }
+        ]
+      },
+      "ok": true,
+      "status": "PASS",
+      "scope": "042 functional checks. First-order switches and load steps. No battery, inrush, thermal, brownout recovery or hardware safety qualification.",
+      "deck_sha256": {
+        "9e20e10bb5eb805c-D1-initial.cir": "35d8bf3b1921bc5dbc2515429721d0dfc611ce57a0e295fd3d679d196f0e3cda",
+        "9e20e10bb5eb805c-D1-radar.cir": "50af9697b6bc9ab183fe257099c8f70cb3b29e794b6237ce9db7acbc8f7666ed",
+        "9e20e10bb5eb805c-D1-gate-low.cir": "06c7be0afd28bb09feb4e047386ddce6073fd0f12f845ad6459e3c526c4ca688",
+        "9e20e10bb5eb805c-D2-sensors.cir": "24bced6cb6678bd58a7b5c09739d35237e1fa3dcd78bddc9cb0ef8ac9fa2e8d1"
+      }
+    },
+    "t2_wireless/bedside": {
+      "source_sha256": "3d23f2ed0fa945f0631eecaa51b8b3af9714bced8781b564716495fc9f600de8",
+      "electrical_sha256": "d7599b83c0435a5289c77533452e4a93457a7dd563a31aa19ed02a0a385ad57e",
+      "pcb_uuid": "78c773c19a9c81b5",
+      "components": 44,
+      "connectors": [
+        {
+          "ref": "J2",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J3",
+          "lcsc_id": "C161861",
+          "pitch_mm": [
+            2.4999949999999913,
+            2.500020400000011,
+            2.4999949999999913
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J4",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J5",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J6",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        }
+      ],
+      "pads": {
+        "ACK_BTN": "7",
+        "BAT_ADC": "5",
+        "EOLR_ADC": "4",
+        "NIGHT_LIGHT_PWM": "28",
+        "VBUS_SENSE_ADC": "6"
+      },
+      "gpios": {
+        "ACK_BTN": 35,
+        "BAT_ADC": 39,
+        "EOLR_ADC": 36,
+        "NIGHT_LIGHT_PWM": 17,
+        "VBUS_SENSE_ADC": 34
+      },
+      "input_protection": {
+        "ref": "D1",
+        "lcsc_id": "C113952",
+        "pad_1_cathode": "VBUS_PROT",
+        "pad_2_anode": "GND",
+        "expected_cathode": "VBUS_PROT",
+        "fitted_v": 4.999999994741153,
+        "contract_v": 4.999999994741153,
+        "source_series_ohm": 50,
+        "status": "PASS",
+        "ok": true
+      },
+      "ptc": {
+        "ok": true,
+        "lcsc_id": "C80270",
+        "ref": "F1",
+        "part": "0805L100WR",
+        "hold_a": 1.0,
+        "trip_a": 1.95,
+        "ri_min_ohm": 0.06
+      },
+      "host": {
+        "sources_sha256_lf": {
+          "firmware/v3_core/care_v3.c": "4d1ef63e4017391b77dbc2e06daf4ad1358cce0df10807cac15abf808ded9ce5",
+          "firmware/v3_core/cosim_bridge.c": "1a92e89475a07c21f58044e7de52b35a2e0c18e2332ee57747d905ee1cf389ed",
+          "firmware/v3_core/care_v3.h": "74c8fffc26c473373c42be12048d8d4534ef2b758f2df818e3c113834c072066"
+        },
+        "executable_sha256": "e67ea94bf4fb14725c7e88170ab1a07b1296409084d5a8533f952c5bd1e8531b",
+        "gcc_version": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-Wl,--no-insert-timestamp"
+        ],
+        "thresholds_mv": {
+          "SHORT": 300,
+          "PANIC": 965,
+          "ARMED": 1800,
+          "VBUS": 1740
+        },
+        "hysteresis_mv": {
+          "SHORT": 380,
+          "PANIC": 1020,
+          "ARMED": 1860
+        },
+        "loop_events": {
+          "ARMED": 0,
+          "PANIC": 1,
+          "SHORT": 2,
+          "OPEN": 4
+        },
+        "water_event": 16777216,
+        "ct_samples": 16,
+        "ct_step_us": 1250
+      },
+      "safety_risks": [
+        "On unplug, reservoir discharge through the enabled PMOS drives current into the cell. Verify reverse blocking and cell limits before hardware use."
+      ],
+      "oring": {
+        "ok": true,
+        "ref": "Q1",
+        "lcsc_id": "C15127",
+        "source": "VSYS",
+        "drain": "VBAT",
+        "peak_vsys_to_vbat_ma": 0.3940644993107867,
+        "samples_at_5v": 596,
+        "powered_window_us": [
+          500,
+          2825
+        ],
+        "unplug_window_us": [
+          2825,
+          3000
+        ],
+        "unplug_peak_ma": 1101.0577932648291,
+        "unplug_peak_us": 2862.2170272394887,
+        "unplug_above_1ma_us": 81.64660954880361,
+        "unplug_reverse_uc": 33.524712406453254,
+        "unplug_min_rail_v": 3.289190710945715,
+        "unplug_below_3v_us": 0.0,
+        "vsys_v": 4.716148404061116,
+        "protected_v": 4.992852207325478,
+        "usb_ma": 80.37383607241111
+      },
+      "ups": {
+        "detected_us": 3000,
+        "ticks": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1899,
+            "battery_mv": 3798,
+            "cell_v": 3.800081256337786,
+            "rail_v": 3.289182683551387,
+            "vbus_mv": 1997,
+            "shed": false,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 3000,
+            "independent_restart": false,
+            "adc_mv": 1890,
+            "battery_mv": 3780,
+            "cell_v": 3.782768906518753,
+            "rail_v": 3.289191716187578,
+            "vbus_mv": 0,
+            "shed": true,
+            "pwm": 120,
+            "radar": false,
+            "battery_pulse": false
+          }
+        ],
+        "checks": {
+          "usb": true,
+          "loss": true,
+          "alive": true,
+          "discharging": true,
+          "pwm": true,
+          "load": true,
+          "feedback": true
+        },
+        "backup_vsys_v": 3.773548952428239,
+        "backup_rail_v": 3.289196226917355,
+        "backup_min_rail_v": 3.27611004358106,
+        "backup_below_3v_us": 0.0,
+        "load_uc": 182.98135897337988,
+        "dark_load_uc": 159.2768496108745,
+        "min_rail_v": 3.276113358170278,
+        "dark_min_rail_v": 3.289196107521518,
+        "feedback_window_us": [
+          4800,
+          5000
+        ],
+        "ok": true
+      },
+      "battery": {
+        "ok": true,
+        "cell_source_v": 3.8,
+        "top_ohm": 100000.05389783245,
+        "bottom_ohm": 100000.0455594166,
+        "readings": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1899,
+            "battery_mv": 3798,
+            "cell_v": 3.800081256337786,
+            "rail_v": 3.289182683551387,
+            "vbus_mv": 1997,
+            "shed": false,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 3000,
+            "independent_restart": false,
+            "adc_mv": 1890,
+            "battery_mv": 3780,
+            "cell_v": 3.782768906518753,
+            "rail_v": 3.289191716187578,
+            "vbus_mv": 0,
+            "shed": true,
+            "pwm": 120,
+            "radar": false,
+            "battery_pulse": false
+          }
+        ]
+      },
+      "power_segments": [
+        {
+          "name": "initial",
+          "start_us": 0,
+          "stop_us": 2000,
+          "samples": 816,
+          "initial": null,
+          "final": {
+            "h_en_c0": 2.763997545161498,
+            "h_ack_btn_c0": 2.763996058699687,
+            "h_vsys_c0": 4.716148385668792,
+            "h_vsys_c1": 4.716148391860806,
+            "h_3v3_c0": 3.289182665106387,
+            "h_3v3_c1": 3.289182664011223,
+            "h_3v3_c2": 3.28918268346686
+          },
+          "min_rail_v": 6.21982290367773e-10,
+          "rail_v": 3.289182683551387
+        },
+        {
+          "name": "steady",
+          "start_us": 2000,
+          "stop_us": 2825,
+          "samples": 217,
+          "initial": {
+            "h_en_c0": 2.763997545161498,
+            "h_ack_btn_c0": 2.763996058699687,
+            "h_vsys_c0": 4.716148385668792,
+            "h_vsys_c1": 4.716148391860806,
+            "h_3v3_c0": 3.289182665106387,
+            "h_3v3_c1": 3.289182664011223,
+            "h_3v3_c2": 3.28918268346686
+          },
+          "final": {
+            "h_en_c0": 3.059030859790121,
+            "h_ack_btn_c0": 3.059029915068235,
+            "h_vsys_c0": 4.716173821514063,
+            "h_vsys_c1": 4.716173824227683,
+            "h_3v3_c0": 3.289190702752691,
+            "h_3v3_c1": 3.289190702272742,
+            "h_3v3_c2": 3.289190710799085
+          },
+          "min_rail_v": 3.289182684122933,
+          "rail_v": 3.289190710836129
+        },
+        {
+          "name": "transfer",
+          "start_us": 2825,
+          "stop_us": 3000,
+          "samples": 76,
+          "initial": {
+            "h_en_c0": 3.059030859790121,
+            "h_ack_btn_c0": 3.059029915068235,
+            "h_vsys_c0": 4.716173821514063,
+            "h_vsys_c1": 4.716173824227683,
+            "h_3v3_c0": 3.289190702752691,
+            "h_3v3_c1": 3.289190702272742,
+            "h_3v3_c2": 3.289190710799085
+          },
+          "final": {
+            "h_en_c0": 3.095981342267251,
+            "h_ack_btn_c0": 3.095980496977536,
+            "h_vsys_c0": 3.773593173925944,
+            "h_vsys_c1": 3.773592661854305,
+            "h_3v3_c0": 3.289191709401841,
+            "h_3v3_c1": 3.289191708998941,
+            "h_3v3_c2": 3.289191716156482
+          },
+          "min_rail_v": 3.289190710945715,
+          "rail_v": 3.289191716187578
+        },
+        {
+          "name": "backup",
+          "start_us": 3000,
+          "stop_us": 5000,
+          "samples": 918,
+          "initial": {
+            "h_en_c0": 3.095981342267251,
+            "h_ack_btn_c0": 3.095980496977536,
+            "h_vsys_c0": 3.773593173925944,
+            "h_vsys_c1": 3.773592661854305,
+            "h_3v3_c0": 3.289191709401841,
+            "h_3v3_c1": 3.289191708998941,
+            "h_3v3_c2": 3.289191716156482
+          },
+          "final": {
+            "h_en_c0": 3.261767683716488,
+            "h_ack_btn_c0": 3.261767488808063,
+            "h_vsys_c0": 3.773548944698161,
+            "h_vsys_c1": 3.773548947343059,
+            "h_3v3_c0": 3.289196225954035,
+            "h_3v3_c1": 3.289196225896839,
+            "h_3v3_c2": 3.28919622691294
+          },
+          "min_rail_v": 3.27611004358106,
+          "rail_v": 3.289196226917355
+        },
+        {
+          "name": "dark",
+          "start_us": 3000,
+          "stop_us": 5000,
+          "samples": 511,
+          "initial": {
+            "h_en_c0": 3.095981342267251,
+            "h_ack_btn_c0": 3.095980496977536,
+            "h_vsys_c0": 3.773593173925944,
+            "h_vsys_c1": 3.773592661854305,
+            "h_3v3_c0": 3.289191709401841,
+            "h_3v3_c1": 3.289191708998941,
+            "h_3v3_c2": 3.289191716156482
+          },
+          "final": {
+            "h_en_c0": 3.263046615809878,
+            "h_ack_btn_c0": 3.263046420415574,
+            "h_vsys_c0": 3.773549287972119,
+            "h_vsys_c1": 3.773549288213931,
+            "h_3v3_c0": 3.28919626079618,
+            "h_3v3_c1": 3.289196260741651,
+            "h_3v3_c2": 3.289196261710374
+          },
+          "min_rail_v": 3.289191716397845,
+          "rail_v": 3.289196261714582
+        }
+      ],
+      "eolr": {
+        "ok": true,
+        "channels": [
+          {
+            "ok": true,
+            "net": "EOLR_ADC",
+            "gpio": 36,
+            "samples": [
+              {
+                "ok": true,
+                "stimulus": "ARMED",
+                "time_us": 5000,
+                "adc_mv": 1340,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 1,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "ARMED",
+                "time_us": 15000,
+                "adc_mv": 1340,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 2,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "ARMED",
+                "time_us": 25000,
+                "adc_mv": 1340,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 3,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "PANIC",
+                "time_us": 35000,
+                "adc_mv": 733,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 1,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "PANIC",
+                "time_us": 45000,
+                "adc_mv": 733,
+                "state": "CARE_V3_ARMED",
+                "stable_frames": 2,
+                "events": 0
+              },
+              {
+                "ok": true,
+                "stimulus": "PANIC",
+                "time_us": 55000,
+                "adc_mv": 733,
+                "state": "CARE_V3_PANIC",
+                "stable_frames": 3,
+                "events": 1
+              },
+              {
+                "ok": true,
+                "stimulus": "OPEN",
+                "time_us": 65000,
+                "adc_mv": 2261,
+                "state": "CARE_V3_PANIC",
+                "stable_frames": 1,
+                "events": 1
+              },
+              {
+                "ok": true,
+                "stimulus": "OPEN",
+                "time_us": 75000,
+                "adc_mv": 2261,
+                "state": "CARE_V3_PANIC",
+                "stable_frames": 2,
+                "events": 1
+              },
+              {
+                "ok": true,
+                "stimulus": "OPEN",
+                "time_us": 85000,
+                "adc_mv": 2261,
+                "state": "CARE_V3_OPEN",
+                "stable_frames": 3,
+                "events": 4
+              },
+              {
+                "ok": true,
+                "stimulus": "SHORT",
+                "time_us": 95000,
+                "adc_mv": 0,
+                "state": "CARE_V3_OPEN",
+                "stable_frames": 1,
+                "events": 4
+              },
+              {
+                "ok": true,
+                "stimulus": "SHORT",
+                "time_us": 105000,
+                "adc_mv": 0,
+                "state": "CARE_V3_OPEN",
+                "stable_frames": 2,
+                "events": 4
+              },
+              {
+                "ok": true,
+                "stimulus": "SHORT",
+                "time_us": 115000,
+                "adc_mv": 0,
+                "state": "CARE_V3_SHORT",
+                "stable_frames": 3,
+                "events": 2
+              }
+            ],
+            "top_ohm": 10000.045532971468,
+            "bottom_ohm": 22000.018704124537
+          }
+        ]
+      },
+      "ok": true,
+      "status": "PASS",
+      "scope": "042 functional checks. First-order switches and load steps. No battery, inrush, thermal, brownout recovery or hardware safety qualification.",
+      "deck_sha256": {
+        "78c773c19a9c81b5-D1-input-polarity.cir": "bd22af7fb5eac5ddb06e50e65f0dda3a2f33c854f036e3c6e9e32392030cd253",
+        "78c773c19a9c81b5-D1-initial.cir": "dbffe1840ef6350e07bbfc80f6fa7b1840a9563ec0c1d528c627e32c85e3a750",
+        "78c773c19a9c81b5-D1-steady.cir": "dc051bffb9b5d5acd69c330ef18c817be77e7b0d947e5f2b43af9bd8dd7c9a29",
+        "78c773c19a9c81b5-D1-transfer.cir": "54cba856498a1d60d0386856a02e8384c2575d6aab8a3ce071fbc477dcaccbf3",
+        "78c773c19a9c81b5-D1-backup.cir": "8159920c66dd18a82ab5899c53e2b0a5728b972fcf666d1616a4b930d49f5ef2",
+        "78c773c19a9c81b5-D1-dark.cir": "21ec8e3db7dee796887560302896332aee7a308cbc6d225a1f919d257b48e867",
+        "78c773c19a9c81b5-D3-EOLR_ADC.cir": "a72a105853318304f326eeb35b0b8559e1dfec5039b79d04ea2e5b1a66297fc9"
+      }
+    },
+    "t4_kitchen/kitchen": {
+      "source_sha256": "b97af5fce5b157e9e29ca59ceaf5c04c943e5cfbff5a6ed4ec4ed029c038eec7",
+      "electrical_sha256": "0bdee61b8aaa179aafdb6f3f0269d52e2597289e60e2492f9c27c1ab7cb068ca",
+      "pcb_uuid": "0a54be47905083fe",
+      "components": 39,
+      "connectors": [
+        {
+          "ref": "J2",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J3",
+          "lcsc_id": "C161861",
+          "pitch_mm": [
+            2.4999949999999913,
+            2.500020400000011,
+            2.4999949999999913
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        },
+        {
+          "ref": "J4",
+          "lcsc_id": "C64520",
+          "pitch_mm": [
+            2.499360000000003
+          ],
+          "expected_mm": 2.5,
+          "ok": true
+        }
+      ],
+      "pads": {
+        "BAT_ADC": "7",
+        "CT_HI_ADC": "4",
+        "CT_LO_ADC": "5",
+        "VBUS_SENSE_ADC": "8",
+        "WATER_ADC": "6"
+      },
+      "gpios": {
+        "BAT_ADC": 35,
+        "CT_HI_ADC": 36,
+        "CT_LO_ADC": 39,
+        "VBUS_SENSE_ADC": 32,
+        "WATER_ADC": 34
+      },
+      "input_protection": {
+        "ref": "D1",
+        "lcsc_id": "C113952",
+        "pad_1_cathode": "VBUS_PROT",
+        "pad_2_anode": "GND",
+        "expected_cathode": "VBUS_PROT",
+        "fitted_v": 4.999999994741348,
+        "contract_v": 4.999999994741348,
+        "source_series_ohm": 50,
+        "status": "PASS",
+        "ok": true
+      },
+      "ptc": {
+        "ok": true,
+        "lcsc_id": "C80270",
+        "ref": "F1",
+        "part": "0805L100WR",
+        "hold_a": 1.0,
+        "trip_a": 1.95,
+        "ri_min_ohm": 0.06
+      },
+      "host": {
+        "sources_sha256_lf": {
+          "firmware/v3_core/care_v3.c": "4d1ef63e4017391b77dbc2e06daf4ad1358cce0df10807cac15abf808ded9ce5",
+          "firmware/v3_core/cosim_bridge.c": "1a92e89475a07c21f58044e7de52b35a2e0c18e2332ee57747d905ee1cf389ed",
+          "firmware/v3_core/care_v3.h": "74c8fffc26c473373c42be12048d8d4534ef2b758f2df818e3c113834c072066"
+        },
+        "executable_sha256": "e67ea94bf4fb14725c7e88170ab1a07b1296409084d5a8533f952c5bd1e8531b",
+        "gcc_version": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-Wl,--no-insert-timestamp"
+        ],
+        "thresholds_mv": {
+          "SHORT": 300,
+          "PANIC": 965,
+          "ARMED": 1800,
+          "VBUS": 1740
+        },
+        "hysteresis_mv": {
+          "SHORT": 380,
+          "PANIC": 1020,
+          "ARMED": 1860
+        },
+        "loop_events": {
+          "ARMED": 0,
+          "PANIC": 1,
+          "SHORT": 2,
+          "OPEN": 4
+        },
+        "water_event": 16777216,
+        "ct_samples": 16,
+        "ct_step_us": 1250
+      },
+      "safety_risks": [
+        "On unplug, reservoir discharge through the enabled PMOS drives current into the cell. Verify reverse blocking and cell limits before hardware use."
+      ],
+      "oring": {
+        "ok": true,
+        "ref": "Q1",
+        "lcsc_id": "C15127",
+        "source": "VSYS",
+        "drain": "VBAT",
+        "peak_vsys_to_vbat_ma": 0.3979555596771434,
+        "samples_at_5v": 597,
+        "powered_window_us": [
+          500,
+          2825
+        ],
+        "unplug_window_us": [
+          2825,
+          3000
+        ],
+        "unplug_peak_ma": 1117.074407203432,
+        "unplug_peak_us": 2862.0306437477975,
+        "unplug_above_1ma_us": 80.66636445935347,
+        "unplug_reverse_uc": 33.660240347736355,
+        "unplug_min_rail_v": 3.290121107598006,
+        "unplug_below_3v_us": 0.0,
+        "vsys_v": 4.71756236880439,
+        "protected_v": 4.993014885844647,
+        "usb_ma": 80.38927808078
+      },
+      "ups": {
+        "detected_us": 3000,
+        "ticks": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1899,
+            "battery_mv": 3798,
+            "cell_v": 3.800080415083936,
+            "rail_v": 3.290117444865938,
+            "vbus_mv": 1997,
+            "shed": false,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 3000,
+            "independent_restart": false,
+            "adc_mv": 1891,
+            "battery_mv": 3782,
+            "cell_v": 3.783106131519775,
+            "rail_v": 3.290121566264287,
+            "vbus_mv": 0,
+            "shed": true,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          }
+        ],
+        "checks": {
+          "usb": true,
+          "loss": true,
+          "alive": true,
+          "discharging": true
+        },
+        "backup_vsys_v": 3.774307058700955,
+        "backup_rail_v": 3.290123640243714,
+        "backup_min_rail_v": 3.290121566360224,
+        "backup_below_3v_us": 0.0,
+        "ok": true
+      },
+      "battery": {
+        "ok": true,
+        "cell_source_v": 3.8,
+        "top_ohm": 100000.05691166523,
+        "bottom_ohm": 100000.04750258304,
+        "readings": [
+          {
+            "time_us": 2000,
+            "independent_restart": false,
+            "adc_mv": 1899,
+            "battery_mv": 3798,
+            "cell_v": 3.800080415083936,
+            "rail_v": 3.290117444865938,
+            "vbus_mv": 1997,
+            "shed": false,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          },
+          {
+            "time_us": 3000,
+            "independent_restart": false,
+            "adc_mv": 1891,
+            "battery_mv": 3782,
+            "cell_v": 3.783106131519775,
+            "rail_v": 3.290121566264287,
+            "vbus_mv": 0,
+            "shed": true,
+            "pwm": 0,
+            "radar": false,
+            "battery_pulse": false
+          }
+        ]
+      },
+      "power_segments": [
+        {
+          "name": "initial",
+          "start_us": 0,
+          "stop_us": 2000,
+          "samples": 826,
+          "initial": null,
+          "final": {
+            "h_en_c0": 2.765329181493447,
+            "h_vsys_c0": 4.717562363240304,
+            "h_vsys_c1": 4.717562360045381,
+            "h_3v3_c0": 3.290117444837449,
+            "h_3v3_c1": 3.290117438138231,
+            "h_3v3_c2": 3.29011743960907,
+            "h_3v3_c3": 3.290117444843966
+          },
+          "min_rail_v": 4.241775810374544e-10,
+          "rail_v": 3.290117444865938
+        },
+        {
+          "name": "steady",
+          "start_us": 2000,
+          "stop_us": 2825,
+          "samples": 217,
+          "initial": {
+            "h_en_c0": 2.765329181493447,
+            "h_vsys_c0": 4.717562363240304,
+            "h_vsys_c1": 4.717562360045381,
+            "h_3v3_c0": 3.290117444837449,
+            "h_3v3_c1": 3.290117438138231,
+            "h_3v3_c2": 3.29011743960907,
+            "h_3v3_c3": 3.290117444843966
+          },
+          "final": {
+            "h_en_c0": 3.060138437267662,
+            "h_vsys_c0": 4.717574524653783,
+            "h_vsys_c1": 4.717574523253644,
+            "h_3v3_c0": 3.29012110753552,
+            "h_3v3_c1": 3.290121104599661,
+            "h_3v3_c2": 3.29012110524424,
+            "h_3v3_c3": 3.290121107538376
+          },
+          "min_rail_v": 3.290117445126722,
+          "rail_v": 3.290121107548005
+        },
+        {
+          "name": "transfer",
+          "start_us": 2825,
+          "stop_us": 3000,
+          "samples": 77,
+          "initial": {
+            "h_en_c0": 3.060138437267662,
+            "h_vsys_c0": 4.717574524653783,
+            "h_vsys_c1": 4.717574523253644,
+            "h_3v3_c0": 3.29012110753552,
+            "h_3v3_c1": 3.290121104599661,
+            "h_3v3_c2": 3.29012110524424,
+            "h_3v3_c3": 3.290121107538376
+          },
+          "final": {
+            "h_en_c0": 3.097060507621257,
+            "h_vsys_c0": 3.774342099983269,
+            "h_vsys_c1": 3.774342522634289,
+            "h_3v3_c0": 3.290121566253807,
+            "h_3v3_c1": 3.290121563789273,
+            "h_3v3_c2": 3.290121564330371,
+            "h_3v3_c3": 3.290121566256204
+          },
+          "min_rail_v": 3.290121107598006,
+          "rail_v": 3.290121566264287
+        },
+        {
+          "name": "backup",
+          "start_us": 3000,
+          "stop_us": 5000,
+          "samples": 511,
+          "initial": {
+            "h_en_c0": 3.097060507621257,
+            "h_vsys_c0": 3.774342099983269,
+            "h_vsys_c1": 3.774342522634289,
+            "h_3v3_c0": 3.290121566253807,
+            "h_3v3_c1": 3.290121563789273,
+            "h_3v3_c2": 3.290121564330371,
+            "h_3v3_c3": 3.290121566256204
+          },
+          "final": {
+            "h_en_c0": 3.263995098416089,
+            "h_vsys_c0": 3.774307058480761,
+            "h_vsys_c1": 3.774307058354324,
+            "h_3v3_c0": 3.290123640242296,
+            "h_3v3_c1": 3.290123639908749,
+            "h_3v3_c2": 3.29012363998198,
+            "h_3v3_c3": 3.290123640242621
+          },
+          "min_rail_v": 3.290121566360224,
+          "rail_v": 3.290123640243714
+        }
+      ],
+      "water": {
+        "ok": true,
+        "pulldown_ohm": 10000.03647511475,
+        "probe_ohm": 10000,
+        "ticks": [
+          {
+            "time_us": 0,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": false,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 0
+          },
+          {
+            "time_us": 10000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": false,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 8
+          },
+          {
+            "time_us": 20000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": false,
+            "sent": false,
+            "ct_pending_high": true,
+            "sample_count": 0
+          },
+          {
+            "time_us": 30000,
+            "blocked_us": 0,
+            "adc_mv": 1645,
+            "wet": true,
+            "latched": true,
+            "sent": true,
+            "ct_pending_high": true,
+            "sample_count": 8
+          },
+          {
+            "time_us": 40000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": true,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 0
+          },
+          {
+            "time_us": 50000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": true,
+            "sent": false,
+            "ct_pending_high": false,
+            "sample_count": 8
+          },
+          {
+            "time_us": 60000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": true,
+            "sent": false,
+            "ct_pending_high": true,
+            "sample_count": 0
+          },
+          {
+            "time_us": 70000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": true,
+            "sent": false,
+            "ct_pending_high": true,
+            "sample_count": 8
+          },
+          {
+            "time_us": 80000,
+            "blocked_us": 0,
+            "adc_mv": 0,
+            "wet": false,
+            "latched": true,
+            "sent": true,
+            "ct_pending_high": false,
+            "sample_count": 0
+          }
+        ]
+      },
+      "ct": {
+        "ok": true,
+        "stimulus_w": 2200,
+        "sample_step_us": 1250,
+        "window_us": 20000,
+        "mode": "async",
+        "watts": 2200.85181,
+        "error_pct": 0.03871863636364381,
+        "windows": [
+          {
+            "time_us": 40000,
+            "valid": true,
+            "high": true,
+            "watts": 2200.85181,
+            "error_pct": 0.03871863636364381,
+            "risk_windows": 1
+          },
+          {
+            "time_us": 80000,
+            "valid": true,
+            "high": true,
+            "watts": 2200.85181,
+            "error_pct": 0.03871863636364381,
+            "risk_windows": 2
+          }
+        ],
+        "max_blocked_us": 0
+      },
+      "ok": true,
+      "status": "PASS",
+      "scope": "042 functional checks. First-order switches and load steps. No battery, inrush, thermal, brownout recovery or hardware safety qualification.",
+      "deck_sha256": {
+        "0a54be47905083fe-D1-input-polarity.cir": "c3473e424f6adfa5435e8ab9bec7eb3c5e4c71343f8a63727e11e6b4fdbbbec7",
+        "0a54be47905083fe-D1-initial.cir": "5770536ce642cef38e77c83a8f402d321e9a9cd634f993e7c7942bd18eb69e78",
+        "0a54be47905083fe-D1-steady.cir": "1eae8b243f7a227feae98a3e6e115a896fd9d1119a774eed138a8c3359970b52",
+        "0a54be47905083fe-D1-transfer.cir": "fb75881a130dfc4fd4307cdb69bd409c007c08b2852528240794afe545cd1d85",
+        "0a54be47905083fe-D1-backup.cir": "4303ea4e874b848e122fb6b91ddff1e04e3e50516c26460d160388d42f3e9cfb",
+        "0a54be47905083fe-D2-sensors.cir": "8c448f227e316a8649703992d96a6266230f793469dc6c66e26d14bd81ce2a0e"
+      }
+    }
+  },
+  "firmware": {
+    "t1_bedside": {
+      "ok": true,
+      "boards": [
+        "bedside"
+      ],
+      "build_ids": {
+        "bedside": "764ddfb6d2684e3fe081b0658651fee6f8cbe09457936581d85ab37bd60a5743"
+      },
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bedside/board_pins.h": "166d4e21201085ff096d25ad5e03f24ac0d16eea05a81a289da4f7330b70557a",
+        "bedside/module_config.h": "e8ad9f59b8becf94c0413c551a55ec0123eb9eafe81bb9f6bc4672d513887865",
+        "bedside/module_config.c": "1b930c20ff52fd6cda1dfbe08117afb46a1cc7b6cd605384bf6915a619483757",
+        "bedside/main.cpp": "83f873280b46e19eae2e8c13f2c436a5bfd10bc4fb833cd99b0e0e4b6531b950",
+        "platformio.ini": "ff1ebe3a7b4e219e1e56eb2acb9fb773da7351a8dbf80e0e45a3e164c6393418",
+        "host.c": "78d7d8969b6a29caca5e3bbe4bb767257270c1dcb374aa750d4b842b56e66ea6",
+        "bedside/build_id.h": "fb8bac5629a7b03f0a7335b9cdc318e14685a5ac874d7444b3609249a58ed05d"
+      },
+      "bindings": {
+        "bedside": {
+          "node_id": 1,
+          "gpio": {
+            "ACK_BTN": 35,
+            "BAT_ADC": 39,
+            "BUZZER_PWM": 4,
+            "EOLR_ADC": 36,
+            "NIGHT_LIGHT_PWM": 17,
+            "STATUS_LED_R": 16,
+            "VBUS_SENSE_ADC": 34
+          },
+          "masks": {},
+          "modules": {
+            "AlertOutput": 2,
+            "HumanAck": 1,
+            "NightLight": 1,
+            "SupervisedLoop": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1,
+            "PowerInputUSB": 1,
+            "PowerORing": 1
+          }
+        }
+      },
+      "exclusions": {
+        "skus": {
+          "C8963": 0,
+          "C22787": 0,
+          "C7377": 0,
+          "C128989": 0
+        },
+        "modules": {
+          "RS485Endpoint": 0,
+          "DualRangeCT": 0,
+          "WirelessEndpoint": 0
+        },
+        "by_board": {
+          "bedside": {
+            "skus": {
+              "C8963": 0,
+              "C22787": 0,
+              "C7377": 0,
+              "C128989": 0
+            },
+            "modules": {
+              "RS485Endpoint": 0,
+              "DualRangeCT": 0,
+              "WirelessEndpoint": 0
+            }
+          }
+        }
+      },
+      "host": {
+        "ok": true,
+        "status": "pass",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "warnings": 0,
+        "returncode": 0,
+        "run_returncode": 0,
+        "counts": {
+          "nodes": 1,
+          "cases": 1,
+          "checks": 9,
+          "heartbeats": 0,
+          "events": 0,
+          "acks": 0
+        },
+        "stdout": "nodes=1 cases=1 checks=9 heartbeats=0 events=0 acks=0"
+      }
+    },
+    "t2_wireless": {
+      "ok": true,
+      "boards": [
+        "bathroom",
+        "bedside"
+      ],
+      "build_ids": {
+        "bathroom": "40085df1378d81fd95ee74f02821bcd3547a9d494a609810642d545035a118fb",
+        "bedside": "206b098f5ac3150a43bec32a6c7b2b78e65829c214635d5edb63cc7edec6adab"
+      },
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bathroom/board_pins.h": "5e2403fa90b61398574ca3e819b32e40c6563c5ee60c11622159c848ee95e150",
+        "bathroom/module_config.h": "75fdab8e44ac404a62427578431fbd11248f37736e6b9b907dd2de7ebbb2a89a",
+        "bathroom/module_config.c": "e93fc7fd8e518a1ca254551e9f2ab23c025bfb7d5206d069af714d76b508cf70",
+        "bathroom/main.cpp": "99104620cc0492b7db11aafb4c35d3a1cfd80a60e9c817f4a33548457e8e1285",
+        "bedside/board_pins.h": "55a9d25831f6b68465dd8d35ee2457225a34968029b02d53658237bee2fcc1ae",
+        "bedside/module_config.h": "1b8086b7c11dcd176a2e3d3a9c860228950114945fb8a6d67299f944fd804e51",
+        "bedside/module_config.c": "b01c7738f87805ec232c0065fad96c45e9b7d9ab7f7ce2052f600ee5d722a4bb",
+        "bedside/main.cpp": "08dc2e1c597a50eda40ed2bad3215e27a7003f15af9239c2e13319443c071661",
+        "platformio.ini": "69ec504d4ad9cf3f5f4aa8a1590fa7fa6b93ce2b383ffe82e35d3d1ad1927303",
+        "host.c": "1016b70f54b3b1ecb0aca07d851dd1e51837bb8276a55d613242f64f3241419b",
+        "bathroom/build_id.h": "5b5dc0d7f97553ead4100f6335253e6ba1663861cb2fe22867de766f4e65f0fe",
+        "bedside/build_id.h": "b4b38e6b899f8b644d69de45b79df341dd86e95ce531ebf2e9cf67c3e56ff641"
+      },
+      "bindings": {
+        "bathroom": {
+          "node_id": 1,
+          "gpio": {
+            "BAT_ADC": 39,
+            "DOOR_CONTACT": 34,
+            "I2C_SCL": 16,
+            "I2C_SDA": 4,
+            "MMWAVE_OUT": 35,
+            "MMWAVE_PWR_GATE": 17,
+            "WATER_ADC": 36
+          },
+          "masks": {
+            "RADIO_PEERS": 2
+          },
+          "modules": {
+            "DoorContact": 1,
+            "EnvironmentalI2C": 1,
+            "RadarPresence": 1,
+            "WaterSense": 1,
+            "WirelessEndpoint": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1
+          }
+        },
+        "bedside": {
+          "node_id": 2,
+          "gpio": {
+            "ACK_BTN": 35,
+            "BAT_ADC": 39,
+            "BUZZER_PWM": 4,
+            "EOLR_ADC": 36,
+            "NIGHT_LIGHT_PWM": 17,
+            "STATUS_LED_R": 16,
+            "VBUS_SENSE_ADC": 34,
+            "VIB_DRIVE": 18
+          },
+          "masks": {
+            "RADIO_PEERS": 1
+          },
+          "modules": {
+            "AlertOutput": 3,
+            "HumanAck": 1,
+            "NightLight": 1,
+            "SupervisedLoop": 1,
+            "WirelessEndpoint": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1,
+            "PowerInputUSB": 1,
+            "PowerORing": 1
+          }
+        }
+      },
+      "exclusions": {
+        "skus": {
+          "C8963": 0,
+          "C22787": 0,
+          "C7377": 0,
+          "C128989": 0
+        },
+        "modules": {
+          "RS485Endpoint": 0,
+          "DualRangeCT": 0
+        },
+        "by_board": {
+          "bathroom": {
+            "skus": {
+              "C8963": 0,
+              "C22787": 0,
+              "C7377": 0,
+              "C128989": 0
+            },
+            "modules": {
+              "RS485Endpoint": 0,
+              "DualRangeCT": 0
+            }
+          },
+          "bedside": {
+            "skus": {
+              "C8963": 0,
+              "C22787": 0,
+              "C7377": 0,
+              "C128989": 0
+            },
+            "modules": {
+              "RS485Endpoint": 0,
+              "DualRangeCT": 0
+            }
+          }
+        }
+      },
+      "host": {
+        "ok": true,
+        "status": "pass",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "warnings": 0,
+        "returncode": 0,
+        "run_returncode": 0,
+        "counts": {
+          "nodes": 2,
+          "cases": 2,
+          "checks": 160,
+          "heartbeats": 14,
+          "events": 6,
+          "acks": 2
+        },
+        "stdout": "nodes=2 cases=2 checks=160 heartbeats=14 events=6 acks=2"
+      }
+    },
+    "t4_kitchen": {
+      "ok": true,
+      "boards": [
+        "bathroom",
+        "bedside",
+        "kitchen",
+        "whole_home"
+      ],
+      "build_ids": {
+        "bathroom": "8b0eacd5474ff4474a4e065e345be5d51fc32f4c60ee2f72879460d1dbcc157d",
+        "bedside": "2fc73725455f7034cbfb4dd20777195fed62436f10590d3ec665ab08c5ae06e3",
+        "kitchen": "9710ea3f7d4eb08ea618051d0f3cf0467eec2dc80da62864f280fdb8ac05f894",
+        "whole_home": "3ed3cba5cbba97d7c85ece2743eeb1a07d10e0898e1ed534f72d69031efcd0dd"
+      },
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bathroom/board_pins.h": "0773cd2aa1bda85299b7e7f7e9b8a1ec68b5abd24d7b02b9ac88dc744e2abbdf",
+        "bathroom/module_config.h": "75fdab8e44ac404a62427578431fbd11248f37736e6b9b907dd2de7ebbb2a89a",
+        "bathroom/module_config.c": "e93fc7fd8e518a1ca254551e9f2ab23c025bfb7d5206d069af714d76b508cf70",
+        "bathroom/main.cpp": "99104620cc0492b7db11aafb4c35d3a1cfd80a60e9c817f4a33548457e8e1285",
+        "bedside/board_pins.h": "4ac05ef0cc0a74427f5983d2f92c17df5c8c521acf58415c43f53569cdccb3d1",
+        "bedside/module_config.h": "1b8086b7c11dcd176a2e3d3a9c860228950114945fb8a6d67299f944fd804e51",
+        "bedside/module_config.c": "b9a86805ffa617376373bc3356c62cf3779de4a68cfd1bfa0324df1b25269f2f",
+        "bedside/main.cpp": "9764ead48633192f04e542586aae53dc5fcc5623527ab496deecff4007e20131",
+        "kitchen/board_pins.h": "109f29840ce0511e8f3bdb1bffb7118eeb5f8d283a54c212e589fe95e6423b2f",
+        "kitchen/module_config.h": "21015307f8197c29953f20760f84d555d7eea627b8cc4d1a49070f44c0ef94bc",
+        "kitchen/module_config.c": "09864b39839ada90af3a9a7575e5ccec98712b82cdb918df5955cb385090ea82",
+        "kitchen/main.cpp": "387b34456bd0ae0738c2c298e41c851831a1311ca03d4921079a694ffc1b0c1f",
+        "whole_home/board_pins.h": "ec5a9b95a18999738b5a9d614a2ef09f4d47c6b9642f0144dad80027e8d6e371",
+        "whole_home/module_config.h": "96c75a0dd22fb948c253255a87a730458ae2ee1deafca7d70a47cfb2e3d8704c",
+        "whole_home/module_config.c": "ac6759be30b9c75754571ee2d00e09c8c50ee300a5885ab70f237038f616d63d",
+        "whole_home/main.cpp": "01454b1d7fe45b1f48d8f1105671b69dcc57af6ad7a7b026c5d134f2f156d7d0",
+        "platformio.ini": "50d4020a5545b295791e37633ce65928a01fcb1fc2f3b7df5495a8629a35130e",
+        "host.c": "afa11dc75d9198b4cc313bf1b02ae36067d3645617d9a723f0e3da8d52aa3e89",
+        "bathroom/build_id.h": "f97daad5eeeed06e1a335a3dfe8f6af7e7f9ac1e6d9e0786ac75cf2cb293ad4f",
+        "bedside/build_id.h": "097f2e71282755fd73b085f182c7e63a8a20336ccf824b153f1a991ae70ee6b9",
+        "kitchen/build_id.h": "9ebc758d10ddca3a913e1d055af2b0ac1ade8635c881d9080455d61ff4f53294",
+        "whole_home/build_id.h": "bd94b6b3fb281de36b288a14b11ce5b998532e48deee869307189c609473ea1e"
+      },
+      "bindings": {
+        "bathroom": {
+          "node_id": 1,
+          "gpio": {
+            "BAT_ADC": 39,
+            "DOOR_CONTACT": 34,
+            "I2C_SCL": 16,
+            "I2C_SDA": 4,
+            "MMWAVE_OUT": 35,
+            "MMWAVE_PWR_GATE": 17,
+            "WATER_ADC": 36
+          },
+          "masks": {
+            "RADIO_PEERS": 14
+          },
+          "modules": {
+            "DoorContact": 1,
+            "EnvironmentalI2C": 1,
+            "RadarPresence": 1,
+            "WaterSense": 1,
+            "WirelessEndpoint": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1
+          }
+        },
+        "bedside": {
+          "node_id": 2,
+          "gpio": {
+            "ACK_BTN": 34,
+            "BAT_ADC": 36,
+            "BUZZER_PWM": 4,
+            "NIGHT_LIGHT_PWM": 18,
+            "RS485_DE": 22,
+            "RS485_RX": 19,
+            "RS485_TX": 21,
+            "STATUS_LED_R": 16,
+            "VBUS_SENSE_ADC": 39,
+            "VIB_DRIVE": 17
+          },
+          "masks": {
+            "RADIO_PEERS": 13,
+            "SERIAL_PEERS": 8
+          },
+          "modules": {
+            "AlertOutput": 3,
+            "HumanAck": 1,
+            "NightLight": 1,
+            "WirelessEndpoint": 1,
+            "RS485Endpoint": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1,
+            "PowerInputUSB": 1,
+            "PowerORing": 1
+          }
+        },
+        "kitchen": {
+          "node_id": 3,
+          "gpio": {
+            "BAT_ADC": 35,
+            "CT_HI_ADC": 36,
+            "CT_LO_ADC": 39,
+            "VBUS_SENSE_ADC": 32,
+            "WATER_ADC": 34
+          },
+          "masks": {
+            "RADIO_PEERS": 3
+          },
+          "modules": {
+            "DualRangeCT": 1,
+            "WaterSense": 1,
+            "WirelessEndpoint": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1,
+            "PowerInputUSB": 1,
+            "PowerORing": 1
+          }
+        },
+        "whole_home": {
+          "node_id": 4,
+          "gpio": {
+            "BAT_ADC": 32,
+            "CT_HI_ADC": 36,
+            "CT_LO_ADC": 39,
+            "EOLR_ADC": 34,
+            "EOLR_ADC_2": 35,
+            "RS485_DE": 18,
+            "RS485_RX": 16,
+            "RS485_TX": 17,
+            "VBUS_SENSE_ADC": 33
+          },
+          "masks": {
+            "RADIO_PEERS": 3,
+            "SERIAL_PEERS": 2
+          },
+          "modules": {
+            "DualRangeCT": 1,
+            "SupervisedLoop": 2,
+            "WirelessEndpoint": 1,
+            "RS485Endpoint": 1,
+            "BatterySupply": 1,
+            "LowDropoutRail": 1,
+            "ESP32Controller": 1,
+            "PowerInputUSB": 1,
+            "PowerORing": 1
+          }
+        }
+      },
+      "exclusions": {
+        "skus": {},
+        "modules": {},
+        "by_board": {
+          "bathroom": {
+            "skus": {
+              "C8963": 0,
+              "C22787": 0,
+              "C7377": 0,
+              "C128989": 0
+            },
+            "modules": {
+              "RS485Endpoint": 0,
+              "DualRangeCT": 0
+            }
+          },
+          "bedside": {
+            "skus": {
+              "C7377": 0,
+              "C128989": 0
+            },
+            "modules": {
+              "DualRangeCT": 0
+            }
+          },
+          "kitchen": {
+            "skus": {
+              "C8963": 0,
+              "C22787": 0
+            },
+            "modules": {
+              "RS485Endpoint": 0
+            }
+          },
+          "whole_home": {
+            "skus": {},
+            "modules": {}
+          }
+        }
+      },
+      "host": {
+        "ok": true,
+        "status": "pass",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "warnings": 0,
+        "returncode": 0,
+        "run_returncode": 0,
+        "counts": {
+          "nodes": 4,
+          "cases": 4,
+          "checks": 279,
+          "heartbeats": 70,
+          "events": 37,
+          "acks": 12
+        },
+        "stdout": "nodes=4 cases=4 checks=279 heartbeats=70 events=37 acks=12"
+      }
+    }
+  }
+}

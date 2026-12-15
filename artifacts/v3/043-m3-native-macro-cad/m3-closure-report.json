@@ -1,0 +1,59 @@
+{
+  "schema": "wish2care.m3-closure/v3",
+  "git_commit": "29cd32f7d80b38deb504bd47add6b63fc6f06055",
+  "ok": true,
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "gate": "V3M3-01_FROZEN_AND_PHASE3AB_NON_REGRESSION",
+      "status": "PASS",
+      "evidence": "regression.json",
+      "sha256": "753b7414d5f31bfff4e9a5755d078951322385a4e503995362ba1fdfa3044be5"
+    },
+    {
+      "gate": "V3M3-02_TEN_STEP_NATIVE_SCHEMATIC_ZERO_DRC",
+      "status": "PASS",
+      "evidence": "schematics.json",
+      "sha256": "9eee0d210f9e781944e6eb420201e760e31b86a2e127ccf93f930b9a4fcee0fa"
+    },
+    {
+      "gate": "V3M3-03_FOUR_LAYER_PARITY_AND_MACRO_CHANNEL_PRESCREEN",
+      "status": "PASS",
+      "evidence": "parity.json",
+      "sha256": "9330cd3413ae9f8b62ec5911d4836d5527eda35619c76643c0887ac60c1d807f"
+    },
+    {
+      "gate": "V3M3-04_DYNAMIC_0P1MIL_FREEROUTING_AND_20_VARIANT_BENCHMARK",
+      "status": "PASS",
+      "evidence": "routing.json",
+      "sha256": "6aff232249ae251ad92b8ae5efeb5d9578e976a1d2c1b0bf5c54765ed84b5cb8"
+    },
+    {
+      "gate": "V3M3-05_TRUE_6MIL_POURS_ZERO_FLOATING_GND_AND_STRICT_PCB_DRC",
+      "status": "PASS",
+      "evidence": "boards.json",
+      "sha256": "7cdf3a707b7dbe317d81f200b5e08d20867cad54d5655d0bae0098e6a22a5dfe"
+    },
+    {
+      "gate": "V3M3-06_GREENFIELD_M2_PHYSICS_AND_POLARITY_HEALING",
+      "status": "PASS",
+      "evidence": "greenfield-physics.json",
+      "sha256": "78e13bfdae5fc4a3f4b1c226f3f75e04caefe014108d7afb17f24f0a3ff45fdb"
+    },
+    {
+      "gate": "V3M3-07_CROSS_PLATFORM_PYTEST_AND_CI_SPEED",
+      "status": "PASS",
+      "evidence": "platforms.json",
+      "sha256": "01d74ee007230794e95ef4db526b75ad3a8b44f6a9f713d4306602a36591d6cd"
+    },
+    {
+      "gate": "V3M3-08_DELIVERY_MANIFEST_SESSION_HYGIENE_AND_CI_CLOSURE",
+      "status": "PASS",
+      "evidence": "delivery.json",
+      "sha256": "d9536a91f4d3a65682001ccc0ca0f1635acea779c8ba927d8bb16c5f8542e6ad"
+    }
+  ],
+  "utc": "2026-12-15T05:12:38.315267+00:00",
+  "scope": "published code and review draft"
+}

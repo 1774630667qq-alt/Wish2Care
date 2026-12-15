@@ -1,0 +1,459 @@
+{
+  "ok": true,
+  "status": "PASS",
+  "families": {
+    "T1": {
+      "sites": [
+        "bedside"
+      ],
+      "nodes": {
+        "bedside": 1
+      },
+      "links": [],
+      "modules": 10,
+      "gpio": {
+        "bedside": {
+          "BUZZER_PWM": 4,
+          "STATUS_LED_R": 16,
+          "ACK_BTN": 35,
+          "NIGHT_LIGHT_PWM": 17,
+          "EOLR_ADC": 36,
+          "BAT_ADC": 39,
+          "VBUS_SENSE_ADC": 34
+        }
+      },
+      "placements": 40,
+      "nominal_days": {
+        "bedside": 172
+      },
+      "pcba_batch10_unit_fen": 8748
+    },
+    "T2": {
+      "sites": [
+        "bathroom",
+        "bedside"
+      ],
+      "nodes": {
+        "bathroom": 1,
+        "bedside": 2
+      },
+      "links": [
+        {
+          "source": "bathroom",
+          "target": "bedside",
+          "protocol": "ESP-NOW"
+        }
+      ],
+      "modules": 18,
+      "gpio": {
+        "bathroom": {
+          "DOOR_CONTACT": 34,
+          "I2C_SDA": 4,
+          "I2C_SCL": 16,
+          "MMWAVE_OUT": 35,
+          "MMWAVE_PWR_GATE": 17,
+          "WATER_ADC": 36,
+          "BAT_ADC": 39
+        },
+        "bedside": {
+          "BUZZER_PWM": 4,
+          "STATUS_LED_R": 16,
+          "ACK_BTN": 34,
+          "VIB_DRIVE": 17,
+          "BAT_ADC": 36,
+          "VBUS_SENSE_ADC": 39
+        }
+      },
+      "placements": 65,
+      "nominal_days": {
+        "bathroom": 234,
+        "bedside": 398
+      }
+    },
+    "T3": {
+      "sites": [
+        "bathroom",
+        "bedside",
+        "whole_home"
+      ],
+      "nodes": {
+        "bathroom": 1,
+        "bedside": 2,
+        "whole_home": 3
+      },
+      "links": [
+        {
+          "source": "bathroom",
+          "target": "bedside",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "bathroom",
+          "target": "whole_home",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "whole_home",
+          "target": "bedside",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "whole_home",
+          "target": "bedside",
+          "protocol": "RS-485"
+        }
+      ],
+      "modules": 30,
+      "gpio": {
+        "bathroom": {
+          "DOOR_CONTACT": 34,
+          "I2C_SDA": 4,
+          "I2C_SCL": 16,
+          "MMWAVE_OUT": 35,
+          "MMWAVE_PWR_GATE": 17,
+          "WATER_ADC": 36,
+          "BAT_ADC": 39
+        },
+        "bedside": {
+          "BUZZER_PWM": 4,
+          "STATUS_LED_R": 16,
+          "ACK_BTN": 34,
+          "VIB_DRIVE": 17,
+          "NIGHT_LIGHT_PWM": 18,
+          "RS485_RX": 19,
+          "RS485_TX": 21,
+          "RS485_DE": 22,
+          "BAT_ADC": 36,
+          "VBUS_SENSE_ADC": 39
+        },
+        "whole_home": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39,
+          "EOLR_ADC": 34,
+          "EOLR_ADC_2": 35,
+          "RS485_RX": 16,
+          "RS485_TX": 17,
+          "RS485_DE": 18,
+          "BAT_ADC": 32,
+          "VBUS_SENSE_ADC": 33
+        }
+      },
+      "placements": 122,
+      "nominal_days": {
+        "bathroom": 246,
+        "bedside": 188,
+        "whole_home": 43
+      }
+    },
+    "T4": {
+      "sites": [
+        "bathroom",
+        "bedside",
+        "kitchen",
+        "whole_home"
+      ],
+      "nodes": {
+        "bathroom": 1,
+        "bedside": 2,
+        "kitchen": 3,
+        "whole_home": 4
+      },
+      "links": [
+        {
+          "source": "bathroom",
+          "target": "bedside",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "bathroom",
+          "target": "kitchen",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "bathroom",
+          "target": "whole_home",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "kitchen",
+          "target": "bedside",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "whole_home",
+          "target": "bedside",
+          "protocol": "ESP-NOW"
+        },
+        {
+          "source": "whole_home",
+          "target": "bedside",
+          "protocol": "RS-485"
+        }
+      ],
+      "modules": 38,
+      "gpio": {
+        "bathroom": {
+          "DOOR_CONTACT": 34,
+          "I2C_SDA": 4,
+          "I2C_SCL": 16,
+          "MMWAVE_OUT": 35,
+          "MMWAVE_PWR_GATE": 17,
+          "WATER_ADC": 36,
+          "BAT_ADC": 39
+        },
+        "bedside": {
+          "BUZZER_PWM": 4,
+          "STATUS_LED_R": 16,
+          "ACK_BTN": 34,
+          "VIB_DRIVE": 17,
+          "NIGHT_LIGHT_PWM": 18,
+          "RS485_RX": 19,
+          "RS485_TX": 21,
+          "RS485_DE": 22,
+          "BAT_ADC": 36,
+          "VBUS_SENSE_ADC": 39
+        },
+        "kitchen": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39,
+          "WATER_ADC": 34,
+          "BAT_ADC": 35,
+          "VBUS_SENSE_ADC": 32
+        },
+        "whole_home": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39,
+          "EOLR_ADC": 34,
+          "EOLR_ADC_2": 35,
+          "RS485_RX": 16,
+          "RS485_TX": 17,
+          "RS485_DE": 18,
+          "BAT_ADC": 32,
+          "VBUS_SENSE_ADC": 33
+        }
+      },
+      "placements": 161,
+      "nominal_days": {
+        "bathroom": 246,
+        "bedside": 188,
+        "kitchen": 73,
+        "whole_home": 43
+      }
+    }
+  },
+  "intent": {
+    "status": "PASS",
+    "checks": {
+      "synonyms": true,
+      "structured": true,
+      "added_loop": true,
+      "removed_vibration": true,
+      "blocked": true,
+      "unknown": true
+    },
+    "summary": {
+      "zones": [
+        "bathroom",
+        "bedside"
+      ],
+      "requirements": [
+        {
+          "zone": "bathroom",
+          "capability": "radar_presence",
+          "response_zone": "bedside",
+          "confirmation": "none"
+        },
+        {
+          "zone": "bathroom",
+          "capability": "water_leak",
+          "response_zone": "bedside",
+          "confirmation": "none"
+        }
+      ],
+      "budget_rmb_max": 800,
+      "order_quantity": 10,
+      "battery_autonomy_days_min": 0,
+      "prefer_wireless": true,
+      "allow_wired_rs485": false,
+      "blackout_guide_required": false,
+      "redundant_links_required": false,
+      "passive_buzzer_required": false,
+      "adc1_channels_min": 0,
+      "camera": "forbidden",
+      "status": "ok",
+      "reason": "",
+      "exit_code": 0
+    }
+  },
+  "unseen": {
+    "sites": [
+      "hallway",
+      "kitchen"
+    ],
+    "nodes": {
+      "hallway": 1,
+      "kitchen": 2
+    },
+    "links": [
+      {
+        "source": "kitchen",
+        "target": "hallway",
+        "protocol": "ESP-NOW"
+      }
+    ],
+    "modules": 17,
+    "gpio": {
+      "hallway": {
+        "ACK_BTN": 34,
+        "NIGHT_LIGHT_PWM": 4,
+        "BUZZER_PWM": 16,
+        "STATUS_LED_R": 17,
+        "BAT_ADC": 36,
+        "VBUS_SENSE_ADC": 39
+      },
+      "kitchen": {
+        "WATER_ADC": 36,
+        "BAT_ADC": 39,
+        "VBUS_SENSE_ADC": 34
+      }
+    },
+    "placements": 63,
+    "nominal_days": {
+      "hallway": 398,
+      "kitchen": 398
+    },
+    "text": "厨房漏水传到走廊，走廊夜灯和按键确认，只用无线"
+  },
+  "counterfactuals": {
+    "T1_second_loop": {
+      "instance": "bedside_SupervisedLoop_2",
+      "module_delta": 1,
+      "gpio": "EOLR_ADC_2",
+      "gpio_delta": 1,
+      "pin": 39,
+      "placement_delta": 3,
+      "skus": [
+        "C25804",
+        "C31850",
+        "C64520"
+      ],
+      "reassigned": {
+        "ACK_BTN": [
+          35,
+          25
+        ],
+        "BAT_ADC": [
+          39,
+          34
+        ],
+        "VBUS_SENSE_ADC": [
+          34,
+          35
+        ]
+      },
+      "binding": "cfg.eolr[1] = PIN_EOLR_ADC_2;",
+      "changed_sha256_lf": {
+        "host.c": [
+          "78d7d8969b6a29caca5e3bbe4bb767257270c1dcb374aa750d4b842b56e66ea6",
+          "a274150c0ab4ba3f94e4ab28e8a4372b8199631566f4cf523a381b24a535c515"
+        ],
+        "bedside/board_pins.h": [
+          "166d4e21201085ff096d25ad5e03f24ac0d16eea05a81a289da4f7330b70557a",
+          "b4448e946882de760054c7f26298825ed239efbfdf725a1da05ce0dfdcb27a80"
+        ],
+        "bedside/module_config.c": [
+          "1b930c20ff52fd6cda1dfbe08117afb46a1cc7b6cd605384bf6915a619483757",
+          "4df8982fa53d2fe57775bf0b750b3e2317051e16e9b846498719820a6212ba97"
+        ],
+        "bedside/module_config.h": [
+          "e8ad9f59b8becf94c0413c551a55ec0123eb9eafe81bb9f6bc4672d513887865",
+          "91bcc36fe2dfe66f05e15a13f942051eec01218461a841207429b0a572609f94"
+        ]
+      },
+      "build_id_sha256_lf": {
+        "bedside/build_id.h": [
+          "fb8bac5629a7b03f0a7335b9cdc318e14685a5ac874d7444b3609249a58ed05d",
+          "ecf3fad85fa83f2e8bc1e5f5a1477e3750e578ba1682b88c3b704a9bbd8f25a9"
+        ]
+      }
+    },
+    "T2_no_vibration": {
+      "instance": "bedside_AlertOutput_vibration_1",
+      "module_delta": -1,
+      "gpio": "VIB_DRIVE",
+      "gpio_delta": -1,
+      "pin": 17,
+      "placement_delta": -4,
+      "skus": [
+        "C20917",
+        "C25803",
+        "C64520",
+        "C81598"
+      ],
+      "reassigned": {},
+      "binding": "cfg.vibration = PIN_VIB_DRIVE;",
+      "changed_sha256_lf": {
+        "bedside/board_pins.h": [
+          "8487de7c9f768ef1b4697e1f51cdd59c8e99df7e0aa4453c73a99bae0f7b0b67",
+          "a6648dbefc15911163b84fce060ca9a067ecabffae5633214d44da5602251819"
+        ],
+        "bedside/main.cpp": [
+          "d94c01bad20e2f8b12863ee0b0865ef3d357cb00c034980f491787ea9ae249e0",
+          "8349077883764320f8963026a31a8b39ea1220a820a0c04530f2507c5e0f31f5"
+        ],
+        "bedside/module_config.c": [
+          "2bb4d9962c8fc5958d08a5a954c9d75993e06803c54fba14a5bab2d125044898",
+          "be9768c8e8ed486697ff15900cf2d4af2b08a029822f100479dac043c1986f41"
+        ],
+        "bedside/module_config.h": [
+          "e8ad9f59b8becf94c0413c551a55ec0123eb9eafe81bb9f6bc4672d513887865",
+          "2d5878db025042a76c28f9a7f382998f017b542fc14cfa42ed49c66043770774"
+        ]
+      },
+      "build_id_sha256_lf": {
+        "bathroom/build_id.h": [
+          "97a09fe1ca9d3c536e63871b39b98781a8eccccb1affcdf546065740815fd905",
+          "6fc8149ef7f3379e30cc6c05df07bc3e8a5ebb25f02fa46e2c1ee406445e3865"
+        ],
+        "bedside/build_id.h": [
+          "7ce7016a1ce035a6f3a0b30362b86cae3814f592262abaaa9f4390326e1c5c68",
+          "3e9ada43fbff9c2e57bfe03e5cff7acb0dbab66211c669d3cddaf66d1ad23bfc"
+        ]
+      }
+    }
+  },
+  "conflicts": {
+    "budget": {
+      "unsat_core": [
+        "budget_rmb_max",
+        "minimum_order_cost"
+      ],
+      "minimum_feasible_cost": 87.48,
+      "relaxed_constraints": []
+    },
+    "adc1": {
+      "unsat_core": [
+        "adc1_capacity:bedside",
+        "adc1_channels_min"
+      ],
+      "minimum_feasible_cost": 80.73,
+      "relaxed_constraints": [
+        "adc1_channels_min"
+      ]
+    },
+    "autonomy": {
+      "unsat_core": [
+        "battery_autonomy_days_min:bathroom",
+        "installation_zones",
+        "isolated_wireless",
+        "part_selection",
+        "required_modules"
+      ],
+      "minimum_feasible_cost": 161.2,
+      "relaxed_constraints": [
+        "battery_autonomy_days_min:bathroom"
+      ]
+    }
+  },
+  "autonomy_scope": "Nominal monitoring only, 20 ms awake per 10 s. Excludes blackout and alarm events. Not a runtime measurement of the continuously listening firmware."
+}

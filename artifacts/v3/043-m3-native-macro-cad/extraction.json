@@ -1,0 +1,471 @@
+{
+  "ok": true,
+  "checks": {
+    "invariant": true,
+    "domains": true,
+    "zero": true,
+    "open": true,
+    "unknown": true,
+    "buzzer": true
+  },
+  "loops": {
+    "PCB1.epcb2": [
+      "EOLR1_ADC",
+      "EOLR2_ADC"
+    ],
+    "PCB2.epcb2": [],
+    "PCB3.epcb2": []
+  },
+  "instances": {
+    "PCB1.epcb2": [
+      {
+        "module": "PowerInputUSB",
+        "model": "usb_sink",
+        "ports": {
+          "VBUS": "VBUS",
+          "VBUS_PROT": "VBUS_PROT",
+          "VBUS_SENSE_ADC": "VBUS_SENSE_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "BatterySupply",
+        "model": "cell_sense",
+        "ports": {
+          "VBAT": "VBAT",
+          "BAT_ADC": "BAT_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "PowerORing",
+        "model": "usb_battery_or",
+        "ports": {
+          "VBUS_PROT": "VBUS_PROT",
+          "VBAT": "VBAT",
+          "VSYS": "VSYS",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "LowDropoutRail",
+        "model": "ldo_dropout",
+        "ports": {
+          "VIN": "VSYS",
+          "3V3": "3V3",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "NightLight",
+        "model": "switched_load",
+        "ports": {
+          "3V3": "3V3",
+          "NIGHT_LIGHT_PWM": "NIGHT_LIGHT_PWM",
+          "NIGHT_LIGHT_LOW": "NIGHT_LIGHT_LOW",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "AlertOutput",
+        "model": "alert_transducer",
+        "ports": {
+          "3V3": "3V3",
+          "BUZZER_PWM": "BUZZER_PWM",
+          "BUZZER_LOW": "BUZZER_LOW",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "ESP32Controller",
+        "model": "esp32_dynamic_load",
+        "ports": {
+          "3V3": "3V3",
+          "EN": "EN",
+          "TXD0": "TXD0",
+          "RXD0": "RXD0",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "EnvironmentalI2C",
+        "model": "environment_i2c",
+        "ports": {
+          "3V3": "3V3",
+          "I2C_SDA": "I2C_SDA",
+          "I2C_SCL": "I2C_SCL",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "RS485Endpoint",
+        "model": "rs485_endpoint",
+        "ports": {
+          "3V3": "3V3",
+          "RS485_RX": "RS485_RX",
+          "RS485_TX": "RS485_TX",
+          "RS485_DE": "RS485_DE",
+          "RS485_A": "RS485_A",
+          "RS485_B": "RS485_B",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "DualRangeCT",
+        "model": "ct_frontend",
+        "ports": {
+          "3V3": "3V3",
+          "CT_SENSE": "CT_SENSE",
+          "VREF_DIV": "VREF_DIV",
+          "CT_HI_ADC": "CT_HI_ADC",
+          "CT_LO_ADC": "CT_LO_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "SupervisedLoop",
+        "model": "supervised_loop",
+        "ports": {
+          "3V3": "3V3",
+          "EOLR_ADC": "EOLR1_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "SupervisedLoop",
+        "model": "supervised_loop",
+        "ports": {
+          "3V3": "3V3",
+          "EOLR_ADC": "EOLR2_ADC",
+          "GND": "GND"
+        }
+      }
+    ],
+    "PCB2.epcb2": [
+      {
+        "module": "BatterySupply",
+        "model": "cell_sense",
+        "ports": {
+          "VBAT": "VBAT",
+          "BAT_ADC": "BAT_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "LowDropoutRail",
+        "model": "ldo_dropout",
+        "ports": {
+          "VIN": "VBAT",
+          "3V3": "3V3",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "RadarPresence",
+        "model": "radar_switched",
+        "ports": {
+          "3V3": "3V3",
+          "MMWAVE_PWR_GATE": "MMWAVE_PWR_GATE",
+          "3V3_RADAR_SW": null,
+          "RADAR_RETURN": "RADAR_RETURN",
+          "MMWAVE_OUT": "MMWAVE_OUT",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "ESP32Controller",
+        "model": "esp32_dynamic_load",
+        "ports": {
+          "3V3": "3V3",
+          "EN": "EN",
+          "TXD0": "TXD0",
+          "RXD0": "RXD0",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "EnvironmentalI2C",
+        "model": "environment_i2c",
+        "ports": {
+          "3V3": "3V3",
+          "I2C_SDA": "I2C_SDA",
+          "I2C_SCL": "I2C_SCL",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "WaterSense",
+        "model": "wet_probe",
+        "ports": {
+          "3V3": "3V3",
+          "WATER_ADC": "WATER_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "DoorContact",
+        "model": "reed_contact",
+        "ports": {
+          "3V3": "3V3",
+          "DOOR_CONTACT": "DOOR_CONTACT",
+          "GND": "GND"
+        }
+      }
+    ],
+    "PCB3.epcb2": [
+      {
+        "module": "PowerInputUSB",
+        "model": "usb_sink",
+        "ports": {
+          "VBUS": "VBUS",
+          "VBUS_PROT": "VBUS",
+          "VBUS_SENSE_ADC": "VBUS_SENSE_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "BatterySupply",
+        "model": "cell_sense",
+        "ports": {
+          "VBAT": "VBAT",
+          "BAT_ADC": "BAT_ADC",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "PowerORing",
+        "model": "usb_battery_or",
+        "ports": {
+          "VBUS_PROT": "VBUS",
+          "VBAT": "VBAT",
+          "VSYS": "VSYS",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "LowDropoutRail",
+        "model": "ldo_dropout",
+        "ports": {
+          "VIN": "VSYS",
+          "3V3": "3V3",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "AlertOutput",
+        "model": "alert_transducer",
+        "ports": {
+          "3V3": "3V3",
+          "BUZZER_PWM": "BUZZER_PWM",
+          "BUZZER_LOW": "BUZZER_LOW",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "ESP32Controller",
+        "model": "esp32_dynamic_load",
+        "ports": {
+          "3V3": "3V3",
+          "EN": "EN",
+          "TXD0": "TXD0",
+          "RXD0": "RXD0",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "RS485Endpoint",
+        "model": "rs485_endpoint",
+        "ports": {
+          "3V3": "3V3",
+          "RS485_RX": "RS485_RX",
+          "RS485_TX": "RS485_TX",
+          "RS485_DE": "RS485_DE",
+          "RS485_A": "RS485_A",
+          "RS485_B": "RS485_B",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "HumanAck",
+        "model": "ack_switch",
+        "ports": {
+          "3V3": "3V3",
+          "ACK_BTN": "ACK_BTN",
+          "GND": "GND"
+        }
+      },
+      {
+        "module": "AlertOutput",
+        "model": "switched_load",
+        "ports": {
+          "3V3": "3V3",
+          "VIB_DRIVE": "VIB_DRIVE",
+          "VIB_LOW": "VIB_LOW",
+          "GND": "GND"
+        }
+      }
+    ]
+  },
+  "renaming": {
+    "PCB1.epcb2": {
+      "changed": [
+        "BZ1",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "F1",
+        "LED1",
+        "LED2",
+        "Q1",
+        "Q2",
+        "Q3",
+        "R1",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R2",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "SW1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "original": "6aefd7ee481ae0b838d4077e4aafc26ac2d37bb6a2d62c1c55c70ce6095affa3",
+      "renamed": "6aefd7ee481ae0b838d4077e4aafc26ac2d37bb6a2d62c1c55c70ce6095affa3"
+    },
+    "PCB2.epcb2": {
+      "changed": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "LED1",
+        "Q1",
+        "R1",
+        "R11",
+        "R12",
+        "R13",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "SW1",
+        "U1",
+        "U2",
+        "U3"
+      ],
+      "original": "27268f73c3115c69c6291a055d6434fde8a6e9387a735b338eaa14a7f2cbdb25",
+      "renamed": "27268f73c3115c69c6291a055d6434fde8a6e9387a735b338eaa14a7f2cbdb25"
+    },
+    "PCB3.epcb2": {
+      "changed": [
+        "BZ1",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "LED1",
+        "LED2",
+        "LED3",
+        "LED4",
+        "Q1",
+        "Q2",
+        "Q3",
+        "R1",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "SW1",
+        "U1",
+        "U2",
+        "U3"
+      ],
+      "original": "448de695c6153bf9cafead88492ff8441ba4162ba2cc9f04b8977f0660c2eea5",
+      "renamed": "448de695c6153bf9cafead88492ff8441ba4162ba2cc9f04b8977f0660c2eea5"
+    }
+  },
+  "max_power_delta_v": 0.0,
+  "max_sense_delta_v": 0.0,
+  "zero_max_abs_v": {
+    "D1": 0.0,
+    "D2_D3": 0.0
+  },
+  "sense_v": {
+    "connected": 1.980176275788555,
+    "cut": 0.0
+  },
+  "load_a": {
+    "silent": 0.07979007538106456,
+    "buzzer": 0.1095827767268646
+  },
+  "deck_sha256": {
+    "D1-powered": "a3e46e09d4a74b80a34be888427339a65e682760bf285e96f56f5ba76dabb4ba",
+    "D1-open": "18c255a24a687122d8cc7ea767bf97fd749c94a1d18a8c7f6e4e4a33f7a583d8",
+    "D1-buzzer": "1d6b4c6bd1808a449a96fa2a3aaf1dcaf5664b97adf1cdde4271ae2a81dcebb0",
+    "D1-zero": "ecdd38417fca39760c0c49158e347ec00a85324abcc94cd17841727fac2dacf3",
+    "D2-D3-loaded": "639e093348f1c068264b34f5d09ae140999d0a984b8627fea10b266dc2897ec6",
+    "D2-D3-zero": "9da861bc6c1559bcb6d1dddf866d3af8c581a901efaca605ffe71167578e50a9"
+  },
+  "unknown": {
+    "status": "BLOCKED",
+    "reason": "unknown_part_parameter",
+    "board": "PCB1.epcb2",
+    "lcsc_id": "C999999999"
+  }
+}

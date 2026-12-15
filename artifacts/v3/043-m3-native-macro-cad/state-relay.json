@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "host": {
+    "sources_sha256_lf": {
+      "firmware/v3_core/care_v3.c": "4d1ef63e4017391b77dbc2e06daf4ad1358cce0df10807cac15abf808ded9ce5",
+      "firmware/v3_core/cosim_bridge.c": "1a92e89475a07c21f58044e7de52b35a2e0c18e2332ee57747d905ee1cf389ed",
+      "firmware/v3_core/care_v3.h": "74c8fffc26c473373c42be12048d8d4534ef2b758f2df818e3c113834c072066"
+    },
+    "executable_sha256": "e67ea94bf4fb14725c7e88170ab1a07b1296409084d5a8533f952c5bd1e8531b",
+    "gcc_version": "15.2.0",
+    "flags": [
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-Wl,--no-insert-timestamp"
+    ],
+    "thresholds_mv": {
+      "SHORT": 300,
+      "PANIC": 965,
+      "ARMED": 1800,
+      "VBUS": 1740
+    },
+    "hysteresis_mv": {
+      "SHORT": 380,
+      "PANIC": 1020,
+      "ARMED": 1860
+    },
+    "loop_events": {
+      "ARMED": 0,
+      "PANIC": 1,
+      "SHORT": 2,
+      "OPEN": 4
+    },
+    "water_event": 16777216,
+    "ct_samples": 16,
+    "ct_step_us": 1250
+  },
+  "relay": {
+    "max_3v3_error_mv": 0.8447661435786458,
+    "max_vsys_error_mv": 0.6787691155407671,
+    "max_sample_offset_us": 1.8924310731747482,
+    "segmented": {
+      "storage_uc": 391.051775816032,
+      "load_uc": 368.5668199222167,
+      "samples": 2133
+    },
+    "continuous": {
+      "storage_uc": 391.0309823185903,
+      "load_uc": 368.56517350885093,
+      "samples": 2079
+    },
+    "storage_error_pct": 0.005317608676014274,
+    "load_error_pct": 0.00044670888192932523,
+    "checkpoints": [
+      {
+        "us": 500,
+        "continuous_v": 3.290307490841245,
+        "segmented_v": 3.290307490841245
+      },
+      {
+        "us": 1000,
+        "continuous_v": 3.290332054736963,
+        "segmented_v": 3.290332054741407
+      },
+      {
+        "us": 2000,
+        "continuous_v": 3.290355990641946,
+        "segmented_v": 3.290355990642717
+      },
+      {
+        "us": 2825,
+        "continuous_v": 3.290363816315816,
+        "segmented_v": 3.290363816315626
+      },
+      {
+        "us": 2925,
+        "continuous_v": 3.290364397274939,
+        "segmented_v": 3.290364397275541
+      },
+      {
+        "us": 3000,
+        "continuous_v": 3.29036479641714,
+        "segmented_v": 3.290364796418538
+      },
+      {
+        "us": 5000,
+        "continuous_v": 2.577662551607198,
+        "segmented_v": 2.57766268297338
+      }
+    ],
+    "ok": true
+  }
+}

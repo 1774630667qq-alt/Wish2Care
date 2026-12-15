@@ -1,0 +1,335 @@
+{
+  "ok": true,
+  "qualification": "NGSPICE-Q1",
+  "platform": "Windows",
+  "limits": {
+    "max_3v3_error_mv": 2.0,
+    "storage_error_pct": 1.0,
+    "load_error_pct": 1.0,
+    "max_sample_offset_us": 25.0
+  },
+  "switch_us": 25000,
+  "guide_duty_permille": 120,
+  "continuous": {
+    "segments": [
+      {
+        "start_us": 0,
+        "stop_us": 50000,
+        "samples": 6952,
+        "ic_storage_v": 0,
+        "ic_3v3_v": 0,
+        "end_storage_v": 2.226966241442617,
+        "end_3v3_v": 1.959382673499503
+      }
+    ],
+    "storage_uc": 5183.332395300386,
+    "load_uc": 2990.1998846888414,
+    "measured_duty_permille": 119.99999999999527,
+    "simulator": "ngspice-47",
+    "samples_us": {
+      "4000": {
+        "us": 4000.0,
+        "storage_v": 3.620662649674927,
+        "rail_v": 3.293981727398279,
+        "storage_a": 0.8359672710279256,
+        "load_a": 0.05015227168100853,
+        "pwm": 0.0
+      },
+      "24900": {
+        "us": 24900.0,
+        "storage_v": 4.924771588858262,
+        "rail_v": 3.293981727398279,
+        "storage_a": 2.320575731573626e-09,
+        "load_a": 0.05015227168100853,
+        "pwm": 0.0
+      },
+      "25000": {
+        "us": 25000.0,
+        "storage_v": 4.917396254787521,
+        "rail_v": 3.293981727398279,
+        "storage_a": -0.05015227168109959,
+        "load_a": 0.05015227168100854,
+        "pwm": 0.0
+      },
+      "25060": {
+        "us": 25061.873521088943,
+        "storage_v": 4.902379692901243,
+        "rail_v": 3.279340879455695,
+        "storage_a": -0.172159337869175,
+        "load_a": 0.1721593367832506,
+        "pwm": 1.0
+      },
+      "25200": {
+        "us": 25199.721114777687,
+        "storage_v": 4.878571335469753,
+        "rail_v": 3.291234078982404,
+        "storage_a": -0.07304934181343015,
+        "load_a": 0.07304934175302409,
+        "pwm": 0.0
+      },
+      "40060": {
+        "us": 40056.17522069657,
+        "storage_v": 3.085492793754121,
+        "rail_v": 2.799856946736689,
+        "storage_a": -0.1424213723189496,
+        "load_a": 0.1469873162799017,
+        "pwm": 1.0
+      },
+      "50000": {
+        "us": 49999.999999999985,
+        "storage_v": 2.226966241442617,
+        "rail_v": 1.959382673499503,
+        "storage_a": -0.04213093301729032,
+        "load_a": 0.04348873738742799,
+        "pwm": 0.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "segments": [
+        {
+          "start_us": 0,
+          "stop_us": 25000,
+          "samples": 3255,
+          "ic_storage_v": 0,
+          "ic_3v3_v": 0,
+          "end_storage_v": 4.917396254787521,
+          "end_3v3_v": 3.293981727398279
+        },
+        {
+          "start_us": 25000,
+          "stop_us": 40000,
+          "samples": 2234,
+          "ic_storage_v": 4.917396254787521,
+          "ic_3v3_v": 3.293981727398279,
+          "end_storage_v": 3.096704700581622,
+          "end_3v3_v": 2.825767887138585
+        },
+        {
+          "start_us": 40000,
+          "stop_us": 50000,
+          "samples": 1477,
+          "ic_storage_v": 3.096704700581622,
+          "ic_3v3_v": 2.825767887138585,
+          "end_storage_v": 2.226968079969803,
+          "end_3v3_v": 1.959384504938313
+        }
+      ],
+      "storage_uc": 5183.331178154478,
+      "load_uc": 2990.2006371871803,
+      "measured_duty_permille": 119.99999999999945,
+      "simulator": "ngspice-47",
+      "name": "three",
+      "max_3v3_error_mv": 0.1171187351411973,
+      "peak_error_at_us": 25005.629042996286,
+      "max_sample_offset_us": 2.1433360726514366,
+      "storage_error_pct": 2.348191887602269e-05,
+      "load_error_pct": 2.5165486183809094e-05,
+      "ok": true
+    },
+    {
+      "segments": [
+        {
+          "start_us": 0,
+          "stop_us": 2000,
+          "samples": 369,
+          "ic_storage_v": 0,
+          "ic_3v3_v": 0,
+          "end_storage_v": 1.344031266338543,
+          "end_3v3_v": 1.121399399437983
+        },
+        {
+          "start_us": 2000,
+          "stop_us": 15000,
+          "samples": 1640,
+          "ic_storage_v": 1.344031266338543,
+          "ic_3v3_v": 1.121399399437983,
+          "end_storage_v": 4.92473067941921,
+          "end_3v3_v": 3.293981727398279
+        },
+        {
+          "start_us": 15000,
+          "stop_us": 25000,
+          "samples": 1267,
+          "ic_storage_v": 4.92473067941921,
+          "ic_3v3_v": 3.293981727398279,
+          "end_storage_v": 4.917396254787543,
+          "end_3v3_v": 3.293981727398279
+        },
+        {
+          "start_us": 25000,
+          "stop_us": 39000,
+          "samples": 2087,
+          "ic_storage_v": 4.917396254787543,
+          "ic_3v3_v": 3.293981727398279,
+          "end_storage_v": 3.202495640698118,
+          "end_3v3_v": 2.931150954071883
+        },
+        {
+          "start_us": 39000,
+          "stop_us": 50000,
+          "samples": 1624,
+          "ic_storage_v": 3.202495640698118,
+          "ic_3v3_v": 2.931150954071883,
+          "end_storage_v": 2.226968079969882,
+          "end_3v3_v": 1.959384504938392
+        }
+      ],
+      "storage_uc": 5183.331161039329,
+      "load_uc": 2990.200695935697,
+      "measured_duty_permille": 119.99999999999939,
+      "simulator": "ngspice-47",
+      "name": "five",
+      "max_3v3_error_mv": 0.5579812053593258,
+      "peak_error_at_us": 3916.222622893005,
+      "max_sample_offset_us": 3.999999999490683,
+      "storage_error_pct": 2.3812114735566325e-05,
+      "load_error_pct": 2.713018816269397e-05,
+      "ok": true
+    },
+    {
+      "segments": [
+        {
+          "start_us": 0,
+          "stop_us": 24905,
+          "samples": 3240,
+          "ic_storage_v": 0,
+          "ic_3v3_v": 0,
+          "end_storage_v": 4.924402822154722,
+          "end_3v3_v": 3.293981727398279
+        },
+        {
+          "start_us": 24905,
+          "stop_us": 40060,
+          "samples": 2274,
+          "ic_storage_v": 4.924402822154722,
+          "ic_3v3_v": 3.293981727398279,
+          "end_storage_v": 3.084691833315804,
+          "end_3v3_v": 2.799063253442815
+        },
+        {
+          "start_us": 40060,
+          "stop_us": 50000,
+          "samples": 1462,
+          "ic_storage_v": 3.084691833315804,
+          "ic_3v3_v": 2.799063253442815,
+          "end_storage_v": 2.226966243029986,
+          "end_3v3_v": 1.959382675080752
+        }
+      ],
+      "storage_uc": 5183.339918511234,
+      "load_uc": 2990.199885070963,
+      "measured_duty_permille": 119.99999999999915,
+      "simulator": "ngspice-47",
+      "name": "three_shifted",
+      "max_3v3_error_mv": 0.00012320330000648028,
+      "peak_error_at_us": 40080.17522069657,
+      "max_sample_offset_us": 3.9847793034350616,
+      "storage_error_pct": 0.0001451423577325528,
+      "load_error_pct": 1.2779133307105894e-08,
+      "ok": true
+    },
+    {
+      "segments": [
+        {
+          "start_us": 0,
+          "stop_us": 2347,
+          "samples": 412,
+          "ic_storage_v": 0,
+          "ic_3v3_v": 0,
+          "end_storage_v": 1.712150679654117,
+          "end_3v3_v": 1.490846592527153
+        },
+        {
+          "start_us": 2347,
+          "stop_us": 16720,
+          "samples": 1812,
+          "ic_storage_v": 1.712150679654117,
+          "ic_3v3_v": 1.490846592527153,
+          "end_storage_v": 4.924763507370703,
+          "end_3v3_v": 3.293981727398279
+        },
+        {
+          "start_us": 16720,
+          "stop_us": 25001,
+          "samples": 1056,
+          "ic_storage_v": 4.924763507370703,
+          "ic_3v3_v": 3.293981727398279,
+          "end_storage_v": 4.91731697205434,
+          "end_3v3_v": 3.292744117051516
+        },
+        {
+          "start_us": 25001,
+          "stop_us": 39810,
+          "samples": 2212,
+          "ic_storage_v": 4.91731697205434,
+          "ic_3v3_v": 3.292744117051516,
+          "end_storage_v": 3.113732326030907,
+          "end_3v3_v": 2.842729863187393
+        },
+        {
+          "start_us": 39810,
+          "stop_us": 50000,
+          "samples": 1504,
+          "ic_storage_v": 3.113732326030907,
+          "ic_3v3_v": 2.842729863187393,
+          "end_storage_v": 2.226967010567427,
+          "end_3v3_v": 1.95938343965898
+        }
+      ],
+      "storage_uc": 5183.332115866857,
+      "load_uc": 2990.2002516921975,
+      "measured_duty_permille": 119.9999999999994,
+      "simulator": "ngspice-47",
+      "name": "five_shifted",
+      "max_3v3_error_mv": 0.13892272888016421,
+      "peak_error_at_us": 3907.35052532827,
+      "max_sample_offset_us": 3.9999999995816324,
+      "storage_error_pct": 5.3910015451741344e-06,
+      "load_error_pct": 1.2273539229390451e-05,
+      "ok": true
+    }
+  ],
+  "max_3v3_error_mv": 0.5579812053593258,
+  "storage_error_pct": 0.0001451423577325528,
+  "load_error_pct": 2.713018816269397e-05,
+  "max_sample_offset_us": 3.9999999995816324,
+  "zero_power": {
+    "segments": [
+      {
+        "start_us": 0,
+        "stop_us": 24905,
+        "samples": 3130,
+        "ic_storage_v": 0,
+        "ic_3v3_v": 0,
+        "end_storage_v": 0.0,
+        "end_3v3_v": 0.0
+      },
+      {
+        "start_us": 24905,
+        "stop_us": 40060,
+        "samples": 2190,
+        "ic_storage_v": 0.0,
+        "ic_3v3_v": 0.0,
+        "end_storage_v": 0.0,
+        "end_3v3_v": 0.0
+      },
+      {
+        "start_us": 40060,
+        "stop_us": 50000,
+        "samples": 1424,
+        "ic_storage_v": 0.0,
+        "ic_3v3_v": 0.0,
+        "end_storage_v": 0.0,
+        "end_3v3_v": 0.0
+      }
+    ],
+    "storage_uc": 0.0,
+    "load_uc": 0.0,
+    "measured_duty_permille": 119.99999999999912,
+    "simulator": "ngspice-47",
+    "max_abs_3v3_v": 0,
+    "ok": true
+  }
+}

@@ -1,0 +1,1273 @@
+{
+  "ok": true,
+  "boards": {
+    "carecore_hub": {
+      "pcb": "PCB1.epcb2",
+      "sha256": "753c2bc7134c8393f61cfb002856244a533830021e8e84d16a2ee176b9a3381b",
+      "board_uuid": "daf777362231cdf3",
+      "sources": {
+        "carecore_hub/src/board_pins.h": "f415cddae7f54b65b363d477f5d3c39603b5216ad7ea431e2008aa4f672cf2df",
+        "carecore_hub/src/main.cpp": "86a4b90c13082e53b7ec5c0ff7d196c473a9cf62f136655e05fddc8fd809f0c9"
+      },
+      "components": 65,
+      "pads": 229,
+      "nc": 38,
+      "keepouts": [
+        1,
+        2
+      ],
+      "pours": [
+        1,
+        2
+      ],
+      "connectors": {
+        "J1": {
+          "ref": "J1",
+          "supply_net": "VBUS",
+          "return_net": "GND",
+          "signal_nets": [
+            "CC1",
+            "CC2"
+          ],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J2": {
+          "ref": "J2",
+          "supply_net": "VBAT",
+          "return_net": "GND",
+          "signal_nets": [],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J3": {
+          "ref": "J3",
+          "supply_net": "3V3",
+          "return_net": "GND",
+          "signal_nets": [
+            "RXD0",
+            "TXD0"
+          ],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J4": {
+          "ref": "J4",
+          "supply_net": null,
+          "return_net": "GND",
+          "signal_nets": [
+            "RS485_A",
+            "RS485_B"
+          ],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J5": {
+          "ref": "J5",
+          "supply_net": null,
+          "return_net": null,
+          "signal_nets": [
+            "CT_SENSE",
+            "VREF_DIV"
+          ],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J6": {
+          "ref": "J6",
+          "supply_net": null,
+          "return_net": "GND",
+          "signal_nets": [
+            "EOLR1_ADC",
+            "EOLR2_ADC"
+          ],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J7": {
+          "ref": "J7",
+          "supply_net": "3V3",
+          "return_net": "GND",
+          "signal_nets": [
+            "I2C_SCL",
+            "I2C_SDA"
+          ],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        },
+        "J8": {
+          "ref": "J8",
+          "supply_net": "3V3",
+          "return_net": "NIGHT_LIGHT_LOW",
+          "signal_nets": [],
+          "side": "top",
+          "board": "daf777362231cdf3"
+        }
+      },
+      "loads": {
+        "J8": {
+          "load_id": "NIGHT_LIGHT_LOW",
+          "name": "NIGHT_LIGHT_LOW",
+          "input_voltage_v": null,
+          "startup_current_ma": null,
+          "steady_current_ma": null,
+          "supply_net": "3V3",
+          "return_net": "NIGHT_LIGHT_LOW",
+          "requires_controlled_rail": false,
+          "backfeed_protection_required": true,
+          "backfeed_protection_present": null,
+          "power_loss_behavior": null,
+          "source_url": null,
+          "datasheet_url": null,
+          "connector": {
+            "ref": "J8",
+            "supply_net": "3V3",
+            "return_net": "NIGHT_LIGHT_LOW",
+            "signal_nets": [],
+            "side": "top",
+            "board": "daf777362231cdf3"
+          },
+          "profile_id": null
+        }
+      }
+    },
+    "caresentinel_wet": {
+      "pcb": "PCB2.epcb2",
+      "sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "board_uuid": "2d5c4ab101abbecb",
+      "sources": {
+        "caresentinel_wet/src/board_pins.h": "41a6901900f1e6f79f27233a02ca255355db7c75a4a5563cc401c494d83c62c6",
+        "caresentinel_wet/src/main.cpp": "b75edc60996fa1f13d61b902a499dc0b7cec1da5ace3d9c4bdd4321fc28583be"
+      },
+      "components": 29,
+      "pads": 122,
+      "nc": 35,
+      "keepouts": [
+        1,
+        2
+      ],
+      "pours": [
+        1,
+        2
+      ],
+      "connectors": {
+        "J1": {
+          "ref": "J1",
+          "supply_net": "VBAT",
+          "return_net": "GND",
+          "signal_nets": [],
+          "side": "top",
+          "board": "2d5c4ab101abbecb"
+        },
+        "J2": {
+          "ref": "J2",
+          "supply_net": "3V3",
+          "return_net": "GND",
+          "signal_nets": [
+            "RXD0",
+            "TXD0"
+          ],
+          "side": "top",
+          "board": "2d5c4ab101abbecb"
+        },
+        "J3": {
+          "ref": "J3",
+          "supply_net": null,
+          "return_net": "GND",
+          "signal_nets": [
+            "DOOR_CONTACT"
+          ],
+          "side": "top",
+          "board": "2d5c4ab101abbecb"
+        },
+        "J4": {
+          "ref": "J4",
+          "supply_net": "3V3",
+          "return_net": null,
+          "signal_nets": [
+            "WATER_ADC"
+          ],
+          "side": "top",
+          "board": "2d5c4ab101abbecb"
+        },
+        "J5": {
+          "ref": "J5",
+          "supply_net": "VBAT",
+          "return_net": "RADAR_RETURN",
+          "signal_nets": [
+            "RADAR_OUT"
+          ],
+          "side": "top",
+          "board": "2d5c4ab101abbecb"
+        }
+      },
+      "loads": {
+        "J5": {
+          "load_id": "mmwave_presence",
+          "name": "legacy 5V radar",
+          "input_voltage_v": [
+            4.5,
+            5.5
+          ],
+          "startup_current_ma": 200,
+          "steady_current_ma": 80,
+          "supply_net": "VBAT",
+          "return_net": "RADAR_RETURN",
+          "requires_controlled_rail": true,
+          "backfeed_protection_required": true,
+          "backfeed_protection_present": null,
+          "power_loss_behavior": null,
+          "source_url": null,
+          "datasheet_url": null,
+          "connector": {
+            "ref": "J5",
+            "supply_net": "VBAT",
+            "return_net": "RADAR_RETURN",
+            "signal_nets": [
+              "RADAR_OUT"
+            ],
+            "side": "top",
+            "board": "2d5c4ab101abbecb"
+          },
+          "profile_id": null
+        }
+      }
+    },
+    "carepager_mate": {
+      "pcb": "PCB3.epcb2",
+      "sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "board_uuid": "8cc91b4bbe229827",
+      "sources": {
+        "carepager_mate/src/board_pins.h": "4ba070a1df0a602414fa05fdeb0f7ba95417e02fc33e25c66604d481ef386011",
+        "carepager_mate/src/main.cpp": "5d13d5be19d67f769771e4ac53a6131a31e6ca1283eaf669b93c5a39769d27af"
+      },
+      "components": 44,
+      "pads": 164,
+      "nc": 33,
+      "keepouts": [
+        1,
+        2
+      ],
+      "pours": [
+        1,
+        2
+      ],
+      "connectors": {
+        "J1": {
+          "ref": "J1",
+          "supply_net": "VBUS",
+          "return_net": "GND",
+          "signal_nets": [
+            "CC1",
+            "CC2"
+          ],
+          "side": "top",
+          "board": "8cc91b4bbe229827"
+        },
+        "J2": {
+          "ref": "J2",
+          "supply_net": "VBAT",
+          "return_net": "GND",
+          "signal_nets": [],
+          "side": "top",
+          "board": "8cc91b4bbe229827"
+        },
+        "J3": {
+          "ref": "J3",
+          "supply_net": "3V3",
+          "return_net": "GND",
+          "signal_nets": [
+            "RXD0",
+            "TXD0"
+          ],
+          "side": "top",
+          "board": "8cc91b4bbe229827"
+        },
+        "J4": {
+          "ref": "J4",
+          "supply_net": null,
+          "return_net": "GND",
+          "signal_nets": [
+            "RS485_A",
+            "RS485_B"
+          ],
+          "side": "top",
+          "board": "8cc91b4bbe229827"
+        },
+        "J5": {
+          "ref": "J5",
+          "supply_net": "3V3",
+          "return_net": "VIB_LOW",
+          "signal_nets": [],
+          "side": "top",
+          "board": "8cc91b4bbe229827"
+        }
+      },
+      "loads": {
+        "J5": {
+          "load_id": "VIB_LOW",
+          "name": "VIB_LOW",
+          "input_voltage_v": null,
+          "startup_current_ma": null,
+          "steady_current_ma": null,
+          "supply_net": "3V3",
+          "return_net": "VIB_LOW",
+          "requires_controlled_rail": false,
+          "backfeed_protection_required": true,
+          "backfeed_protection_present": null,
+          "power_loss_behavior": null,
+          "source_url": null,
+          "datasheet_url": null,
+          "connector": {
+            "ref": "J5",
+            "supply_net": "3V3",
+            "return_net": "VIB_LOW",
+            "signal_nets": [],
+            "side": "top",
+            "board": "8cc91b4bbe229827"
+          },
+          "profile_id": null
+        }
+      }
+    }
+  },
+  "mutations": [
+    {
+      "rule": "SBH-001",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "SBH-001B Active buzzer cannot use a frequency sweep"
+      ],
+      "file": "carecore_hub/src/main.cpp",
+      "pcb": "PCB1.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "carecore_hub",
+      "original_sha256": "86a4b90c13082e53b7ec5c0ff7d196c473a9cf62f136655e05fddc8fd809f0c9",
+      "before_sha256": "c4aa6fd3061e2d1a217236f35fc97e08e3091df97657adac6ffc48840b267e37",
+      "after_sha256": "bc49c60d9736fd3e3ab3bba004ea33b44c7895a1d7441779182145f662dc6191",
+      "expected": "SBH-001B",
+      "killed": true
+    },
+    {
+      "rule": "SBH-002",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "WATER_ADC routed to ADC2 GPIO25 with ESP-NOW"
+      ],
+      "file": "PCB2.epcb2",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "before_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "after_sha256": "f803b3c147cf63c21a470144ed9ff7bca17c74e79ccf665b724031d0067df7fe",
+      "expected": "ADC2",
+      "killed": true
+    },
+    {
+      "rule": "SBH-003",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "EOLR1_ADC open 2.2687 V beyond ADC or classifier window ('2.66', '2.60')",
+        "EOLR2_ADC open 2.2687 V beyond ADC or classifier window ('2.66', '2.60')"
+      ],
+      "file": "common/care_eolr_safety.c",
+      "pcb": "PCB1.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "carecore_hub",
+      "original_sha256": "b3a6394caa4cd9e3b4ea673e712fabd09a8a90396b45cfbd76e27fd428c360cc",
+      "before_sha256": "b3a6394caa4cd9e3b4ea673e712fabd09a8a90396b45cfbd76e27fd428c360cc",
+      "after_sha256": "2e9bdcb79be8e8ef88c75451f302cfdeaa5f2d0ed543c32cea7beffac2aa2ccb",
+      "expected": "classifier",
+      "killed": true
+    },
+    {
+      "rule": "SBH-004",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "I2C_SDA lacks external pull-up"
+      ],
+      "file": "PCB2.epcb2",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "before_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "after_sha256": "7d7111e6c98dd7babb55cfa23f66113c023d06d06d6c3e08e646a5c1e05fecb7",
+      "expected": "I2C_SDA",
+      "killed": true
+    },
+    {
+      "rule": "SBH-005",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "U1 C6186 single-cell dropout 1100 mV"
+      ],
+      "file": "PCB2.epcb2",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "before_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "after_sha256": "c4a284f8d07d65514222469425a81e65402cbe6ad36d34e76151ecd341a6e13d",
+      "expected": "C6186",
+      "killed": true
+    },
+    {
+      "rule": "SBH-006",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "BAT_ADC GPIO34 is input-only without internal pull-up"
+      ],
+      "file": "common/hal_esp32.c",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "cd93427ae8012e8eae282b488adfe3da5242232d2a2d82457c41e379ed78bc43",
+      "before_sha256": "cd93427ae8012e8eae282b488adfe3da5242232d2a2d82457c41e379ed78bc43",
+      "after_sha256": "0e427fd6590f4a04a5b937da5bc8718af1b6a85da4b2c66b4cf0f170e532d0cd",
+      "expected": "GPIO34",
+      "killed": true
+    },
+    {
+      "rule": "SBH-007",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "Q1 active-high low-side gate inverted in firmware"
+      ],
+      "file": "common/care_bathroom_syncope.c",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "be487081fb781205aaddeca54c9b9a28aadaa1b9fe6ca0571c689760ba83a0fd",
+      "before_sha256": "be487081fb781205aaddeca54c9b9a28aadaa1b9fe6ca0571c689760ba83a0fd",
+      "after_sha256": "e837468113b0cafc12bc5da08189b8cc3233cebb8db0b59047d91d53eb109511",
+      "expected": "inverted",
+      "killed": true
+    },
+    {
+      "rule": "SBH-008",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "BZ1 no flyback diode from BUZZER_LOW to 3V3"
+      ],
+      "file": "PCB3.epcb2",
+      "pcb": "PCB3.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "carepager_mate",
+      "original_sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "before_sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "after_sha256": "56ae98f586a952f7f3334a273227b36b7bdec5ec4e0d830b09d92c0e2631c034",
+      "expected": "flyback",
+      "killed": true
+    },
+    {
+      "rule": "SBH-009",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "D1 SS14 cathode VBUS anode VSYS"
+      ],
+      "file": "PCB3.epcb2",
+      "pcb": "PCB3.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "carepager_mate",
+      "original_sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "before_sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "after_sha256": "491b5ceaab8d7716a97993816b49b29ad5a05c1cdf4a179ce6387a44ae278a42",
+      "expected": "SS14",
+      "killed": true
+    },
+    {
+      "rule": "SBH-010",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "layer 1 POUR 185633213bad5e25 intersects 083ddd29b83a59f4"
+      ],
+      "file": "PCB2.epcb2",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "before_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "after_sha256": "fb7a41958f1dad834c9073685fe633478a21944f0f6f8371dc38671b26d0f7ae",
+      "expected": "layer 1 POUR",
+      "killed": true
+    },
+    {
+      "rule": "SBH-011",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "SBH-011-LOW-SIDE-BYPASS",
+        "SBH-011-CONTROLLED-RAIL"
+      ],
+      "file": "PCB2.epcb2",
+      "pcb": "PCB2.epcb2",
+      "baseline_status": "PASS",
+      "baseline_violations": [],
+      "target": "caresentinel_wet",
+      "original_sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "before_sha256": "b9edfa687bc305abf2d8af75274fc8f06d333130b3ae9e420610220bbd3749f3",
+      "after_sha256": "f070641b49aea1108e2a4928043e98687cf864ece63ad21e73a77c9ff6d4915b",
+      "expected": "SBH-011-LOW-SIDE-BYPASS",
+      "killed": true
+    }
+  ],
+  "negative_cases": [
+    {
+      "rule": "SBH-001",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "c4aa6fd3061e2d1a217236f35fc97e08e3091df97657adac6ffc48840b267e37",
+      "target": "carecore_hub"
+    },
+    {
+      "rule": "SBH-002",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "target": "caresentinel_wet"
+    },
+    {
+      "rule": "SBH-003",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "b3a6394caa4cd9e3b4ea673e712fabd09a8a90396b45cfbd76e27fd428c360cc",
+      "target": "carecore_hub"
+    },
+    {
+      "rule": "SBH-004",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "target": "caresentinel_wet"
+    },
+    {
+      "rule": "SBH-005",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "target": "caresentinel_wet"
+    },
+    {
+      "rule": "SBH-006",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "cd93427ae8012e8eae282b488adfe3da5242232d2a2d82457c41e379ed78bc43",
+      "target": "caresentinel_wet"
+    },
+    {
+      "rule": "SBH-007",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "be487081fb781205aaddeca54c9b9a28aadaa1b9fe6ca0571c689760ba83a0fd",
+      "target": "caresentinel_wet"
+    },
+    {
+      "rule": "SBH-008",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "target": "carepager_mate"
+    },
+    {
+      "rule": "SBH-009",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+      "target": "carepager_mate"
+    },
+    {
+      "rule": "SBH-010",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "750376aad2206de30d6ccf41ee07bec8bf5465e05cfcb657cb874159c5016e6c",
+      "target": "caresentinel_wet"
+    },
+    {
+      "rule": "SBH-011",
+      "status": "PASS",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": false,
+      "violations": [],
+      "sha256": "b9edfa687bc305abf2d8af75274fc8f06d333130b3ae9e420610220bbd3749f3",
+      "target": "caresentinel_wet"
+    }
+  ],
+  "historical": [
+    {
+      "rule": "SBH-001",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "SBH-001B Active buzzer cannot use a frequency sweep"
+      ]
+    },
+    {
+      "rule": "SBH-011",
+      "status": "FAIL",
+      "applicable": true,
+      "inputs_complete": true,
+      "executed": true,
+      "detected": true,
+      "violations": [
+        "SBH-011-VOLTAGE-DOMAIN"
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "rule": "SBH-011",
+      "status": "BLOCKED",
+      "applicable": true,
+      "inputs_complete": false,
+      "executed": false,
+      "detected": false,
+      "reason": "['load_voltage_v']",
+      "violations": []
+    },
+    {
+      "rule": "SBH-007",
+      "status": "BLOCKED",
+      "applicable": true,
+      "inputs_complete": false,
+      "executed": false,
+      "detected": false,
+      "reason": "target does not match native MCU nets",
+      "violations": []
+    },
+    {
+      "rule": "SBH-010",
+      "status": "BLOCKED",
+      "applicable": true,
+      "inputs_complete": false,
+      "executed": false,
+      "detected": false,
+      "reason": "missing.epcb2: No such file or directory",
+      "violations": []
+    },
+    {
+      "rule": "SBH-007",
+      "status": "BLOCKED",
+      "applicable": true,
+      "inputs_complete": false,
+      "executed": false,
+      "detected": false,
+      "reason": "missing firmware source: main.cpp",
+      "violations": []
+    },
+    {
+      "rule": "SBH-007",
+      "status": "BLOCKED",
+      "applicable": true,
+      "inputs_complete": false,
+      "executed": false,
+      "detected": false,
+      "reason": "not enough values to unpack (expected 1, got 0)",
+      "violations": []
+    },
+    {
+      "rule": "SBH-011",
+      "status": "BLOCKED",
+      "applicable": true,
+      "inputs_complete": false,
+      "executed": false,
+      "detected": false,
+      "reason": "incomplete radar power path",
+      "violations": []
+    }
+  ],
+  "score_percent": 100.0,
+  "power": {
+    "ok": true,
+    "status": "PASS",
+    "matrix": [
+      {
+        "ok": false,
+        "status": "FAIL",
+        "code": "SBH-011-VOLTAGE-DOMAIN",
+        "case_id": "R6_PCB2_J5_VBAT_5V_RADAR",
+        "board_ref": "PCB2",
+        "connector_ref": "J5",
+        "source_rail": "VBAT",
+        "source_voltage_v": [
+          3.0,
+          4.2
+        ],
+        "path_drop_v": [
+          0.0,
+          0.0
+        ],
+        "switch_drop_v": [
+          0.0,
+          0.0
+        ],
+        "effective_voltage_v": [
+          3.0,
+          4.2
+        ],
+        "load_voltage_v": [
+          4.5,
+          5.5
+        ],
+        "load_name": "24GHz mmWave presence module interface",
+        "available_peak_current_ma": 500,
+        "startup_current_ma": 200,
+        "power_loss_behavior": null,
+        "return_net": "RADAR_RETURN",
+        "harness_return_net": "RADAR_RETURN",
+        "driven_when_off": [],
+        "checks": [
+          {
+            "name": "VOLTAGE-DOMAIN",
+            "ok": false
+          },
+          {
+            "name": "PEAK-CURRENT",
+            "ok": true
+          },
+          {
+            "name": "LOW-SIDE-BYPASS",
+            "ok": true
+          },
+          {
+            "name": "CONTROLLED-RAIL",
+            "ok": true
+          },
+          {
+            "name": "BACKFEED",
+            "ok": true
+          }
+        ],
+        "blocked": [],
+        "violations": [
+          {
+            "code": "SBH-011-VOLTAGE-DOMAIN",
+            "message": "Effective input voltage exceeds load limits"
+          }
+        ],
+        "expected": "FAIL",
+        "expected_code": "SBH-011-VOLTAGE-DOMAIN",
+        "pcb": "designs/staging/care_mesh_pro_v2/pcb/PCB2.epcb2",
+        "j5": {
+          "4": "GND",
+          "3": "RADAR_OUT",
+          "2": "RADAR_RETURN",
+          "1": "VBAT"
+        },
+        "q1": {
+          "1": "MMWAVE_PWR_GATE",
+          "2": "GND",
+          "3": "RADAR_RETURN"
+        },
+        "parse_errors": [],
+        "contract": "038 M0.2 legacy 5V profile, peak budgets are design assumptions"
+      },
+      {
+        "ok": true,
+        "status": "PASS",
+        "code": null,
+        "case_id": "CONTROLLED_3V3_RD03L_V2",
+        "board_ref": null,
+        "connector_ref": "J5",
+        "source_rail": "3V3_RADAR_SW",
+        "source_voltage_v": [
+          3.2,
+          3.5
+        ],
+        "path_drop_v": [
+          0.0,
+          0.04
+        ],
+        "switch_drop_v": [
+          0.0,
+          0.06
+        ],
+        "effective_voltage_v": [
+          3.1,
+          3.5
+        ],
+        "load_voltage_v": [
+          3.0,
+          3.6
+        ],
+        "load_name": "Ai-Thinker Rd-03L_V2",
+        "available_peak_current_ma": 250,
+        "startup_current_ma": 200.0,
+        "power_loss_behavior": "offline_invalid",
+        "return_net": "RADAR_RETURN",
+        "harness_return_net": "RADAR_RETURN",
+        "driven_when_off": [],
+        "checks": [
+          {
+            "name": "VOLTAGE-DOMAIN",
+            "ok": true
+          },
+          {
+            "name": "PEAK-CURRENT",
+            "ok": true
+          },
+          {
+            "name": "LOW-SIDE-BYPASS",
+            "ok": true
+          },
+          {
+            "name": "CONTROLLED-RAIL",
+            "ok": true
+          },
+          {
+            "name": "BACKFEED",
+            "ok": true
+          }
+        ],
+        "blocked": [],
+        "violations": [],
+        "expected": "PASS",
+        "expected_code": null
+      },
+      {
+        "ok": true,
+        "status": "PASS",
+        "code": null,
+        "case_id": "VBUS_5V_OFFLINE_DECLARED",
+        "board_ref": null,
+        "connector_ref": null,
+        "source_rail": "VBUS",
+        "source_voltage_v": [
+          4.75,
+          5.25
+        ],
+        "path_drop_v": [
+          0.0,
+          0.0
+        ],
+        "switch_drop_v": [
+          0.0,
+          0.0
+        ],
+        "effective_voltage_v": [
+          4.75,
+          5.25
+        ],
+        "load_voltage_v": [
+          4.5,
+          5.5
+        ],
+        "load_name": "5V module",
+        "available_peak_current_ma": 500,
+        "startup_current_ma": 300,
+        "power_loss_behavior": "offline_invalid",
+        "return_net": "GND",
+        "harness_return_net": "GND",
+        "driven_when_off": [],
+        "checks": [
+          {
+            "name": "VOLTAGE-DOMAIN",
+            "ok": true
+          },
+          {
+            "name": "PEAK-CURRENT",
+            "ok": true
+          },
+          {
+            "name": "LOW-SIDE-BYPASS",
+            "ok": true
+          },
+          {
+            "name": "BACKFEED",
+            "ok": true
+          },
+          {
+            "name": "POWER-LOSS",
+            "ok": true
+          }
+        ],
+        "blocked": [],
+        "violations": [],
+        "expected": "PASS",
+        "expected_code": null
+      },
+      {
+        "ok": false,
+        "status": "FAIL",
+        "code": "SBH-011-LOW-SIDE-BYPASS",
+        "case_id": "Q1_RADAR_RETURN_EXTERNAL_GND_BYPASS",
+        "board_ref": null,
+        "connector_ref": "J5",
+        "source_rail": "3V3_RADAR_SW",
+        "source_voltage_v": [
+          3.2,
+          3.5
+        ],
+        "path_drop_v": [
+          0.0,
+          0.04
+        ],
+        "switch_drop_v": [
+          0.0,
+          0.06
+        ],
+        "effective_voltage_v": [
+          3.1,
+          3.5
+        ],
+        "load_voltage_v": [
+          3.0,
+          3.6
+        ],
+        "load_name": "Ai-Thinker Rd-03L_V2",
+        "available_peak_current_ma": 250,
+        "startup_current_ma": 200.0,
+        "power_loss_behavior": "offline_invalid",
+        "return_net": "RADAR_RETURN",
+        "harness_return_net": "GND",
+        "driven_when_off": [],
+        "checks": [
+          {
+            "name": "VOLTAGE-DOMAIN",
+            "ok": true
+          },
+          {
+            "name": "PEAK-CURRENT",
+            "ok": true
+          },
+          {
+            "name": "LOW-SIDE-BYPASS",
+            "ok": false
+          },
+          {
+            "name": "CONTROLLED-RAIL",
+            "ok": true
+          },
+          {
+            "name": "BACKFEED",
+            "ok": true
+          }
+        ],
+        "blocked": [],
+        "violations": [
+          {
+            "code": "SBH-011-LOW-SIDE-BYPASS",
+            "message": "Harness bypasses the switched return"
+          }
+        ],
+        "expected": "FAIL",
+        "expected_code": "SBH-011-LOW-SIDE-BYPASS"
+      },
+      {
+        "ok": false,
+        "status": "FAIL",
+        "code": "SBH-011-BACKFEED",
+        "case_id": "EXTERNAL_RADAR_BACKFEED",
+        "board_ref": null,
+        "connector_ref": "J5",
+        "source_rail": "3V3_RADAR_SW",
+        "source_voltage_v": [
+          3.2,
+          3.5
+        ],
+        "path_drop_v": [
+          0.0,
+          0.04
+        ],
+        "switch_drop_v": [
+          0.0,
+          0.06
+        ],
+        "effective_voltage_v": [
+          3.1,
+          3.5
+        ],
+        "load_voltage_v": [
+          3.0,
+          3.6
+        ],
+        "load_name": "Ai-Thinker Rd-03L_V2",
+        "available_peak_current_ma": 250,
+        "startup_current_ma": 200.0,
+        "power_loss_behavior": "offline_invalid",
+        "return_net": "RADAR_RETURN",
+        "harness_return_net": "RADAR_RETURN",
+        "driven_when_off": [
+          "RADAR_RX"
+        ],
+        "checks": [
+          {
+            "name": "VOLTAGE-DOMAIN",
+            "ok": true
+          },
+          {
+            "name": "PEAK-CURRENT",
+            "ok": true
+          },
+          {
+            "name": "LOW-SIDE-BYPASS",
+            "ok": true
+          },
+          {
+            "name": "CONTROLLED-RAIL",
+            "ok": true
+          },
+          {
+            "name": "BACKFEED",
+            "ok": false
+          }
+        ],
+        "blocked": [],
+        "violations": [
+          {
+            "code": "SBH-011-BACKFEED",
+            "message": "Unpowered peripheral has a live signal or supply path"
+          }
+        ],
+        "expected": "FAIL",
+        "expected_code": "SBH-011-BACKFEED"
+      },
+      {
+        "ok": false,
+        "status": "BLOCKED",
+        "code": "SBH-011-BLOCKED",
+        "case_id": "EXTERNAL_LOAD_VOLTAGE_UNSPECIFIED",
+        "board_ref": null,
+        "connector_ref": "J5",
+        "source_rail": "3V3_RADAR_SW",
+        "source_voltage_v": [
+          3.2,
+          3.5
+        ],
+        "path_drop_v": [
+          0.0,
+          0.04
+        ],
+        "switch_drop_v": [
+          0.0,
+          0.06
+        ],
+        "effective_voltage_v": null,
+        "load_voltage_v": null,
+        "load_name": "Ai-Thinker Rd-03L_V2",
+        "available_peak_current_ma": 250,
+        "startup_current_ma": 200.0,
+        "power_loss_behavior": "offline_invalid",
+        "return_net": "RADAR_RETURN",
+        "harness_return_net": "RADAR_RETURN",
+        "driven_when_off": [],
+        "checks": [
+          {
+            "name": "PEAK-CURRENT",
+            "ok": true
+          },
+          {
+            "name": "LOW-SIDE-BYPASS",
+            "ok": true
+          },
+          {
+            "name": "CONTROLLED-RAIL",
+            "ok": true
+          },
+          {
+            "name": "BACKFEED",
+            "ok": true
+          }
+        ],
+        "blocked": [
+          "load_voltage_v"
+        ],
+        "violations": [],
+        "expected": "BLOCKED",
+        "expected_code": "SBH-011-BLOCKED"
+      }
+    ],
+    "matrix_size": 6,
+    "violations": [],
+    "radar_profile": {
+      "profile_id": "ai_thinker_rd_03l_v2",
+      "model": "Ai-Thinker Rd-03L_V2",
+      "supply_voltage_v": [
+        3.0,
+        3.6
+      ],
+      "nominal_voltage_v": 3.3,
+      "peak_current_ma": 200.0,
+      "average_current_ua_by_hz": {
+        "1": 73.322,
+        "2": 144.708,
+        "3": 165.111,
+        "4": 271.132,
+        "5": 336.19,
+        "6": 395.625,
+        "7": 457.393,
+        "8": 491.944
+      },
+      "measurement": "Spec V2.0.0 Table 4, 3.3 V, 25 C, equal work and distance reporting rates",
+      "peak_basis": "Table 1 minimum source capacity, not measured startup current",
+      "source_url": "https://docs.ai-thinker.com/en/Rd-03L_V2/index.html",
+      "datasheet_url": "https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/Radar/rd-03/Rd-03L_V2/Specification/Rd-03L_V2_V2.0.0%20Specification-20250422.pdf",
+      "connection_contract": {
+        "pins": {
+          "1": {
+            "name": "3V3",
+            "role": "input_power"
+          },
+          "2": {
+            "name": "GND",
+            "role": "ground"
+          },
+          "3": {
+            "name": "TX",
+            "role": "UART_TX"
+          },
+          "4": {
+            "name": "RX",
+            "role": "UART_RX"
+          },
+          "5": {
+            "name": "OT2",
+            "role": "presence_output"
+          }
+        },
+        "interface": "UART + OT2",
+        "logic_voltage_v": [
+          3.0,
+          3.6
+        ],
+        "harness": [
+          "3V3_RADAR_SW",
+          "RADAR_RETURN",
+          "NC",
+          "NC",
+          "RADAR_OUT"
+        ],
+        "host_input": "OT2 active high, high impedance without pull when gated off",
+        "power_loss": "offline_invalid",
+        "source_url": "https://docs.ai-thinker.com/en/Rd-03L_V2/index.html",
+        "datasheet_url": "https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/Radar/rd-03/Rd-03L_V2/Specification/Rd-03L_V2_V2.0.0%20Specification-20250422.pdf"
+      },
+      "interface": "UART + OT2"
+    }
+  },
+  "common_sources": {
+    "care_bathroom_syncope.c": "be487081fb781205aaddeca54c9b9a28aadaa1b9fe6ca0571c689760ba83a0fd",
+    "care_bathroom_syncope.h": "7ea8e0fc4175ef5901d1fa17f99f2cf42c24e60d459a340c7cc844d077e3e3ca",
+    "care_bist.c": "3527b5bcddda5b869503f6fb11dccdc828a9df0f7b96935b3d2f2379cf9e5a48",
+    "care_bist.h": "5472fb89fdd6a93ff35c5889d58e6e0e9acf6d0eea71fabb4e48b63f14030826",
+    "care_ct_appliance.c": "a581110244ed8dc542a4fb92e4bfcb7c0773dbd77a396e65c1dc1579bf4e8ad1",
+    "care_ct_appliance.h": "3433cc4e36cfd680ab8ac73daf076a58321fe476cd4af0530b05622d15055ec7",
+    "care_elder_ux.c": "e65a2cd2a1b736ee1d5f23354f2fa5bb0e9532323541a41f89c454af8808ad05",
+    "care_elder_ux.h": "427d744ee200cdf0998796f1ceb9e0cf0dbb697a0918c3b401d12fe643853040",
+    "care_env_drivers.c": "24c481f6e6a504029140f7cf515806f0f40825d9699627e54a03d6b7caaf44d3",
+    "care_env_drivers.h": "216b8c9b6519b0c361e7cfc3ef99052a4fab80204f8e0dc0d0bdd7b856a8209a",
+    "care_eolr_safety.c": "b3a6394caa4cd9e3b4ea673e712fabd09a8a90396b45cfbd76e27fd428c360cc",
+    "care_eolr_safety.h": "6b51c07e70ea198c59d2919a7f24f1e74c469d3520627df30e5f546f75f38c89",
+    "care_hal.h": "2e5c6ce78bc30fffa46c75ef9237f649c99b6f1208d2fe5a9d00375f5d883a06",
+    "care_i2c_heal.c": "73447c8f484995b3fabcdd03adb8090ffc6205207ea9d362713f660b40ad2a98",
+    "care_i2c_heal.h": "19ae7d816048beeb018d882fd7b52d4081566815bfe017df100ab49f943a0431",
+    "care_mesh_link.c": "a782f2ccd49529d4872810bcd150aac5e53a3bf49396ca8df922c5192666c9d3",
+    "care_mesh_link.h": "889e079c7db9f48852cb17f746f7c6f7fc284a30ea1af2937c7eadb82ebb48ea",
+    "care_spatial_transit.c": "f862ad460af5cc58cf17cc99fb5f54b9e07667fc6ebaf39fdd26adf8d1088f6a",
+    "care_spatial_transit.h": "d7541cb214089a46be496b7946c46a046671e0cacc08b58e5e69eacdb39206cc",
+    "care_ups_blackout.c": "06f000fc71ac26dcbdbc3ad7e77817e70963ff4cf34660d71c6aa74f8fb8fb65",
+    "care_ups_blackout.h": "fe2e7e1c5dcd7e39f1b93f88b472f953b110df17d659f10e25080cd5484afae2",
+    "hal_esp32.c": "cd93427ae8012e8eae282b488adfe3da5242232d2a2d82457c41e379ed78bc43"
+  },
+  "regulator_donor_sha256": "5a54ae67b9f4715c3a8a9ea5f567539f749247c964362267e75216f891fdaa03",
+  "status": "PASS"
+}

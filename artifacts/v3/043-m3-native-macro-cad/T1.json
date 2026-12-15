@@ -1,0 +1,915 @@
+{
+  "text": "床头柔光夜灯、拉绳监督回路、有源蜂鸣器、指示灯、一键确认、USB-C和电池后备，预算160元。",
+  "ir": {
+    "status": "sat",
+    "exit_code": 0,
+    "solver": "z3.Optimize",
+    "topology": "T1",
+    "boards": [
+      {
+        "board_id": "bedside",
+        "node_id": 1,
+        "zone": "bedside",
+        "modules": [
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "buzzer_2k7_smd",
+            "gpio": {
+              "BUZZER_PWM": 4
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-alert-1",
+            "candidate_name": "GSD9605YB-3V2800",
+            "lcsc_id": "C255327"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_indicator_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "indicator",
+            "candidate": "led_red_0603",
+            "gpio": {
+              "STATUS_LED_R": 16
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-alert-1",
+            "candidate_name": "KT-0603R",
+            "lcsc_id": "C2286"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_HumanAck_1",
+            "module": "HumanAck",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "sw_tactile_smd",
+            "gpio": {
+              "ACK_BTN": 35
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-human_ack-1",
+            "candidate_name": "TS-1187A-B-A-B",
+            "lcsc_id": "C318884"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_NightLight_1",
+            "module": "NightLight",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "NIGHT_LIGHT_PWM": 17
+            },
+            "i2c_addr": null,
+            "ledc_timer": 1,
+            "frequency_hz": 5000,
+            "req_id": "bedside-night_light-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_SupervisedLoop_1",
+            "module": "SupervisedLoop",
+            "plugin": "care_eolr_safety",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "EOLR_ADC": 36
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-supervised_loop-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_me6211_3v3",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ME6211C33M5G-N",
+            "lcsc_id": "C82942"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "918-418K2023S40001",
+            "lcsc_id": "C167321"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "AO3401A",
+            "lcsc_id": "C15127"
+          }
+        ],
+        "gpio": {
+          "BUZZER_PWM": 4,
+          "STATUS_LED_R": 16,
+          "ACK_BTN": 35,
+          "NIGHT_LIGHT_PWM": 17,
+          "EOLR_ADC": 36,
+          "BAT_ADC": 39,
+          "VBUS_SENSE_ADC": 34
+        },
+        "firmware_requests": [
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "buzzer_2k7_smd",
+            "gpio": {
+              "BUZZER_PWM": 4
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_indicator_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "indicator",
+            "candidate": "led_red_0603",
+            "gpio": {
+              "STATUS_LED_R": 16
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_HumanAck_1",
+            "module": "HumanAck",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "sw_tactile_smd",
+            "gpio": {
+              "ACK_BTN": 35
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_NightLight_1",
+            "module": "NightLight",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "NIGHT_LIGHT_PWM": 17
+            },
+            "i2c_addr": null,
+            "ledc_timer": 1,
+            "frequency_hz": 5000
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_SupervisedLoop_1",
+            "module": "SupervisedLoop",
+            "plugin": "care_eolr_safety",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "EOLR_ADC": 36
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_me6211_3v3",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          }
+        ],
+        "battery_only": false,
+        "usb_input_peak_ma": 443,
+        "usb_hold_ma_at_40c": 820,
+        "entryway_confirmation": false,
+        "reserved_gpio": [],
+        "peak_ma": 442,
+        "average_ua": 581,
+        "estimated_autonomy_days": 172
+      }
+    ],
+    "links": [],
+    "protocol_version": 3,
+    "heartbeat_leases": [
+      {
+        "node_id": 1,
+        "board_id": "bedside",
+        "heartbeat_ms": 10000,
+        "lease_ms": 30000,
+        "recovery_frames": 2
+      }
+    ],
+    "bom": [
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "buzzer_2k7_smd",
+        "lcsc_id": "C255327",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 219,
+        "batch10_fen": 175
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "nmos_ao3400a",
+        "lcsc_id": "C20917",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "diode_1n4148w",
+        "lcsc_id": "C81598",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_indicator_1",
+        "catalog_id": "led_red_0603",
+        "lcsc_id": "C2286",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_indicator_1",
+        "catalog_id": "res_330_basic",
+        "lcsc_id": "C23138",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "catalog_id": "sw_tactile_smd",
+        "lcsc_id": "C318884",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "nmos_ao3400a",
+        "lcsc_id": "C20917",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "diode_1n4148w",
+        "lcsc_id": "C81598",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_SupervisedLoop_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_SupervisedLoop_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_SupervisedLoop_1",
+        "catalog_id": "res_22k_basic",
+        "lcsc_id": "C31850",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_BatterySupply_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_BatterySupply_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_LowDropoutRail_1",
+        "catalog_id": "ldo_me6211_3v3",
+        "lcsc_id": "C82942",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 17,
+        "batch10_fen": 17
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_LowDropoutRail_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "mcu_esp32_wroom_32u",
+        "lcsc_id": "C328062",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 2400,
+        "batch10_fen": 2400
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "conn_xh_4p_250",
+        "lcsc_id": "C161861",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 120,
+        "batch10_fen": 96
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "usb_c_16p",
+        "lcsc_id": "C167321",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 400,
+        "batch10_fen": 400
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "cc_pulldown_5k1",
+        "lcsc_id": "C23186",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "pptc_1a_0805",
+        "lcsc_id": "C80270",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "tvs_5v_smaj",
+        "lcsc_id": "C113952",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "res_15k_basic",
+        "lcsc_id": "C22809",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "pmos_ao3401a",
+        "lcsc_id": "C15127",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "diode_ss14",
+        "lcsc_id": "C2480",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "res_1k_basic",
+        "lcsc_id": "C21190",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      }
+    ],
+    "pricing": {
+      "currency": "CNY",
+      "estimate": true,
+      "batch10_estimate": true,
+      "basis": "Per family. 1–9 use unit_fen, >=10 use batch10_fen. Available CNY offers scaled by JLCPCB 10:1 USD tier ratios, otherwise flat engineering allowances. Excludes off-board loads, battery cells, shipping and taxes. Unit estimates round up to whole fen. Fitted quantities only. Excludes minimum-order surplus and does not guarantee availability.",
+      "order_quantity": 10,
+      "order_total_fen": 87480,
+      "order_unit_fen": 8748,
+      "order_unit_rmb": 87.48,
+      "extended_skus": [
+        "C113952",
+        "C161861",
+        "C167321",
+        "C255327",
+        "C328062",
+        "C64520",
+        "C80270",
+        "C82942"
+      ],
+      "changeovers": [
+        {
+          "lcsc_id": "C113952",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C161861",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C167321",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C255327",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C328062",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C64520",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C80270",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C82942",
+          "fee_fen": 2000
+        }
+      ],
+      "changeover_fen": 16000,
+      "fabrication_per_board_fen": 3000,
+      "fabrication_fen": 3000,
+      "bom_unit_fen": 4216,
+      "bom_unit_rmb": 42.16,
+      "bom_batch10_unit_fen": 4148,
+      "pcba_batch10_total_fen": 87480,
+      "pcba_batch10_unit_fen": 8748,
+      "pcba_batch10_unit_rmb": 87.48,
+      "pcba_first_article_fen": 23216,
+      "pcba_first_article_rmb": 232.16
+    },
+    "firmware_requests": [
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "module": "AlertOutput",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "buzzer_2k7_smd",
+        "gpio": {
+          "BUZZER_PWM": 4
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_indicator_1",
+        "module": "AlertOutput",
+        "plugin": "care_v3_node_tick",
+        "variant": "indicator",
+        "candidate": "led_red_0603",
+        "gpio": {
+          "STATUS_LED_R": 16
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "module": "HumanAck",
+        "plugin": "care_occupancy_governor",
+        "variant": "default",
+        "candidate": "sw_tactile_smd",
+        "gpio": {
+          "ACK_BTN": 35
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "module": "NightLight",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "NIGHT_LIGHT_PWM": 17
+        },
+        "i2c_addr": null,
+        "ledc_timer": 1,
+        "frequency_hz": 5000
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_SupervisedLoop_1",
+        "module": "SupervisedLoop",
+        "plugin": "care_eolr_safety",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "EOLR_ADC": 36
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_BatterySupply_1",
+        "module": "BatterySupply",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "BAT_ADC": 39
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_LowDropoutRail_1",
+        "module": "LowDropoutRail",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "ldo_me6211_3v3",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "module": "ESP32Controller",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "module": "PowerInputUSB",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "usb_c_16p",
+        "gpio": {
+          "VBUS_SENSE_ADC": 34
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "module": "PowerORing",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "pmos_ao3401a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      }
+    ],
+    "battery_estimate": {
+      "capacity_mah": 3000,
+      "usable_percent": 80,
+      "awake_ms_per_heartbeat": 20,
+      "scope": "Nominal duty-cycle estimate only. Excludes alarms and blackouts. The continuously listening firmware has no measured lifetime."
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "code_commit": "29cd32f7d80b38deb504bd47add6b63fc6f06055",
+  "commits": 6,
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 49467946994,
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "29cd32f7d80b38deb504bd47add6b63fc6f06055",
+    "status": "completed",
+    "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49467946994",
+    "workflowName": "CI",
+    "seconds": 150.0,
+    "job": 152280891752,
+    "pytest": {
+      "head": "29cd32f7d80b38deb504bd47add6b63fc6f06055",
+      "junit_sha256": "ae77f96f2381af173f36f657401cd7a23a852a36c6821770ce8b7b126783e765",
+      "ngspice": "45.2",
+      "files": [
+        "test_v3_m2_bridge",
+        "test_v3_m2_cli",
+        "test_v3_m2_copper",
+        "test_v3_m2_e1",
+        "test_v3_m2_e2",
+        "test_v3_m2_e3",
+        "test_v3_m2_faults",
+        "test_v3_m2_parts",
+        "test_v3_m2_power_model",
+        "test_v3_m2_sense_model"
+      ],
+      "passed": 1369,
+      "skipped": [
+        "test_freerouting_dsn_to_ses_smoke"
+      ],
+      "m2_passed": 55,
+      "errors": 0,
+      "failed": 0,
+      "m3_passed": 563,
+      "m3_files": [
+        "test_v3_m3_benchmark",
+        "test_v3_m3_board_proof",
+        "test_v3_m3_ci",
+        "test_v3_m3_cli",
+        "test_v3_m3_delivery",
+        "test_v3_m3_fabrication",
+        "test_v3_m3_firmware",
+        "test_v3_m3_ground",
+        "test_v3_m3_images",
+        "test_v3_m3_import_proof",
+        "test_v3_m3_macro",
+        "test_v3_m3_netlist",
+        "test_v3_m3_parity",
+        "test_v3_m3_parts",
+        "test_v3_m3_physics",
+        "test_v3_m3_physics_proof",
+        "test_v3_m3_preflight",
+        "test_v3_m3_project_proof",
+        "test_v3_m3_regression",
+        "test_v3_m3_route_proof",
+        "test_v3_m3_router",
+        "test_v3_m3_sch",
+        "test_v3_m3_session",
+        "test_v3_m3_sessions",
+        "test_v3_m3_silk",
+        "test_v3_m3_silk_proof"
+      ],
+      "m3_replay": "tests/test_v3_m3_cli.py::test_verify_archive_replays_native_delivery_offline"
+    }
+  },
+  "sessions": {
+    "ok": true,
+    "owned": 6,
+    "closed": 6,
+    "remaining_cli": 0,
+    "projects": {
+      "t1_bedside": {
+        "build": {
+          "calls": 20,
+          "external_before": 1,
+          "external_after": 1
+        },
+        "cold": {
+          "calls": 10,
+          "external_before": 1,
+          "external_after": 1
+        }
+      },
+      "t2_wireless": {
+        "build": {
+          "calls": 40,
+          "external_before": 1,
+          "external_after": 1
+        },
+        "cold": {
+          "calls": 21,
+          "external_before": 1,
+          "external_after": 1
+        }
+      },
+      "t4_kitchen": {
+        "build": {
+          "calls": 19,
+          "external_before": 1,
+          "external_after": 1
+        },
+        "cold": {
+          "calls": 10,
+          "external_before": 1,
+          "external_after": 1
+        }
+      }
+    }
+  },
+  "handoff": "docs/handoffs/043-v3-m3-native-macro-cad-and-greenfield-synthesis-review.md",
+  "handoff_sha256": "596f85ad2b59e3edd6688d8de2fe0faf6114e65b46a713c557c4314e685573f1",
+  "scope": "published code and review draft"
+}

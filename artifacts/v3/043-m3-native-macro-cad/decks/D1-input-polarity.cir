@@ -1,0 +1,19 @@
+* D1 polarity only, USB 5 V / 50 ohm test source per arm, charger and system disconnected
+Vusb usb 0 5
+.model clamp D(Is=1e-10 N=1.5 Rs=0.05)
+Rsrc_fitted usb in_fitted 50
+Rf_fitted in_fitted fitted 0.16428648649073
+D_fitted fitted 0 clamp
+Rsrc_contract usb in_contract 50
+Rf_contract in_contract contract 0.16428648649073
+D_contract 0 contract clamp
+.options reltol=1e-6
+.op
+.control
+set numdgt=15
+set wr_singlescale
+run
+wrdata sense.dat v(fitted) v(contract)
+quit
+.endc
+.end

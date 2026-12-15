@@ -1,0 +1,118 @@
+* D1 bench, charger and TVS isolated. 4.7 ohm Hub reserve, independent 0.2 ohm Wet supply.
+* External Wet 38 ohm radar dummy on VBAT, switched return only. No peripheral qualification.
+* Active DC buzzer, 5 kHz light PWM, 10 us BAT_ADC_EN test pulse. No thermal model.
+I_light 0 cmd_light PWL(0u 0
++ 2000u 0)
+V_light cmd_light 0 0
+I_buzzer 0 cmd_buzzer PWL(0u 0
++ 2000u 0)
+V_buzzer cmd_buzzer 0 0
+I_radar 0 cmd_radar PWL(0u 1
++ 0.1999999999998181u 0
++ 2000u 0)
+V_radar cmd_radar 0 0
+I_bat_en 0 cmd_bat_en PWL(0u 0
++ 0.1999999999998181u 1
++ 10u 1
++ 10.199999999999818u 0
++ 2000u 0)
+V_bat_en cmd_bat_en 0 0
+* USB-C, cold PPTC minimum, SS14 250 mV knee with fitted 1 A point
+Vusb vbus 0 PWL(0u 0
++ 2000u 0)
+Rfuse vbus vbus_prot 0.168467466974538
+Bss14 vbus_prot vsys I={max(0,v(vbus_prot,vsys)-.25)/0.329979618773026}
+Rgate vbus_prot or_gate 1000.02551923984
+Rgate_down or_gate 0 100000.014039813
+* AO3401A: pin 3 drain to pin 2 source body diode, bidirectional channel.
+* First-order 1.2 V threshold, 0.3 V transition scale, body 0.55 V + 0.2 ohm.
+Vreverse vsys probe_d 0
+Rds_cu probe_d sys_pad 0.0358043021903576
+Bbody sys_pad h_vbat I={max(0,v(sys_pad,h_vbat)-.55)/.2}
+Bpmos sys_pad h_vbat I={v(sys_pad,h_vbat)*.5*(1+tanh((max(v(sys_pad),v(h_vbat))-v(or_gate)-1.2)/.3))/0.08}
+Rusb_hi vbus_prot divider 15000.0765462237
+Rusb_lo divider 0 10000.0583612953
+Rin sense 0 100meg
+Rsense divider sense 0.0596129409396554
+* h bench source 200 us turn-on. C82942 series pass current, load line and dropout.
+Vh_cell h_source 0 PWL(0u 3
++ 2000u 3)
+Rh_cell h_source h_vbat 4.72939982975238
+Bh_pass vsys h_rail I={max(0,min(0.5,min(v(vsys,h_rail)/1.34534110504717,(3.3-v(h_rail))/0.120952958402197)))}
+Vh_load h_rail h_load 0
+Rh_mcu h_load 0 41.3267630676041
+Rh_top h_vbat h_div 100000.040547085
+Rh_bottom h_div 0 100000.026596242
+Rh_input h_div h_adc 0.0228167634587422
+Rh_leak h_adc 0 100meg
+Bh_bat_adc_en h_load h_bat_adc_en I={(v(h_load)*i(V_bat_en)-v(h_bat_adc_en))/25.015915839665}
+Rh_bat_adc_en h_bat_adc_en 0 100000.019693348
+Rh_en h_load h_en 10000.0771395499
+Rh_en_c0 h_en h_en_c0 0.00987080594647652
+Ch_en_c0 h_en_c0 0 1e-07
+Rh_local_ack_btn h_load h_local_ack_btn 10000.0722133057
+Rh_local_ack_btn_c0 h_local_ack_btn h_local_ack_btn_c0 0.032147875240447
+Ch_local_ack_btn_c0 h_local_ack_btn_c0 0 1e-07
+Rh_vsys_c0 vsys h_vsys_c0 0.0125533667549082
+Ch_vsys_c0 h_vsys_c0 store 2.2e-05
+Rh_vsys_c1 vsys h_vsys_c1 0.0163043509576435
+Ch_vsys_c1 h_vsys_c1 store 2.2e-05
+Rh_3v3_c0 h_rail h_3v3_c0 0.0421870961164825
+Ch_3v3_c0 h_3v3_c0 store 2.2e-05
+Rh_3v3_c1 h_rail h_3v3_c1 0.0740807042094176
+Ch_3v3_c1 h_3v3_c1 store 1e-07
+Rh_3v3_c2 h_rail h_3v3_c2 0.0295154572278388
+Ch_3v3_c2 h_3v3_c2 store 1e-07
+* w bench source 200 us turn-on. C82942 series pass current, load line and dropout.
+Vw_cell w_source 0 PWL(0u 3.7999999999999998
++ 2000u 3.7999999999999998)
+Rw_cell w_source w_vbat 0.230008037806163
+Bw_pass w_vbat w_rail I={max(0,min(0.5,min(v(w_vbat,w_rail)/1.35240798035773,(3.3-v(w_rail))/0.108162684753001)))}
+Vw_load w_rail w_load 0
+Rw_mcu w_load 0 41.2732065648778
+Rw_top w_vbat w_div 100000.050455684
+Rw_bottom w_div 0 100000.01956639
+Rw_input w_div w_adc 0.0204017861801444
+Rw_leak w_adc 0 100meg
+Bw_bat_adc_en w_load w_bat_adc_en I={(v(w_load)*i(V_bat_en)-v(w_bat_adc_en))/25.016924737792}
+Rw_bat_adc_en w_bat_adc_en 0 100000.020702246
+Rw_en w_load w_en 10000.0492997046
+Rw_en_c0 w_en w_en_c0 0.0196133495736228
+Cw_en_c0 w_en_c0 0 1e-07
+Rw_test_btn w_load w_test_btn 10000.0264849171
+Rw_test_btn_c0 w_test_btn w_test_btn_c0 0.0255672921076925
+Cw_test_btn_c0 w_test_btn_c0 0 1e-07
+Rw_vbat_c0 w_vbat w_vbat_c0 0.0294261446633062
+Cw_vbat_c0 w_vbat_c0 0 2.2e-05
+Rw_3v3_c0 w_rail w_3v3_c0 0.0152640297830499
+Cw_3v3_c0 w_3v3_c0 0 1e-07
+Rw_3v3_c1 w_rail w_3v3_c1 0.0295667596101443
+Cw_3v3_c1 w_3v3_c1 0 2.2e-05
+Bh_night_light_pwm h_load h_night_light_pwm I={(v(h_load)*i(V_light)-v(h_night_light_pwm))/25.0478054678751}
+Rh_night_light_pwm h_night_light_pwm 0 100000.05164073
+Bfly_light NIGHT_LIGHT_LOW h_load I={max(0,v(NIGHT_LIGHT_LOW,h_load)-.6)/1.06494121139328}
+Rload_light h_load NIGHT_LIGHT_LOW 33.0817649107009
+Bfet_light NIGHT_LIGHT_LOW 0 I={v(NIGHT_LIGHT_LOW)*min(1,max(0,(v(h_night_light_pwm)-1.0)/1.5))/0.0707160951548354}
+Bh_buzzer_pwm h_load h_buzzer_pwm I={(v(h_load)*i(V_buzzer)-v(h_buzzer_pwm))/25.0233341863112}
+Rh_buzzer_pwm h_buzzer_pwm 0 100000.025347455
+Bfly_buzzer BUZZER_LOW h_load I={max(0,v(BUZZER_LOW,h_load)-.6)/1.04598451589512}
+Rload_buzzer h_load BUZZER_LOW 110.041876646095
+Bfet_buzzer BUZZER_LOW 0 I={v(BUZZER_LOW)*min(1,max(0,(v(h_buzzer_pwm)-1.0)/1.5))/0.0783304226065623}
+Bw_mmwave_pwr_gate w_load w_mmwave_pwr_gate I={(v(w_load)*i(V_radar)-v(w_mmwave_pwr_gate))/25.023099360145}
+Rw_mmwave_pwr_gate w_mmwave_pwr_gate 0 100000.026196168
+Vradar w_vbat radar_feed 0
+Rload_radar radar_feed RADAR_RETURN 38.025996908697
+Bfet_radar RADAR_RETURN 0 I={v(RADAR_RETURN)*min(1,max(0,(v(w_mmwave_pwr_gate)-1.0)/1.5))/0.0765617105543287}
+Vstorage 0 store 0
+.ic v(h_en_c0)=3.078453734915553 v(h_local_ack_btn_c0)=3.0784527285044621 v(h_vsys_c0)=3.530052011232232 v(h_vsys_c1)=3.5304066888918451 v(h_3v3_c0)=3.2903647916576948 v(h_3v3_c1)=3.290364796380572 v(h_3v3_c2)=3.290364796403412 v(w_en_c0)=3.1053132713971592 v(w_test_btn_c0)=3.105314172272418 v(w_vbat_c0)=3.7589462216982339 v(w_3v3_c0)=3.2913668813718262 v(w_3v3_c1)=3.2913668787589478
+.options reltol=1e-6 method=gear
+.tran 4u 2000u 0 4u uic
+.control
+set wr_singlescale
+set numdgt=15
+run
+wrdata power.dat v(vsys) v(h_rail) v(sense) v(h_adc) v(w_rail) i(Vstorage) i(Vh_load) i(Vradar) i(Vreverse) v(h_en_c0) v(h_local_ack_btn_c0) v(h_vsys_c0) v(h_vsys_c1) v(h_3v3_c0) v(h_3v3_c1) v(h_3v3_c2) v(w_en_c0) v(w_test_btn_c0) v(w_vbat_c0) v(w_3v3_c0) v(w_3v3_c1)
+print maximum(abs(v(BUZZER_LOW))) maximum(abs(v(NIGHT_LIGHT_LOW))) maximum(abs(v(RADAR_RETURN))) maximum(abs(v(cmd_bat_en))) maximum(abs(v(cmd_buzzer))) maximum(abs(v(cmd_light))) maximum(abs(v(cmd_radar))) maximum(abs(v(divider))) maximum(abs(v(h_bat_adc_en))) maximum(abs(v(h_buzzer_pwm))) maximum(abs(v(h_div))) maximum(abs(v(h_en))) maximum(abs(v(h_load))) maximum(abs(v(h_local_ack_btn))) maximum(abs(v(h_night_light_pwm))) maximum(abs(v(h_source))) maximum(abs(v(h_vbat))) maximum(abs(v(or_gate))) maximum(abs(v(probe_d))) maximum(abs(v(radar_feed))) maximum(abs(v(store))) maximum(abs(v(sys_pad))) maximum(abs(v(vbus))) maximum(abs(v(vbus_prot))) maximum(abs(v(w_adc))) maximum(abs(v(w_bat_adc_en))) maximum(abs(v(w_div))) maximum(abs(v(w_en))) maximum(abs(v(w_load))) maximum(abs(v(w_mmwave_pwr_gate))) maximum(abs(v(w_source))) maximum(abs(v(w_test_btn))) maximum(abs(v(w_vbat))) > peaks.dat
+quit
+.endc
+.end

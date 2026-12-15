@@ -1,0 +1,355 @@
+{
+  "schema": "wish2care.module-qualification/v3",
+  "ok": true,
+  "status": "PASS",
+  "module_count": 16,
+  "names": [
+    "PowerInputUSB",
+    "BatterySupply",
+    "PowerORing",
+    "LowDropoutRail",
+    "ESP32Controller",
+    "EnvironmentalI2C",
+    "WaterSense",
+    "DoorContact",
+    "RadarPresence",
+    "SupervisedLoop",
+    "DualRangeCT",
+    "RS485Endpoint",
+    "WirelessEndpoint",
+    "NightLight",
+    "AlertOutput",
+    "HumanAck"
+  ],
+  "library": {
+    "source": "lceda-std.elib",
+    "live_lookup": true,
+    "sku_count": 36,
+    "classes": {
+      "C113952": "Extended Part",
+      "C128989": "Extended Part",
+      "C146128": "Extended Part",
+      "C14663": "Basic Part",
+      "C15127": "Basic Part",
+      "C161860": "Extended Part",
+      "C161861": "Extended Part",
+      "C167321": "Extended Part",
+      "C20917": "Basic Part",
+      "C21190": "Basic Part",
+      "C22775": "Basic Part",
+      "C22787": "Basic Part",
+      "C22809": "Basic Part",
+      "C2286": "Basic Part",
+      "C22978": "Basic Part",
+      "C23138": "Basic Part",
+      "C23162": "Basic Part",
+      "C23186": "Basic Part",
+      "C2480": "Basic Part",
+      "C255316": "Extended Part",
+      "C255327": "Extended Part",
+      "C25803": "Basic Part",
+      "C25804": "Basic Part",
+      "C31850": "Basic Part",
+      "C318884": "Basic Part",
+      "C328062": "Extended Part",
+      "C45783": "Basic Part",
+      "C485517": "Extended Part",
+      "C64520": "Extended Part",
+      "C7377": "Basic Part",
+      "C77361": "Extended Part",
+      "C80270": "Extended Part",
+      "C81598": "Basic Part",
+      "C82227": "Extended Part",
+      "C82942": "Extended Part",
+      "C8963": "Basic Part"
+    },
+    "xh_geometry": {
+      "C64520": {
+        "conductor_pins": [
+          "1",
+          "2"
+        ],
+        "hold_down_pins": [
+          "3",
+          "4"
+        ],
+        "adjacent_mm": [
+          2.49936
+        ],
+        "span_mm": 2.49936,
+        "pitch_250_ok": true,
+        "pitch_254_ok": false
+      },
+      "C161860": {
+        "conductor_pins": [
+          "1",
+          "2",
+          "3"
+        ],
+        "hold_down_pins": [
+          "4",
+          "5"
+        ],
+        "adjacent_mm": [
+          2.49936,
+          2.49936
+        ],
+        "span_mm": 4.99872,
+        "pitch_250_ok": true,
+        "pitch_254_ok": false
+      },
+      "C161861": {
+        "conductor_pins": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "hold_down_pins": [
+          "5",
+          "6"
+        ],
+        "adjacent_mm": [
+          2.499995,
+          2.5000204,
+          2.499995
+        ],
+        "span_mm": 7.5000104,
+        "pitch_250_ok": true,
+        "pitch_254_ok": false
+      },
+      "C146128": {
+        "conductor_pins": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "hold_down_pins": [
+          "6",
+          "7"
+        ],
+        "adjacent_mm": [
+          2.54,
+          2.54,
+          2.54,
+          2.54
+        ],
+        "span_mm": 10.16,
+        "pitch_250_ok": false,
+        "pitch_254_ok": true
+      }
+    },
+    "mismatched": [],
+    "supply": {
+      "C80270": {
+        "part": "0805L100WR",
+        "ratings": {
+          "Hold Current": "1A",
+          "Trip Current": "1.95A"
+        },
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180709/C80270_410E408B35E1B0E1CFDE50910B5D5B9D.pdf"
+      },
+      "C82942": {
+        "part": "ME6211C33M5G-N",
+        "ratings": {
+          "Output Current": "500mA",
+          "Dropout Voltage": "260mV@(200mA)"
+        },
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170918/C82942_1505727073070976520.pdf"
+      },
+      "C485517": {
+        "part": "TLV75733PDBVR",
+        "ratings": {
+          "Output Current": "1A",
+          "Dropout Voltage": "475mV@(1A)"
+        },
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200225/C485517_6B29D09EDAFD9A781E45EE8E3C6E09A4.pdf"
+      }
+    }
+  },
+  "modules": {
+    "PowerInputUSB": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C167321",
+        "C23186",
+        "C80270",
+        "C113952",
+        "C22809",
+        "C25804"
+      ]
+    },
+    "BatterySupply": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C64520",
+        "C25803"
+      ]
+    },
+    "PowerORing": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C15127",
+        "C2480",
+        "C21190",
+        "C25803",
+        "C45783"
+      ]
+    },
+    "LowDropoutRail": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C82942",
+        "C485517",
+        "C45783"
+      ]
+    },
+    "ESP32Controller": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C328062",
+        "C25804",
+        "C14663",
+        "C45783",
+        "C161861"
+      ]
+    },
+    "EnvironmentalI2C": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C77361",
+        "C82227",
+        "C14663",
+        "C23162"
+      ]
+    },
+    "WaterSense": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C64520",
+        "C25804"
+      ]
+    },
+    "DoorContact": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C64520",
+        "C25803"
+      ]
+    },
+    "RadarPresence": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C146128",
+        "C15127",
+        "C20917",
+        "C25803",
+        "C21190",
+        "C45783"
+      ]
+    },
+    "SupervisedLoop": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C64520",
+        "C25804",
+        "C31850"
+      ]
+    },
+    "DualRangeCT": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C7377",
+        "C128989",
+        "C22809",
+        "C25804",
+        "C22775",
+        "C31850",
+        "C22978",
+        "C23162",
+        "C14663"
+      ]
+    },
+    "RS485Endpoint": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C8963",
+        "C161860",
+        "C14663",
+        "C22787",
+        "C25803"
+      ]
+    },
+    "WirelessEndpoint": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C328062"
+      ]
+    },
+    "NightLight": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C64520",
+        "C20917",
+        "C25803",
+        "C81598"
+      ]
+    },
+    "AlertOutput": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C255327",
+        "C255316",
+        "C20917",
+        "C25803",
+        "C81598"
+      ]
+    },
+    "HumanAck": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C318884",
+        "C25804",
+        "C14663"
+      ]
+    }
+  },
+  "variants": {
+    "AlertOutput.indicator": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C2286",
+        "C23138"
+      ]
+    },
+    "AlertOutput.vibration": {
+      "ok": true,
+      "violations": [],
+      "lcsc_ids": [
+        "C64520",
+        "C20917",
+        "C25803",
+        "C81598"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3273 @@
+{
+  "text": "全屋电器CT监测、双路拉绳监督回路、停电导引灯，卫生间温湿度露点、门磁、漏水和毫米波防晕倒，床头声光振动提醒和一键确认，有线与无线双冗余，加独立厨房漏水和电器CT监测。",
+  "ir": {
+    "status": "sat",
+    "exit_code": 0,
+    "solver": "z3.Optimize",
+    "topology": "T4",
+    "boards": [
+      {
+        "board_id": "bathroom",
+        "node_id": 1,
+        "zone": "bathroom",
+        "modules": [
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_DoorContact_1",
+            "module": "DoorContact",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "DOOR_CONTACT": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bathroom-door_contact-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_EnvironmentalI2C_1",
+            "module": "EnvironmentalI2C",
+            "plugin": "care_bathroom_syncope",
+            "variant": "default",
+            "candidate": "temp_hum_sht30",
+            "gpio": {
+              "I2C_SDA": 4,
+              "I2C_SCL": 16
+            },
+            "i2c_addr": "0x44",
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bathroom-environment-1",
+            "candidate_name": "SHT30-DIS-B2.5KS",
+            "lcsc_id": "C77361"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_RadarPresence_1",
+            "module": "RadarPresence",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "conn_xh_5p",
+            "gpio": {
+              "MMWAVE_OUT": 35,
+              "MMWAVE_PWR_GATE": 17
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "warmup_ms": 5000,
+            "req_id": "bathroom-radar_presence-1",
+            "candidate_name": "XH-5P立贴",
+            "lcsc_id": "C146128"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_WaterSense_1",
+            "module": "WaterSense",
+            "plugin": "care_bathroom_syncope",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "WATER_ADC": 36
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bathroom-water_leak-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "TLV75733PDBVR",
+            "lcsc_id": "C485517"
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          }
+        ],
+        "gpio": {
+          "DOOR_CONTACT": 34,
+          "I2C_SDA": 4,
+          "I2C_SCL": 16,
+          "MMWAVE_OUT": 35,
+          "MMWAVE_PWR_GATE": 17,
+          "WATER_ADC": 36,
+          "BAT_ADC": 39
+        },
+        "firmware_requests": [
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_DoorContact_1",
+            "module": "DoorContact",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "DOOR_CONTACT": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_EnvironmentalI2C_1",
+            "module": "EnvironmentalI2C",
+            "plugin": "care_bathroom_syncope",
+            "variant": "default",
+            "candidate": "temp_hum_sht30",
+            "gpio": {
+              "I2C_SDA": 4,
+              "I2C_SCL": 16
+            },
+            "i2c_addr": "0x44",
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_RadarPresence_1",
+            "module": "RadarPresence",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "conn_xh_5p",
+            "gpio": {
+              "MMWAVE_OUT": 35,
+              "MMWAVE_PWR_GATE": 17
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "warmup_ms": 5000
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_WaterSense_1",
+            "module": "WaterSense",
+            "plugin": "care_bathroom_syncope",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "WATER_ADC": 36
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bathroom",
+            "instance_id": "bathroom_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          }
+        ],
+        "battery_only": true,
+        "usb_input_peak_ma": null,
+        "usb_hold_ma_at_40c": null,
+        "entryway_confirmation": false,
+        "reserved_gpio": [],
+        "peak_ma": 444,
+        "average_ua": 406,
+        "estimated_autonomy_days": 246
+      },
+      {
+        "board_id": "bedside",
+        "node_id": 2,
+        "zone": "bedside",
+        "modules": [
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "buzzer_2k7_smd",
+            "gpio": {
+              "BUZZER_PWM": 4
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-alert-1",
+            "candidate_name": "GSD9605YB-3V2800",
+            "lcsc_id": "C255327"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_indicator_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "indicator",
+            "candidate": "led_red_0603",
+            "gpio": {
+              "STATUS_LED_R": 16
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-alert-1",
+            "candidate_name": "KT-0603R",
+            "lcsc_id": "C2286"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_HumanAck_1",
+            "module": "HumanAck",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "sw_tactile_smd",
+            "gpio": {
+              "ACK_BTN": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-human_ack-1",
+            "candidate_name": "TS-1187A-B-A-B",
+            "lcsc_id": "C318884"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_vibration_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "vibration",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "VIB_DRIVE": 17
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "bedside-vibration-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_NightLight_1",
+            "module": "NightLight",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "NIGHT_LIGHT_PWM": 18
+            },
+            "i2c_addr": null,
+            "ledc_timer": 1,
+            "frequency_hz": 5000,
+            "req_id": null,
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_RS485Endpoint_1",
+            "module": "RS485Endpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "rs485_sp3485",
+            "gpio": {
+              "RS485_RX": 19,
+              "RS485_TX": 21,
+              "RS485_DE": 22
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "SP3485EN-L/TR",
+            "lcsc_id": "C8963"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 36
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "TLV75733PDBVR",
+            "lcsc_id": "C485517"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "918-418K2023S40001",
+            "lcsc_id": "C167321"
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "AO3401A",
+            "lcsc_id": "C15127"
+          }
+        ],
+        "gpio": {
+          "BUZZER_PWM": 4,
+          "STATUS_LED_R": 16,
+          "ACK_BTN": 34,
+          "VIB_DRIVE": 17,
+          "NIGHT_LIGHT_PWM": 18,
+          "RS485_RX": 19,
+          "RS485_TX": 21,
+          "RS485_DE": 22,
+          "BAT_ADC": 36,
+          "VBUS_SENSE_ADC": 39
+        },
+        "firmware_requests": [
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "buzzer_2k7_smd",
+            "gpio": {
+              "BUZZER_PWM": 4
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_indicator_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "indicator",
+            "candidate": "led_red_0603",
+            "gpio": {
+              "STATUS_LED_R": 16
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_HumanAck_1",
+            "module": "HumanAck",
+            "plugin": "care_occupancy_governor",
+            "variant": "default",
+            "candidate": "sw_tactile_smd",
+            "gpio": {
+              "ACK_BTN": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_AlertOutput_vibration_1",
+            "module": "AlertOutput",
+            "plugin": "care_v3_node_tick",
+            "variant": "vibration",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "VIB_DRIVE": 17
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_NightLight_1",
+            "module": "NightLight",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "NIGHT_LIGHT_PWM": 18
+            },
+            "i2c_addr": null,
+            "ledc_timer": 1,
+            "frequency_hz": 5000
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_RS485Endpoint_1",
+            "module": "RS485Endpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "rs485_sp3485",
+            "gpio": {
+              "RS485_RX": 19,
+              "RS485_TX": 21,
+              "RS485_DE": 22
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 36
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "bedside",
+            "instance_id": "bedside_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          }
+        ],
+        "battery_only": false,
+        "usb_input_peak_ma": 742,
+        "usb_hold_ma_at_40c": 820,
+        "entryway_confirmation": false,
+        "reserved_gpio": [],
+        "peak_ma": 741,
+        "average_ua": 531,
+        "estimated_autonomy_days": 188
+      },
+      {
+        "board_id": "kitchen",
+        "node_id": 3,
+        "zone": "kitchen",
+        "modules": [
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_DualRangeCT_1",
+            "module": "DualRangeCT",
+            "plugin": "care_ct_appliance",
+            "variant": "default",
+            "candidate": "opamp_mcp6002",
+            "gpio": {
+              "CT_HI_ADC": 36,
+              "CT_LO_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "kitchen-appliance_ct-1",
+            "candidate_name": "MCP6002T-I/SN",
+            "lcsc_id": "C7377"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_WaterSense_1",
+            "module": "WaterSense",
+            "plugin": "care_bathroom_syncope",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "WATER_ADC": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "kitchen-water_leak-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 35
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "TLV75733PDBVR",
+            "lcsc_id": "C485517"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 32
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "918-418K2023S40001",
+            "lcsc_id": "C167321"
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "AO3401A",
+            "lcsc_id": "C15127"
+          }
+        ],
+        "gpio": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39,
+          "WATER_ADC": 34,
+          "BAT_ADC": 35,
+          "VBUS_SENSE_ADC": 32
+        },
+        "firmware_requests": [
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_DualRangeCT_1",
+            "module": "DualRangeCT",
+            "plugin": "care_ct_appliance",
+            "variant": "default",
+            "candidate": "opamp_mcp6002",
+            "gpio": {
+              "CT_HI_ADC": 36,
+              "CT_LO_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_WaterSense_1",
+            "module": "WaterSense",
+            "plugin": "care_bathroom_syncope",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "WATER_ADC": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 35
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 32
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "kitchen",
+            "instance_id": "kitchen_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          }
+        ],
+        "battery_only": false,
+        "usb_input_peak_ma": 244,
+        "usb_hold_ma_at_40c": 820,
+        "entryway_confirmation": false,
+        "reserved_gpio": [],
+        "peak_ma": 243,
+        "average_ua": 1363,
+        "estimated_autonomy_days": 73
+      },
+      {
+        "board_id": "whole_home",
+        "node_id": 4,
+        "zone": "whole_home",
+        "modules": [
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_DualRangeCT_1",
+            "module": "DualRangeCT",
+            "plugin": "care_ct_appliance",
+            "variant": "default",
+            "candidate": "opamp_mcp6002",
+            "gpio": {
+              "CT_HI_ADC": 36,
+              "CT_LO_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "whole_home-appliance_ct-1",
+            "candidate_name": "MCP6002T-I/SN",
+            "lcsc_id": "C7377"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_SupervisedLoop_1",
+            "module": "SupervisedLoop",
+            "plugin": "care_eolr_safety",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "EOLR_ADC": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "whole_home-supervised_loop-1",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_SupervisedLoop_2",
+            "module": "SupervisedLoop",
+            "plugin": "care_eolr_safety",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "EOLR_ADC_2": 35
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": "whole_home-supervised_loop-2",
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_RS485Endpoint_1",
+            "module": "RS485Endpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "rs485_sp3485",
+            "gpio": {
+              "RS485_RX": 16,
+              "RS485_TX": 17,
+              "RS485_DE": 18
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "SP3485EN-L/TR",
+            "lcsc_id": "C8963"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 32
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "XH-2PWB",
+            "lcsc_id": "C64520"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "TLV75733PDBVR",
+            "lcsc_id": "C485517"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "ESP32-WROOM-32U-N4",
+            "lcsc_id": "C328062"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 33
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "918-418K2023S40001",
+            "lcsc_id": "C167321"
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null,
+            "req_id": null,
+            "candidate_name": "AO3401A",
+            "lcsc_id": "C15127"
+          }
+        ],
+        "gpio": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39,
+          "EOLR_ADC": 34,
+          "EOLR_ADC_2": 35,
+          "RS485_RX": 16,
+          "RS485_TX": 17,
+          "RS485_DE": 18,
+          "BAT_ADC": 32,
+          "VBUS_SENSE_ADC": 33
+        },
+        "firmware_requests": [
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_DualRangeCT_1",
+            "module": "DualRangeCT",
+            "plugin": "care_ct_appliance",
+            "variant": "default",
+            "candidate": "opamp_mcp6002",
+            "gpio": {
+              "CT_HI_ADC": 36,
+              "CT_LO_ADC": 39
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_SupervisedLoop_1",
+            "module": "SupervisedLoop",
+            "plugin": "care_eolr_safety",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "EOLR_ADC": 34
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_SupervisedLoop_2",
+            "module": "SupervisedLoop",
+            "plugin": "care_eolr_safety",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "EOLR_ADC_2": 35
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_WirelessEndpoint_1",
+            "module": "WirelessEndpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_RS485Endpoint_1",
+            "module": "RS485Endpoint",
+            "plugin": "care_mesh_link",
+            "variant": "default",
+            "candidate": "rs485_sp3485",
+            "gpio": {
+              "RS485_RX": 16,
+              "RS485_TX": 17,
+              "RS485_DE": 18
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_BatterySupply_1",
+            "module": "BatterySupply",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "conn_xh_2p_250",
+            "gpio": {
+              "BAT_ADC": 32
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_LowDropoutRail_1",
+            "module": "LowDropoutRail",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "ldo_tlv75733_1a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_ESP32Controller_1",
+            "module": "ESP32Controller",
+            "plugin": "care_v3_node_tick",
+            "variant": "default",
+            "candidate": "mcu_esp32_wroom_32u",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_PowerInputUSB_1",
+            "module": "PowerInputUSB",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "usb_c_16p",
+            "gpio": {
+              "VBUS_SENSE_ADC": 33
+            },
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          },
+          {
+            "board_id": "whole_home",
+            "instance_id": "whole_home_PowerORing_1",
+            "module": "PowerORing",
+            "plugin": "care_ups_blackout",
+            "variant": "default",
+            "candidate": "pmos_ao3401a",
+            "gpio": {},
+            "i2c_addr": null,
+            "ledc_timer": null,
+            "frequency_hz": null
+          }
+        ],
+        "battery_only": false,
+        "usb_input_peak_ma": 445,
+        "usb_hold_ma_at_40c": 820,
+        "entryway_confirmation": false,
+        "reserved_gpio": [],
+        "peak_ma": 444,
+        "average_ua": 2323,
+        "estimated_autonomy_days": 43
+      }
+    ],
+    "links": [
+      {
+        "source": "bathroom",
+        "target": "bedside",
+        "protocol": "ESP-NOW"
+      },
+      {
+        "source": "bathroom",
+        "target": "kitchen",
+        "protocol": "ESP-NOW"
+      },
+      {
+        "source": "bathroom",
+        "target": "whole_home",
+        "protocol": "ESP-NOW"
+      },
+      {
+        "source": "kitchen",
+        "target": "bedside",
+        "protocol": "ESP-NOW"
+      },
+      {
+        "source": "whole_home",
+        "target": "bedside",
+        "protocol": "ESP-NOW"
+      },
+      {
+        "source": "whole_home",
+        "target": "bedside",
+        "protocol": "RS-485"
+      }
+    ],
+    "protocol_version": 3,
+    "heartbeat_leases": [
+      {
+        "node_id": 1,
+        "board_id": "bathroom",
+        "heartbeat_ms": 10000,
+        "lease_ms": 30000,
+        "recovery_frames": 2
+      },
+      {
+        "node_id": 2,
+        "board_id": "bedside",
+        "heartbeat_ms": 10000,
+        "lease_ms": 30000,
+        "recovery_frames": 2
+      },
+      {
+        "node_id": 3,
+        "board_id": "kitchen",
+        "heartbeat_ms": 10000,
+        "lease_ms": 30000,
+        "recovery_frames": 2
+      },
+      {
+        "node_id": 4,
+        "board_id": "whole_home",
+        "heartbeat_ms": 10000,
+        "lease_ms": 30000,
+        "recovery_frames": 2
+      }
+    ],
+    "bom": [
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_DoorContact_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_DoorContact_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_EnvironmentalI2C_1",
+        "catalog_id": "temp_hum_sht30",
+        "lcsc_id": "C77361",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 1014,
+        "batch10_fen": 859
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_EnvironmentalI2C_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_EnvironmentalI2C_1",
+        "catalog_id": "res_4k7_basic",
+        "lcsc_id": "C23162",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "catalog_id": "conn_xh_5p",
+        "lcsc_id": "C146128",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "catalog_id": "pmos_ao3401a",
+        "lcsc_id": "C15127",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "catalog_id": "nmos_ao3400a",
+        "lcsc_id": "C20917",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "catalog_id": "res_1k_basic",
+        "lcsc_id": "C21190",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_WaterSense_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_WaterSense_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_BatterySupply_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_BatterySupply_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_LowDropoutRail_1",
+        "catalog_id": "ldo_tlv75733_1a",
+        "lcsc_id": "C485517",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 64,
+        "batch10_fen": 64
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_LowDropoutRail_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_ESP32Controller_1",
+        "catalog_id": "mcu_esp32_wroom_32u",
+        "lcsc_id": "C328062",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 2400,
+        "batch10_fen": 2400
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_ESP32Controller_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_ESP32Controller_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_ESP32Controller_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_ESP32Controller_1",
+        "catalog_id": "conn_xh_4p_250",
+        "lcsc_id": "C161861",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 120,
+        "batch10_fen": 96
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "buzzer_2k7_smd",
+        "lcsc_id": "C255327",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 219,
+        "batch10_fen": 175
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "nmos_ao3400a",
+        "lcsc_id": "C20917",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "catalog_id": "diode_1n4148w",
+        "lcsc_id": "C81598",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_indicator_1",
+        "catalog_id": "led_red_0603",
+        "lcsc_id": "C2286",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_indicator_1",
+        "catalog_id": "res_330_basic",
+        "lcsc_id": "C23138",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "catalog_id": "sw_tactile_smd",
+        "lcsc_id": "C318884",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_vibration_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_vibration_1",
+        "catalog_id": "nmos_ao3400a",
+        "lcsc_id": "C20917",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_vibration_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_vibration_1",
+        "catalog_id": "diode_1n4148w",
+        "lcsc_id": "C81598",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "nmos_ao3400a",
+        "lcsc_id": "C20917",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "catalog_id": "diode_1n4148w",
+        "lcsc_id": "C81598",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_RS485Endpoint_1",
+        "catalog_id": "rs485_sp3485",
+        "lcsc_id": "C8963",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_RS485Endpoint_1",
+        "catalog_id": "conn_xh_3p_250",
+        "lcsc_id": "C161860",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 124,
+        "batch10_fen": 124
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_RS485Endpoint_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_RS485Endpoint_1",
+        "catalog_id": "res_120_basic",
+        "lcsc_id": "C22787",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_RS485Endpoint_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_BatterySupply_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_BatterySupply_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_LowDropoutRail_1",
+        "catalog_id": "ldo_tlv75733_1a",
+        "lcsc_id": "C485517",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 64,
+        "batch10_fen": 64
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_LowDropoutRail_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "mcu_esp32_wroom_32u",
+        "lcsc_id": "C328062",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 2400,
+        "batch10_fen": 2400
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "catalog_id": "conn_xh_4p_250",
+        "lcsc_id": "C161861",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 120,
+        "batch10_fen": 96
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "usb_c_16p",
+        "lcsc_id": "C167321",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 400,
+        "batch10_fen": 400
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "cc_pulldown_5k1",
+        "lcsc_id": "C23186",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "pptc_1a_0805",
+        "lcsc_id": "C80270",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "tvs_5v_smaj",
+        "lcsc_id": "C113952",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "res_15k_basic",
+        "lcsc_id": "C22809",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "pmos_ao3401a",
+        "lcsc_id": "C15127",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "diode_ss14",
+        "lcsc_id": "C2480",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "res_1k_basic",
+        "lcsc_id": "C21190",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "opamp_mcp6002",
+        "lcsc_id": "C7377",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "jack_ct_3p5mm",
+        "lcsc_id": "C128989",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "res_15k_basic",
+        "lcsc_id": "C22809",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "res_100_basic",
+        "lcsc_id": "C22775",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "res_22k_basic",
+        "lcsc_id": "C31850",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "res_3k3_basic",
+        "lcsc_id": "C22978",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "res_4k7_basic",
+        "lcsc_id": "C23162",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 4,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_WaterSense_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_WaterSense_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_BatterySupply_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_BatterySupply_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_LowDropoutRail_1",
+        "catalog_id": "ldo_tlv75733_1a",
+        "lcsc_id": "C485517",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 64,
+        "batch10_fen": 64
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_LowDropoutRail_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_ESP32Controller_1",
+        "catalog_id": "mcu_esp32_wroom_32u",
+        "lcsc_id": "C328062",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 2400,
+        "batch10_fen": 2400
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_ESP32Controller_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_ESP32Controller_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_ESP32Controller_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_ESP32Controller_1",
+        "catalog_id": "conn_xh_4p_250",
+        "lcsc_id": "C161861",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 120,
+        "batch10_fen": 96
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "catalog_id": "usb_c_16p",
+        "lcsc_id": "C167321",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 400,
+        "batch10_fen": 400
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "catalog_id": "cc_pulldown_5k1",
+        "lcsc_id": "C23186",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "catalog_id": "pptc_1a_0805",
+        "lcsc_id": "C80270",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "catalog_id": "tvs_5v_smaj",
+        "lcsc_id": "C113952",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "catalog_id": "res_15k_basic",
+        "lcsc_id": "C22809",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerORing_1",
+        "catalog_id": "pmos_ao3401a",
+        "lcsc_id": "C15127",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerORing_1",
+        "catalog_id": "diode_ss14",
+        "lcsc_id": "C2480",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerORing_1",
+        "catalog_id": "res_1k_basic",
+        "lcsc_id": "C21190",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerORing_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerORing_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "opamp_mcp6002",
+        "lcsc_id": "C7377",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "jack_ct_3p5mm",
+        "lcsc_id": "C128989",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "res_15k_basic",
+        "lcsc_id": "C22809",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "res_100_basic",
+        "lcsc_id": "C22775",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "res_22k_basic",
+        "lcsc_id": "C31850",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "res_3k3_basic",
+        "lcsc_id": "C22978",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "res_4k7_basic",
+        "lcsc_id": "C23162",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 4,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_1",
+        "catalog_id": "res_22k_basic",
+        "lcsc_id": "C31850",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_2",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_2",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_2",
+        "catalog_id": "res_22k_basic",
+        "lcsc_id": "C31850",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_RS485Endpoint_1",
+        "catalog_id": "rs485_sp3485",
+        "lcsc_id": "C8963",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_RS485Endpoint_1",
+        "catalog_id": "conn_xh_3p_250",
+        "lcsc_id": "C161860",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 124,
+        "batch10_fen": 124
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_RS485Endpoint_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_RS485Endpoint_1",
+        "catalog_id": "res_120_basic",
+        "lcsc_id": "C22787",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_RS485Endpoint_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_BatterySupply_1",
+        "catalog_id": "conn_xh_2p_250",
+        "lcsc_id": "C64520",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_BatterySupply_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_LowDropoutRail_1",
+        "catalog_id": "ldo_tlv75733_1a",
+        "lcsc_id": "C485517",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 64,
+        "batch10_fen": 64
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_LowDropoutRail_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_ESP32Controller_1",
+        "catalog_id": "mcu_esp32_wroom_32u",
+        "lcsc_id": "C328062",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 2400,
+        "batch10_fen": 2400
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_ESP32Controller_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_ESP32Controller_1",
+        "catalog_id": "cap_100nf_basic",
+        "lcsc_id": "C14663",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_ESP32Controller_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_ESP32Controller_1",
+        "catalog_id": "conn_xh_4p_250",
+        "lcsc_id": "C161861",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 120,
+        "batch10_fen": 96
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "catalog_id": "usb_c_16p",
+        "lcsc_id": "C167321",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 400,
+        "batch10_fen": 400
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "catalog_id": "cc_pulldown_5k1",
+        "lcsc_id": "C23186",
+        "library_class": "Basic Part",
+        "quantity": 2,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "catalog_id": "pptc_1a_0805",
+        "lcsc_id": "C80270",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "catalog_id": "tvs_5v_smaj",
+        "lcsc_id": "C113952",
+        "library_class": "Extended Part",
+        "quantity": 1,
+        "unit_fen": 200,
+        "batch10_fen": 200
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "catalog_id": "res_15k_basic",
+        "lcsc_id": "C22809",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "catalog_id": "res_10k_basic",
+        "lcsc_id": "C25804",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerORing_1",
+        "catalog_id": "pmos_ao3401a",
+        "lcsc_id": "C15127",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerORing_1",
+        "catalog_id": "diode_ss14",
+        "lcsc_id": "C2480",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerORing_1",
+        "catalog_id": "res_1k_basic",
+        "lcsc_id": "C21190",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerORing_1",
+        "catalog_id": "res_100k_basic",
+        "lcsc_id": "C25803",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerORing_1",
+        "catalog_id": "cap_22uf_basic",
+        "lcsc_id": "C45783",
+        "library_class": "Basic Part",
+        "quantity": 1,
+        "unit_fen": 20,
+        "batch10_fen": 20
+      }
+    ],
+    "pricing": {
+      "currency": "CNY",
+      "estimate": true,
+      "batch10_estimate": true,
+      "basis": "Per family. 1–9 use unit_fen, >=10 use batch10_fen. Available CNY offers scaled by JLCPCB 10:1 USD tier ratios, otherwise flat engineering allowances. Excludes off-board loads, battery cells, shipping and taxes. Unit estimates round up to whole fen. Fitted quantities only. Excludes minimum-order surplus and does not guarantee availability.",
+      "order_quantity": 10,
+      "order_total_fen": 315820,
+      "order_unit_fen": 31582,
+      "order_unit_rmb": 315.82,
+      "extended_skus": [
+        "C113952",
+        "C128989",
+        "C146128",
+        "C161860",
+        "C161861",
+        "C167321",
+        "C255327",
+        "C328062",
+        "C485517",
+        "C64520",
+        "C77361",
+        "C80270"
+      ],
+      "changeovers": [
+        {
+          "lcsc_id": "C113952",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C128989",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C146128",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C161860",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C161861",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C167321",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C255327",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C328062",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C485517",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C64520",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C77361",
+          "fee_fen": 2000
+        },
+        {
+          "lcsc_id": "C80270",
+          "fee_fen": 2000
+        }
+      ],
+      "changeover_fen": 24000,
+      "fabrication_per_board_fen": 3000,
+      "fabrication_fen": 12000,
+      "bom_unit_fen": 17477,
+      "bom_unit_rmb": 174.77,
+      "bom_batch10_unit_fen": 17182,
+      "pcba_batch10_total_fen": 315820,
+      "pcba_batch10_unit_fen": 31582,
+      "pcba_batch10_unit_rmb": 315.82,
+      "pcba_first_article_fen": 53477,
+      "pcba_first_article_rmb": 534.77
+    },
+    "firmware_requests": [
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_DoorContact_1",
+        "module": "DoorContact",
+        "plugin": "care_occupancy_governor",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "DOOR_CONTACT": 34
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_EnvironmentalI2C_1",
+        "module": "EnvironmentalI2C",
+        "plugin": "care_bathroom_syncope",
+        "variant": "default",
+        "candidate": "temp_hum_sht30",
+        "gpio": {
+          "I2C_SDA": 4,
+          "I2C_SCL": 16
+        },
+        "i2c_addr": "0x44",
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_RadarPresence_1",
+        "module": "RadarPresence",
+        "plugin": "care_occupancy_governor",
+        "variant": "default",
+        "candidate": "conn_xh_5p",
+        "gpio": {
+          "MMWAVE_OUT": 35,
+          "MMWAVE_PWR_GATE": 17
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null,
+        "warmup_ms": 5000
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_WaterSense_1",
+        "module": "WaterSense",
+        "plugin": "care_bathroom_syncope",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "WATER_ADC": 36
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_WirelessEndpoint_1",
+        "module": "WirelessEndpoint",
+        "plugin": "care_mesh_link",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_BatterySupply_1",
+        "module": "BatterySupply",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "BAT_ADC": 39
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_LowDropoutRail_1",
+        "module": "LowDropoutRail",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "ldo_tlv75733_1a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bathroom",
+        "instance_id": "bathroom_ESP32Controller_1",
+        "module": "ESP32Controller",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_1",
+        "module": "AlertOutput",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "buzzer_2k7_smd",
+        "gpio": {
+          "BUZZER_PWM": 4
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_indicator_1",
+        "module": "AlertOutput",
+        "plugin": "care_v3_node_tick",
+        "variant": "indicator",
+        "candidate": "led_red_0603",
+        "gpio": {
+          "STATUS_LED_R": 16
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_HumanAck_1",
+        "module": "HumanAck",
+        "plugin": "care_occupancy_governor",
+        "variant": "default",
+        "candidate": "sw_tactile_smd",
+        "gpio": {
+          "ACK_BTN": 34
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_AlertOutput_vibration_1",
+        "module": "AlertOutput",
+        "plugin": "care_v3_node_tick",
+        "variant": "vibration",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "VIB_DRIVE": 17
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_NightLight_1",
+        "module": "NightLight",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "NIGHT_LIGHT_PWM": 18
+        },
+        "i2c_addr": null,
+        "ledc_timer": 1,
+        "frequency_hz": 5000
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_WirelessEndpoint_1",
+        "module": "WirelessEndpoint",
+        "plugin": "care_mesh_link",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_RS485Endpoint_1",
+        "module": "RS485Endpoint",
+        "plugin": "care_mesh_link",
+        "variant": "default",
+        "candidate": "rs485_sp3485",
+        "gpio": {
+          "RS485_RX": 19,
+          "RS485_TX": 21,
+          "RS485_DE": 22
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_BatterySupply_1",
+        "module": "BatterySupply",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "BAT_ADC": 36
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_LowDropoutRail_1",
+        "module": "LowDropoutRail",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "ldo_tlv75733_1a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_ESP32Controller_1",
+        "module": "ESP32Controller",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerInputUSB_1",
+        "module": "PowerInputUSB",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "usb_c_16p",
+        "gpio": {
+          "VBUS_SENSE_ADC": 39
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "bedside",
+        "instance_id": "bedside_PowerORing_1",
+        "module": "PowerORing",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "pmos_ao3401a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_DualRangeCT_1",
+        "module": "DualRangeCT",
+        "plugin": "care_ct_appliance",
+        "variant": "default",
+        "candidate": "opamp_mcp6002",
+        "gpio": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_WaterSense_1",
+        "module": "WaterSense",
+        "plugin": "care_bathroom_syncope",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "WATER_ADC": 34
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_WirelessEndpoint_1",
+        "module": "WirelessEndpoint",
+        "plugin": "care_mesh_link",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_BatterySupply_1",
+        "module": "BatterySupply",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "BAT_ADC": 35
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_LowDropoutRail_1",
+        "module": "LowDropoutRail",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "ldo_tlv75733_1a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_ESP32Controller_1",
+        "module": "ESP32Controller",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerInputUSB_1",
+        "module": "PowerInputUSB",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "usb_c_16p",
+        "gpio": {
+          "VBUS_SENSE_ADC": 32
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "kitchen",
+        "instance_id": "kitchen_PowerORing_1",
+        "module": "PowerORing",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "pmos_ao3401a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_DualRangeCT_1",
+        "module": "DualRangeCT",
+        "plugin": "care_ct_appliance",
+        "variant": "default",
+        "candidate": "opamp_mcp6002",
+        "gpio": {
+          "CT_HI_ADC": 36,
+          "CT_LO_ADC": 39
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_1",
+        "module": "SupervisedLoop",
+        "plugin": "care_eolr_safety",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "EOLR_ADC": 34
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_SupervisedLoop_2",
+        "module": "SupervisedLoop",
+        "plugin": "care_eolr_safety",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "EOLR_ADC_2": 35
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_WirelessEndpoint_1",
+        "module": "WirelessEndpoint",
+        "plugin": "care_mesh_link",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_RS485Endpoint_1",
+        "module": "RS485Endpoint",
+        "plugin": "care_mesh_link",
+        "variant": "default",
+        "candidate": "rs485_sp3485",
+        "gpio": {
+          "RS485_RX": 16,
+          "RS485_TX": 17,
+          "RS485_DE": 18
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_BatterySupply_1",
+        "module": "BatterySupply",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "conn_xh_2p_250",
+        "gpio": {
+          "BAT_ADC": 32
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_LowDropoutRail_1",
+        "module": "LowDropoutRail",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "ldo_tlv75733_1a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_ESP32Controller_1",
+        "module": "ESP32Controller",
+        "plugin": "care_v3_node_tick",
+        "variant": "default",
+        "candidate": "mcu_esp32_wroom_32u",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerInputUSB_1",
+        "module": "PowerInputUSB",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "usb_c_16p",
+        "gpio": {
+          "VBUS_SENSE_ADC": 33
+        },
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      },
+      {
+        "board_id": "whole_home",
+        "instance_id": "whole_home_PowerORing_1",
+        "module": "PowerORing",
+        "plugin": "care_ups_blackout",
+        "variant": "default",
+        "candidate": "pmos_ao3401a",
+        "gpio": {},
+        "i2c_addr": null,
+        "ledc_timer": null,
+        "frequency_hz": null
+      }
+    ],
+    "battery_estimate": {
+      "capacity_mah": 3000,
+      "usable_percent": 80,
+      "awake_ms_per_heartbeat": 20,
+      "scope": "Nominal duty-cycle estimate only. Excludes alarms and blackouts. The continuously listening firmware has no measured lifetime."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "boards": {
+    "t1_bedside/bedside": {
+      "ok": true,
+      "parts": 40,
+      "pins": 149,
+      "nc": 39,
+      "wires": 108,
+      "segments": 112,
+      "flags": 6,
+      "labels": 188,
+      "zones": 4,
+      "strict": true,
+      "cold_strict": true,
+      "images": {
+        "ok": true,
+        "sheet.png": {
+          "width": 2400,
+          "height": 1711,
+          "sha256": "c5196f56774da3f4c1f6b5023a807319974f956d68e269a688444f6521d9fb16"
+        },
+        "pcb.png": {
+          "width": 1570,
+          "height": 910,
+          "sha256": "dfb7ab64b7cdcbc4cd4e73177e59fafd7f32724a2ba2841f9ca16f6561ff7ceb"
+        }
+      }
+    },
+    "t2_wireless/bathroom": {
+      "ok": true,
+      "parts": 28,
+      "pins": 121,
+      "nc": 40,
+      "wires": 80,
+      "segments": 82,
+      "flags": 3,
+      "labels": 136,
+      "zones": 3,
+      "strict": true,
+      "cold_strict": true,
+      "images": {
+        "ok": true,
+        "sheet.png": {
+          "width": 2400,
+          "height": 1711,
+          "sha256": "de3a49e821d0c8d41989bb361f6ccc0ea7c34eff36c191a3d8c0ac6036a55c31"
+        },
+        "pcb.png": {
+          "width": 1241,
+          "height": 880,
+          "sha256": "45b9ded11e41ea85eb3b71737780883246dde61e55cc5470dea554dbb7e6f87d"
+        }
+      }
+    },
+    "t2_wireless/bedside": {
+      "ok": true,
+      "parts": 44,
+      "pins": 160,
+      "nc": 40,
+      "wires": 118,
+      "segments": 122,
+      "flags": 6,
+      "labels": 206,
+      "zones": 4,
+      "strict": true,
+      "cold_strict": true,
+      "images": {
+        "ok": true,
+        "sheet.png": {
+          "width": 2400,
+          "height": 1711,
+          "sha256": "c904c77ffa1587755fed554ed507f6405292909829e6039380fd5a3c1f413c33"
+        },
+        "pcb.png": {
+          "width": 1241,
+          "height": 880,
+          "sha256": "086177d617653861479cdecf2ec971917fa37055345d628169ba4f8bb37b6032"
+        }
+      }
+    },
+    "t4_kitchen/kitchen": {
+      "ok": true,
+      "parts": 39,
+      "pins": 150,
+      "nc": 42,
+      "wires": 105,
+      "segments": 111,
+      "flags": 6,
+      "labels": 183,
+      "zones": 3,
+      "strict": true,
+      "cold_strict": true,
+      "images": {
+        "ok": true,
+        "sheet.png": {
+          "width": 2400,
+          "height": 1711,
+          "sha256": "fa4f69539d20293c3d84da8d1bd8a10cea7f291acddaff83aeb5440169ffa502"
+        },
+        "pcb.png": {
+          "width": 1241,
+          "height": 880,
+          "sha256": "d0441010127f680ee6a26fca2df3d3b17893741022fb285875371aa28bb8a9ca"
+        }
+      }
+    }
+  }
+}

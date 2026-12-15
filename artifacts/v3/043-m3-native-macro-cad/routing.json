@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "boards": {
+    "t1_bedside/bedside": {
+      "ok": true,
+      "summary": {
+        "unrouted": 0,
+        "violations": 0,
+        "off_grid": 0,
+        "open_nets": {},
+        "findings": [],
+        "clearance_mil": 6.6,
+        "slot_clearance_mil": 12.0,
+        "grid_mil": 0.1
+      },
+      "counts": {
+        "nets": 22,
+        "pins": 151,
+        "connected": 110,
+        "rebased": 83,
+        "keepouts": 22,
+        "wires": 226,
+        "lines": 321,
+        "vias": 35
+      },
+      "attempts": 1,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.5625,
+        "cuts": 47,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      },
+      "sha256s": {
+        "dsn": "cfde8cc08f2e7b36c4d936c409d7de00888068172fb1ff6c8d2524f77fd861bf",
+        "compensated": "1920ad8114f8e05ba369d4f86d66a3156c08a04a17bcb000df50332e0720a7e9",
+        "log": "20323d93229d63133b7e0f6394a95c8ae23942faab37e5c431d87aab9760d64f",
+        "raw": "85bc670611e13189123f6f65719307e678a5882a0c5a111387f952d71a932ea0",
+        "ses": "04c4d1f3ce6b51a626ba2fc2a740575342a558f823147c53d94f7ab07f94a784"
+      },
+      "raw_lines": 322,
+      "restored_widths": 2,
+      "grid": {
+        "ok": true,
+        "lines": 317,
+        "vias": 35,
+        "off_grid": 0,
+        "invalid_segments": 0,
+        "grid_mil": 0.1
+      }
+    },
+    "t2_wireless/bathroom": {
+      "ok": true,
+      "summary": {
+        "unrouted": 0,
+        "violations": 0,
+        "off_grid": 0,
+        "open_nets": {},
+        "findings": [],
+        "clearance_mil": 6.6,
+        "slot_clearance_mil": 12.0,
+        "grid_mil": 0.1
+      },
+      "counts": {
+        "nets": 17,
+        "pins": 121,
+        "connected": 81,
+        "rebased": 64,
+        "keepouts": 18,
+        "wires": 164,
+        "lines": 257,
+        "vias": 23
+      },
+      "attempts": 1,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.4,
+        "cuts": 35,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      },
+      "sha256s": {
+        "dsn": "008c6442b2c9c445d9afc525c734c51afcdf5f10cc72df12a87d75d28cc1947b",
+        "compensated": "851814e7e65192dde9768efbbba52708dbb57c1d0ea83bb29e07379e929b2ac1",
+        "log": "5ea8f0fbd9c4ce717c23483417f6fbb08e3ca804f0318cb3296f01b41bd0c584",
+        "raw": "b0d890ee4fe5eaaf28661aea6b917be7e009d9c523d68a7c2bab3845f6b41d02",
+        "ses": "67b21bbb2b4d5d326874175a858661cfe230ec7d2fd95ecc115851095d309d02"
+      },
+      "raw_lines": 258,
+      "restored_widths": 1,
+      "grid": {
+        "ok": true,
+        "lines": 256,
+        "vias": 23,
+        "off_grid": 0,
+        "invalid_segments": 0,
+        "grid_mil": 0.1
+      }
+    },
+    "t2_wireless/bedside": {
+      "ok": true,
+      "summary": {
+        "unrouted": 0,
+        "violations": 0,
+        "off_grid": 0,
+        "open_nets": {},
+        "findings": [],
+        "clearance_mil": 6.6,
+        "slot_clearance_mil": 12.0,
+        "grid_mil": 0.1
+      },
+      "counts": {
+        "nets": 24,
+        "pins": 162,
+        "connected": 120,
+        "rebased": 86,
+        "keepouts": 22,
+        "wires": 245,
+        "lines": 363,
+        "vias": 34
+      },
+      "attempts": 1,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.6428571428571429,
+        "cuts": 50,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      },
+      "sha256s": {
+        "dsn": "da59ed2273fb925f8fbc498883c56a21e275ee4024b9aff75bfe0e66ed19ddf3",
+        "compensated": "935e7980397948041757e0f7092952d5da3ad3a17ce3fff661d8743c0448343e",
+        "log": "71090265b20ef38626899787be51941d0d2cfa67c4ac78f2a1c9d6909b0ad2fa",
+        "raw": "2c8db337aafbe83502403c9270ce77bf1524f47bcbfa6ad1e6a2effd4ac7edb3",
+        "ses": "a6efadb12ccf93fbda5e479ace16b80b72b11cdf517c47b8bf0429cca595c918"
+      },
+      "raw_lines": 363,
+      "restored_widths": 2,
+      "grid": {
+        "ok": true,
+        "lines": 357,
+        "vias": 34,
+        "off_grid": 0,
+        "invalid_segments": 0,
+        "grid_mil": 0.1
+      }
+    },
+    "t4_kitchen/kitchen": {
+      "ok": true,
+      "summary": {
+        "unrouted": 0,
+        "violations": 0,
+        "off_grid": 0,
+        "open_nets": {},
+        "findings": [],
+        "clearance_mil": 6.6,
+        "slot_clearance_mil": 12.0,
+        "grid_mil": 0.1
+      },
+      "counts": {
+        "nets": 22,
+        "pins": 154,
+        "connected": 108,
+        "rebased": 83,
+        "keepouts": 26,
+        "wires": 205,
+        "lines": 313,
+        "vias": 30
+      },
+      "attempts": 1,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.6666666666666666,
+        "cuts": 37,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      },
+      "sha256s": {
+        "dsn": "e593e14f11b6e2b68724605cd4f5abb0618c17212dab6e4c20e0e53b638e5a75",
+        "compensated": "d46246d9a23a54bd285ddc1c3501edc807773f1998f6acf6fd45a5b6466c94c5",
+        "log": "387ed9d5ca3578e36c687694648a1149be163566d135829768444e388000b221",
+        "raw": "a291af3c9c486dc7377a45bb644c3f40295f12c5f73f2486120505eb18cbac28",
+        "ses": "fd328079ab0aab1a1e8bccb8f0935787bda6156c304ced8273a10c873897d33d"
+      },
+      "raw_lines": 313,
+      "restored_widths": 2,
+      "grid": {
+        "ok": true,
+        "lines": 309,
+        "vias": 30,
+        "off_grid": 0,
+        "invalid_segments": 0,
+        "grid_mil": 0.1
+      }
+    }
+  },
+  "benchmark": {
+    "total": 20,
+    "first_pass": 20,
+    "final_pass": 20,
+    "first_rate": 1.0,
+    "final_rate": 1.0
+  }
+}

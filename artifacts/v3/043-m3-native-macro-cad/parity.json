@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "boards": {
+    "t1_bedside/bedside": {
+      "ok": true,
+      "components": 40,
+      "nets": 22,
+      "pads": 149,
+      "nc": 39,
+      "imported": 40,
+      "strict": true,
+      "cold_strict": true,
+      "ratlines": 0,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.5625,
+        "cuts": 47,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      }
+    },
+    "t2_wireless/bathroom": {
+      "ok": true,
+      "components": 28,
+      "nets": 17,
+      "pads": 121,
+      "nc": 40,
+      "imported": 28,
+      "strict": true,
+      "cold_strict": true,
+      "ratlines": 0,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.4,
+        "cuts": 35,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      }
+    },
+    "t2_wireless/bedside": {
+      "ok": true,
+      "components": 44,
+      "nets": 24,
+      "pads": 160,
+      "nc": 40,
+      "imported": 44,
+      "strict": true,
+      "cold_strict": true,
+      "ratlines": 0,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.6428571428571429,
+        "cuts": 50,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      }
+    },
+    "t4_kitchen/kitchen": {
+      "ok": true,
+      "components": 39,
+      "nets": 22,
+      "pads": 150,
+      "nc": 42,
+      "imported": 39,
+      "strict": true,
+      "cold_strict": true,
+      "ratlines": 0,
+      "channels": {
+        "ok": true,
+        "max_utilization": 0.6666666666666666,
+        "cuts": 37,
+        "margin": 6.6,
+        "clearance": 6.6,
+        "threshold": 0.75
+      }
+    }
+  },
+  "library": {
+    "t1_bedside": {
+      "ok": true,
+      "skus": 23,
+      "recorded_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe",
+      "current_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe"
+    },
+    "t2_wireless": {
+      "ok": true,
+      "skus": 26,
+      "recorded_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe",
+      "current_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe"
+    },
+    "t4_kitchen": {
+      "ok": true,
+      "skus": 22,
+      "recorded_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe",
+      "current_sha256": "517a9312c0467006caac8e4bd96063294ae5f670cadaa739e03d22d4d64b6ffe"
+    }
+  }
+}
