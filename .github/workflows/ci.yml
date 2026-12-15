@@ -27,4 +27,6 @@ jobs:
       - run: python -m pytest -q --junitxml="$RUNNER_TEMP/tests.xml"
       - name: Record M2 physics coverage
         run: python tools/verify_v3_m2.py --ci-receipt "$RUNNER_TEMP/tests.xml"
+      - name: Record M3 native CAD coverage
+        run: python -m tools.eda_boundary.m3_ci --ci-receipt "$RUNNER_TEMP/tests.xml"
       - run: python -m wish2care.cli plan tests/cases/night_care.json --output artifacts/generated/night_care

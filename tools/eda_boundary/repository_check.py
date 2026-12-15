@@ -103,7 +103,36 @@ def _snapshot(root, *, scan):
     return hashes, dict(counts)
 
 
-def _summary(xml, stdout=b""):
+M3_REPLAY = "tests/test_v3_m3_cli.py::test_verify_archive_replays_native_delivery_offline"
+
+
+def m3_files(root):
+    return sorted(p.stem for p in (root / "tests").glob("test_v3_m3_*.py") if p.is_file())
+
+
+def m3_coverage(cases, root):
+    """Bind the offline replay and module inventory to distinct passing JUnit cases."""
+    files = set()
+    passed = set()
+    for case in cases:
+        classname = case.get("classname", "").removeprefix("tests.")
+        module = classname.partition(".")[0]
+        if not module.startswith("test_v3_m3_"):
+            continue
+        name = case.get("name")
+        if not name or (classname, name) in passed or any(case.find(tag) is not None
+                                                         for tag in ("skipped", "failure", "error")):
+            raise ValueError("invalid or unsuccessful M3 test")
+        files.add(module)
+        passed.add((classname, name))
+    modules = m3_files(root)
+    path, name = M3_REPLAY.split("::")
+    if sorted(files) != modules or (Path(path).stem, name) not in passed:
+        raise ValueError("incomplete M3 suite or missing offline archive replay")
+    return dict(m3_passed=len(passed), m3_files=modules, m3_replay=M3_REPLAY)
+
+
+def _summary(xml, stdout=b"", root=None):
     suite, = ET.fromstring(xml).iter("testsuite")
     cases = suite.findall("testcase")
     stats = {k: sum(c.find(tag) is not None for c in cases)
@@ -115,19 +144,21 @@ def _summary(xml, stdout=b""):
     subtests = 0
     if stdout:
         summary = stdout.rstrip().splitlines()[-1]
-        success = re.fullmatch(rb"(\d+) passed(?:, (\d+) subtests? passed)?"
-                               rb"(?:, \d+ warnings?)? in [\d.]+s(?: \([\d:]+\))?", summary)
+        success = re.fullmatch(rb"(\d+) passed(?:, (\d+) subtests? passed(?:, \d+ warnings?)?"
+                               rb"|, \d+ warnings?(?:, (\d+) subtests? passed)?)?"
+                               rb" in [\d.]+s(?: \([\d:]+\))?", summary)
         if success:
             if int(success[1]) != passed or any(stats.values()):
                 raise ValueError("pytest summary disagrees with XML")
-            subtests = int(success[2] or 0)
+            subtests = int(success[2] or success[3] or 0)
         elif not any(stats.values()):
             raise ValueError("unrecognized pytest summary")
     if any(int(suite.attrib[k]) != n for k, n in {**stats, "tests": len(cases) + subtests}.items()):
         raise ValueError("inconsistent pytest report")
+    coverage = m3_coverage(cases, root) if root is not None and not any(stats.values()) else {}
     return dict(passed=passed, subtests_passed=subtests, failed=stats["failures"],
                 errors=stats["errors"], skipped=stats["skipped"], junit_sha256=sha256(xml).hexdigest(),
-                stdout_sha256=sha256(stdout).hexdigest())
+                stdout_sha256=sha256(stdout).hexdigest(), **coverage)
 
 
 def _pytest(root, cache):
@@ -138,7 +169,7 @@ def _pytest(root, cache):
                "WISH2CARE_ENABLE_NETWORK_MODE": "0", "TMP": tmp, "TEMP": tmp, "TMPDIR": tmp}
         run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "--color=no", "-p", "no:cacheprovider",
                               "--junitxml", str(report)], cwd=root, env=env, capture_output=True, timeout=1200)
-        return {"returncode": run.returncode, **_summary(report.read_bytes(), run.stdout)}
+        return {"returncode": run.returncode, **_summary(report.read_bytes(), run.stdout, root)}
 
 
 def test_and_scan(root, cache, index_files, fingerprint):

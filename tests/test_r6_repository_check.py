@@ -53,6 +53,27 @@ def test_subtests_must_match_the_final_pytest_summary_and_never_raise_the_floor(
     assert check._summary(simple, b"1 passed in 0.30s\n")["subtests_passed"] == 0
 
 
+@pytest.mark.parametrize("summary", [b"1 warning, 10 subtests passed", b"10 subtests passed, 2 warnings"])
+def test_windows_replay_requires_exact_case_and_all_files(tmp_path, summary):
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    for name in ("test_v3_m3_cli", "test_v3_m3_board"):
+        (tests / f"{name}.py").touch()
+    replay = b"test_verify_archive_replays_native_delivery_offline"
+    xml = (b'<testsuite tests="12" failures="0" errors="0" skipped="0">'
+           b'<testcase classname="test_v3_m3_cli" name="' + replay + b'"/>'
+           b'<testcase classname="tests.test_v3_m3_board.TestBoard" name="test_check[1]"/></testsuite>')
+    output = b"2 passed, " + summary + b" in 312.54s (0:05:12)\r\n"
+    result = check._summary(xml, output, tmp_path)
+    assert result["m3_replay"] == "tests/test_v3_m3_cli.py::" + replay.decode()
+    assert result["m3_files"] == ["test_v3_m3_board", "test_v3_m3_cli"]
+    assert result["m3_passed"] == result["passed"] == 2 and result["subtests_passed"] == 10
+    for incomplete in (xml.replace(replay, b"test_other"), xml.replace(b"_cli", b"_cli.TestClass"),
+                       xml.replace(b"_board", b"_other")):
+        with pytest.raises(ValueError, match="M3"):
+            check._summary(incomplete, output, tmp_path)
+
+
 @pytest.fixture
 def snapshot(tmp_path, monkeypatch):
     root, cache = tmp_path / "checkout", tmp_path / "cache"

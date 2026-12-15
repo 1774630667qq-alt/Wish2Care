@@ -82,8 +82,7 @@ def _ubuntu(head):
     return dict(run, seconds=seconds, job=job['databaseId'], pytest=receipt)
 
 
-def _phase_a(out, reuse):
-    report = phase_a._baseline(out)
+def _phase_a(out, reuse, report):
     checks = []
     phase_a._engineering(out, checks, reuse=reuse)
     builds = json.loads((out / 'image-verification.json').read_bytes())['topologies']
@@ -137,28 +136,7 @@ def _delivery(head, handoff, ci, windows):
                 handoff_sha256=_hash(handoff), scope='published code and review draft' if draft else 'published archive')
 
 
-def verify(out, *, reuse=None, handoff=HANDOFF, engineering=False):
-    phase_a._environment()
-    head = _git('rev-parse', 'HEAD')
-    frozen = phase_a.ARCHIVE.relative_to(ROOT).as_posix()
-    _require(not _git('diff', '--name-only', BASE, '--', frozen)
-             and not _git('status', '--porcelain', '--untracked-files=all', '--', frozen), '039 was modified')
-    _require(not (Path.home() / '.platformio').exists(), 'unapproved user profile cache')
-    _require(out.is_relative_to(TEMP) and out != TEMP and not out.exists(), 'use a new D: tmp result directory')
-    out.mkdir()
-    checks = []
-
-    def gate(filename, result):
-        _write(out / filename, result)
-        i = len(checks) + 1
-        label = f'V3M2-{i:02d}_{GATES[i-1]}'
-        ok = result['ok'] is True
-        checks.append(dict(gate=label, status='PASS' if ok else 'FAIL', evidence=filename))
-        print(checks[-1]['status'], label, flush=True)
-        _require(ok, f'{label}: see {filename}')
-
-    previous, windows = _phase_a(out, reuse)
-    gate('regression.json', previous)
+def _engineering(out, gate):
     boards = [extract(board_path(i)) for i in (1, 2, 3)]
     for circuit in boards:
         _write(out / (circuit.path.stem + '.json'), circuit.report())
@@ -179,6 +157,31 @@ def verify(out, *, reuse=None, handoff=HANDOFF, engineering=False):
                                   host=host, relay=relay))
     for label in ('E1', 'E2', 'E3'):
         gate(label + '.json', result[label])
+
+
+def verify(out, *, reuse=None, handoff=HANDOFF, engineering=False):
+    phase_a._environment()
+    head = _git('rev-parse', 'HEAD')
+    frozen = phase_a.ARCHIVE.relative_to(ROOT).as_posix()
+    _require(not _git('diff', '--name-only', BASE, '--', frozen)
+             and not _git('status', '--porcelain', '--untracked-files=all', '--', frozen), '039 was modified')
+    _require(not (Path.home() / '.platformio').exists(), 'unapproved user profile cache')
+    _require(out.is_relative_to(TEMP) and out != TEMP and not out.exists(), 'use a new D: tmp result directory')
+    out.mkdir()
+    checks = []
+
+    def gate(filename, result):
+        _write(out / filename, result)
+        i = len(checks) + 1
+        label = f'V3M2-{i:02d}_{GATES[i-1]}'
+        ok = result['ok'] is True
+        checks.append(dict(gate=label, status='PASS' if ok else 'FAIL', evidence=filename))
+        print(checks[-1]['status'], label, flush=True)
+        _require(ok, f'{label}: see {filename}')
+
+    previous, windows = _phase_a(out, reuse, phase_a._baseline(out))
+    gate('regression.json', previous)
+    _engineering(out, gate)
     if engineering:
         print('Engineering checks complete. Publication gates require the corresponding main push.')
         return
