@@ -188,9 +188,9 @@ static void acknowledge(care_v3_node_t *n, const care_v3_hal_t *h) {
 }
 
 static uint32_t loop_step(care_eolr_safety_t *loop, unsigned index, uint16_t mv) {
-    const unsigned short_max = loop->confirmed && loop->state == CARE_V3_SHORT ? 380 : 300;
-    const unsigned panic_max = loop->confirmed && loop->state == CARE_V3_PANIC ? 1020 : 965;
-    const unsigned armed_max = loop->confirmed && loop->state == CARE_V3_ARMED ? 1860 : 1800;
+    const unsigned short_max = loop->confirmed && loop->state == CARE_V3_SHORT ? CARE_V3_SHORT_HOLD_MV : CARE_V3_SHORT_MV;
+    const unsigned panic_max = loop->confirmed && loop->state == CARE_V3_PANIC ? CARE_V3_PANIC_HOLD_MV : CARE_V3_PANIC_MV;
+    const unsigned armed_max = loop->confirmed && loop->state == CARE_V3_ARMED ? CARE_V3_ARMED_HOLD_MV : CARE_V3_ARMED_MV;
     const care_v3_loop_state_t candidate = mv < short_max ? CARE_V3_SHORT :
         mv < panic_max ? CARE_V3_PANIC : mv < armed_max ? CARE_V3_ARMED : CARE_V3_OPEN;
     if (candidate != loop->pending) {
@@ -205,40 +205,121 @@ static uint32_t loop_step(care_eolr_safety_t *loop, unsigned index, uint16_t mv)
     return loop->state == CARE_V3_ARMED ? 0 : CARE_V3_LOOP_EVENT(index, loop->state);
 }
 
-static bool capture(const care_v3_hal_t *h, int pin, uint16_t *mv) {
-    if (!h->ct_window(h->ctx, pin, mv)) return false;
+static bool in_range(const uint16_t *mv) {
     for (unsigned i = 0; i < CARE_V3_CT_SAMPLES; ++i)
         if (mv[i] < 150 || mv[i] > 2450) return false;
     return true;
 }
 
-static void ct_step(care_ct_appliance_t *ct, const care_v3_hal_t *h, int lo, int hi) {
-    uint16_t mv[CARE_V3_CT_SAMPLES];
-    ct->high_range = !capture(h, lo, mv);
-    ct->valid = !ct->high_range || capture(h, hi, mv);
-    if (!ct->valid) {
-        /* Missing measurements cannot clear an established hazard. */
-        ct->risk_windows = 0;
-        return;
+static void ct_fault(care_ct_appliance_t *ct) {
+    /* Missing measurements cannot clear an established hazard. */
+    ct->risk_windows = ct->sample_count = 0;
+    ct->valid = ct->sampling = ct->waiting = ct->pending_high = false;
+    ct->fault = true;
+}
+
+/* Both ADCs have the same output RC. The filtered reference therefore
+ * follows filtered LO through k/(1+s*tau), with k = 6k/(6k+25.3k),
+ * tau = (6k || 25.3k) * 100 nF. Use the trapezoidal RC recurrence and
+ * prime it with one periodic cycle (residual < 1e-14). */
+#define VREF_COUPLING (6.0f / (6.0f + 25.3f))
+static float vref_step(float ref, const uint16_t *lo, unsigned i) {
+    const float a = 2.0f * (VREF_COUPLING * 25.3f * 100.0f) / CARE_V3_CT_STEP_US;
+    const unsigned prev = i ? i - 1 : CARE_V3_CT_SAMPLES - 1;
+    return (VREF_COUPLING * (lo[i] + lo[prev]) + (a - 1.0f) * ref) / (1.0f + a);
+}
+
+static void ct_measure(care_ct_appliance_t *ct, bool high, bool calibrate) {
+    const uint16_t *mv = high ? ct->hi : ct->lo;
+    ct->high_range = high;
+    ct->valid = true;
+    ct->fault = false;
+    float mean = 0, squares = 0, peak = 0, ref = 0;
+    for (unsigned i = 0; i < CARE_V3_CT_SAMPLES; ++i) {
+        mean += mv[i];
+        if (calibrate) {
+            ref = vref_step(ref, ct->lo, i);
+            mean -= ct->lo[i] * VREF_COUPLING;
+        }
     }
-    float mean = 0, squares = 0, peak = 0;
-    for (unsigned i = 0; i < CARE_V3_CT_SAMPLES; ++i) mean += mv[i];
     mean /= CARE_V3_CT_SAMPLES;
     for (unsigned i = 0; i < CARE_V3_CT_SAMPLES; ++i) {
-        const float x = mv[i] - mean;
+        if (calibrate) ref = vref_step(ref, ct->lo, i);
+        const float x = mv[i] - ref - mean;
         squares += x * x;
         if (fabsf(x) > peak) peak = fabsf(x);
     }
     const float rms = sqrtf(squares / CARE_V3_CT_SAMPLES);
     ct->peak_factor = rms > 0 ? peak / rms : 0;
-    /* SCT-013 + 100 ohms: 500 mV RMS at 2200 W. LO gain = 1 + 100k/15k. */
-    ct->watts = rms * 4.4f / (ct->high_range ? 1.0f : (1.0f + 100.0f / 15.0f));
+    /* Undo the ADC 4.7k/100 nF attenuation at 50 Hz, retaining the full
+     * sampled waveform (including harmonics) for crest-factor decisions. */
+    const float wt = 6.2831853f * 50.0f * 470.0e-6f;
+    ct->rms_mv = calibrate ? rms * sqrtf(1.0f + wt * wt) : rms;
+    /* SCT-013 + 100 ohms: 500 mV RMS at 2200 W. LO gain = 1 + 22k/3k3. */
+    ct->watts = ct->rms_mv * 4.4f / (high ? 1.0f : (1.0f + 22000.0f / 3300.0f));
     if (ct->watts > 30.0f && ct->peak_factor < 2.1f) {
         if (ct->risk_windows < 2) ++ct->risk_windows;
         if (ct->risk_windows == 2) ct->persistent_load_risk = true;
     } else {
         ct->risk_windows = 0;
         ct->persistent_load_risk = false;
+    }
+}
+
+static void ct_step(care_ct_appliance_t *ct, const care_v3_hal_t *h, int lo, int hi, bool calibrate) {
+    const bool captured = h->ct_window(h->ctx, lo, ct->lo);
+    const bool high = !captured || !in_range(ct->lo);
+    if (high && ((!captured && calibrate) || !h->ct_window(h->ctx, hi, ct->hi) || !in_range(ct->hi))) {
+        ct->high_range = true;
+        ct_fault(ct);
+        return;
+    }
+    ct_measure(ct, high, calibrate);
+}
+
+void care_v3_ct_sample(care_v3_node_t *n, unsigned channel, uint32_t now_us,
+                       uint16_t lo_mv, uint16_t hi_mv) {
+    if (!n || channel >= CARE_V3_CT || n->config.ct_lo[channel] < 0) return;
+    care_ct_appliance_t *ct = &n->ct[channel];
+    if (ct->sampling) {
+        /* Anchor deadlines to the first sample, not drifting callback times. */
+        const int32_t error = (int32_t)(now_us - ct->next_us);
+        const int32_t half_step = CARE_V3_CT_STEP_US / 2;
+        if (error <= -half_step || error >= half_step) ct_fault(ct);
+    } else if (ct->waiting && (int32_t)(now_us - ct->next_us) >= 0) {
+        ct_fault(ct);
+    }
+    if (!ct->sampling) {
+        ct->sampling = true;
+        ct->waiting = false;
+        ct->next_us = now_us;
+    }
+    ct->next_us += CARE_V3_CT_STEP_US;
+    const bool high = ct->pending_high;
+    uint16_t *window = high ? ct->hi : ct->lo;
+    window[ct->sample_count++] = high ? hi_mv : lo_mv;
+    if (ct->sample_count < CARE_V3_CT_SAMPLES) return;
+    ct->sample_count = 0;
+    if (!in_range(window)) {
+        if (!high) ct->pending_high = true;
+        else {
+            ct->high_range = true;
+            ct_fault(ct);
+        }
+        return;
+    }
+    ct->pending_high = false;
+    ct_measure(ct, high, n->config.ct_unbuffered_vref);
+}
+
+static void ct_watchdog(care_ct_appliance_t *ct, uint32_t now_us) {
+    if (!ct->sampling && !ct->waiting) {
+        ct->waiting = true;
+        /* First tick has only millisecond precision. Allow one extra slot
+         * for the sampling timer to establish its microsecond phase. */
+        ct->next_us = now_us + 2U * CARE_V3_CT_STEP_US;
+    } else if ((int32_t)(now_us - ct->next_us) >= (ct->sampling ? (int32_t)(CARE_V3_CT_STEP_US / 2) : 0)) {
+        ct_fault(ct);
     }
 }
 
@@ -280,7 +361,7 @@ static uint32_t bathroom_step(care_v3_node_t *n, const care_v3_hal_t *h, uint32_
 static uint32_t sense(care_v3_node_t *n, const care_v3_hal_t *h, uint32_t now) {
     const care_v3_config_t *c = &n->config;
     /* 15k/10k VBUS divider, 4350 mV minimum. No ambient sensor: guide on. */
-    n->ups.peripherals_shed = c->vbus >= 0 && h->adc_mv(h->ctx, c->vbus) < 1740;
+    n->ups.peripherals_shed = c->vbus >= 0 && h->adc_mv(h->ctx, c->vbus) < CARE_V3_VBUS_MV;
     n->ups.duty_permille = n->ups.peripherals_shed ? 120 : 0;
     if (c->battery >= 0) {
         if (c->battery_gate >= 0) h->gpio_write(h->ctx, c->battery_gate, true);
@@ -293,9 +374,11 @@ static uint32_t sense(care_v3_node_t *n, const care_v3_hal_t *h, uint32_t now) {
     n->appliance_w = 0;
     for (unsigned i = 0; i < CARE_V3_CT; ++i) {
         if (c->ct_lo[i] < 0) continue;
-        ct_step(&n->ct[i], h, c->ct_lo[i], c->ct_hi[i]);
-        if (!n->ct[i].valid) events |= CARE_V3_CT_FAULT(i);
-        else n->appliance_w += (uint16_t)lroundf(n->ct[i].watts);
+        care_ct_appliance_t *ct = &n->ct[i];
+        if (h->ct_window) ct_step(ct, h, c->ct_lo[i], c->ct_hi[i], c->ct_unbuffered_vref);
+        else ct_watchdog(ct, now * 1000U);
+        if (ct->fault) events |= CARE_V3_CT_FAULT(i);
+        if (ct->valid) n->appliance_w += (uint16_t)lroundf(ct->watts);
     }
     return events;
 }

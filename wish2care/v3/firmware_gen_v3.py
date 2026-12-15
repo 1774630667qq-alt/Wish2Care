@@ -145,15 +145,66 @@ static void attach_pwm(int pin, int timer_id, uint32_t hz) {
 }
 '''
 
-_WINDOW = '''static bool sample_window(void *, int pin, uint16_t *mv) {
-    uint32_t next = micros();
-    for (int i = 0; i < CARE_V3_CT_SAMPLES; ++i) {
-        while (int32_t(micros() - next) < 0) {}
-        mv[i] = analogReadMilliVolts(pin);
-        next += CARE_V3_CT_STEP_US;
-        if (int32_t(micros() - next) >= 0) return false;
+_CT = '''#include <esp_timer.h>
+#include <freertos/semphr.h>
+
+struct CtSample {
+    uint32_t us;
+    unsigned channel;
+    uint16_t lo, hi;
+};
+static SemaphoreHandle_t adc_mutex;
+static QueueHandle_t ct_samples;
+static TaskHandle_t ct_reader;
+
+// Share Arduino's ADC calibration handle for one conversion at a time.
+static uint16_t read_mv(void *, int pin) {
+    xSemaphoreTake(adc_mutex, portMAX_DELAY);
+    uint16_t mv = analogReadMilliVolts(pin);
+    xSemaphoreGive(adc_mutex);
+    return mv;
+}
+static void sample_ct(void *) {
+    for (;;) {
+        // Coalesce delayed notifications. Never synthesize missed samples.
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        for (unsigned i = 0; i < CARE_V3_CT; ++i) {
+            if (node.config.ct_lo[i] < 0) continue;
+            const uint16_t lo = read_mv(nullptr, node.config.ct_lo[i]);
+            const uint16_t hi = read_mv(nullptr, node.config.ct_hi[i]);
+            CtSample sample = {uint32_t(micros()), i, lo, hi};
+            // Queue loss is visible to the C deadline check as a timestamp gap.
+            xQueueSend(ct_samples, &sample, 0);
+        }
     }
-    return true;
+}
+static void start_ct() {
+    adc_mutex = xSemaphoreCreateMutex();
+    ct_samples = xQueueCreate(CARE_V3_CT * CARE_V3_CT_SAMPLES, sizeof(CtSample));
+    if (!adc_mutex || !ct_samples) abort();
+    hal.adc_mv = read_mv;
+    // Initialize ADC channels and calibration before arming the sample clock.
+    for (unsigned i = 0; i < CARE_V3_CT; ++i) {
+        if (node.config.ct_lo[i] < 0) continue;
+        read_mv(nullptr, node.config.ct_lo[i]);
+        read_mv(nullptr, node.config.ct_hi[i]);
+    }
+    if (xTaskCreate(sample_ct, "ct", 4096, nullptr, 3, &ct_reader) != pdPASS) abort();
+    esp_timer_create_args_t args = {};
+    args.callback = [](void *) { xTaskNotifyGive(ct_reader); };
+    args.name = "ct";
+    args.skip_unhandled_events = true;
+    esp_timer_handle_t timer;
+    ESP_ERROR_CHECK(esp_timer_create(&args, &timer));
+    ESP_ERROR_CHECK(esp_timer_start_periodic(timer, CARE_V3_CT_STEP_US));
+}
+static void drain_ct() {
+    // Only the loop task updates node state. Bound work even under overload.
+    CtSample sample;
+    for (auto left = uxQueueMessagesWaiting(ct_samples); left; --left) {
+        xQueueReceive(ct_samples, &sample, 0);
+        care_v3_ct_sample(&node, sample.channel, sample.us, sample.lo, sample.hi);
+    }
 }
 '''
 
@@ -266,9 +317,9 @@ static care_v3_hal_t hal;
     }}''')
         pieces.append("}\n")
         setup.append("hal.pwm_write = drive;")
-    if any(role.startswith("CT_LO_ADC") for role in gpio):
-        pieces.append(_WINDOW)
-        setup.append("hal.ct_window = sample_window;")
+    has_ct = any(role.startswith("CT_LO_ADC") for role in gpio)
+    if has_ct:
+        pieces.append(_CT)
     for module in board["modules"]:
         if module["module"] != "EnvironmentalI2C":
             continue
@@ -306,6 +357,11 @@ static care_v3_hal_t hal;
         pieces += ["static void broadcast(void *, const uint8_t *data, size_t len) {",
                    *("    " + line for line in tx), "}\n"]
         setup.append("hal.broadcast = broadcast;")
+    if has_ct:
+        setup.append("start_ct();")
+        loop.append("drain_ct();")
+    else:
+        setup.append("hal.adc_mv = [](void *, int pin) -> uint16_t { return analogReadMilliVolts(pin); };")
     pieces += [f'''void setup() {{
     esp_rom_printf("%s\\n", CARE_BUILD_ID);
     Preferences storage;
@@ -313,11 +369,11 @@ static care_v3_hal_t hal;
     uint32_t boot = storage.getUInt("boot", 0) + 1;
     if (!boot || storage.putUInt("boot", boot) != sizeof boot) abort();
     storage.end();
-    auto config = {board["board_id"]}_config(boot);
-    if (!care_v3_node_init(&node, &config)) abort();
-    hal.gpio_read = [](void *, int pin) -> bool {{ return digitalRead(pin); }};
-    hal.gpio_write = [](void *, int pin, bool high) {{ digitalWrite(pin, high); }};
-    hal.adc_mv = [](void *, int pin) -> uint16_t {{ return analogReadMilliVolts(pin); }};''',
+    auto config = {board["board_id"]}_config(boot);''',
+               *(["    config.ct_unbuffered_vref = true;"] if has_ct else []),
+               '''    if (!care_v3_node_init(&node, &config)) abort();
+    hal.gpio_read = [](void *, int pin) -> bool { return digitalRead(pin); };
+    hal.gpio_write = [](void *, int pin, bool high) { digitalWrite(pin, high); };''',
                *("    " + line for line in setup), "}\n", "void loop() {", "    uint32_t now_ms = millis();",
                *("    " + line for line in loop), "    care_v3_node_tick(&node, &hal, now_ms);", "    delay(5);", "}"]
     return "\n".join(pieces) + "\n"

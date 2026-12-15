@@ -18,13 +18,21 @@ extern "C" {
 #define CARE_V3_ACTIVITY_MS 60000U
 #define CARE_V3_CT_SAMPLES 16
 #define CARE_V3_CT_STEP_US 1250U
+#define CARE_V3_SHORT_MV 300U
+#define CARE_V3_PANIC_MV 965U
+#define CARE_V3_ARMED_MV 1800U
+#define CARE_V3_SHORT_HOLD_MV 380U
+#define CARE_V3_PANIC_HOLD_MV 1020U
+#define CARE_V3_ARMED_HOLD_MV 1860U
+#define CARE_V3_VBUS_MV 1740U
 #define CARE_V3_WIRE_SIZE 38U
 #define CARE_V3_MAGIC 0xC7U
 #define CARE_V3_PROTOCOL_VERSION 3U
 
 /* The HAL sees physical GPIO numbers from board_pins.h. ACK is active low.
  * ct_window samples one complete 50 Hz cycle at CARE_V3_CT_STEP_US intervals,
- * returning false on missed deadlines. PWM timers are fixed by the board.
+ * returning false on missed deadlines. Leave it NULL for care_v3_ct_sample.
+ * PWM timers are fixed by the board.
  * broadcast copies the packet to all enabled transports before returning.
  * Callbacks for configured modules must be non-NULL, including broadcast
  * whenever peer_mask is nonzero. Unused callbacks may be NULL. */
@@ -49,6 +57,7 @@ typedef struct {
     int buzzer, light, vibration, led_red, led_green;
     int eolr[CARE_V3_LOOPS], ct_lo[CARE_V3_CT], ct_hi[CARE_V3_CT];
     bool passive_buzzer, entryway;
+    bool ct_unbuffered_vref; /* DualRangeCT: 15k/10k VREF loaded by 22k + 3k3 */
 } care_v3_config_t;
 
 typedef enum {
@@ -99,9 +108,14 @@ typedef struct {
 } care_bathroom_syncope_t;
 
 typedef struct {
-    float watts, peak_factor;
+    float watts, peak_factor, rms_mv;
     uint8_t risk_windows;
     bool high_range, valid, persistent_load_risk, alert;
+    /* Keep the clipped LO cycle for phase-aligned VREF correction of HI. */
+    uint16_t lo[CARE_V3_CT_SAMPLES], hi[CARE_V3_CT_SAMPLES];
+    uint32_t next_us;
+    uint8_t sample_count;
+    bool sampling, waiting, pending_high, fault;
 } care_ct_appliance_t;
 
 typedef enum {
@@ -148,6 +162,12 @@ bool care_v3_decode(care_v3_frame_t *frame, const uint8_t *bytes, size_t length)
  * The tick owns sensing, occupancy, output drive and periodic/event broadcasts. */
 bool care_v3_node_receive(care_v3_node_t *node, const uint8_t *bytes, size_t length, uint32_t now_ms);
 void care_v3_node_tick(care_v3_node_t *node, const care_v3_hal_t *hal, uint32_t now_ms);
+/* With ct_window NULL, feed each configured channel on the tick task every
+ * CARE_V3_CT_STEP_US, using the same clock epoch as now_ms. Deliver queued
+ * readings before ticking. A clipped LO requires a full following HI cycle.
+ * Missing a slot by half a period discards the pair and raises a CT fault. */
+void care_v3_ct_sample(care_v3_node_t *node, unsigned channel, uint32_t now_us,
+                       uint16_t lo_mv, uint16_t hi_mv);
 
 #ifdef __cplusplus
 }
