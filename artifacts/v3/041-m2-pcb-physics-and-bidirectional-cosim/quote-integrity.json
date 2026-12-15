@@ -1,0 +1,344 @@
+{
+  "ok": true,
+  "status": "PASS",
+  "library": "lceda-std.elib",
+  "skus": {
+    "C255327": {
+      "class": "Extended Part",
+      "device_uuid": "625fecf25bb44c89b763d706fec018cf",
+      "unit_fen": 219,
+      "batch10_fen": 175,
+      "basis": "CNY offer / JLCPCB tier ratio"
+    },
+    "C20917": {
+      "class": "Basic Part",
+      "device_uuid": "2b6cc05daeb34c16b9e00706a375fc9f",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C25803": {
+      "class": "Basic Part",
+      "device_uuid": "40ff282b3d594c33b798d1707d8406cb",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C81598": {
+      "class": "Basic Part",
+      "device_uuid": "76ae888fe00d40c59fce4253fc975718",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C2286": {
+      "class": "Basic Part",
+      "device_uuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C23138": {
+      "class": "Basic Part",
+      "device_uuid": "7c80abced0d649bab9903f9c239fa540",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C318884": {
+      "class": "Basic Part",
+      "device_uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C25804": {
+      "class": "Basic Part",
+      "device_uuid": "b948db94476e4027ac8953235755ec96",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C14663": {
+      "class": "Basic Part",
+      "device_uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C146125": {
+      "class": "Extended Part",
+      "device_uuid": "578ccc1a3107443781f572447f72873a",
+      "unit_fen": 24,
+      "batch10_fen": 24,
+      "basis": "CNY offer / JLCPCB tier ratio"
+    },
+    "C31850": {
+      "class": "Basic Part",
+      "device_uuid": "dae1a5d4e3554561babbb6745e7d62d9",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C82942": {
+      "class": "Extended Part",
+      "device_uuid": "8cc8873679704d30867fa271a1ce3933",
+      "unit_fen": 17,
+      "batch10_fen": 17,
+      "basis": "CNY offer / JLCPCB tier ratio"
+    },
+    "C45783": {
+      "class": "Basic Part",
+      "device_uuid": "159c3da60be9490abf4e97599788a0d5",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C328062": {
+      "class": "Extended Part",
+      "device_uuid": "e0ec1c63ccc14e07af92e26a782bf9e3",
+      "unit_fen": 2400,
+      "batch10_fen": 2400,
+      "basis": "allowance"
+    },
+    "C167321": {
+      "class": "Extended Part",
+      "device_uuid": "20c0c4a9f2cb4545bc02203739c9d8f1",
+      "unit_fen": 400,
+      "batch10_fen": 400,
+      "basis": "allowance"
+    },
+    "C23186": {
+      "class": "Basic Part",
+      "device_uuid": "b5d09b57bc354a60b86d6a6308651647",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C80270": {
+      "class": "Extended Part",
+      "device_uuid": "3d4e73a6141d4705aede88af6480041d",
+      "unit_fen": 200,
+      "batch10_fen": 200,
+      "basis": "allowance"
+    },
+    "C113952": {
+      "class": "Extended Part",
+      "device_uuid": "666fca66181d46e1b57a878698ded30e",
+      "unit_fen": 200,
+      "batch10_fen": 200,
+      "basis": "allowance"
+    },
+    "C22809": {
+      "class": "Basic Part",
+      "device_uuid": "d0ba2e4f71b148c8988ad726457772ca",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C15127": {
+      "class": "Basic Part",
+      "device_uuid": "be56508f80684877b262e15e4d50e175",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C2480": {
+      "class": "Basic Part",
+      "device_uuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C21190": {
+      "class": "Basic Part",
+      "device_uuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C77361": {
+      "class": "Extended Part",
+      "device_uuid": "4fd87cda56704e2085b05f4db0d27ab4",
+      "unit_fen": 1014,
+      "batch10_fen": 859,
+      "basis": "CNY offer / JLCPCB tier ratio"
+    },
+    "C23162": {
+      "class": "Basic Part",
+      "device_uuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C146128": {
+      "class": "Extended Part",
+      "device_uuid": "2def3601803e435d825dcf0453304e29",
+      "unit_fen": 200,
+      "batch10_fen": 200,
+      "basis": "allowance"
+    },
+    "C485517": {
+      "class": "Extended Part",
+      "device_uuid": "536ec92fc3224faaaf04a7535f8d0c3c",
+      "unit_fen": 64,
+      "batch10_fen": 64,
+      "basis": "CNY offer / JLCPCB tier ratio"
+    },
+    "C8963": {
+      "class": "Basic Part",
+      "device_uuid": "b117181a324c401c8efb877412bc34c2",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C146126": {
+      "class": "Extended Part",
+      "device_uuid": "2498fcb7fd0a4402ba3ec07dc8687921",
+      "unit_fen": 28,
+      "batch10_fen": 28,
+      "basis": "CNY offer / JLCPCB tier ratio"
+    },
+    "C22787": {
+      "class": "Basic Part",
+      "device_uuid": "70ad7c7d259c46308522db94f14f808c",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C7377": {
+      "class": "Basic Part",
+      "device_uuid": "41969e4000bb497b9d08efb730e94134",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C128989": {
+      "class": "Extended Part",
+      "device_uuid": "833d0a230c864ddc8678a55797556ec0",
+      "unit_fen": 200,
+      "batch10_fen": 200,
+      "basis": "allowance"
+    },
+    "C22775": {
+      "class": "Basic Part",
+      "device_uuid": "5303080f43d74b41ae76fc5142aa97e5",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    },
+    "C22978": {
+      "class": "Basic Part",
+      "device_uuid": "e66f59a8a7ac4591be48aeeea16ed055",
+      "unit_fen": 20,
+      "batch10_fen": 20,
+      "basis": "allowance"
+    }
+  },
+  "estimate": true,
+  "basis": "Per family. 1–9 use unit_fen, >=10 use batch10_fen. Available CNY offers scaled by JLCPCB 10:1 USD tier ratios, otherwise flat engineering allowances. Excludes off-board loads, battery cells, shipping and taxes. Unit estimates round up to whole fen.",
+  "families": {
+    "T1": {
+      "order_quantity": 10,
+      "order_total_fen": 84640,
+      "order_unit_fen": 8464,
+      "changeover_fen": 14000,
+      "fabrication_per_board_fen": 3000,
+      "fabrication_fen": 3000,
+      "bom_unit_fen": 4108,
+      "bom_batch10_unit_fen": 4064,
+      "pcba_first_article_fen": 21108,
+      "pcba_batch10_total_fen": 84640,
+      "pcba_batch10_unit_fen": 8464,
+      "placements": 39,
+      "extended_skus": [
+        "C113952",
+        "C146125",
+        "C167321",
+        "C255327",
+        "C328062",
+        "C80270",
+        "C82942"
+      ]
+    },
+    "T2": {
+      "order_quantity": 10,
+      "order_total_fen": 157480,
+      "order_unit_fen": 15748,
+      "changeover_fen": 18000,
+      "fabrication_per_board_fen": 3000,
+      "fabrication_fen": 6000,
+      "bom_unit_fen": 8147,
+      "bom_batch10_unit_fen": 7948,
+      "pcba_first_article_fen": 32147,
+      "pcba_batch10_total_fen": 157480,
+      "pcba_batch10_unit_fen": 15748,
+      "placements": 63,
+      "extended_skus": [
+        "C113952",
+        "C146125",
+        "C146128",
+        "C167321",
+        "C255327",
+        "C328062",
+        "C77361",
+        "C80270",
+        "C82942"
+      ]
+    },
+    "T3": {
+      "order_quantity": 10,
+      "order_total_fen": 237380,
+      "order_unit_fen": 23738,
+      "changeover_fen": 22000,
+      "fabrication_per_board_fen": 3000,
+      "fabrication_fen": 9000,
+      "bom_unit_fen": 12737,
+      "bom_batch10_unit_fen": 12538,
+      "pcba_first_article_fen": 43737,
+      "pcba_batch10_total_fen": 237380,
+      "pcba_batch10_unit_fen": 23738,
+      "placements": 119,
+      "extended_skus": [
+        "C113952",
+        "C128989",
+        "C146125",
+        "C146126",
+        "C146128",
+        "C167321",
+        "C255327",
+        "C328062",
+        "C485517",
+        "C77361",
+        "C80270"
+      ]
+    },
+    "T4": {
+      "order_quantity": 10,
+      "order_total_fen": 308500,
+      "order_unit_fen": 30850,
+      "changeover_fen": 22000,
+      "fabrication_per_board_fen": 3000,
+      "fabrication_fen": 12000,
+      "bom_unit_fen": 16849,
+      "bom_batch10_unit_fen": 16650,
+      "pcba_first_article_fen": 50849,
+      "pcba_batch10_total_fen": 308500,
+      "pcba_batch10_unit_fen": 30850,
+      "placements": 157,
+      "extended_skus": [
+        "C113952",
+        "C128989",
+        "C146125",
+        "C146126",
+        "C146128",
+        "C167321",
+        "C255327",
+        "C328062",
+        "C485517",
+        "C77361",
+        "C80270"
+      ]
+    }
+  }
+}

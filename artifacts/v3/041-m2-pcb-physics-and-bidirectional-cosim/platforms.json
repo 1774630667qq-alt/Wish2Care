@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "windows": {
+    "ok": true,
+    "pytest": "JUnit XML",
+    "minimum_passed": 528,
+    "git_exit": 0,
+    "head": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+    "clean": true,
+    "status_records": 0,
+    "tracked_files": 1419,
+    "untracked_files": 0,
+    "deleted_files": 0,
+    "zip_members": 333,
+    "files_matching_key_pattern": 0,
+    "files_matching_privacy_pattern": 0,
+    "expanded_bytes": 18628378,
+    "files_scanned": 1419,
+    "deliverables_sha256": "35a654899de7cb945b5dff421fe2ae4abc86234444dc6a8f43071094e62b52b7",
+    "input_count": 385,
+    "source_sha256": "d1824fcfe306469502e70a5e378bd824e95c3f26029f1458e14c8db98bee93b3",
+    "returncode": 0,
+    "passed": 795,
+    "subtests_passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "e86468ab6ef165e36992f7c22a7e11b75034070aad5de7704a5eac352b971a09",
+    "stdout_sha256": "7bed1c5442fd43411d0efb495f1a22a5946d9221f4270e68e6c9fe610265600f",
+    "inputs_stable": true,
+    "deliverables_stable": true,
+    "git_unchanged": true
+  },
+  "ngspice": "47",
+  "ubuntu": {
+    "conclusion": "success",
+    "databaseId": 49435533034,
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+    "status": "completed",
+    "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49435533034",
+    "workflowName": "CI",
+    "seconds": 132.0,
+    "job": 152171369062,
+    "pytest": {
+      "head": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+      "junit_sha256": "2eb00bf375e985a923964f95ddaa56b596261f380edfa8ab796a2a4a7cbe0f48",
+      "ngspice": "45.2",
+      "files": [
+        "test_v3_m2_bridge",
+        "test_v3_m2_cli",
+        "test_v3_m2_copper",
+        "test_v3_m2_e1",
+        "test_v3_m2_e2",
+        "test_v3_m2_e3",
+        "test_v3_m2_faults",
+        "test_v3_m2_parts",
+        "test_v3_m2_power_model",
+        "test_v3_m2_sense_model"
+      ],
+      "passed": 794,
+      "skipped": [
+        "test_freerouting_dsn_to_ses_smoke"
+      ],
+      "m2_passed": 55,
+      "errors": 0,
+      "failed": 0
+    }
+  }
+}

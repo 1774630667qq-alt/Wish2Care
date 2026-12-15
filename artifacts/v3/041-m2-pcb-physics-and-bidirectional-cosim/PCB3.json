@@ -1,0 +1,3442 @@
+{
+  "file": "PCB3.epcb2",
+  "pcb_uuid": "734930b170259284",
+  "board_uuid": "8cc91b4bbe229827",
+  "source_sha256": "1f975a2614df41c1b6ea04c09f727385e450aa7e47c4eacb9f1da7166d7fba8c",
+  "electrical_sha256": "448de695c6153bf9cafead88492ff8441ba4162ba2cc9f04b8977f0660c2eea5",
+  "instances": [
+    {
+      "module": "PowerInputUSB",
+      "model": "usb_sink",
+      "ports": {
+        "VBUS": "VBUS",
+        "VBUS_PROT": "VBUS",
+        "VBUS_SENSE_ADC": "VBUS_SENSE_ADC",
+        "GND": "GND"
+      }
+    },
+    {
+      "module": "BatterySupply",
+      "model": "cell_sense",
+      "ports": {
+        "VBAT": "VBAT",
+        "BAT_ADC": "BAT_ADC",
+        "GND": "GND"
+      }
+    },
+    {
+      "module": "PowerORing",
+      "model": "usb_battery_or",
+      "ports": {
+        "VBUS_PROT": "VBUS",
+        "VBAT": "VBAT",
+        "VSYS": "VSYS",
+        "GND": "GND"
+      }
+    },
+    {
+      "module": "LowDropoutRail",
+      "model": "ldo_dropout",
+      "ports": {
+        "VIN": "VSYS",
+        "3V3": "3V3",
+        "GND": "GND"
+      }
+    },
+    {
+      "module": "AlertOutput",
+      "model": "alert_transducer",
+      "ports": {
+        "3V3": "3V3",
+        "BUZZER_PWM": "BUZZER_PWM",
+        "BUZZER_LOW": "BUZZER_LOW",
+        "GND": "GND"
+      }
+    }
+  ],
+  "parts": {
+    "BZ1": {
+      "id": "6965612db2face71",
+      "ref": "BZ1",
+      "lcsc_id": "C255327",
+      "catalog_id": "buzzer_2k7_smd",
+      "device_uuid": "a437a8acd0f6ac7c",
+      "footprint_uuid": "15798391c87a0e96",
+      "device_name": "GSD9605YB-3V2800",
+      "value": "2700Hz",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 42.99966,
+      "y_mm": 18.49882,
+      "pin_nets": {
+        "2": "BUZZER_LOW",
+        "1": "3V3"
+      },
+      "kind": "BUZZER",
+      "value_si": 2700.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "GSD9605YB-3V2800",
+        "source": "625fecf25bb44c89b763d706fec018cf|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C255327",
+          "Manufacturer Part": "GSD9605YB-3V2800",
+          "Supplier Footprint": "SMD",
+          "LCSC Part Name": "9.6*9.6*5mm电磁有源 3V",
+          "Value": "2700Hz",
+          "JLCPCB Part Class": "Extended Part",
+          "Oscillator Circuit": "有源(内含驱动线路)",
+          "Rated Voltage": "3.3V"
+        }
+      }
+    },
+    "C1": {
+      "id": "5906798f06fc7148",
+      "ref": "C1",
+      "lcsc_id": "C45783",
+      "catalog_id": "cap_22uf_basic",
+      "device_uuid": "1c641698d6955e3d",
+      "footprint_uuid": "8a3c22de675e67fa",
+      "device_name": "CL21A226MAQNNNE",
+      "value": "22uF",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 17.29994,
+      "y_mm": 24.848819999999996,
+      "pin_nets": {
+        "2": "GND",
+        "1": "VSYS"
+      },
+      "kind": "C",
+      "value_si": 2.2e-05,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "CL21A226MAQNNNE_C45783",
+        "source": "159c3da60be9490abf4e97599788a0d5|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C45783",
+          "Manufacturer Part": "CL21A226MAQNNNE",
+          "Supplier Footprint": "0805",
+          "LCSC Part Name": "22uF ±20% 25V",
+          "Value": "22uF",
+          "Tolerance": "±20%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "C2": {
+      "id": "7c24f63fc6d53b5d",
+      "ref": "C2",
+      "lcsc_id": "C45783",
+      "catalog_id": "cap_22uf_basic",
+      "device_uuid": "1c641698d6955e3d",
+      "footprint_uuid": "8a3c22de675e67fa",
+      "device_name": "CL21A226MAQNNNE",
+      "value": "22uF",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 18.000980000000002,
+      "y_mm": 31.0007,
+      "pin_nets": {
+        "2": "GND",
+        "1": "VSYS"
+      },
+      "kind": "C",
+      "value_si": 2.2e-05,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "CL21A226MAQNNNE_C45783",
+        "source": "159c3da60be9490abf4e97599788a0d5|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C45783",
+          "Manufacturer Part": "CL21A226MAQNNNE",
+          "Supplier Footprint": "0805",
+          "LCSC Part Name": "22uF ±20% 25V",
+          "Value": "22uF",
+          "Tolerance": "±20%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "C3": {
+      "id": "615f71874acd3c43",
+      "ref": "C3",
+      "lcsc_id": "C45783",
+      "catalog_id": "cap_22uf_basic",
+      "device_uuid": "1c641698d6955e3d",
+      "footprint_uuid": "8a3c22de675e67fa",
+      "device_name": "CL21A226MAQNNNE",
+      "value": "22uF",
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 14.000480000000001,
+      "y_mm": 28.000960000000003,
+      "pin_nets": {
+        "2": "GND",
+        "1": "3V3"
+      },
+      "kind": "C",
+      "value_si": 2.2e-05,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "CL21A226MAQNNNE_C45783",
+        "source": "159c3da60be9490abf4e97599788a0d5|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C45783",
+          "Manufacturer Part": "CL21A226MAQNNNE",
+          "Supplier Footprint": "0805",
+          "LCSC Part Name": "22uF ±20% 25V",
+          "Value": "22uF",
+          "Tolerance": "±20%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "C4": {
+      "id": "926703684bfed880",
+      "ref": "C4",
+      "lcsc_id": "C14663",
+      "catalog_id": "cap_100nf_basic",
+      "device_uuid": "6c78ea6154dd0e03",
+      "footprint_uuid": "0b0cf3d0f87c3aec",
+      "device_name": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 54.698899999999995,
+      "y_mm": 43.50004,
+      "pin_nets": {
+        "2": "GND",
+        "1": "EN"
+      },
+      "kind": "C",
+      "value_si": 1e-07,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "CC0603KRX7R9BB104",
+        "source": "96b39256cc3f4d80bd3b503deb4f3328|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C14663",
+          "Manufacturer Part": "CC0603KRX7R9BB104",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100nF ±10% 50V",
+          "Value": "100nF",
+          "Tolerance": "±10%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "C5": {
+      "id": "0a17758338bbc62b",
+      "ref": "C5",
+      "lcsc_id": "C14663",
+      "catalog_id": "cap_100nf_basic",
+      "device_uuid": "6c78ea6154dd0e03",
+      "footprint_uuid": "0b0cf3d0f87c3aec",
+      "device_name": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 24.000459999999997,
+      "y_mm": 17.80032,
+      "pin_nets": {
+        "2": "GND",
+        "1": "ACK_BTN"
+      },
+      "kind": "C",
+      "value_si": 1e-07,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "CC0603KRX7R9BB104",
+        "source": "96b39256cc3f4d80bd3b503deb4f3328|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C14663",
+          "Manufacturer Part": "CC0603KRX7R9BB104",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100nF ±10% 50V",
+          "Value": "100nF",
+          "Tolerance": "±10%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "C6": {
+      "id": "7b85b1022bc1068a",
+      "ref": "C6",
+      "lcsc_id": "C14663",
+      "catalog_id": "cap_100nf_basic",
+      "device_uuid": "6c78ea6154dd0e03",
+      "footprint_uuid": "0b0cf3d0f87c3aec",
+      "device_name": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "layer": 1,
+      "angle": 270,
+      "x_mm": 14.15034,
+      "y_mm": 41.549319999999994,
+      "pin_nets": {
+        "2": "GND",
+        "1": "3V3"
+      },
+      "kind": "C",
+      "value_si": 1e-07,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "CC0603KRX7R9BB104",
+        "source": "96b39256cc3f4d80bd3b503deb4f3328|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C14663",
+          "Manufacturer Part": "CC0603KRX7R9BB104",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100nF ±10% 50V",
+          "Value": "100nF",
+          "Tolerance": "±10%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "D1": {
+      "id": "51a8ce96e3d36539",
+      "ref": "D1",
+      "lcsc_id": "C2480",
+      "catalog_id": "diode_ss14",
+      "device_uuid": "94b26bf6ed899b17",
+      "footprint_uuid": "e7bf237ff91f3040",
+      "device_name": "SS14",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 14.000480000000001,
+      "y_mm": 16.10106,
+      "pin_nets": {
+        "1": "VSYS",
+        "2": "VBUS"
+      },
+      "kind": "SS14",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "SS14_C2480",
+        "source": "aec4ac79b04d4e29a06e43e39bfe1172|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C2480",
+          "Manufacturer Part": "SS14",
+          "Supplier Footprint": "SMA(DO-214AC)",
+          "LCSC Part Name": "40V 1A 0.55V@1A 框架工艺",
+          "JLCPCB Part Class": "Basic Part",
+          "Forward Voltage (Vf@If)": "0.55V@1A"
+        }
+      }
+    },
+    "D2": {
+      "id": "998570f674ac4d96",
+      "ref": "D2",
+      "lcsc_id": "C81598",
+      "catalog_id": "diode_1n4148w",
+      "device_uuid": "43e0ee5c87c93889",
+      "footprint_uuid": "59b4dd63c0203575",
+      "device_name": "1N4148W",
+      "value": null,
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 35.79876,
+      "y_mm": 21.89988,
+      "pin_nets": {
+        "2": "BUZZER_LOW",
+        "1": "3V3"
+      },
+      "kind": "FLYBACK",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "1N4148W_C81598",
+        "source": "76ae888fe00d40c59fce4253fc975718|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C81598",
+          "Manufacturer Part": "1N4148W",
+          "Supplier Footprint": "SOD-123",
+          "LCSC Part Name": "75V 150mA 4ns",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "D3": {
+      "id": "be66598dde6e0b21",
+      "ref": "D3",
+      "lcsc_id": "C81598",
+      "catalog_id": "diode_1n4148w",
+      "device_uuid": "43e0ee5c87c93889",
+      "footprint_uuid": "59b4dd63c0203575",
+      "device_name": "1N4148W",
+      "value": null,
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 49.79924,
+      "y_mm": 12.49934,
+      "pin_nets": {
+        "2": "VIB_LOW",
+        "1": "3V3"
+      },
+      "kind": "FLYBACK",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "1N4148W_C81598",
+        "source": "76ae888fe00d40c59fce4253fc975718|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C81598",
+          "Manufacturer Part": "1N4148W",
+          "Supplier Footprint": "SOD-123",
+          "LCSC Part Name": "75V 150mA 4ns",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "J1": {
+      "id": "fc24fb2a9717d885",
+      "ref": "J1",
+      "lcsc_id": "C167321",
+      "catalog_id": "usb_c_16p",
+      "device_uuid": "48937f843a5487b4",
+      "footprint_uuid": "86806a4deba74133",
+      "device_name": "918-418K2023S40001",
+      "value": null,
+      "layer": 1,
+      "angle": 270,
+      "x_mm": 4.89966,
+      "y_mm": 14.000480000000001,
+      "pin_nets": {
+        "0": "GND",
+        "A12": "GND",
+        "A9": "VBUS",
+        "B5": "CC2",
+        "A8": "",
+        "B6": "",
+        "A7": "",
+        "A6": "",
+        "B7": "",
+        "A5": "CC1",
+        "B8": "",
+        "A4": "VBUS",
+        "A1": "GND"
+      },
+      "kind": "CONNECTOR",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "918-418K2023S40001",
+        "source": "20c0c4a9f2cb4545bc02203739c9d8f1|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C167321",
+          "Manufacturer Part": "918-418K2023S40001",
+          "Supplier Footprint": "SMD",
+          "LCSC Part Name": "Type-C 母座",
+          "JLCPCB Part Class": "Extended Part"
+        }
+      }
+    },
+    "J2": {
+      "id": "05f20d49b5c11456",
+      "ref": "J2",
+      "lcsc_id": "C146125",
+      "catalog_id": "conn_xh_2p",
+      "device_uuid": "eeb5ace82c720d8d",
+      "footprint_uuid": "ac96cd95f990a31c",
+      "device_name": "XH-2P立贴",
+      "value": null,
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 5.5499,
+      "y_mm": 28.000960000000003,
+      "pin_nets": {
+        "1": "VBAT",
+        "2": "GND",
+        "3": "",
+        "4": ""
+      },
+      "kind": "CONNECTOR",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "XH-2P立贴",
+        "source": "578ccc1a3107443781f572447f72873a|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C146125",
+          "Manufacturer Part": "XH-2P立贴",
+          "Supplier Footprint": "SMD,P=2.54mm",
+          "LCSC Part Name": "XH插座 1*2P 2.54mm 立贴 立贴",
+          "JLCPCB Part Class": "Extended Part"
+        }
+      }
+    },
+    "J3": {
+      "id": "0fc0a9ade96e9a21",
+      "ref": "J3",
+      "lcsc_id": "C146127",
+      "catalog_id": "conn_xh_4p",
+      "device_uuid": "4ef89732252e1ebd",
+      "footprint_uuid": "1b5ae13ab745de51",
+      "device_name": "XH-4P立贴",
+      "value": null,
+      "layer": 1,
+      "angle": 180,
+      "x_mm": 21.000719999999998,
+      "y_mm": 49.100739999999995,
+      "pin_nets": {
+        "4": "RXD0",
+        "3": "TXD0",
+        "6": "",
+        "5": "",
+        "2": "GND",
+        "1": "3V3"
+      },
+      "kind": "CONNECTOR",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "XH-4P立贴",
+        "source": "3349a6baddc94ff69819e1adb49e6379|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C146127",
+          "Manufacturer Part": "XH-4P立贴",
+          "Supplier Footprint": "SMD,P=2.54mm",
+          "LCSC Part Name": "XH插座 1*4P 2.54mm 立贴 立贴",
+          "JLCPCB Part Class": "Extended Part"
+        }
+      }
+    },
+    "J4": {
+      "id": "280a387c25a8e168",
+      "ref": "J4",
+      "lcsc_id": "C146126",
+      "catalog_id": "conn_xh_3p",
+      "device_uuid": "156dc66eba416145",
+      "footprint_uuid": "0a0572125ffd0617",
+      "device_name": "XH-3P立贴",
+      "value": null,
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 5.5499,
+      "y_mm": 41.00068,
+      "pin_nets": {
+        "3": "GND",
+        "5": "",
+        "4": "",
+        "2": "RS485_B",
+        "1": "RS485_A"
+      },
+      "kind": "CONNECTOR",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "XH-3P立贴",
+        "source": "2498fcb7fd0a4402ba3ec07dc8687921|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C146126",
+          "Manufacturer Part": "XH-3P立贴",
+          "Supplier Footprint": "SMD,P=2.54mm",
+          "LCSC Part Name": "XH插座 1*3P 2.54mm 立贴 立贴",
+          "JLCPCB Part Class": "Extended Part"
+        }
+      }
+    },
+    "J5": {
+      "id": "aec0741d91d608a8",
+      "ref": "J5",
+      "lcsc_id": "C146125",
+      "catalog_id": "conn_xh_2p",
+      "device_uuid": "eeb5ace82c720d8d",
+      "footprint_uuid": "ac96cd95f990a31c",
+      "device_name": "XH-2P立贴",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 42.99966,
+      "y_mm": 5.84962,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "VIB_LOW",
+        "3": "",
+        "4": ""
+      },
+      "kind": "CONNECTOR",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "XH-2P立贴",
+        "source": "578ccc1a3107443781f572447f72873a|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C146125",
+          "Manufacturer Part": "XH-2P立贴",
+          "Supplier Footprint": "SMD,P=2.54mm",
+          "LCSC Part Name": "XH插座 1*2P 2.54mm 立贴 立贴",
+          "JLCPCB Part Class": "Extended Part"
+        }
+      }
+    },
+    "LED1": {
+      "id": "c4aab2d2ae0d7af0",
+      "ref": "LED1",
+      "lcsc_id": "C2286",
+      "catalog_id": "led_red_0603",
+      "device_uuid": "d17f5178655a30df",
+      "footprint_uuid": "f91b638c8e40ec5b",
+      "device_name": "KT-0603R",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 18.000980000000002,
+      "y_mm": 11.998959999999999,
+      "pin_nets": {
+        "1": "LED_R_ANODE",
+        "2": "GND"
+      },
+      "kind": "LED",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "KT-0603R",
+        "source": "044668f4d8a64015bfbf32f95a0f5c4c|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C2286",
+          "Manufacturer Part": "KT-0603R",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "红灯",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "LED2": {
+      "id": "077245e14ad9a01d",
+      "ref": "LED2",
+      "lcsc_id": "C72043",
+      "catalog_id": "led_green_0603",
+      "device_uuid": "5dcfa0427f2329fa",
+      "footprint_uuid": "f91b638c8e40ec5b",
+      "device_name": "19-217/GHC-YR1S2/3T",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 21.99894,
+      "y_mm": 11.998959999999999,
+      "pin_nets": {
+        "1": "LED_G_ANODE",
+        "2": "GND"
+      },
+      "kind": "LED",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "19-217/GHC-YR1S2/3T",
+        "source": "52fdefd7f63c4d58a4856ea3989e5a74|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C72043",
+          "Manufacturer Part": "19-217/GHC-YR1S2/3T",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "翠绿LED",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "LED3": {
+      "id": "f24f8dbd3191874c",
+      "ref": "LED3",
+      "lcsc_id": "C72038",
+      "catalog_id": "led_amber_0603",
+      "device_uuid": "ccb1f115ddbb3f68",
+      "footprint_uuid": "f91b638c8e40ec5b",
+      "device_name": "19-213/Y2C-CQ2R2L/3T(CY)",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 25.99944,
+      "y_mm": 11.998959999999999,
+      "pin_nets": {
+        "1": "LED_A_ANODE",
+        "2": "GND"
+      },
+      "kind": "LED",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "19-213/Y2C-CQ2R2L/3T(CY)",
+        "source": "024957f8ea0f404f9b1e4594e4e9a116|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C72038",
+          "Manufacturer Part": "19-213/Y2C-CQ2R2L/3T(CY)",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "0603 黄灯",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "LED4": {
+      "id": "990d58db7faa257a",
+      "ref": "LED4",
+      "lcsc_id": "C2290",
+      "catalog_id": "led_white_0603",
+      "device_uuid": "55d41668eea8ec3d",
+      "footprint_uuid": "ebe53be5282ed164",
+      "device_name": "KT-0603W",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 29.999939999999995,
+      "y_mm": 11.998959999999999,
+      "pin_nets": {
+        "2": "GND",
+        "1": "LED_W_ANODE"
+      },
+      "kind": "LED",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "KT-0603白灯",
+        "source": "8ffc231b27a1442aa3eb181a5df78c8d|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C2290",
+          "Manufacturer Part": "KT-0603W",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "白光",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "Q1": {
+      "id": "51fe7a6064c1fede",
+      "ref": "Q1",
+      "lcsc_id": "C15127",
+      "catalog_id": "pmos_ao3401a",
+      "device_uuid": "5959755ad4df6ac5",
+      "footprint_uuid": "a03e45c7a83bd834",
+      "device_name": "AO3401A",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 14.50086,
+      "y_mm": 21.30044,
+      "pin_nets": {
+        "2": "VBAT",
+        "3": "VSYS",
+        "1": "OR_GATE"
+      },
+      "kind": "PMOS",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "AO3401A_P",
+        "source": "96dbfcb23d59420482fe6fc2a046d110|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C15127",
+          "Manufacturer Part": "AO3401A",
+          "Supplier Footprint": "SOT-23-3L",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "Q2": {
+      "id": "56c4d66dca8fa1f9",
+      "ref": "Q2",
+      "lcsc_id": "C20917",
+      "catalog_id": "nmos_ao3400a",
+      "device_uuid": "bc503c1bf0f9856e",
+      "footprint_uuid": "b69040f72064f94e",
+      "device_name": "AO3400A",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 35.19932,
+      "y_mm": 17.09928,
+      "pin_nets": {
+        "1": "BUZZER_PWM",
+        "2": "GND",
+        "3": "BUZZER_LOW"
+      },
+      "kind": "NMOS",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "AO3400A_C20917",
+        "source": "2b6cc05daeb34c16b9e00706a375fc9f|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C20917",
+          "Manufacturer Part": "AO3400A",
+          "Supplier Footprint": "SOT-23-3L",
+          "LCSC Part Name": "N沟道 30V 5.7A",
+          "JLCPCB Part Class": "Basic Part",
+          "Type": "N沟道",
+          "Drain Source On Resistance (RDS(on)@Vgs,Id)": "26.5mΩ@10V,5.7A"
+        }
+      }
+    },
+    "Q3": {
+      "id": "edd8a9160214bfd2",
+      "ref": "Q3",
+      "lcsc_id": "C20917",
+      "catalog_id": "nmos_ao3400a",
+      "device_uuid": "bc503c1bf0f9856e",
+      "footprint_uuid": "b69040f72064f94e",
+      "device_name": "AO3400A",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 51.30038,
+      "y_mm": 8.001,
+      "pin_nets": {
+        "1": "VIB_DRIVE",
+        "2": "GND",
+        "3": "VIB_LOW"
+      },
+      "kind": "NMOS",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "AO3400A_C20917",
+        "source": "2b6cc05daeb34c16b9e00706a375fc9f|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C20917",
+          "Manufacturer Part": "AO3400A",
+          "Supplier Footprint": "SOT-23-3L",
+          "LCSC Part Name": "N沟道 30V 5.7A",
+          "JLCPCB Part Class": "Basic Part",
+          "Type": "N沟道",
+          "Drain Source On Resistance (RDS(on)@Vgs,Id)": "26.5mΩ@10V,5.7A"
+        }
+      }
+    },
+    "R1": {
+      "id": "d20877716661112a",
+      "ref": "R1",
+      "lcsc_id": "C23186",
+      "catalog_id": "cc_pulldown_5k1",
+      "device_uuid": "64d7bc9d91dcc16d",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF5101T5E",
+      "value": "5.1kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 11.0998,
+      "y_mm": 12.99972,
+      "pin_nets": {
+        "2": "GND",
+        "1": "CC1"
+      },
+      "kind": "R",
+      "value_si": 5100.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF5101T5E",
+        "source": "b5d09b57bc354a60b86d6a6308651647|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C23186",
+          "Manufacturer Part": "0603WAF5101T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "5.1kΩ ±1% 100mW",
+          "Value": "5.1kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R2": {
+      "id": "b6350af535c0d96e",
+      "ref": "R2",
+      "lcsc_id": "C23186",
+      "catalog_id": "cc_pulldown_5k1",
+      "device_uuid": "64d7bc9d91dcc16d",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF5101T5E",
+      "value": "5.1kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 11.0998,
+      "y_mm": 18.69948,
+      "pin_nets": {
+        "2": "GND",
+        "1": "CC2"
+      },
+      "kind": "R",
+      "value_si": 5100.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF5101T5E",
+        "source": "b5d09b57bc354a60b86d6a6308651647|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C23186",
+          "Manufacturer Part": "0603WAF5101T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "5.1kΩ ±1% 100mW",
+          "Value": "5.1kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R3": {
+      "id": "71e73ce139b08ea4",
+      "ref": "R3",
+      "lcsc_id": "C21190",
+      "catalog_id": "res_1k_basic",
+      "device_uuid": "feeeb6ca09e7b83a",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1001T5E",
+      "value": "1kΩ",
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 18.75028,
+      "y_mm": 17.00022,
+      "pin_nets": {
+        "2": "OR_GATE",
+        "1": "VBUS"
+      },
+      "kind": "R",
+      "value_si": 1000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1001T5E",
+        "source": "18db11499a04403ba8c98e2f7a687fbc|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C21190",
+          "Manufacturer Part": "0603WAF1001T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "1KΩ(1001) ±1% 编带",
+          "Value": "1kΩ",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R4": {
+      "id": "c480be8426e474a7",
+      "ref": "R4",
+      "lcsc_id": "C25803",
+      "catalog_id": "res_100k_basic",
+      "device_uuid": "a5e43f55558de1db",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1003T5E",
+      "value": "100kΩ",
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 18.3007,
+      "y_mm": 21.000719999999998,
+      "pin_nets": {
+        "2": "GND",
+        "1": "OR_GATE"
+      },
+      "kind": "R",
+      "value_si": 100000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1003T5E",
+        "source": "40ff282b3d594c33b798d1707d8406cb|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25803",
+          "Manufacturer Part": "0603WAF1003T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100kΩ ±1% 100mW",
+          "Value": "100kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R5": {
+      "id": "169c4742f97be119",
+      "ref": "R5",
+      "lcsc_id": "C22809",
+      "catalog_id": "res_15k_basic",
+      "device_uuid": "c0870ecca2380621",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1502T5E",
+      "value": "15kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 21.89988,
+      "y_mm": 27.599639999999997,
+      "pin_nets": {
+        "2": "VBUS_SENSE_ADC",
+        "1": "VBUS"
+      },
+      "kind": "R",
+      "value_si": 15000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1502T5E",
+        "source": "d0ba2e4f71b148c8988ad726457772ca|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C22809",
+          "Manufacturer Part": "0603WAF1502T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "15KΩ(1502) ±1% 编带",
+          "Value": "15kΩ",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R6": {
+      "id": "dd8919774dd09667",
+      "ref": "R6",
+      "lcsc_id": "C25804",
+      "catalog_id": "res_10k_basic",
+      "device_uuid": "07e7c47f033e1dfe",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1002T5E",
+      "value": "10kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 26.29916,
+      "y_mm": 27.599639999999997,
+      "pin_nets": {
+        "2": "GND",
+        "1": "VBUS_SENSE_ADC"
+      },
+      "kind": "R",
+      "value_si": 10000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1002T5E",
+        "source": "b948db94476e4027ac8953235755ec96|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25804",
+          "Manufacturer Part": "0603WAF1002T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "10kΩ ±1% 100mW",
+          "Value": "10kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R7": {
+      "id": "ed7fdbc26163e14e",
+      "ref": "R7",
+      "lcsc_id": "C25804",
+      "catalog_id": "res_10k_basic",
+      "device_uuid": "07e7c47f033e1dfe",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1002T5E",
+      "value": "10kΩ",
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 54.698899999999995,
+      "y_mm": 39.29888,
+      "pin_nets": {
+        "2": "EN",
+        "1": "3V3"
+      },
+      "kind": "R",
+      "value_si": 10000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1002T5E",
+        "source": "b948db94476e4027ac8953235755ec96|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25804",
+          "Manufacturer Part": "0603WAF1002T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "10kΩ ±1% 100mW",
+          "Value": "10kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R8": {
+      "id": "468f61a913efa1cb",
+      "ref": "R8",
+      "lcsc_id": "C25804",
+      "catalog_id": "res_10k_basic",
+      "device_uuid": "07e7c47f033e1dfe",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1002T5E",
+      "value": "10kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 24.69896,
+      "y_mm": 15.60068,
+      "pin_nets": {
+        "2": "ACK_BTN",
+        "1": "3V3"
+      },
+      "kind": "R",
+      "value_si": 10000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1002T5E",
+        "source": "b948db94476e4027ac8953235755ec96|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25804",
+          "Manufacturer Part": "0603WAF1002T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "10kΩ ±1% 100mW",
+          "Value": "10kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R9": {
+      "id": "6253449519ba9d97",
+      "ref": "R9",
+      "lcsc_id": "C25803",
+      "catalog_id": "res_100k_basic",
+      "device_uuid": "a5e43f55558de1db",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1003T5E",
+      "value": "100kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 25.19934,
+      "y_mm": 39.90086,
+      "pin_nets": {
+        "2": "GND",
+        "1": "BAT_ADC_EN"
+      },
+      "kind": "R",
+      "value_si": 100000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1003T5E",
+        "source": "40ff282b3d594c33b798d1707d8406cb|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25803",
+          "Manufacturer Part": "0603WAF1003T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100kΩ ±1% 100mW",
+          "Value": "100kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R10": {
+      "id": "94614961ec5b6e45",
+      "ref": "R10",
+      "lcsc_id": "C25803",
+      "catalog_id": "res_100k_basic",
+      "device_uuid": "a5e43f55558de1db",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1003T5E",
+      "value": "100kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 25.19934,
+      "y_mm": 37.20084,
+      "pin_nets": {
+        "2": "BAT_ADC",
+        "1": "VBAT"
+      },
+      "kind": "R",
+      "value_si": 100000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1003T5E",
+        "source": "40ff282b3d594c33b798d1707d8406cb|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25803",
+          "Manufacturer Part": "0603WAF1003T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100kΩ ±1% 100mW",
+          "Value": "100kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R11": {
+      "id": "a4be079f6650a8e3",
+      "ref": "R11",
+      "lcsc_id": "C25803",
+      "catalog_id": "res_100k_basic",
+      "device_uuid": "a5e43f55558de1db",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1003T5E",
+      "value": "100kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 25.19934,
+      "y_mm": 34.80054,
+      "pin_nets": {
+        "2": "GND",
+        "1": "BAT_ADC"
+      },
+      "kind": "R",
+      "value_si": 100000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1003T5E",
+        "source": "40ff282b3d594c33b798d1707d8406cb|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25803",
+          "Manufacturer Part": "0603WAF1003T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100kΩ ±1% 100mW",
+          "Value": "100kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R12": {
+      "id": "ff26aec59bad1fb7",
+      "ref": "R12",
+      "lcsc_id": "C22787",
+      "catalog_id": "res_120_basic",
+      "device_uuid": "147a4ed8e77ee67a",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1200T5E",
+      "value": "120Ω",
+      "layer": 1,
+      "angle": 90,
+      "x_mm": 13.700759999999999,
+      "y_mm": 37.80028,
+      "pin_nets": {
+        "2": "RS485_B",
+        "1": "RS485_A"
+      },
+      "kind": "R",
+      "value_si": 120.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1200T5E",
+        "source": "70ad7c7d259c46308522db94f14f808c|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C22787",
+          "Manufacturer Part": "0603WAF1200T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "120Ω ±1% 100mW",
+          "Value": "120Ω",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R13": {
+      "id": "0d9d993dfbf31487",
+      "ref": "R13",
+      "lcsc_id": "C25803",
+      "catalog_id": "res_100k_basic",
+      "device_uuid": "a5e43f55558de1db",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1003T5E",
+      "value": "100kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 35.0012,
+      "y_mm": 14.09954,
+      "pin_nets": {
+        "2": "GND",
+        "1": "BUZZER_PWM"
+      },
+      "kind": "R",
+      "value_si": 100000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1003T5E",
+        "source": "40ff282b3d594c33b798d1707d8406cb|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25803",
+          "Manufacturer Part": "0603WAF1003T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100kΩ ±1% 100mW",
+          "Value": "100kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R14": {
+      "id": "4a503ef5770a02b6",
+      "ref": "R14",
+      "lcsc_id": "C25803",
+      "catalog_id": "res_100k_basic",
+      "device_uuid": "a5e43f55558de1db",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF1003T5E",
+      "value": "100kΩ",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 51.69916,
+      "y_mm": 4.89966,
+      "pin_nets": {
+        "2": "GND",
+        "1": "VIB_DRIVE"
+      },
+      "kind": "R",
+      "value_si": 100000.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF1003T5E",
+        "source": "40ff282b3d594c33b798d1707d8406cb|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C25803",
+          "Manufacturer Part": "0603WAF1003T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "100kΩ ±1% 100mW",
+          "Value": "100kΩ",
+          "Tolerance": "±1%",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R15": {
+      "id": "90519fe3c8112c05",
+      "ref": "R15",
+      "lcsc_id": "C23138",
+      "catalog_id": "res_330_basic",
+      "device_uuid": "4dbdee14f279e087",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF3300T5E",
+      "value": "330Ω",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 18.000980000000002,
+      "y_mm": 8.99922,
+      "pin_nets": {
+        "2": "LED_R_ANODE",
+        "1": "LED_R"
+      },
+      "kind": "R",
+      "value_si": 330.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF3300T5E",
+        "source": "7c80abced0d649bab9903f9c239fa540|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C23138",
+          "Manufacturer Part": "0603WAF3300T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "330Ω(3300) ±1% 编带",
+          "Value": "330Ω",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R16": {
+      "id": "0ca6511bce2b793f",
+      "ref": "R16",
+      "lcsc_id": "C23138",
+      "catalog_id": "res_330_basic",
+      "device_uuid": "4dbdee14f279e087",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF3300T5E",
+      "value": "330Ω",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 21.99894,
+      "y_mm": 8.99922,
+      "pin_nets": {
+        "2": "LED_G_ANODE",
+        "1": "LED_G"
+      },
+      "kind": "R",
+      "value_si": 330.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF3300T5E",
+        "source": "7c80abced0d649bab9903f9c239fa540|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C23138",
+          "Manufacturer Part": "0603WAF3300T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "330Ω(3300) ±1% 编带",
+          "Value": "330Ω",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R17": {
+      "id": "b8301ac903735a1a",
+      "ref": "R17",
+      "lcsc_id": "C23138",
+      "catalog_id": "res_330_basic",
+      "device_uuid": "4dbdee14f279e087",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF3300T5E",
+      "value": "330Ω",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 25.99944,
+      "y_mm": 8.99922,
+      "pin_nets": {
+        "2": "LED_A_ANODE",
+        "1": "LED_A"
+      },
+      "kind": "R",
+      "value_si": 330.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF3300T5E",
+        "source": "7c80abced0d649bab9903f9c239fa540|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C23138",
+          "Manufacturer Part": "0603WAF3300T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "330Ω(3300) ±1% 编带",
+          "Value": "330Ω",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "R18": {
+      "id": "3ecb4a605ea3e485",
+      "ref": "R18",
+      "lcsc_id": "C23138",
+      "catalog_id": "res_330_basic",
+      "device_uuid": "4dbdee14f279e087",
+      "footprint_uuid": "5e3e8c57adc9e0e6",
+      "device_name": "0603WAF3300T5E",
+      "value": "330Ω",
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 29.999939999999995,
+      "y_mm": 8.99922,
+      "pin_nets": {
+        "2": "LED_W_ANODE",
+        "1": "LED_W"
+      },
+      "kind": "R",
+      "value_si": 330.0,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "0603WAF3300T5E",
+        "source": "7c80abced0d649bab9903f9c239fa540|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C23138",
+          "Manufacturer Part": "0603WAF3300T5E",
+          "Supplier Footprint": "0603",
+          "LCSC Part Name": "330Ω(3300) ±1% 编带",
+          "Value": "330Ω",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "SW1": {
+      "id": "42a4a7125907e03b",
+      "ref": "SW1",
+      "lcsc_id": "C318884",
+      "catalog_id": "sw_tactile_smd",
+      "device_uuid": "f52e2511b27dfe73",
+      "footprint_uuid": "74c4423864683ccd",
+      "device_name": "TS-1187A-B-A-B",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 24.000459999999997,
+      "y_mm": 21.99894,
+      "pin_nets": {
+        "1": "ACK_BTN",
+        "2": "ACK_BTN",
+        "3": "GND",
+        "4": "GND"
+      },
+      "kind": "BUTTON",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "TS-1187A-B-A-B",
+        "source": "9b1d934c3e3a4920af227bab22a915b2|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C318884",
+          "Manufacturer Part": "TS-1187A-B-A-B",
+          "Supplier Footprint": "SMD",
+          "LCSC Part Name": "5.1*5.1*1.5 防水金属头160gf",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    },
+    "U1": {
+      "id": "6734c8889b6fd29a",
+      "ref": "U1",
+      "lcsc_id": "C82942",
+      "catalog_id": "ldo_me6211_3v3",
+      "device_uuid": "e5d87984a7475b22",
+      "footprint_uuid": "9f1cf7c0d836c053",
+      "device_name": "ME6211C33M5G-N",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 17.00022,
+      "y_mm": 28.000960000000003,
+      "pin_nets": {
+        "5": "3V3",
+        "4": "",
+        "3": "VSYS",
+        "2": "GND",
+        "1": "VSYS"
+      },
+      "kind": "LDO",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "ME6211C33M5G-N",
+        "source": "8cc8873679704d30867fa271a1ce3933|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C82942",
+          "Manufacturer Part": "ME6211C33M5G-N",
+          "Supplier Footprint": "SOT-23-5",
+          "LCSC Part Name": "Vin=6V Vout=3.3V 500mA 70dB@(1kHz),62dB@(10kHz)",
+          "JLCPCB Part Class": "Extended Part",
+          "Output Voltage": "3.3V",
+          "Dropout Voltage": "260mV@(200mA)",
+          "Output Current": "500mA"
+        }
+      }
+    },
+    "U2": {
+      "id": "691ee88f72a76445",
+      "ref": "U2",
+      "lcsc_id": "C328062",
+      "catalog_id": "mcu_esp32_wroom_32u",
+      "device_uuid": "12bbef463afce6d9",
+      "footprint_uuid": "de697587270dffe5",
+      "device_name": "ESP32-WROOM-32U-N4",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 41.9989,
+      "y_mm": 35.90036,
+      "pin_nets": {
+        "11": "LED_A",
+        "10": "",
+        "9": "",
+        "8": "BAT_ADC_EN",
+        "7": "VBUS_SENSE_ADC",
+        "6": "",
+        "5": "",
+        "4": "BAT_ADC",
+        "3": "EN",
+        "2": "3V3",
+        "1": "GND",
+        "16": "RS485_DE",
+        "15": "GND",
+        "14": "",
+        "13": "ACK_BTN",
+        "12": "VIB_DRIVE",
+        "17": "",
+        "18": "",
+        "19": "",
+        "20": "",
+        "21": "",
+        "22": "",
+        "23": "",
+        "24": "",
+        "25": "",
+        "26": "LED_G",
+        "27": "LED_R",
+        "28": "RS485_RX",
+        "29": "",
+        "30": "BUZZER_PWM",
+        "31": "",
+        "32": "",
+        "33": "RS485_TX",
+        "34": "RXD0",
+        "35": "TXD0",
+        "36": "",
+        "37": "LED_W",
+        "38": "GND",
+        "39": "GND"
+      },
+      "kind": "MCU",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "ESP32-WROOM-32U-N4",
+        "source": "e0ec1c63ccc14e07af92e26a782bf9e3|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C328062",
+          "Manufacturer Part": "ESP32-WROOM-32U-N4",
+          "Supplier Footprint": "SMD",
+          "LCSC Part Name": "ESP32-WROOM-32U-N4 (4MB)",
+          "JLCPCB Part Class": "Extended Part"
+        }
+      }
+    },
+    "U3": {
+      "id": "483c4e78528cb31c",
+      "ref": "U3",
+      "lcsc_id": "C8963",
+      "catalog_id": "rs485_sp3485",
+      "device_uuid": "43a9a29f2a0c7ad5",
+      "footprint_uuid": "32c6e78167b89860",
+      "device_name": "SP3485EN-L/TR",
+      "value": null,
+      "layer": 1,
+      "angle": 0,
+      "x_mm": 18.000980000000002,
+      "y_mm": 39.999919999999996,
+      "pin_nets": {
+        "1": "RS485_RX",
+        "2": "RS485_DE",
+        "3": "RS485_DE",
+        "4": "RS485_TX",
+        "8": "3V3",
+        "7": "RS485_B",
+        "6": "RS485_A",
+        "5": "GND"
+      },
+      "kind": "TRANSCEIVER",
+      "value_si": null,
+      "source": {
+        "record": "DEVICE.META",
+        "title": "SP3485EN-L/TR",
+        "source": "b117181a324c401c8efb877412bc34c2|0819f05c4eef4c71ace90d822a990e87",
+        "attributes": {
+          "Supplier": "LCSC",
+          "Supplier Part": "C8963",
+          "Manufacturer Part": "SP3485EN-L/TR",
+          "Supplier Footprint": "SOIC-8_150mil",
+          "LCSC Part Name": "10Mbps",
+          "JLCPCB Part Class": "Basic Part"
+        }
+      }
+    }
+  },
+  "copper": [
+    {
+      "ref": "J2",
+      "pin": "3",
+      "net": "",
+      "x_mm": 2.874899,
+      "y_mm": 23.530941,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J2",
+      "pin": "4",
+      "net": "",
+      "x_mm": 2.874899,
+      "y_mm": 32.470979,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J4",
+      "pin": "4",
+      "net": "",
+      "x_mm": 2.874899,
+      "y_mm": 35.260152999999995,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J4",
+      "pin": "5",
+      "net": "",
+      "x_mm": 2.874899,
+      "y_mm": 46.741206999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "A8",
+      "net": "",
+      "x_mm": 7.53364,
+      "y_mm": 12.7508,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "B6",
+      "net": "",
+      "x_mm": 7.53364,
+      "y_mm": 13.25118,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "A7",
+      "net": "",
+      "x_mm": 7.53364,
+      "y_mm": 13.75156,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "A6",
+      "net": "",
+      "x_mm": 7.53364,
+      "y_mm": 14.2494,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "B7",
+      "net": "",
+      "x_mm": 7.53364,
+      "y_mm": 14.749780000000001,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "B8",
+      "net": "",
+      "x_mm": 7.53364,
+      "y_mm": 15.750539999999999,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J3",
+      "pin": "6",
+      "net": "",
+      "x_mm": 13.990319999999999,
+      "y_mm": 46.42612,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U1",
+      "pin": "4",
+      "net": "",
+      "x_mm": 15.700121,
+      "y_mm": 28.950919999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J3",
+      "pin": "5",
+      "net": "",
+      "x_mm": 28.01112,
+      "y_mm": 46.42612,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "24",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 30.185232999999997,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "23",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 31.455233,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "22",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 32.725232999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "21",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 33.995233,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "20",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 35.265232999999995,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "19",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 36.535233,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "18",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 37.805233,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "17",
+      "net": "",
+      "x_mm": 32.9540108,
+      "y_mm": 39.075233,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "25",
+      "net": "",
+      "x_mm": 34.5338908,
+      "y_mm": 26.900505,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "14",
+      "net": "",
+      "x_mm": 34.5338908,
+      "y_mm": 44.900214999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J5",
+      "pin": "3",
+      "net": "",
+      "x_mm": 38.529641,
+      "y_mm": 8.524621,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "29",
+      "net": "",
+      "x_mm": 39.6138908,
+      "y_mm": 26.900505,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "10",
+      "net": "",
+      "x_mm": 39.6138908,
+      "y_mm": 44.900214999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "9",
+      "net": "",
+      "x_mm": 40.8838908,
+      "y_mm": 44.900214999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "31",
+      "net": "",
+      "x_mm": 42.1538908,
+      "y_mm": 26.900505,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "32",
+      "net": "",
+      "x_mm": 43.4238908,
+      "y_mm": 26.900505,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "6",
+      "net": "",
+      "x_mm": 44.6938908,
+      "y_mm": 44.900214999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "5",
+      "net": "",
+      "x_mm": 45.9638908,
+      "y_mm": 44.900214999999996,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J5",
+      "pin": "4",
+      "net": "",
+      "x_mm": 47.469679,
+      "y_mm": 8.524621,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "36",
+      "net": "",
+      "x_mm": 48.5038908,
+      "y_mm": 26.900505,
+      "ohm": null,
+      "length_mm": 0.0,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "C3",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 14.000480000000001,
+      "y_mm": 27.000961999999998,
+      "ohm": 0.06105987554380915,
+      "length_mm": 59.87845633230433,
+      "vias": 3,
+      "pour": false
+    },
+    {
+      "ref": "C6",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 14.15034,
+      "y_mm": 42.249343999999994,
+      "ohm": 0.061059875543809136,
+      "length_mm": 59.87845633230432,
+      "vias": 3,
+      "pour": false
+    },
+    {
+      "ref": "U1",
+      "pin": "5",
+      "net": "3V3",
+      "x_mm": 15.700121,
+      "y_mm": 27.051,
+      "ohm": 0.05999592125809487,
+      "length_mm": 58.781176332304334,
+      "vias": 3,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "8",
+      "net": "3V3",
+      "x_mm": 16.09598,
+      "y_mm": 42.70502,
+      "ohm": 0.05899072033167473,
+      "length_mm": 57.74448999403577,
+      "vias": 3,
+      "pour": false
+    },
+    {
+      "ref": "R8",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 23.945596,
+      "y_mm": 15.60068,
+      "ohm": 0.05579574426329937,
+      "length_mm": 54.449439269226374,
+      "vias": 3,
+      "pour": false
+    },
+    {
+      "ref": "J3",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 24.810719999999996,
+      "y_mm": 51.77536,
+      "ohm": 0.048757696859641673,
+      "length_mm": 49.2535875965446,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "D2",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 35.79876,
+      "y_mm": 20.164932999999998,
+      "ohm": 0.03520548035007123,
+      "length_mm": 35.27688170674399,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "J5",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 41.730295,
+      "y_mm": 3.174619,
+      "ohm": 0.031518777078651604,
+      "length_mm": 31.47470165072074,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "BZ1",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 42.99966,
+      "y_mm": 13.69822,
+      "ohm": 0.024533851234700737,
+      "length_mm": 24.270990426506906,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "2",
+      "net": "3V3",
+      "x_mm": 49.773890800000004,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.022292992580861596,
+      "length_mm": 21.959942464484868,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "D3",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 49.79924,
+      "y_mm": 10.764393,
+      "ohm": 0.022851367612199917,
+      "length_mm": 22.53580720098112,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R7",
+      "pin": "1",
+      "net": "3V3",
+      "x_mm": 54.698899999999995,
+      "y_mm": 38.545516,
+      "ohm": 0.012466846862297957,
+      "length_mm": 11.826017239655316,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "SW1",
+      "pin": "1",
+      "net": "ACK_BTN",
+      "x_mm": 20.700492,
+      "y_mm": 23.8491268,
+      "ohm": 0.018706785772176392,
+      "length_mm": 9.130703336116479,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "C5",
+      "pin": "1",
+      "net": "ACK_BTN",
+      "x_mm": 23.300436,
+      "y_mm": 17.80032,
+      "ohm": 0.03256480899580709,
+      "length_mm": 16.276748954334398,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R8",
+      "pin": "2",
+      "net": "ACK_BTN",
+      "x_mm": 25.452323999999997,
+      "y_mm": 15.60068,
+      "ohm": 0.03753618493709021,
+      "length_mm": 18.84029490085452,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "SW1",
+      "pin": "2",
+      "net": "ACK_BTN",
+      "x_mm": 27.300427999999997,
+      "y_mm": 23.8491522,
+      "ohm": 0.029366436088385788,
+      "length_mm": 14.627471973651371,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "13",
+      "net": "ACK_BTN",
+      "x_mm": 35.8038908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.03753618493709022,
+      "length_mm": 18.840294900854527,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R11",
+      "pin": "1",
+      "net": "BAT_ADC",
+      "x_mm": 24.445976,
+      "y_mm": 34.80054,
+      "ohm": 0.04269994761596818,
+      "length_mm": 21.503047233524192,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R10",
+      "pin": "2",
+      "net": "BAT_ADC",
+      "x_mm": 25.952703999999997,
+      "y_mm": 37.20084,
+      "ohm": 0.0355468253302539,
+      "length_mm": 17.814459233524193,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "4",
+      "net": "BAT_ADC",
+      "x_mm": 47.2338908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.04269994761596818,
+      "length_mm": 21.503047233524192,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R9",
+      "pin": "1",
+      "net": "BAT_ADC_EN",
+      "x_mm": 24.445976,
+      "y_mm": 39.90086,
+      "ohm": 0.022671112321305815,
+      "length_mm": 11.17495293134621,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "8",
+      "net": "BAT_ADC_EN",
+      "x_mm": 42.1538908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.022671112321305815,
+      "length_mm": 11.17495293134621,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "Q2",
+      "pin": "3",
+      "net": "BUZZER_LOW",
+      "x_mm": 33.964245,
+      "y_mm": 17.09928,
+      "ohm": 0.027572833835345662,
+      "length_mm": 13.702580788644022,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "D2",
+      "pin": "2",
+      "net": "BUZZER_LOW",
+      "x_mm": 35.79876,
+      "y_mm": 23.634826999999998,
+      "ohm": 0.027572833835345662,
+      "length_mm": 13.70258078864402,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "BZ1",
+      "pin": "2",
+      "net": "BUZZER_LOW",
+      "x_mm": 42.99966,
+      "y_mm": 23.299419999999998,
+      "ohm": 0.013284026507164336,
+      "length_mm": 6.334396499344022,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R13",
+      "pin": "1",
+      "net": "BUZZER_PWM",
+      "x_mm": 34.247836,
+      "y_mm": 14.09954,
+      "ohm": 0.018431186296107897,
+      "length_mm": 8.988587364988351,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "Q2",
+      "pin": "1",
+      "net": "BUZZER_PWM",
+      "x_mm": 36.434394999999995,
+      "y_mm": 16.14932,
+      "ohm": 0.00880570834638634,
+      "length_mm": 4.025101345671378,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "30",
+      "net": "BUZZER_PWM",
+      "x_mm": 40.8838908,
+      "y_mm": 26.900505,
+      "ohm": 0.018431186296107894,
+      "length_mm": 8.988587364988351,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "A5",
+      "net": "CC1",
+      "x_mm": 7.53364,
+      "y_mm": 15.25016,
+      "ohm": 0.0040428492984553276,
+      "length_mm": 2.084740734528298,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R1",
+      "pin": "1",
+      "net": "CC1",
+      "x_mm": 10.346435999999999,
+      "y_mm": 12.99972,
+      "ohm": 0.0040428492984553276,
+      "length_mm": 2.084740734528298,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "B5",
+      "net": "CC2",
+      "x_mm": 7.53364,
+      "y_mm": 12.25042,
+      "ohm": 0.011302376823991454,
+      "length_mm": 5.312536540909746,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R2",
+      "pin": "1",
+      "net": "CC2",
+      "x_mm": 10.346435999999999,
+      "y_mm": 18.69948,
+      "ohm": 0.011302376823991454,
+      "length_mm": 5.312536540909746,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "3",
+      "net": "EN",
+      "x_mm": 48.5038908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.01027611292299472,
+      "length_mm": 5.298993264815722,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R7",
+      "pin": "2",
+      "net": "EN",
+      "x_mm": 54.698899999999995,
+      "y_mm": 40.052243999999995,
+      "ohm": 0.010276112922994718,
+      "length_mm": 5.298993264815721,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "C4",
+      "pin": "1",
+      "net": "EN",
+      "x_mm": 54.698899999999995,
+      "y_mm": 42.800016,
+      "ohm": 0.004951415780137579,
+      "length_mm": 2.5532532648157233,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "0",
+      "net": "GND",
+      "x_mm": 2.26568,
+      "y_mm": 9.67994,
+      "ohm": 0.002159965714285711,
+      "length_mm": 0.8559799999999982,
+      "vias": 0,
+      "pour": true
+    },
+    {
+      "ref": "J1",
+      "pin": "0",
+      "net": "GND",
+      "x_mm": 2.26568,
+      "y_mm": 18.321019999999997,
+      "ohm": 0.002159965714285711,
+      "length_mm": 0.8559799999999982,
+      "vias": 0,
+      "pour": true
+    },
+    {
+      "ref": "J1",
+      "pin": "0",
+      "net": "GND",
+      "x_mm": 6.4643,
+      "y_mm": 9.67994,
+      "ohm": 0.0020639142857142856,
+      "length_mm": 0.80645,
+      "vias": 0,
+      "pour": true
+    },
+    {
+      "ref": "J1",
+      "pin": "0",
+      "net": "GND",
+      "x_mm": 6.4643,
+      "y_mm": 18.321019999999997,
+      "ohm": 0.0020639142857142856,
+      "length_mm": 0.80645,
+      "vias": 0,
+      "pour": true
+    },
+    {
+      "ref": "J1",
+      "pin": "A12",
+      "net": "GND",
+      "x_mm": 7.53364,
+      "y_mm": 10.80008,
+      "ohm": 0.004258479999999997,
+      "length_mm": 0.9067799999999983,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "J1",
+      "pin": "A1",
+      "net": "GND",
+      "x_mm": 7.53364,
+      "y_mm": 17.20088,
+      "ohm": 0.004258479999999997,
+      "length_mm": 0.9067799999999983,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "J2",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 8.224901,
+      "y_mm": 29.271341,
+      "ohm": 0.004257273200000003,
+      "length_mm": 0.9061577000000014,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "J4",
+      "pin": "3",
+      "net": "GND",
+      "x_mm": 8.224901,
+      "y_mm": 43.540552999999996,
+      "ohm": 0.004257765771428585,
+      "length_mm": 0.9064117000000069,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R1",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 11.853164,
+      "y_mm": 12.99972,
+      "ohm": 0.0037775086285714308,
+      "length_mm": 0.6587617000000011,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R2",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 11.853164,
+      "y_mm": 18.69948,
+      "ohm": 0.0037794789142857124,
+      "length_mm": 0.6597776999999988,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "C3",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 14.000480000000001,
+      "y_mm": 29.000957999999997,
+      "ohm": 0.0033656942857142828,
+      "length_mm": 0.4464049999999983,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "C6",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 14.15034,
+      "y_mm": 40.849295999999995,
+      "ohm": 0.003773198628571427,
+      "length_mm": 0.6565391999999989,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "LED1",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 17.15008,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.003773198628571427,
+      "length_mm": 0.6565391999999989,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "C1",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 18.299938,
+      "y_mm": 24.848819999999996,
+      "ohm": 0.004306505714285713,
+      "length_mm": 0.9315449999999988,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "U1",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 18.300319,
+      "y_mm": 28.000960000000003,
+      "ohm": 0.003966385142857137,
+      "length_mm": 0.7561579999999967,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R4",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 18.3007,
+      "y_mm": 21.754084,
+      "ohm": 0.0037775086285714195,
+      "length_mm": 0.6587616999999955,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "C2",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 19.000978,
+      "y_mm": 31.0007,
+      "ohm": 0.004306505714285713,
+      "length_mm": 0.9315449999999988,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "U3",
+      "pin": "5",
+      "net": "GND",
+      "x_mm": 19.90598,
+      "y_mm": 42.70502,
+      "ohm": 0.0035486353142857134,
+      "length_mm": 0.5407405999999997,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "SW1",
+      "pin": "3",
+      "net": "GND",
+      "x_mm": 20.700492,
+      "y_mm": 20.1487278,
+      "ohm": 0.003965005942857141,
+      "length_mm": 0.755446799999999,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "LED2",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 21.148039999999998,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.003400287384060263,
+      "length_mm": 0.46424332043478755,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "J3",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 22.270719999999997,
+      "y_mm": 51.77536,
+      "ohm": 0.004258480000000002,
+      "length_mm": 0.9067800000000011,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "C5",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 24.700484,
+      "y_mm": 17.80032,
+      "ohm": 0.00387016131428571,
+      "length_mm": 0.7065390999999975,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "LED3",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 25.14854,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.003773198628571421,
+      "length_mm": 0.656539199999996,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R11",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 25.952703999999997,
+      "y_mm": 34.80054,
+      "ohm": 0.0037775086285714308,
+      "length_mm": 0.6587617000000012,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R9",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 25.952703999999997,
+      "y_mm": 39.90086,
+      "ohm": 0.002926163195901781,
+      "length_mm": 0.21975584753867936,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R6",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 27.052524,
+      "y_mm": 27.599639999999997,
+      "ohm": 0.003779478914285715,
+      "length_mm": 0.6597777000000002,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "SW1",
+      "pin": "4",
+      "net": "GND",
+      "x_mm": 27.300427999999997,
+      "y_mm": 20.1487532,
+      "ohm": 0.003967123999999999,
+      "length_mm": 0.7565389999999992,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "LED4",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 29.149039999999996,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.003773198628571427,
+      "length_mm": 0.6565391999999989,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "U2",
+      "pin": "15",
+      "net": "GND",
+      "x_mm": 32.9540108,
+      "y_mm": 41.615232999999996,
+      "ohm": 0.003918408685714288,
+      "length_mm": 0.7314184000000012,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R13",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 35.754564,
+      "y_mm": 14.09954,
+      "ohm": 0.0038352626285714318,
+      "length_mm": 0.6885432000000015,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "Q2",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 36.434394999999995,
+      "y_mm": 18.04924,
+      "ohm": 0.00357927325714286,
+      "length_mm": 0.5565394000000015,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "U2",
+      "pin": "39",
+      "net": "GND",
+      "x_mm": 43.3192428,
+      "y_mm": 37.410263,
+      "ohm": 0.006679370057142855,
+      "length_mm": 2.155139199999999,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "U2",
+      "pin": "38",
+      "net": "GND",
+      "x_mm": 51.0438908,
+      "y_mm": 26.900505,
+      "ohm": 0.003918654971428557,
+      "length_mm": 0.7315453999999925,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "U2",
+      "pin": "1",
+      "net": "GND",
+      "x_mm": 51.0438908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.003918654971428557,
+      "length_mm": 0.7315453999999925,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R14",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 52.452524,
+      "y_mm": 4.89966,
+      "ohm": 0.0037794789142857037,
+      "length_mm": 0.6597776999999945,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "Q3",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 52.53545499999999,
+      "y_mm": 8.950959999999998,
+      "ohm": 0.0035792732571428548,
+      "length_mm": 0.5565393999999986,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "C4",
+      "pin": "2",
+      "net": "GND",
+      "x_mm": 54.698899999999995,
+      "y_mm": 44.200064,
+      "ohm": 0.0037712283428571313,
+      "length_mm": 0.655523199999994,
+      "vias": 1,
+      "pour": true
+    },
+    {
+      "ref": "R17",
+      "pin": "1",
+      "net": "LED_A",
+      "x_mm": 25.246076,
+      "y_mm": 8.99922,
+      "ohm": 0.04146669002033628,
+      "length_mm": 20.867104076611923,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "11",
+      "net": "LED_A",
+      "x_mm": 38.343890800000004,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.04146669002033628,
+      "length_mm": 20.86710407661192,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R17",
+      "pin": "2",
+      "net": "LED_A_ANODE",
+      "x_mm": 26.752803999999998,
+      "y_mm": 8.99922,
+      "ohm": 0.002815045714285713,
+      "length_mm": 1.4516099999999992,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "LED3",
+      "pin": "1",
+      "net": "LED_A_ANODE",
+      "x_mm": 26.850339999999996,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.0028150457142857134,
+      "length_mm": 1.4516099999999994,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R16",
+      "pin": "1",
+      "net": "LED_G",
+      "x_mm": 21.245576,
+      "y_mm": 8.99922,
+      "ohm": 0.031679811769611176,
+      "length_mm": 15.820390175860982,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "26",
+      "net": "LED_G",
+      "x_mm": 35.8038908,
+      "y_mm": 26.900505,
+      "ohm": 0.03167981176961118,
+      "length_mm": 15.820390175860988,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R16",
+      "pin": "2",
+      "net": "LED_G_ANODE",
+      "x_mm": 22.752304,
+      "y_mm": 8.99922,
+      "ohm": 0.002815045714285713,
+      "length_mm": 1.4516099999999992,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "LED2",
+      "pin": "1",
+      "net": "LED_G_ANODE",
+      "x_mm": 22.84984,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.0028150457142857134,
+      "length_mm": 1.4516099999999994,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R15",
+      "pin": "1",
+      "net": "LED_R",
+      "x_mm": 17.247615999999997,
+      "y_mm": 8.99922,
+      "ohm": 0.03368144702231614,
+      "length_mm": 16.852555918120096,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "27",
+      "net": "LED_R",
+      "x_mm": 37.0738908,
+      "y_mm": 26.900505,
+      "ohm": 0.03368144702231615,
+      "length_mm": 16.852555918120103,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R15",
+      "pin": "2",
+      "net": "LED_R_ANODE",
+      "x_mm": 18.754344,
+      "y_mm": 8.99922,
+      "ohm": 0.002815045714285713,
+      "length_mm": 1.4516099999999992,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "LED1",
+      "pin": "1",
+      "net": "LED_R_ANODE",
+      "x_mm": 18.85188,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.0028150457142857134,
+      "length_mm": 1.4516099999999994,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R18",
+      "pin": "1",
+      "net": "LED_W",
+      "x_mm": 29.246576,
+      "y_mm": 8.99922,
+      "ohm": 0.029727163721121146,
+      "length_mm": 14.81348523670342,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "37",
+      "net": "LED_W",
+      "x_mm": 49.773890800000004,
+      "y_mm": 26.900505,
+      "ohm": 0.029727163721121146,
+      "length_mm": 14.813485236703421,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R18",
+      "pin": "2",
+      "net": "LED_W_ANODE",
+      "x_mm": 30.753304,
+      "y_mm": 8.99922,
+      "ohm": 0.0028150457142857134,
+      "length_mm": 1.4516099999999996,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "LED4",
+      "pin": "1",
+      "net": "LED_W_ANODE",
+      "x_mm": 30.850839999999998,
+      "y_mm": 11.998959999999999,
+      "ohm": 0.0028150457142857126,
+      "length_mm": 1.4516099999999992,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "Q1",
+      "pin": "1",
+      "net": "OR_GATE",
+      "x_mm": 15.6508704,
+      "y_mm": 20.350429199999997,
+      "ohm": 0.005064412057330035,
+      "length_mm": 2.6115210666858473,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R4",
+      "pin": "1",
+      "net": "OR_GATE",
+      "x_mm": 18.3007,
+      "y_mm": 20.247356,
+      "ohm": 0.0001288463430443239,
+      "length_mm": 0.06644106668584916,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R3",
+      "pin": "2",
+      "net": "OR_GATE",
+      "x_mm": 18.75028,
+      "y_mm": 17.753584,
+      "ohm": 0.005064412057330036,
+      "length_mm": 2.6115210666858477,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J4",
+      "pin": "1",
+      "net": "RS485_A",
+      "x_mm": 8.224901,
+      "y_mm": 38.460553,
+      "ohm": 0.0140582433782096,
+      "length_mm": 7.2492913939839525,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R12",
+      "pin": "1",
+      "net": "RS485_A",
+      "x_mm": 13.700759999999999,
+      "y_mm": 37.046915999999996,
+      "ohm": 0.0023026964378870646,
+      "length_mm": 1.1874113302097449,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "6",
+      "net": "RS485_A",
+      "x_mm": 18.63598,
+      "y_mm": 42.70502,
+      "ohm": 0.014058243378209597,
+      "length_mm": 7.249291393983951,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J4",
+      "pin": "2",
+      "net": "RS485_B",
+      "x_mm": 8.224901,
+      "y_mm": 41.000553,
+      "ohm": 0.011948262487263607,
+      "length_mm": 6.161256004163195,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R12",
+      "pin": "2",
+      "net": "RS485_B",
+      "x_mm": 13.700759999999999,
+      "y_mm": 38.553644,
+      "ohm": 0.0004381604106505781,
+      "length_mm": 0.22594234632735724,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "7",
+      "net": "RS485_B",
+      "x_mm": 17.36598,
+      "y_mm": 42.70502,
+      "ohm": 0.011948262487263609,
+      "length_mm": 6.161256004163195,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "2",
+      "net": "RS485_DE",
+      "x_mm": 17.36598,
+      "y_mm": 37.294819999999994,
+      "ohm": 0.01723467770188754,
+      "length_mm": 8.371594244186788,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "3",
+      "net": "RS485_DE",
+      "x_mm": 18.63598,
+      "y_mm": 37.294819999999994,
+      "ohm": 0.014771820559030396,
+      "length_mm": 7.1015942441867885,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "16",
+      "net": "RS485_DE",
+      "x_mm": 32.9540108,
+      "y_mm": 40.345233,
+      "ohm": 0.01723467770188754,
+      "length_mm": 8.371594244186788,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "1",
+      "net": "RS485_RX",
+      "x_mm": 16.09598,
+      "y_mm": 37.294819999999994,
+      "ohm": 0.028117368829322646,
+      "length_mm": 14.499037638786447,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "28",
+      "net": "RS485_RX",
+      "x_mm": 38.343890800000004,
+      "y_mm": 26.900505,
+      "ohm": 0.028117368829322642,
+      "length_mm": 14.499037638786444,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U3",
+      "pin": "4",
+      "net": "RS485_TX",
+      "x_mm": 19.90598,
+      "y_mm": 37.294819999999994,
+      "ohm": 0.02897266456970817,
+      "length_mm": 14.940080511873878,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "33",
+      "net": "RS485_TX",
+      "x_mm": 44.6938908,
+      "y_mm": 26.900505,
+      "ohm": 0.02897266456970817,
+      "length_mm": 14.940080511873875,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J3",
+      "pin": "4",
+      "net": "RXD0",
+      "x_mm": 17.19072,
+      "y_mm": 51.77536,
+      "ohm": 0.044891026652520295,
+      "length_mm": 23.148563047616324,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "34",
+      "net": "RXD0",
+      "x_mm": 45.9638908,
+      "y_mm": 26.900505,
+      "ohm": 0.0448910266525203,
+      "length_mm": 23.148563047616328,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "J3",
+      "pin": "3",
+      "net": "TXD0",
+      "x_mm": 19.730719999999998,
+      "y_mm": 51.77536,
+      "ohm": 0.04886278916021897,
+      "length_mm": 24.680985825658155,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "35",
+      "net": "TXD0",
+      "x_mm": 47.2338908,
+      "y_mm": 26.900505,
+      "ohm": 0.048862789160218974,
+      "length_mm": 24.68098582565816,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "J2",
+      "pin": "1",
+      "net": "VBAT",
+      "x_mm": 8.224901,
+      "y_mm": 26.731595,
+      "ohm": 0.011733044350931417,
+      "length_mm": 11.069230194870103,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "Q1",
+      "pin": "2",
+      "net": "VBAT",
+      "x_mm": 15.6508704,
+      "y_mm": 22.2504508,
+      "ohm": 0.010184762275087503,
+      "length_mm": 9.472452044724815,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R10",
+      "pin": "1",
+      "net": "VBAT",
+      "x_mm": 24.445976,
+      "y_mm": 37.20084,
+      "ohm": 0.011733044350931419,
+      "length_mm": 11.069230194870107,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "A9",
+      "net": "VBUS",
+      "x_mm": 7.53364,
+      "y_mm": 11.60018,
+      "ohm": 0.014077258366529536,
+      "length_mm": 12.45554836176886,
+      "vias": 2,
+      "pour": false
+    },
+    {
+      "ref": "J1",
+      "pin": "A4",
+      "net": "VBUS",
+      "x_mm": 7.53364,
+      "y_mm": 16.40078,
+      "ohm": 0.007545601223672392,
+      "length_mm": 7.781948361768859,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "D1",
+      "pin": "2",
+      "net": "VBUS",
+      "x_mm": 16.56588,
+      "y_mm": 16.10106,
+      "ohm": 0.002347744424962244,
+      "length_mm": 2.421281663331131,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R3",
+      "pin": "1",
+      "net": "VBUS",
+      "x_mm": 18.75028,
+      "y_mm": 16.246855999999998,
+      "ohm": 0.003822995853533672,
+      "length_mm": 3.9427416633311303,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "R5",
+      "pin": "1",
+      "net": "VBUS",
+      "x_mm": 21.146516,
+      "y_mm": 27.599639999999997,
+      "ohm": 0.016427680388586212,
+      "length_mm": 14.879591491244945,
+      "vias": 2,
+      "pour": false
+    },
+    {
+      "ref": "R5",
+      "pin": "2",
+      "net": "VBUS_SENSE_ADC",
+      "x_mm": 22.653244,
+      "y_mm": 27.599639999999997,
+      "ohm": 0.030781995670441147,
+      "length_mm": 15.357421201288966,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R6",
+      "pin": "1",
+      "net": "VBUS_SENSE_ADC",
+      "x_mm": 25.545796,
+      "y_mm": 27.599639999999997,
+      "ohm": 0.028082704241869715,
+      "length_mm": 13.965501201288966,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "7",
+      "net": "VBUS_SENSE_ADC",
+      "x_mm": 43.4238908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.03078199567044115,
+      "length_mm": 15.357421201288968,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "U2",
+      "pin": "12",
+      "net": "VIB_DRIVE",
+      "x_mm": 37.0738908,
+      "y_mm": 44.900214999999996,
+      "ohm": 0.06180133217552677,
+      "length_mm": 31.35289112763532,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "R14",
+      "pin": "1",
+      "net": "VIB_DRIVE",
+      "x_mm": 50.945796,
+      "y_mm": 4.89966,
+      "ohm": 0.049740826728404366,
+      "length_mm": 25.13375577816211,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "Q3",
+      "pin": "1",
+      "net": "VIB_DRIVE",
+      "x_mm": 52.53545499999999,
+      "y_mm": 7.05104,
+      "ohm": 0.06180133217552677,
+      "length_mm": 31.352891127635317,
+      "vias": 1,
+      "pour": false
+    },
+    {
+      "ref": "J5",
+      "pin": "2",
+      "net": "VIB_LOW",
+      "x_mm": 44.270041,
+      "y_mm": 3.174619,
+      "ohm": 0.018482202451221137,
+      "length_mm": 9.53055567235243,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "D3",
+      "pin": "2",
+      "net": "VIB_LOW",
+      "x_mm": 49.79924,
+      "y_mm": 14.234286999999998,
+      "ohm": 0.01848220245122114,
+      "length_mm": 8.499233166551967,
+      "vias": 2,
+      "pour": false
+    },
+    {
+      "ref": "Q3",
+      "pin": "3",
+      "net": "VIB_LOW",
+      "x_mm": 50.065305,
+      "y_mm": 8.001,
+      "ohm": 0.0006558824512211334,
+      "length_mm": 0.33821316655196487,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "D1",
+      "pin": "1",
+      "net": "VSYS",
+      "x_mm": 11.43508,
+      "y_mm": 16.10106,
+      "ohm": 0.008651318156804649,
+      "length_mm": 8.922299119952822,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "Q1",
+      "pin": "3",
+      "net": "VSYS",
+      "x_mm": 13.3508496,
+      "y_mm": 21.3004908,
+      "ohm": 0.002536245913131147,
+      "length_mm": 2.6156874904566005,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "C1",
+      "pin": "1",
+      "net": "VSYS",
+      "x_mm": 16.299942,
+      "y_mm": 24.848819999999996,
+      "ohm": 0.0028389173730995806,
+      "length_mm": 2.92783937898553,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "C2",
+      "pin": "1",
+      "net": "VSYS",
+      "x_mm": 17.000982,
+      "y_mm": 31.0007,
+      "ohm": 0.00865131815680465,
+      "length_mm": 8.922299119952825,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U1",
+      "pin": "1",
+      "net": "VSYS",
+      "x_mm": 18.300319,
+      "y_mm": 27.051,
+      "ohm": 0.005010467558423763,
+      "length_mm": 5.167407957585528,
+      "vias": 0,
+      "pour": false
+    },
+    {
+      "ref": "U1",
+      "pin": "3",
+      "net": "VSYS",
+      "x_mm": 18.300319,
+      "y_mm": 28.950919999999996,
+      "ohm": 0.007408920986995192,
+      "length_mm": 7.640986957585527,
+      "vias": 0,
+      "pour": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "wish2care.m2-closure/v3",
+  "git_commit": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+  "ok": true,
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "gate": "V3M2-01_FROZEN_AND_PHASE3A_NON_REGRESSION",
+      "status": "PASS",
+      "evidence": "regression.json"
+    },
+    {
+      "gate": "V3M2-02_EPCB2_THREE_DOMAIN_EXTRACTION_AND_INVARIANCE",
+      "status": "PASS",
+      "evidence": "extraction.json"
+    },
+    {
+      "gate": "V3M2-03_COMPILED_C99_MULTIRATE_STATE_RELAY",
+      "status": "PASS",
+      "evidence": "state-relay.json"
+    },
+    {
+      "gate": "V3M2-04_EXPERIMENT_E1_R22_MISSTUFF_CEGIS",
+      "status": "PASS",
+      "evidence": "E1.json"
+    },
+    {
+      "gate": "V3M2-05_EXPERIMENT_E2_BIDIRECTIONAL_POWER_FEEDBACK",
+      "status": "PASS",
+      "evidence": "E2.json"
+    },
+    {
+      "gate": "V3M2-06_EXPERIMENT_E3_CT_EOLR_CONCURRENCY_AND_NONBLOCKING_FIX",
+      "status": "PASS",
+      "evidence": "E3.json"
+    },
+    {
+      "gate": "V3M2-07_CROSS_PLATFORM_PYTEST_AND_CI_SPEED",
+      "status": "PASS",
+      "evidence": "platforms.json"
+    },
+    {
+      "gate": "V3M2-08_DELIVERY_MANIFEST_GIT_AND_CI_CLOSURE",
+      "status": "PASS",
+      "evidence": "delivery.json"
+    }
+  ],
+  "utc": "2026-12-15T01:17:56.823174+00:00"
+}

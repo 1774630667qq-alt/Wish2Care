@@ -1,0 +1,399 @@
+{
+  "status": "pass",
+  "ok": true,
+  "schema": "wish2care.v3-firmware-builds/v1",
+  "core_sha256_lf": {
+    "care_v3.h": "74c8fffc26c473373c42be12048d8d4534ef2b758f2df818e3c113834c072066",
+    "care_v3.c": "4d1ef63e4017391b77dbc2e06daf4ad1358cce0df10807cac15abf808ded9ce5"
+  },
+  "topologies": {
+    "T1": {
+      "status": "pass",
+      "ok": true,
+      "boards": [
+        "bedside"
+      ],
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bedside/board_pins.h": "166d4e21201085ff096d25ad5e03f24ac0d16eea05a81a289da4f7330b70557a",
+        "bedside/module_config.h": "e8ad9f59b8becf94c0413c551a55ec0123eb9eafe81bb9f6bc4672d513887865",
+        "bedside/module_config.c": "75fd5752a4df96944e0de7abb4c33ce9ecc16975e4581e7cf03be0d1f2f6cf61",
+        "bedside/main.cpp": "83f873280b46e19eae2e8c13f2c436a5bfd10bc4fb833cd99b0e0e4b6531b950",
+        "platformio.ini": "ff1ebe3a7b4e219e1e56eb2acb9fb773da7351a8dbf80e0e45a3e164c6393418",
+        "host.c": "78d7d8969b6a29caca5e3bbe4bb767257270c1dcb374aa750d4b842b56e66ea6",
+        "bedside/build_id.h": "041fb15eee51c8ece75194859c01654bfbfab006f4f74c002b90b44ae1d6bbc8"
+      },
+      "build_ids": {
+        "bedside": "0fa718840383f5cbb0d837581f95b50a39043fafaf8afafa1238e51182a7867f"
+      },
+      "source_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-041-code\\generated\\T1",
+      "warnings": 0,
+      "host": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T1-kroe32ca\\host.log",
+        "gcc": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "run_returncode": 0,
+        "stdout": "nodes=1 cases=1 checks=9 heartbeats=0 events=0 acks=0",
+        "counts": {
+          "nodes": 1,
+          "cases": 1,
+          "checks": 9,
+          "heartbeats": 0,
+          "events": 0,
+          "acks": 0
+        }
+      },
+      "platformio": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "5a00198b23172c3c06ed7e8dc6ca48ad81e0c846b0487c83b738327c4ed02b8e",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T1-kroe32ca\\platformio.log",
+        "images": [
+          {
+            "board_id": "bedside",
+            "elf_sha256": "d4dcc1a5d6730c8b659673713b51bad4b6a12493b210e406689ef047d8f00091",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 6316416,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T1-kroe32ca\\build\\bedside\\firmware.elf",
+            "bin_sha256": "9d012b9563f329d46d00d3cafdf3854ed4e2ce0775a0bbd3edb2fe0247541706",
+            "bin_header": "e9060220fc170840ee00000000000000",
+            "bin_bytes": 294288,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T1-kroe32ca\\build\\bedside\\firmware.bin"
+          }
+        ],
+        "core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+        "build_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-T1-kroe32ca\\build"
+      }
+    },
+    "T2": {
+      "status": "pass",
+      "ok": true,
+      "boards": [
+        "bathroom",
+        "bedside"
+      ],
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bathroom/board_pins.h": "5e2403fa90b61398574ca3e819b32e40c6563c5ee60c11622159c848ee95e150",
+        "bathroom/module_config.h": "75fdab8e44ac404a62427578431fbd11248f37736e6b9b907dd2de7ebbb2a89a",
+        "bathroom/module_config.c": "515f5f901fd6a1c1945b6d57b1a9b7f6df1da243ee4a8e0b01226fcb5d64155c",
+        "bathroom/main.cpp": "99104620cc0492b7db11aafb4c35d3a1cfd80a60e9c817f4a33548457e8e1285",
+        "bedside/board_pins.h": "8487de7c9f768ef1b4697e1f51cdd59c8e99df7e0aa4453c73a99bae0f7b0b67",
+        "bedside/module_config.h": "e8ad9f59b8becf94c0413c551a55ec0123eb9eafe81bb9f6bc4672d513887865",
+        "bedside/module_config.c": "3335f407c25c94973ea1293d34da5cba392781a65e079721bce492c98287fa5a",
+        "bedside/main.cpp": "d94c01bad20e2f8b12863ee0b0865ef3d357cb00c034980f491787ea9ae249e0",
+        "platformio.ini": "69ec504d4ad9cf3f5f4aa8a1590fa7fa6b93ce2b383ffe82e35d3d1ad1927303",
+        "host.c": "1b67eb4c515e5224cf5f7b114c6b402e13eafb2f846c436473585ee733d920ca",
+        "bathroom/build_id.h": "cbe2d0fd3597b9458d1142909ee20f98a1ffa671ef0c96ce5a9a3fc56b2597f2",
+        "bedside/build_id.h": "1c783e1270d40662f62d3c5351d3973babcd882c2879bf847f00556eeed9fffe"
+      },
+      "build_ids": {
+        "bathroom": "d12abc64dd8f8ce99706b09bb45e627bb675c996c6394045b9121fa977dda349",
+        "bedside": "7dedb270f616a665280e3e0c3ca12d4ba074fb156ac7e35ca46812b8050114a2"
+      },
+      "source_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-041-code\\generated\\T2",
+      "warnings": 0,
+      "host": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\host.log",
+        "gcc": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "run_returncode": 0,
+        "stdout": "nodes=2 cases=1 checks=141 heartbeats=14 events=5 acks=1",
+        "counts": {
+          "nodes": 2,
+          "cases": 1,
+          "checks": 141,
+          "heartbeats": 14,
+          "events": 5,
+          "acks": 1
+        }
+      },
+      "platformio": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "ec80c3badd314a8827dbb76f5a1cbb15ca82cda3be43130c537d5c07cdc88a5d",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\platformio.log",
+        "images": [
+          {
+            "board_id": "bathroom",
+            "elf_sha256": "47d256feffc184eb0cbdc7b337a02d2cbf675e041160f3ee6c9607c46b971c3c",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12203884,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\build\\bathroom\\firmware.elf",
+            "bin_sha256": "2038abae92797eabc7fcb2d900b59e42d378a4340470ae63504726f1e62e7b4a",
+            "bin_header": "e9060220d4190840ee00000000000000",
+            "bin_bytes": 973712,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\build\\bathroom\\firmware.bin"
+          },
+          {
+            "board_id": "bedside",
+            "elf_sha256": "0202db937c95fb866afc0de1f9619b35fcecfbc26c9cf85fefe91005aa53641f",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 11877384,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\build\\bedside\\firmware.elf",
+            "bin_sha256": "be356669c0f8ae925d63da8e721ff41a56b8a4fbfc7aae3c5fda0088e9fa2060",
+            "bin_header": "e90602203c190840ee00000000000000",
+            "bin_bytes": 943728,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\build\\bedside\\firmware.bin"
+          }
+        ],
+        "core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+        "build_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-T2-smx2x2jo\\build"
+      }
+    },
+    "T3": {
+      "status": "pass",
+      "ok": true,
+      "boards": [
+        "bathroom",
+        "bedside",
+        "whole_home"
+      ],
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bathroom/board_pins.h": "2f1ff1bb790f200922cabc4a0baf4750a695babe0ff458eb808d597e1b46f43a",
+        "bathroom/module_config.h": "75fdab8e44ac404a62427578431fbd11248f37736e6b9b907dd2de7ebbb2a89a",
+        "bathroom/module_config.c": "9749c26e7057e86b3b2a13ea2675152b2485565ea12967d277beadc98e5b14a1",
+        "bathroom/main.cpp": "99104620cc0492b7db11aafb4c35d3a1cfd80a60e9c817f4a33548457e8e1285",
+        "bedside/board_pins.h": "73baefe93d6cfd7110b49d2516912034145c27048004dc5186e2f63fd13ea3c4",
+        "bedside/module_config.h": "1b8086b7c11dcd176a2e3d3a9c860228950114945fb8a6d67299f944fd804e51",
+        "bedside/module_config.c": "9c1734eff464fd80b9183040fa0d89bf0d27383730127229ee30fee7846e398b",
+        "bedside/main.cpp": "9764ead48633192f04e542586aae53dc5fcc5623527ab496deecff4007e20131",
+        "whole_home/board_pins.h": "31ae86eea0046af4a69d2149e5ce33b8e088ab6d585455d3e782f9b7b50eab1d",
+        "whole_home/module_config.h": "96c75a0dd22fb948c253255a87a730458ae2ee1deafca7d70a47cfb2e3d8704c",
+        "whole_home/module_config.c": "2f51703cb7e103a04a413a8b703c08e1383fa87567c161d695c6d795c64f38f2",
+        "whole_home/main.cpp": "01454b1d7fe45b1f48d8f1105671b69dcc57af6ad7a7b026c5d134f2f156d7d0",
+        "platformio.ini": "c54c2e71e6dce371f035bab31d3a2d5604cc732d44d6da04e392f8f0ae398832",
+        "host.c": "b0b23e09ed29c06f9cf350529a187c32e89072957d8f718ae449226ad422d2bc",
+        "bathroom/build_id.h": "bdaafa27561ff7d517b0597db2e902d3c4f4771dc18c3c6a683ba8b3c87d261e",
+        "bedside/build_id.h": "d9d240b58fce36b51aa90f4ec2cabb5dec5b78d6096bef52581d02faea6b3e7b",
+        "whole_home/build_id.h": "1518d906d4a535ba4f08f0fa5edc55111f75f7a84eb19b66f3cbf6897fe717ef"
+      },
+      "build_ids": {
+        "bathroom": "e170c749a02860f7ba0af436512af0446d508b5ad0af1c6cec3b02a6feac409f",
+        "bedside": "6a3d72b4e627fb2e07882f728d2f4f836b4dac51e9e644c976dba44f6d1c2258",
+        "whole_home": "6a3963470ae1520b91864e5b248b63e490f46bb0c8ad171620965c845b2ca8f9"
+      },
+      "source_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-041-code\\generated\\T3",
+      "warnings": 0,
+      "host": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\host.log",
+        "gcc": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "run_returncode": 0,
+        "stdout": "nodes=3 cases=3 checks=227 heartbeats=42 events=24 acks=6",
+        "counts": {
+          "nodes": 3,
+          "cases": 3,
+          "checks": 227,
+          "heartbeats": 42,
+          "events": 24,
+          "acks": 6
+        }
+      },
+      "platformio": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "6b26b05d13fd545900878d74471fa945800f59798887e8ebf178c541d570796b",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\platformio.log",
+        "images": [
+          {
+            "board_id": "bathroom",
+            "elf_sha256": "8c4de3b1fdc173d2656afdbea9ee66be7689e945cb834594c40462f9d8fe6fd4",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12203924,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build\\bathroom\\firmware.elf",
+            "bin_sha256": "68b7728d49e04eb4357536e3667a954cc898dad109080f834206b55c83c3c38a",
+            "bin_header": "e9060220d4190840ee00000000000000",
+            "bin_bytes": 973728,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build\\bathroom\\firmware.bin"
+          },
+          {
+            "board_id": "bedside",
+            "elf_sha256": "2fa9139680d2f581eec3a81dd57549375618fb500a4a75fcd3b9ec24a97eadd7",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12173432,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build\\bedside\\firmware.elf",
+            "bin_sha256": "3c02d6acc1323fe36178a1253fcaa6479ac19f10e17da1f06dcb39742300bd75",
+            "bin_header": "e9060220081a0840ee00000000000000",
+            "bin_bytes": 977616,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build\\bedside\\firmware.bin"
+          },
+          {
+            "board_id": "whole_home",
+            "elf_sha256": "e71f57cebd2d7a54dcc2e9c32a4d50d6468760412bd0e7a304a0bde82ce1ff4d",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12056820,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build\\whole_home\\firmware.elf",
+            "bin_sha256": "a35d2ef32eb304857e3db9761ec73e2ced48374cab32bb37fd1394d55218e11e",
+            "bin_header": "e9060220f0190840ee00000000000000",
+            "bin_bytes": 970960,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build\\whole_home\\firmware.bin"
+          }
+        ],
+        "core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+        "build_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-T3-knc8a0_t\\build"
+      }
+    },
+    "T4": {
+      "status": "pass",
+      "ok": true,
+      "boards": [
+        "bathroom",
+        "bedside",
+        "kitchen",
+        "whole_home"
+      ],
+      "sources_sha256_lf": {
+        "shared_core.c": "ea29745c7ec68cfb88a856438c25f8fdb93c4346878d0cdc5640f6dabf96371e",
+        "bathroom/board_pins.h": "0773cd2aa1bda85299b7e7f7e9b8a1ec68b5abd24d7b02b9ac88dc744e2abbdf",
+        "bathroom/module_config.h": "75fdab8e44ac404a62427578431fbd11248f37736e6b9b907dd2de7ebbb2a89a",
+        "bathroom/module_config.c": "9749c26e7057e86b3b2a13ea2675152b2485565ea12967d277beadc98e5b14a1",
+        "bathroom/main.cpp": "99104620cc0492b7db11aafb4c35d3a1cfd80a60e9c817f4a33548457e8e1285",
+        "bedside/board_pins.h": "4ac05ef0cc0a74427f5983d2f92c17df5c8c521acf58415c43f53569cdccb3d1",
+        "bedside/module_config.h": "1b8086b7c11dcd176a2e3d3a9c860228950114945fb8a6d67299f944fd804e51",
+        "bedside/module_config.c": "9c1734eff464fd80b9183040fa0d89bf0d27383730127229ee30fee7846e398b",
+        "bedside/main.cpp": "9764ead48633192f04e542586aae53dc5fcc5623527ab496deecff4007e20131",
+        "kitchen/board_pins.h": "109f29840ce0511e8f3bdb1bffb7118eeb5f8d283a54c212e589fe95e6423b2f",
+        "kitchen/module_config.h": "21015307f8197c29953f20760f84d555d7eea627b8cc4d1a49070f44c0ef94bc",
+        "kitchen/module_config.c": "d97e58dd63c53c71c7af52961acf63eff5ec0d5f8921ba7669ea33e3d45a8684",
+        "kitchen/main.cpp": "387b34456bd0ae0738c2c298e41c851831a1311ca03d4921079a694ffc1b0c1f",
+        "whole_home/board_pins.h": "ec5a9b95a18999738b5a9d614a2ef09f4d47c6b9642f0144dad80027e8d6e371",
+        "whole_home/module_config.h": "96c75a0dd22fb948c253255a87a730458ae2ee1deafca7d70a47cfb2e3d8704c",
+        "whole_home/module_config.c": "2f51703cb7e103a04a413a8b703c08e1383fa87567c161d695c6d795c64f38f2",
+        "whole_home/main.cpp": "01454b1d7fe45b1f48d8f1105671b69dcc57af6ad7a7b026c5d134f2f156d7d0",
+        "platformio.ini": "50d4020a5545b295791e37633ce65928a01fcb1fc2f3b7df5495a8629a35130e",
+        "host.c": "afa11dc75d9198b4cc313bf1b02ae36067d3645617d9a723f0e3da8d52aa3e89",
+        "bathroom/build_id.h": "309358dd052babd2dcadfde91d7b3ab377ff3a4a569e00667a391063cbe7a806",
+        "bedside/build_id.h": "edab2395d7946e1f2dd2e2c11117a3aedfe60ecf2b772d95267d328466c455f5",
+        "kitchen/build_id.h": "a4a7ea78ced894e9e1ee9dc14d97e45c90fa78e79b7cc7cef8aee74d961576fa",
+        "whole_home/build_id.h": "ef1ebd5df8ba900520ba17a09e2fe9cd3dc8360ac7deb83cc57825dc6345acc1"
+      },
+      "build_ids": {
+        "bathroom": "8eee2c4156e60687e1ae198f42fc946b03108b97ef5a2267c25e027cece816d5",
+        "bedside": "44b47ed833094e08158be0a33a4022dbf5ae2f01f7d08ceadf1c20276b7f0d7a",
+        "kitchen": "6534772cd4261f4a620b282429b37c7bff91d7a5045e3650f9adbf1e8dbebd6e",
+        "whole_home": "febbc3d943237e715060f285f81422b9ff48db4225f870de92ab8a34b04c67be"
+      },
+      "source_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-041-code\\generated\\T4",
+      "warnings": 0,
+      "host": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\host.log",
+        "gcc": "15.2.0",
+        "flags": [
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "run_returncode": 0,
+        "stdout": "nodes=4 cases=4 checks=279 heartbeats=70 events=37 acks=12",
+        "counts": {
+          "nodes": 4,
+          "cases": 4,
+          "checks": 279,
+          "heartbeats": 70,
+          "events": 37,
+          "acks": 12
+        }
+      },
+      "platformio": {
+        "status": "pass",
+        "ok": true,
+        "returncode": 0,
+        "warnings": 0,
+        "log_sha256": "505cd219bb507ce085f9fe2f64b2877e1054b321c3abc2e8cbc650ddfd7660b3",
+        "log_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\platformio.log",
+        "images": [
+          {
+            "board_id": "bathroom",
+            "elf_sha256": "efc5059192f247829f29d8bd6e33757f8618508f9a261f08edff0472fe628715",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12203924,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\bathroom\\firmware.elf",
+            "bin_sha256": "3bca8ed7b37c0c9f7272c9156f8054892175231d18119a928803819d4b696c66",
+            "bin_header": "e9060220d4190840ee00000000000000",
+            "bin_bytes": 973728,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\bathroom\\firmware.bin"
+          },
+          {
+            "board_id": "bedside",
+            "elf_sha256": "89420463c7cdc708d53175b0cbaabf74e1b065be037c0184a1314aae71ef0e20",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12173432,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\bedside\\firmware.elf",
+            "bin_sha256": "2f477b7c28873980ced32b1f0b5108ed1012124cd22d536125c4f6533758c37b",
+            "bin_header": "e9060220081a0840ee00000000000000",
+            "bin_bytes": 977616,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\bedside\\firmware.bin"
+          },
+          {
+            "board_id": "kitchen",
+            "elf_sha256": "3750bd1777649e0319922b9f103893a3b6489774bc4f81af3455d805664944ae",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 11881364,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\kitchen\\firmware.elf",
+            "bin_sha256": "a9cb2e3552f238e25559c8dc2e9ac6c7a269392776424469de9c9831f4d00ed1",
+            "bin_header": "e90602203c190840ee00000000000000",
+            "bin_bytes": 942960,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\kitchen\\firmware.bin"
+          },
+          {
+            "board_id": "whole_home",
+            "elf_sha256": "ff131ccf1dfd36c97992f233f30f9e008c2444543c906bff16a0259258f6e5cc",
+            "elf_header": "7f454c46010101000000000000000000",
+            "elf_bytes": 12056820,
+            "elf_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\whole_home\\firmware.elf",
+            "bin_sha256": "2b55e9a18e429451a4efb486b429f32eeceb93698c5c6542bb27a8be0e70fd31",
+            "bin_header": "e9060220f0190840ee00000000000000",
+            "bin_bytes": 970960,
+            "bin_path": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build\\whole_home\\firmware.bin"
+          }
+        ],
+        "core_dir": "D:\\Wish2Care_Toolchains\\platformio",
+        "build_dir": "D:\\Wish2Care_Toolchains\\tmp\\v3-T4-dlqns1_4\\build"
+      }
+    }
+  }
+}

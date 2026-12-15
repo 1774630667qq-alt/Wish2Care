@@ -1,0 +1,230 @@
+{
+  "ok": true,
+  "checked": 138,
+  "devices": {
+    "C113952": {
+      "mpn": "SMAJ5.0A",
+      "uuid": "666fca66181d46e1b57a878698ded30e",
+      "kind": "TVS"
+    },
+    "C128989": {
+      "mpn": "PJ-327F-5A",
+      "uuid": "833d0a230c864ddc8678a55797556ec0",
+      "kind": "CONNECTOR"
+    },
+    "C146125": {
+      "mpn": "XH-2P立贴",
+      "uuid": "578ccc1a3107443781f572447f72873a",
+      "kind": "CONNECTOR"
+    },
+    "C146126": {
+      "mpn": "XH-3P立贴",
+      "uuid": "2498fcb7fd0a4402ba3ec07dc8687921",
+      "kind": "CONNECTOR"
+    },
+    "C146127": {
+      "mpn": "XH-4P立贴",
+      "uuid": "3349a6baddc94ff69819e1adb49e6379",
+      "kind": "CONNECTOR"
+    },
+    "C14663": {
+      "mpn": "CC0603KRX7R9BB104",
+      "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "kind": "C",
+      "value_si": 1e-07,
+      "field": "Value"
+    },
+    "C15127": {
+      "mpn": "AO3401A",
+      "uuid": "be56508f80684877b262e15e4d50e175",
+      "kind": "PMOS"
+    },
+    "C16581": {
+      "mpn": "TP4056-42-ESOP8",
+      "uuid": "030d737ed3ea4c3ba2427a65e1c362f7",
+      "kind": "CHARGER"
+    },
+    "C167321": {
+      "mpn": "918-418K2023S40001",
+      "uuid": "20c0c4a9f2cb4545bc02203739c9d8f1",
+      "kind": "CONNECTOR"
+    },
+    "C207022": {
+      "mpn": "0805L050WR",
+      "uuid": "591508c75ff24f6e9c87a52735308502",
+      "kind": "FUSE"
+    },
+    "C20917": {
+      "mpn": "AO3400A",
+      "uuid": "2b6cc05daeb34c16b9e00706a375fc9f",
+      "kind": "NMOS"
+    },
+    "C21190": {
+      "mpn": "0603WAF1001T5E",
+      "uuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "kind": "R",
+      "value_si": 1000.0,
+      "field": "LCSC Part Name"
+    },
+    "C22775": {
+      "mpn": "0603WAF1000T5E",
+      "uuid": "5303080f43d74b41ae76fc5142aa97e5",
+      "kind": "R",
+      "value_si": 100.0,
+      "field": "LCSC Part Name"
+    },
+    "C22787": {
+      "mpn": "0603WAF1200T5E",
+      "uuid": "70ad7c7d259c46308522db94f14f808c",
+      "kind": "R",
+      "value_si": 120.0,
+      "field": "Value"
+    },
+    "C22809": {
+      "mpn": "0603WAF1502T5E",
+      "uuid": "d0ba2e4f71b148c8988ad726457772ca",
+      "kind": "R",
+      "value_si": 15000.0,
+      "field": "LCSC Part Name"
+    },
+    "C2286": {
+      "mpn": "KT-0603R",
+      "uuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+      "kind": "LED"
+    },
+    "C2290": {
+      "mpn": "KT-0603白灯",
+      "uuid": "8ffc231b27a1442aa3eb181a5df78c8d",
+      "kind": "LED"
+    },
+    "C22978": {
+      "mpn": "0603WAF3301T5E",
+      "uuid": "e66f59a8a7ac4591be48aeeea16ed055",
+      "kind": "R",
+      "value_si": 3300.0,
+      "field": "Value"
+    },
+    "C23138": {
+      "mpn": "0603WAF3300T5E",
+      "uuid": "7c80abced0d649bab9903f9c239fa540",
+      "kind": "R",
+      "value_si": 330.0,
+      "field": "LCSC Part Name"
+    },
+    "C23162": {
+      "mpn": "0603WAF4701T5E",
+      "uuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "kind": "R",
+      "value_si": 4700.0,
+      "field": "LCSC Part Name"
+    },
+    "C23186": {
+      "mpn": "0603WAF5101T5E",
+      "uuid": "b5d09b57bc354a60b86d6a6308651647",
+      "kind": "R",
+      "value_si": 5100.0,
+      "field": "Value"
+    },
+    "C2480": {
+      "mpn": "SS14",
+      "uuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "kind": "SS14"
+    },
+    "C255327": {
+      "mpn": "GSD9605YB-3V2800",
+      "uuid": "625fecf25bb44c89b763d706fec018cf",
+      "kind": "BUZZER",
+      "value_si": 2700.0,
+      "field": "Value"
+    },
+    "C25803": {
+      "mpn": "0603WAF1003T5E",
+      "uuid": "40ff282b3d594c33b798d1707d8406cb",
+      "kind": "R",
+      "value_si": 100000.0,
+      "field": "Value"
+    },
+    "C25804": {
+      "mpn": "0603WAF1002T5E",
+      "uuid": "b948db94476e4027ac8953235755ec96",
+      "kind": "R",
+      "value_si": 10000.0,
+      "field": "Value"
+    },
+    "C31850": {
+      "mpn": "0603WAF2202T5E",
+      "uuid": "dae1a5d4e3554561babbb6745e7d62d9",
+      "kind": "R",
+      "value_si": 22000.0,
+      "field": "Value"
+    },
+    "C318884": {
+      "mpn": "TS-1187A-B-A-B",
+      "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "kind": "BUTTON"
+    },
+    "C328062": {
+      "mpn": "ESP32-WROOM-32U-N4",
+      "uuid": "e0ec1c63ccc14e07af92e26a782bf9e3",
+      "kind": "MCU"
+    },
+    "C4190": {
+      "mpn": "0603WAF2201T5E",
+      "uuid": "98df714a70bd4b05a6b4009c95d1c8aa",
+      "kind": "R",
+      "value_si": 2200.0,
+      "field": "Value"
+    },
+    "C45783": {
+      "mpn": "CL21A226MAQNNNE",
+      "uuid": "159c3da60be9490abf4e97599788a0d5",
+      "kind": "C",
+      "value_si": 2.2e-05,
+      "field": "Value"
+    },
+    "C72038": {
+      "mpn": "19-213/Y2C-CQ2R2L/3T(CY)",
+      "uuid": "024957f8ea0f404f9b1e4594e4e9a116",
+      "kind": "LED"
+    },
+    "C72043": {
+      "mpn": "19-217/GHC-YR1S2/3T",
+      "uuid": "52fdefd7f63c4d58a4856ea3989e5a74",
+      "kind": "LED"
+    },
+    "C7377": {
+      "mpn": "MCP6002T-I/SN",
+      "uuid": "41969e4000bb497b9d08efb730e94134",
+      "kind": "OPAMP"
+    },
+    "C77361": {
+      "mpn": "SHT30-DIS-B2.5KS",
+      "uuid": "4fd87cda56704e2085b05f4db0d27ab4",
+      "kind": "SENSOR"
+    },
+    "C81598": {
+      "mpn": "1N4148W",
+      "uuid": "76ae888fe00d40c59fce4253fc975718",
+      "kind": "FLYBACK"
+    },
+    "C82942": {
+      "mpn": "ME6211C33M5G-N",
+      "uuid": "8cc8873679704d30867fa271a1ce3933",
+      "kind": "LDO"
+    },
+    "C8963": {
+      "mpn": "SP3485EN-L/TR",
+      "uuid": "b117181a324c401c8efb877412bc34c2",
+      "kind": "TRANSCEIVER"
+    }
+  },
+  "aliases": {
+    "C2290": {
+      "elib_mpn": "KT-0603白灯",
+      "native_mpn": "KT-0603W"
+    },
+    "C15127": {
+      "native_source_uuid": "96dbfcb23d59420482fe6fc2a046d110"
+    }
+  }
+}

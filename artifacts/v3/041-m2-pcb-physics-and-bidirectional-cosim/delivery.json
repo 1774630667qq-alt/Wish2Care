@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "code_commit": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+  "commits": 5,
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 49435533034,
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+    "status": "completed",
+    "url": "https://github.com/1774630667qq-alt/Wish2Care/actions/runs/49435533034",
+    "workflowName": "CI",
+    "seconds": 132.0,
+    "job": 152171369062,
+    "pytest": {
+      "head": "68f61b0072f8f72131c7e7b1e34115219d0d3d89",
+      "junit_sha256": "2eb00bf375e985a923964f95ddaa56b596261f380edfa8ab796a2a4a7cbe0f48",
+      "ngspice": "45.2",
+      "files": [
+        "test_v3_m2_bridge",
+        "test_v3_m2_cli",
+        "test_v3_m2_copper",
+        "test_v3_m2_e1",
+        "test_v3_m2_e2",
+        "test_v3_m2_e3",
+        "test_v3_m2_faults",
+        "test_v3_m2_parts",
+        "test_v3_m2_power_model",
+        "test_v3_m2_sense_model"
+      ],
+      "passed": 794,
+      "skipped": [
+        "test_freerouting_dsn_to_ses_smoke"
+      ],
+      "m2_passed": 55,
+      "errors": 0,
+      "failed": 0
+    }
+  },
+  "handoff": "docs/handoffs/041-v3-m2-pcb-physics-and-bidirectional-cosim-review.md",
+  "handoff_sha256": "8e694a746851801b0e777438e9a490a8d1bdbedb31f47faf5e7c4000ce145574",
+  "scope": "published code and review draft"
+}

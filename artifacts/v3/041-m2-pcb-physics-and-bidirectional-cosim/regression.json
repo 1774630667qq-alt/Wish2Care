@@ -1,0 +1,116 @@
+{
+  "ok": true,
+  "r6_passed": 14,
+  "engineering": [
+    {
+      "gate": "V3G-02_ACOUSTIC_AND_TIMER_CONTRACT",
+      "status": "PASS",
+      "evidence": "acoustic-ledc.json"
+    },
+    {
+      "gate": "V3G-03_NATIVE_MUTATION_SBH_011",
+      "status": "PASS",
+      "evidence": "native-mutation.json"
+    },
+    {
+      "gate": "V3G-04_OCCUPANCY_AND_SHARED_C99_CORE",
+      "status": "PASS",
+      "evidence": "core-scenarios.json"
+    },
+    {
+      "gate": "V3G-05_NGSPICE_RELAY_QUALIFICATION",
+      "status": "PASS",
+      "evidence": "ngspice-q1.json"
+    },
+    {
+      "gate": "V3G-06_NATIVE_CAD_GREENFIELD_QUALIFICATION",
+      "status": "PASS",
+      "evidence": "cad-qualification-r1.json"
+    },
+    {
+      "gate": "V3G-07_UNIFIED_Z3_MULTIBOARD_SYNTHESIS",
+      "status": "PASS",
+      "evidence": "synthesis.json"
+    },
+    {
+      "gate": "V3G-08_THREE_TIER_QUOTE_INTEGRITY",
+      "status": "PASS",
+      "evidence": "quote-integrity.json"
+    },
+    {
+      "gate": "V3G-09_MULTI_TOPOLOGY_ESP32_AND_HOST_BUILDS",
+      "status": "PASS",
+      "evidence": "image-verification.json"
+    }
+  ],
+  "core_scenarios": 15,
+  "images": {
+    "T1": {
+      "boards": [
+        "bedside"
+      ],
+      "counts": {
+        "nodes": 1,
+        "cases": 1,
+        "checks": 9,
+        "heartbeats": 0,
+        "events": 0,
+        "acks": 0
+      },
+      "warnings": 0,
+      "image_pairs": 1
+    },
+    "T2": {
+      "boards": [
+        "bathroom",
+        "bedside"
+      ],
+      "counts": {
+        "nodes": 2,
+        "cases": 1,
+        "checks": 141,
+        "heartbeats": 14,
+        "events": 5,
+        "acks": 1
+      },
+      "warnings": 0,
+      "image_pairs": 2
+    },
+    "T3": {
+      "boards": [
+        "bathroom",
+        "bedside",
+        "whole_home"
+      ],
+      "counts": {
+        "nodes": 3,
+        "cases": 3,
+        "checks": 227,
+        "heartbeats": 42,
+        "events": 24,
+        "acks": 6
+      },
+      "warnings": 0,
+      "image_pairs": 3
+    },
+    "T4": {
+      "boards": [
+        "bathroom",
+        "bedside",
+        "kitchen",
+        "whole_home"
+      ],
+      "counts": {
+        "nodes": 4,
+        "cases": 4,
+        "checks": 279,
+        "heartbeats": 70,
+        "events": 37,
+        "acks": 12
+      },
+      "warnings": 0,
+      "image_pairs": 4
+    }
+  },
+  "cad_receipt_sha256": "42e40de15123f7de866f0bbce740c70747660c44b765aab02311c2c6bdb2bc98"
+}
